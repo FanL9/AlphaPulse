@@ -1,0 +1,5155 @@
+{
+  "generated_at": "2026-12-08T13:06:40Z",
+  "universe_count": 99,
+  "max_relations_per_ticker": 5,
+  "relations": {
+    "AAPL": [
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "relation": "supplier",
+        "in_universe": false,
+        "sector": null,
+        "note": "Sole leading-edge foundry for Apple Silicon SoCs",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AVGO",
+        "name": "Broadcom",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Key RF, Wi-Fi/Bluetooth and wireless silicon supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MU",
+        "name": "Micron Technology",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Mobile DRAM and NAND flash memory supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Default search licensing and ecosystem revenue partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Rival in consumer/enterprise OS, devices and AI assistants",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "ABBV": [
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Direct immunology rival (Skyrizi/Rinvoq vs. Stelara/Tremfya)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMGN",
+        "name": "Amgen",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Biosimilar and immunology competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MRK",
+        "name": "Merck & Co.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Oncology and biopharma competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LLY",
+        "name": "Lilly (Eli)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Large-cap US biopharma peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNH",
+        "name": "UnitedHealth Group",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Major PBM formulary reimbursement customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "ABT": [
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Primary MedTech and cardiovascular device competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMO",
+        "name": "Thermo Fisher Scientific",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Diagnostics instrumentation competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNH",
+        "name": "UnitedHealth Group",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Major health plan coverage payer for CGM/devices",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LLY",
+        "name": "Lilly (Eli)",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Diabetes care ecosystem (FreeStyle Libre alongside GLP-1s)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Retail distribution for nutrition and consumer diagnostics",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "ADP": [
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Enterprise HR/payroll cloud integration partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ORCL",
+        "name": "Oracle Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Enterprise HCM and payroll software competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Payroll float and treasury banking ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Payroll wage-card payment network partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "AWS cloud hosting and enterprise client base",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "AEP": [
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Large regulated US electric transmission utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SO",
+        "name": "Southern Company",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Regulated electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "D",
+        "name": "Dominion Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Data-center load-growth utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Ohio/Midwest AWS data-center power load driver",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Midwest cloud data-center electricity demand",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "AMD": [
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "relation": "supplier",
+        "in_universe": false,
+        "sector": null,
+        "note": "Leading-edge wafer foundry for EPYC CPUs and MI accelerators",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MU",
+        "name": "Micron Technology",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "HBM memory supplier for Instinct AI accelerators",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Azure server CPU and AI accelerator cloud customer",
+        "source": "curated+10k",
+        "sec_10k_mentions": 2
+      },
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Dominant competitor in data-center GPUs",
+        "source": "curated+10k",
+        "sec_10k_mentions": 2
+      },
+      {
+        "ticker": "INTC",
+        "name": "Intel",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Direct x86 data-center and PC CPU competitor",
+        "source": "curated+10k",
+        "sec_10k_mentions": 3
+      }
+    ],
+    "AMGN": [
+      {
+        "ticker": "ABBV",
+        "name": "AbbVie",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Immunology and biosimilar competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LLY",
+        "name": "Lilly (Eli)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Obesity/metabolic pipeline competitor (MariTide vs. Zepbound)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GILD",
+        "name": "Gilead Sciences",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Large-cap biotechnology peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMO",
+        "name": "Thermo Fisher Scientific",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Bioprocessing and R&D equipment supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNH",
+        "name": "UnitedHealth Group",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Major US PBM payer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "AMT": [
+      {
+        "ticker": "VZ",
+        "name": "Verizon",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Major US wireless macro-tower tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMUS",
+        "name": "T-Mobile US",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Major US 5G tower tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "T",
+        "name": "AT&T",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Major US wireless carrier tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EQIX",
+        "name": "Equinix",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Digital infrastructure REIT peer (CoreSite)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DLR",
+        "name": "Digital Realty",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Digital infrastructure REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "AMZN": [
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "AI GPU supplier for AWS cloud instances",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Primary hyperscale cloud competitor (AWS vs. Azure)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Primary US retail and e-commerce competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Membership retail and grocery competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PLD",
+        "name": "Prologis",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Industrial logistics warehouse landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "APD": [
+      {
+        "ticker": "LIN",
+        "name": "Linde plc",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Primary global industrial gases competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Refining hydrogen and clean energy gas customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MPC",
+        "name": "Marathon Petroleum",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "US refinery hydrogen supply customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VLO",
+        "name": "Valero Energy",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Refinery industrial gas customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ECL",
+        "name": "Ecolab",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Industrial chemicals peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "AVGO": [
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Largest wireless silicon and RF component customer",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Custom AI ASIC (TPU) co-design and networking customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "META",
+        "name": "Meta Platforms",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Custom AI silicon and Ethernet switching customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Competes in AI data-center networking and custom silicon vs. GPUs",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CSCO",
+        "name": "Cisco",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Enterprise and hyperscale switching/routing rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "AXP": [
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Global payment network competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MA",
+        "name": "Mastercard",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Global payment network competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Premium travel credit card rival (Sapphire vs. Platinum)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MAR",
+        "name": "Marriott International",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Marriott Bonvoy co-branded card partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LYV",
+        "name": "Live Nation Entertainment",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Live entertainment presale sponsorship partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "BA": [
+      {
+        "ticker": "GE",
+        "name": "GE Aerospace",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Primary commercial jet engine supplier (737 MAX, 777X, 787)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "RTX",
+        "name": "RTX Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Collins Aerospace avionics and structural supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Aerospace fuel and hydraulic systems supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LMT",
+        "name": "Lockheed Martin",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Defense, space and military aircraft rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNP",
+        "name": "Union Pacific Corporation",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "US heavy industrial manufacturing & freight bellwether",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "BAC": [
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Primary US diversified banking competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WFC",
+        "name": "Wells Fargo",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "US retail deposit and lending rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GS",
+        "name": "Goldman Sachs",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Investment banking and trading competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MS",
+        "name": "Morgan Stanley",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Wealth management rival (Merrill vs. Morgan Stanley)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BRK-B",
+        "name": "Berkshire Hathaway",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Major institutional shareholder (Berkshire Hathaway)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "BKNG": [
+      {
+        "ticker": "MAR",
+        "name": "Marriott International",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Major hotel inventory supply partner (and direct-booking rival)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Primary search travel traffic acquisition channel",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Cross-border travel payments network",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MA",
+        "name": "Mastercard",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Cross-border travel payments network",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AXP",
+        "name": "American Express",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Premium travel booking and loyalty ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "BRK-B": [
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Flagship public equity portfolio holding",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AXP",
+        "name": "American Express",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Core long-term equity holding (~21% stake)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Core long-term equity holding (~9% stake)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Major bank equity holding",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNP",
+        "name": "Union Pacific Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Class I US freight railroad rival (BNSF vs. Union Pacific)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "CAT": [
+      {
+        "ticker": "DE",
+        "name": "Deere & Company",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Direct heavy machinery and construction equipment rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "FCX",
+        "name": "Freeport-McMoRan",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Global copper mining haul-truck and machinery customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NEM",
+        "name": "Newmont",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Gold mining heavy equipment customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Domestic steel plate and structural metal supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MLM",
+        "name": "Martin Marietta Materials",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Aggregates and heavy construction quarry customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "CMCSA": [
+      {
+        "ticker": "VZ",
+        "name": "Verizon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Fiber and fixed-wireless broadband competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "T",
+        "name": "AT&T",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Fiber broadband competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMUS",
+        "name": "T-Mobile US",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Fixed-wireless home internet competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DIS",
+        "name": "Walt Disney Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Theme parks and media studio competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NFLX",
+        "name": "Netflix",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Streaming video competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "COP": [
+      {
+        "ticker": "EOG",
+        "name": "EOG Resources",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US shale E&P peer in Permian/Eagle Ford",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Permian and global LNG upstream rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Global upstream E&P competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SLB",
+        "name": "Schlumberger",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Oilfield drilling and completion services supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMB",
+        "name": "Williams Companies",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Natural gas midstream gathering and pipeline partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "COST": [
+      {
+        "ticker": "PG",
+        "name": "Procter & Gamble",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major household goods vendor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PEP",
+        "name": "PepsiCo",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major food and beverage vendor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Exclusive US Costco co-branded credit card network",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Direct club and grocery competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Prime membership retail competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "CRH": [
+      {
+        "ticker": "MLM",
+        "name": "Martin Marietta Materials",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Direct US aggregates and construction materials rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Quarry and road-building heavy machinery supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US infrastructure spending cycle peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SHW",
+        "name": "Sherwin-Williams",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US construction activity peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNP",
+        "name": "Union Pacific Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Rail freight transport for heavy aggregates",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "CSCO": [
+      {
+        "ticker": "AVGO",
+        "name": "Broadcom",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Merchant switching ASIC supplier",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "AI data-center Ethernet and enterprise infrastructure partner",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Enterprise networking and cloud security integration partner",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "VZ",
+        "name": "Verizon",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Telecom carrier core networking equipment customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "T",
+        "name": "AT&T",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Telecom backbone and 5G network equipment customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "CVX": [
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Primary US integrated oil & gas supermajor rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SLB",
+        "name": "Schlumberger",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Key oilfield equipment and offshore services vendor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COP",
+        "name": "ConocoPhillips",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Upstream E&P and Permian basin rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PSX",
+        "name": "Phillips 66",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "CPChem 50/50 petrochemicals joint venture partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VLO",
+        "name": "Valero Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "US West Coast and Gulf Coast refining rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "D": [
+      {
+        "ticker": "AEP",
+        "name": "American Electric Power",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Data-center corridor electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Mid-Atlantic/Southeast utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Northern Virginia AWS data-center power load driver",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EQIX",
+        "name": "Equinix",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Ashburn/Northern Virginia data-center power customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DLR",
+        "name": "Digital Realty",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Northern Virginia hyperscale data-center customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "DE": [
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Construction and earthmoving equipment competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US steel input supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNP",
+        "name": "Union Pacific Corporation",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "US agricultural grain freight demand bellwether",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Hydraulic and electrical powertrain components supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CRH",
+        "name": "CRH plc",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Infrastructure construction demand bellwether",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "DIS": [
+      {
+        "ticker": "NFLX",
+        "name": "Netflix",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Primary global streaming subscription competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CMCSA",
+        "name": "Comcast",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Theme parks, film studios and streaming rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Streaming and live sports rights rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VZ",
+        "name": "Verizon",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Wireless streaming bundle distribution partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LYV",
+        "name": "Live Nation Entertainment",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Competes for live entertainment consumer spending",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "DLR": [
+      {
+        "ticker": "EQIX",
+        "name": "Equinix",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Primary data-center REIT competitor",
+        "source": "curated+10k",
+        "sec_10k_mentions": 2
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Top hyperscale cloud data-center tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ORCL",
+        "name": "Oracle Corporation",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "OCI cloud data-center tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "META",
+        "name": "Meta Platforms",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "AI/social hyperscale data-center tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Data center electrical infrastructure supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "DUK": [
+      {
+        "ticker": "SO",
+        "name": "Southern Company",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Direct Southeast regulated electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NEE",
+        "name": "NextEra Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Large-cap US electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMB",
+        "name": "Williams Companies",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Natural gas pipeline fuel supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AEP",
+        "name": "American Electric Power",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Regulated Midwest/Southeast electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Grid modernization equipment supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "ECL": [
+      {
+        "ticker": "MAR",
+        "name": "Marriott International",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Global hospitality hygiene and water-treatment customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MCD",
+        "name": "McDonald's",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Global foodservice sanitation customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Refining/energy water treatment chemicals customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LIN",
+        "name": "Linde plc",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Specialty industrial chemicals peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SHW",
+        "name": "Sherwin-Williams",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Specialty chemicals peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "EOG": [
+      {
+        "ticker": "COP",
+        "name": "ConocoPhillips",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US onshore shale oil & gas peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SLB",
+        "name": "Schlumberger",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Oilfield completion services supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Permian shale production rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "US upstream shale peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMB",
+        "name": "Williams Companies",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Natural gas transport and midstream partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "EQIX": [
+      {
+        "ticker": "DLR",
+        "name": "Digital Realty",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Direct global data-center REIT rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Major Azure cloud interconnection tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Major AWS Direct Connect cloud tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Google Cloud interconnection tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Data center power distribution & UPS supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "ETN": [
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "AI data-center power management and grid hardware partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EQIX",
+        "name": "Equinix",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Data center electrical switchgear and UPS customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DLR",
+        "name": "Digital Realty",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Hyperscale data center power equipment customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NEE",
+        "name": "NextEra Energy",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Electric utility grid modernization customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BA",
+        "name": "Boeing",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Aerospace electrical and hydraulic systems customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "ETR": [
+      {
+        "ticker": "SO",
+        "name": "Southern Company",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Gulf South regulated electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Southeast electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Gulf Coast industrial & refining power load customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "META",
+        "name": "Meta Platforms",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Louisiana hyperscale AI data-center power customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AEP",
+        "name": "American Electric Power",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Regulated utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "EXC": [
+      {
+        "ticker": "AEP",
+        "name": "American Electric Power",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Midwest/Mid-Atlantic transmission & distribution utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "D",
+        "name": "Dominion Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Mid-Atlantic data-center corridor utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Large regulated US utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XEL",
+        "name": "Xcel Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Midwest regulated utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EQIX",
+        "name": "Equinix",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Chicago/Mid-Atlantic data-center power load driver",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "FCX": [
+      {
+        "ticker": "NEM",
+        "name": "Newmont",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Large-cap US mining peer (copper/gold)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Mining haul-truck and heavy machinery supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Electrification & grid copper demand beneficiary",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TSLA",
+        "name": "Tesla, Inc.",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "EV copper intensity demand driver",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NEE",
+        "name": "NextEra Energy",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Renewable grid copper demand driver",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "GE": [
+      {
+        "ticker": "BA",
+        "name": "Boeing",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Flagship commercial jet engine customer (LEAP/GE9X)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "RTX",
+        "name": "RTX Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Direct jet engine competitor (CFM/GE vs. Pratt & Whitney)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LMT",
+        "name": "Lockheed Martin",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Defense aircraft propulsion customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Aerospace hydraulic and electrical components supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "HON",
+        "name": "HON",
+        "relation": "competitor",
+        "in_universe": false,
+        "sector": null,
+        "note": "Avionics and aerospace systems peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "GILD": [
+      {
+        "ticker": "MRK",
+        "name": "Merck & Co.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "HIV and oncology therapeutic competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMGN",
+        "name": "Amgen",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Large-cap biotech peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ABBV",
+        "name": "AbbVie",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Oncology and biopharma peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMO",
+        "name": "Thermo Fisher Scientific",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Biotech lab tools and services supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNH",
+        "name": "UnitedHealth Group",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "US payer and specialty pharmacy channel",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "GOOGL": [
+      {
+        "ticker": "AVGO",
+        "name": "Broadcom",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Custom TPU silicon design partner and supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "GPU supplier for Google Cloud AI workloads",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Mobile search distribution and licensing partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "META",
+        "name": "Meta Platforms",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Primary global digital advertising competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Search, cloud (GCP vs. Azure) and AI rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "GS": [
+      {
+        "ticker": "MS",
+        "name": "Morgan Stanley",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Primary Wall Street investment banking & trading peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Global M&A advisory and FICC/equities trading rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Capital markets underwriting rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Apple Card / Apple Savings consumer partnership",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BRK-B",
+        "name": "Berkshire Hathaway",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Large-scale private/public capital allocator",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "HD": [
+      {
+        "ticker": "LOW",
+        "name": "Lowe's",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Direct #1 vs. #2 home-improvement retail rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SHW",
+        "name": "Sherwin-Williams",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Architectural paint and coatings supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "General merchandise and seasonal retail competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Online home-goods and tools competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PLD",
+        "name": "Prologis",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Distribution warehouse logistics partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "INTC": [
+      {
+        "ticker": "ASML",
+        "name": "ASML Holding",
+        "relation": "supplier",
+        "in_universe": false,
+        "sector": null,
+        "note": "Critical EUV lithography equipment supplier for foundry",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "PC and enterprise x86 Windows ecosystem partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMD",
+        "name": "Advanced Micro Devices",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Primary x86 PC and server CPU competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Data-center AI accelerator rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MU",
+        "name": "Micron Technology",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Platform DRAM ecosystem partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "JNJ": [
+      {
+        "ticker": "ABBV",
+        "name": "AbbVie",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Immunology biologic rival (Stelara vs. Skyrizi)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MRK",
+        "name": "Merck & Co.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Global pharmaceutical peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LLY",
+        "name": "Lilly (Eli)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Large-cap US biopharma peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ABT",
+        "name": "Abbott Laboratories",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Direct medical devices (MedTech) competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNH",
+        "name": "UnitedHealth Group",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Major US health insurer and PBM payer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "JPM": [
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Primary US money-center banking competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WFC",
+        "name": "Wells Fargo",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "US consumer & commercial banking rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GS",
+        "name": "Goldman Sachs",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Investment banking and global markets rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MS",
+        "name": "Morgan Stanley",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Investment banking and wealth management rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Major Chase credit/debit card payment network partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "KO": [
+      {
+        "ticker": "PEP",
+        "name": "PepsiCo",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Primary global soft-drink rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MNST",
+        "name": "Monster Beverage",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Strategic equity partner and global bottling distributor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MCD",
+        "name": "McDonald's",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Flagship global foodservice fountain customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Largest US grocery retail channel customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MDLZ",
+        "name": "Mondelez International",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Competes for global snack/beverage shelf space",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "LIN": [
+      {
+        "ticker": "APD",
+        "name": "Air Products",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Direct global industrial gases oligopoly rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Refining/petrochemical hydrogen & industrial gas customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Steelmaking oxygen and industrial gas customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "INTC",
+        "name": "Intel",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Semiconductor fab ultra-high-purity electronic gas customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ECL",
+        "name": "Ecolab",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Specialty industrial chemicals margin peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "LLY": [
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Large-cap US pharmaceutical peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ABBV",
+        "name": "AbbVie",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Immunology and biopharma competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MRK",
+        "name": "Merck & Co.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Oncology and cardiometabolic pharma rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMGN",
+        "name": "Amgen",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Emerging GLP-1/obesity pipeline competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNH",
+        "name": "UnitedHealth Group",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Major PBM (OptumRx) formulary and reimbursement payer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "LMT": [
+      {
+        "ticker": "RTX",
+        "name": "RTX Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Primary US defense prime contractor peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BA",
+        "name": "Boeing",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Defense aircraft and space systems competitor",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "GE",
+        "name": "GE Aerospace",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Defense jet propulsion supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Defense aerospace electrical components supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "AI-enabled defense simulation and digital twin partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "LOW": [
+      {
+        "ticker": "HD",
+        "name": "Home Depot (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Primary home-improvement retail competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SHW",
+        "name": "Sherwin-Williams",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Exclusive retail paint partner (Valspar/HGTV Home)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "General home & garden retail competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "E-commerce tools and home goods rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Pro contractor construction cycle bellwether",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "LYV": [
+      {
+        "ticker": "DIS",
+        "name": "Walt Disney Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Competes for consumer live/experiential spend",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BKNG",
+        "name": "Booking Holdings",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Event travel and hospitality demand ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MAR",
+        "name": "Marriott International",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Concert tourism drives hotel occupancy",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Ticketmaster payment processing network",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AXP",
+        "name": "American Express",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Cardholder presale and sponsorship partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MA": [
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Primary global payment network duopoly peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AXP",
+        "name": "American Express",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Commercial and travel card network competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Major card issuing bank partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Major card issuing bank partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BKNG",
+        "name": "Booking Holdings",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Cross-border travel volume beneficiary",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MAR": [
+      {
+        "ticker": "BKNG",
+        "name": "Booking Holdings",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Online travel agency booking channel partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AXP",
+        "name": "American Express",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Co-branded Marriott Bonvoy credit card partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Co-branded Chase Marriott credit card issuer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ECL",
+        "name": "Ecolab",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Commercial hospitality cleaning and hygiene supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SPG",
+        "name": "Simon Property Group",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Mixed-use hospitality and luxury retail ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MCD": [
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Long-standing global beverage fountain supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SBUX",
+        "name": "Starbucks",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Breakfast and quick-service coffee competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Competes for value-conscious food spend",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Global card payment processing network",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "O",
+        "name": "Realty Income",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Triple-net retail real estate landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MDLZ": [
+      {
+        "ticker": "PEP",
+        "name": "PepsiCo",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Primary global salty/sweet snacking competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major global retail channel customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major club channel customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Global CPG distribution peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PG",
+        "name": "Procter & Gamble",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Consumer staples shelf-space peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "META": [
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Primary AI training and inference GPU supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AVGO",
+        "name": "Broadcom",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Custom AI silicon and networking chip supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Primary digital advertising competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Growing digital ad and e-commerce advertising rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NFLX",
+        "name": "Netflix",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Competes for global consumer screen time",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MLM": [
+      {
+        "ticker": "CRH",
+        "name": "CRH plc",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Direct US aggregates and cement competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Heavy quarry equipment supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "UNP",
+        "name": "Union Pacific Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Rail freight carrier for stone and aggregates",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US infrastructure construction bellwether",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SHW",
+        "name": "Sherwin-Williams",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US building activity peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MNST": [
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Strategic shareholder (~19%) and global distribution partner",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "PEP",
+        "name": "PepsiCo",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Energy drink distribution competitor",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major US grocery/mass retail customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Club channel retail customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MDLZ",
+        "name": "Mondelez International",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Impulse convenience-store snack/drink peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MO": [
+      {
+        "ticker": "PM",
+        "name": "Philip Morris International",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Global reduced-risk nicotine competitor (ZYN vs. on!)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major US retail distribution channel",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Wholesale distribution channel",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Consumer staples dividend peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PG",
+        "name": "Procter & Gamble",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Consumer staples defensive peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MPC": [
+      {
+        "ticker": "VLO",
+        "name": "Valero Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US independent refining margin peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PSX",
+        "name": "Phillips 66",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US independent refining and midstream peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Downstream US fuels refining competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Downstream refining competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COP",
+        "name": "ConocoPhillips",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Domestic crude feedstock supply ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MRK": [
+      {
+        "ticker": "LLY",
+        "name": "Lilly (Eli)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Large-cap pharma rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Oncology and pharmaceutical peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ABBV",
+        "name": "AbbVie",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Oncology and immunology peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GILD",
+        "name": "Gilead Sciences",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Oncology and antiviral pharma rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMO",
+        "name": "Thermo Fisher Scientific",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Biopharma R&D instruments and CDMO supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MS": [
+      {
+        "ticker": "GS",
+        "name": "Goldman Sachs",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Primary institutional securities & M&A rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Global investment banking & asset management rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "US wealth management rival (Merrill Lynch)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WFC",
+        "name": "Wells Fargo",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "US brokerage and wealth advisory rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BRK-B",
+        "name": "Berkshire Hathaway",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Financial sector capital bellwether",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MSFT": [
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Primary AI GPU infrastructure supplier for Azure",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMD",
+        "name": "Advanced Micro Devices",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "EPYC server CPU and Instinct accelerator supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Primary hyperscale cloud rival (Azure vs. AWS)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Cloud, productivity and generative AI competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ORCL",
+        "name": "Oracle Corporation",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Multi-cloud database partnership (Oracle Database@Azure)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "MU": [
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Key HBM3E customer for AI accelerator stacks",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Mobile DRAM and NAND storage customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMD",
+        "name": "Advanced Micro Devices",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "HBM and server DRAM customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "INTC",
+        "name": "Intel",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Server platform memory validation partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AVGO",
+        "name": "Broadcom",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Data-center memory and interconnect ecosystem partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "NEE": [
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Major US regulated electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SO",
+        "name": "Southern Company",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Southeast regulated utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TSLA",
+        "name": "Tesla, Inc.",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Utility-scale battery storage ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Grid electrical switchgear and transformer supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Hyperscale renewable PPA data-center customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "NEM": [
+      {
+        "ticker": "FCX",
+        "name": "Freeport-McMoRan",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Major US metals & mining peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Heavy mining equipment supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LIN",
+        "name": "Linde plc",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Industrial oxygen for gold ore processing",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SHW",
+        "name": "Sherwin-Williams",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Materials sector peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Metals sector peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "NFLX": [
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "AWS primary cloud infrastructure provider and Prime Video rival",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "DIS",
+        "name": "Walt Disney Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Direct streaming competitor (Netflix vs. Disney+/Hulu)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CMCSA",
+        "name": "Comcast",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Streaming and media content competitor (Peacock)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMUS",
+        "name": "T-Mobile US",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Wireless bundle distribution partner (Netflix on Us)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "YouTube video engagement and CTV ad rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "NUE": [
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Heavy machinery steel customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DE",
+        "name": "Deere & Company",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Agricultural/construction machinery steel customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CRH",
+        "name": "CRH plc",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US non-residential & infrastructure construction demand",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MLM",
+        "name": "Martin Marietta Materials",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US infrastructure construction cycle peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LIN",
+        "name": "Linde plc",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Electric-arc-furnace industrial gases supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "NVDA": [
+      {
+        "ticker": "TSM",
+        "name": "TSMC",
+        "relation": "supplier",
+        "in_universe": false,
+        "sector": null,
+        "note": "Primary leading-edge foundry for GPU and AI accelerator wafers",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MU",
+        "name": "Micron Technology",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "High-bandwidth memory (HBM3E) supplier for AI GPUs",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Major hyperscale Azure AI cluster customer",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "META",
+        "name": "Meta Platforms",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Major hyperscale AI training/inference GPU customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMD",
+        "name": "Advanced Micro Devices",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Primary merchant rival in data center AI GPUs",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "O": [
+      {
+        "ticker": "SPG",
+        "name": "Simon Property Group",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "US retail REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Investment-grade grocery/retail tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MCD",
+        "name": "McDonald's",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Quick-service restaurant triple-net tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TJX",
+        "name": "TJX Companies",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Retail net-lease tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PSA",
+        "name": "Public Storage",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Defensive income REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "ORCL": [
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "GPU cluster supplier for Oracle Cloud Infrastructure (OCI)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Multi-cloud database partnership across Azure regions",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Oracle Database@AWS multi-cloud partnership",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Oracle Database@Google Cloud partnership",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMD",
+        "name": "Advanced Micro Devices",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Cloud compute CPU/GPU supplier for OCI",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "PEP": [
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Primary global soft-drink competitor",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Largest single retail customer (~14% of net revenue)",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "MDLZ",
+        "name": "Mondelez International",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Global packaged snacks competitor (Frito-Lay vs. Mondelez)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MNST",
+        "name": "Monster Beverage",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Energy drink rival (Rockstar/Celsius distribution)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SBUX",
+        "name": "Starbucks",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Ready-to-drink coffee joint venture partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "PG": [
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Largest retail customer (~16% of global sales)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major warehouse club retail customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Major e-commerce retail distribution channel",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Consumer health and personal care rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MDLZ",
+        "name": "Mondelez International",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Competes for CPG retail shelf and consumer wallet",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "PLD": [
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Largest logistics warehouse tenant globally",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "HD",
+        "name": "Home Depot (The)",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Major distribution center warehouse tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "E-commerce & retail supply-chain tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SPG",
+        "name": "Simon Property Group",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Large-cap commercial REIT capital peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DLR",
+        "name": "Digital Realty",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Industrial-to-data-center conversion REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "PM": [
+      {
+        "ticker": "MO",
+        "name": "Altria",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "US tobacco peer and former parent (IQOS/ZYN rivalry)",
+        "source": "curated+10k",
+        "sec_10k_mentions": 3
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major retail distribution channel",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Wholesale club distribution channel",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Consumer staples defensive income peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PEP",
+        "name": "PepsiCo",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Consumer staples peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "PSA": [
+      {
+        "ticker": "O",
+        "name": "Realty Income",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Defensive REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PLD",
+        "name": "Prologis",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Storage & logistics real estate peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VMRK",
+        "name": "Vivmark Residential",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Residential/consumer storage demand peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WELL",
+        "name": "Welltower",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Defensive REIT capital peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SPG",
+        "name": "Simon Property Group",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Commercial REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "PSX": [
+      {
+        "ticker": "MPC",
+        "name": "Marathon Petroleum",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US refining and midstream competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VLO",
+        "name": "Valero Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US refining margin peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "50/50 Chevron Phillips Chemical (CPChem) joint venture",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "WMB",
+        "name": "Williams Companies",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "NGL and midstream pipeline transport peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Integrated refining and chemicals competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "RTX": [
+      {
+        "ticker": "BA",
+        "name": "Boeing",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Major commercial airframe and defense customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GE",
+        "name": "GE Aerospace",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Primary jet engine rival (Pratt & Whitney vs. GE Aerospace)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LMT",
+        "name": "Lockheed Martin",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Major US defense prime and missile-defense peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Aerospace electrical/hydraulic subsystem supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Industrial aerospace/defense cycle peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "SBUX": [
+      {
+        "ticker": "PEP",
+        "name": "PepsiCo",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "North American Ready-to-Drink coffee distribution partnership",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MCD",
+        "name": "McDonald's",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Quick-service coffee and breakfast rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Global beverage occasion competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Mobile app reload and card payment network",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SPG",
+        "name": "Simon Property Group",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "High-traffic retail mall real estate landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "SHW": [
+      {
+        "ticker": "HD",
+        "name": "Home Depot (The)",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Major retail paint channel partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "LOW",
+        "name": "Lowe's",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Exclusive national home-center partner (Valspar/HGTV)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ECL",
+        "name": "Ecolab",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Specialty chemicals sector peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CRH",
+        "name": "CRH plc",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US residential & commercial construction demand",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MLM",
+        "name": "Martin Marietta Materials",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "US building materials demand peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "SLB": [
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Major global offshore and deepwater E&P customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Major upstream oilfield services customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COP",
+        "name": "ConocoPhillips",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Upstream drilling and reservoir technology customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EOG",
+        "name": "EOG Resources",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "North American shale services customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Heavy energy industrial equipment ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "SO": [
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Direct Southeast US regulated electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NEE",
+        "name": "NextEra Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "US electric utility & nuclear/clean power peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMB",
+        "name": "Williams Companies",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Natural gas pipeline supplier for power generation",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EQIX",
+        "name": "Equinix",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Atlanta/Southeast data-center power load driver",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton Corporation",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Grid transmission equipment supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "SPG": [
+      {
+        "ticker": "O",
+        "name": "Realty Income",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Large-cap retail REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TJX",
+        "name": "TJX Companies",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Major off-price mall/outlet retail tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SBUX",
+        "name": "Starbucks",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "High-traffic retail mall tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Anchor flagship Apple Store mall tenant",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PLD",
+        "name": "Prologis",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Commercial REIT rate-sensitivity peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "SRE": [
+      {
+        "ticker": "WMB",
+        "name": "Williams Companies",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "US natural gas & LNG infrastructure peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NEE",
+        "name": "NextEra Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "US multi-utility infrastructure peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Regulated utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Gulf Coast LNG export ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "LNG supply and energy infrastructure ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "T": [
+      {
+        "ticker": "AMT",
+        "name": "American Tower",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Wireless tower infrastructure landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CSCO",
+        "name": "Cisco",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Core network hardware supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VZ",
+        "name": "Verizon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Direct wireless and fiber telecom rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMUS",
+        "name": "T-Mobile US",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "US wireless subscriber competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CMCSA",
+        "name": "Comcast",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Broadband and media connectivity rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "TJX": [
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Value-oriented apparel and home goods competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "E-commerce apparel competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Treasure-hunt off-price retail rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SPG",
+        "name": "Simon Property Group",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Retail center and outlet landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "O",
+        "name": "Realty Income",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Freestanding retail property landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "TMO": [
+      {
+        "ticker": "LLY",
+        "name": "Lilly (Eli)",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Major biopharma manufacturing & analytical tools customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MRK",
+        "name": "Merck & Co.",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Biopharma R&D and clinical trial services customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Life sciences lab and diagnostics customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMGN",
+        "name": "Amgen",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Bioprocessing consumables customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ABT",
+        "name": "Abbott Laboratories",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Clinical diagnostics and lab instrumentation competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "TMUS": [
+      {
+        "ticker": "AMT",
+        "name": "American Tower",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Cell tower infrastructure landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VZ",
+        "name": "Verizon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Primary US wireless carrier competitor",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "T",
+        "name": "AT&T",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Direct US 5G wireless rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CMCSA",
+        "name": "Comcast",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Fixed-wireless vs. cable broadband rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NFLX",
+        "name": "Netflix",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Bundled streaming subscriber perk partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "TSLA": [
+      {
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "AI training GPU supplier for FSD/Dojo clusters",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Competes in autonomous robotics and logistics tech",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc. (Class A)",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Autonomous driving rival (FSD vs. Waymo)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NEE",
+        "name": "NextEra Energy",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Utility-scale Megapack battery storage ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "FCX",
+        "name": "Freeport-McMoRan",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Copper supply chain exposure for EVs and grid storage",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "UNH": [
+      {
+        "ticker": "LLY",
+        "name": "Lilly (Eli)",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "High-cost GLP-1 drug supplier impacting medical loss ratio",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Pharmaceutical and medtech reimbursement supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ABBV",
+        "name": "AbbVie",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Specialty immunology drug supplier to OptumRx",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ABT",
+        "name": "Abbott Laboratories",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Diagnostics and medical device supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WELL",
+        "name": "Welltower",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Senior care and healthcare delivery ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "UNP": [
+      {
+        "ticker": "BRK-B",
+        "name": "Berkshire Hathaway",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Direct Western US Class I railroad rival (BNSF)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CAT",
+        "name": "Caterpillar Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Locomotive/industrial freight volume indicator",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DE",
+        "name": "Deere & Company",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Industrials",
+        "note": "Agricultural machinery and grain carload ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Materials",
+        "note": "Steel and metals rail freight shipper",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "WMT",
+        "name": "Walmart",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Intermodal retail freight shipper",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "V": [
+      {
+        "ticker": "MA",
+        "name": "Mastercard",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Primary global card payment rail duopoly peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AXP",
+        "name": "American Express",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Closed-loop credit card network competitor",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Largest US Visa credit/debit issuing bank partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Exclusive US Costco credit card network",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Major US card issuing bank partner",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      }
+    ],
+    "VLO": [
+      {
+        "ticker": "MPC",
+        "name": "Marathon Petroleum",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US independent refiner peer (crack spread correlation)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PSX",
+        "name": "Phillips 66",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Direct US independent refiner peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "XOM",
+        "name": "ExxonMobil",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Gulf Coast refining competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Refining and renewable diesel competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COP",
+        "name": "ConocoPhillips",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Crude feedstock producer ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "VMRK": [
+      {
+        "ticker": "WELL",
+        "name": "Welltower",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Residential/senior housing REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PSA",
+        "name": "Public Storage",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Consumer housing mobility REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "O",
+        "name": "Realty Income",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Rate-sensitive REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PLD",
+        "name": "Prologis",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Real estate sector peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SPG",
+        "name": "Simon Property Group",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Real estate sector peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "VZ": [
+      {
+        "ticker": "AMT",
+        "name": "American Tower",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Macro cell-tower infrastructure landlord",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CSCO",
+        "name": "Cisco",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Information Technology",
+        "note": "Core telecom routing and network equipment supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "TMUS",
+        "name": "T-Mobile US",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Primary US wireless subscriber competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "T",
+        "name": "AT&T",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Direct US wireless and fiber broadband rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "CMCSA",
+        "name": "Comcast",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Communication Services",
+        "note": "Broadband and converged mobile competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "WELL": [
+      {
+        "ticker": "UNH",
+        "name": "UnitedHealth Group",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Senior healthcare & Medicare Advantage ecosystem",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Health Care",
+        "note": "Healthcare delivery demographic demand driver",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PSA",
+        "name": "Public Storage",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Defensive residential/healthcare REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VMRK",
+        "name": "Vivmark Residential",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Residential/living REIT rate-sensitivity peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "O",
+        "name": "Realty Income",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Real Estate",
+        "note": "Income REIT peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "WFC": [
+      {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "US commercial and retail banking competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "US deposit and mortgage banking rival",
+        "source": "curated+10k",
+        "sec_10k_mentions": 1
+      },
+      {
+        "ticker": "GS",
+        "name": "Goldman Sachs",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Corporate and investment banking rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MS",
+        "name": "Morgan Stanley",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "US wealth advisory competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc.",
+        "relation": "partner",
+        "in_universe": true,
+        "sector": "Financials",
+        "note": "Card issuance payment network partner",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "WMB": [
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Transco pipeline natural gas utility customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SO",
+        "name": "Southern Company",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Southeast natural gas power-generation utility customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COP",
+        "name": "ConocoPhillips",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Upstream natural gas producer shipper",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EOG",
+        "name": "EOG Resources",
+        "relation": "customer",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Natural gas gathering and transport customer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PSX",
+        "name": "Phillips 66",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "US midstream pipeline infrastructure peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "WMT": [
+      {
+        "ticker": "PG",
+        "name": "Procter & Gamble",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major household and personal care CPG supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "PEP",
+        "name": "PepsiCo",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major snacks and beverage supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "KO",
+        "name": "Coca-Cola Company (The)",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Major beverage supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Discretionary",
+        "note": "Primary e-commerce and omnichannel retail rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COST",
+        "name": "Costco",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Consumer Staples",
+        "note": "Direct warehouse club competitor (Sam's Club vs. Costco)",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "XEL": [
+      {
+        "ticker": "NEE",
+        "name": "NextEra Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Renewable wind/solar transition utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "AEP",
+        "name": "American Electric Power",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Midwest regulated electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "DUK",
+        "name": "Duke Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "US regulated utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "ETR",
+        "name": "Entergy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "US electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "EXC",
+        "name": "Exelon",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Utilities",
+        "note": "Midwest electric utility peer",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ],
+    "XOM": [
+      {
+        "ticker": "CVX",
+        "name": "Chevron Corporation",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Primary US integrated oil & gas supermajor rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "SLB",
+        "name": "Schlumberger",
+        "relation": "supplier",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Major oilfield services and deepwater drilling supplier",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "COP",
+        "name": "ConocoPhillips",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Upstream Permian and LNG exploration rival",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "MPC",
+        "name": "Marathon Petroleum",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "US downstream refining margin competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      },
+      {
+        "ticker": "VLO",
+        "name": "Valero Energy",
+        "relation": "competitor",
+        "in_universe": true,
+        "sector": "Energy",
+        "note": "Gulf Coast refining and fuels competitor",
+        "source": "curated",
+        "sec_10k_mentions": 0
+      }
+    ]
+  }
+}

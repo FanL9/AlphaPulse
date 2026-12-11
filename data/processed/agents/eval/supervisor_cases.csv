@@ -1,0 +1,13 @@
+case,rank,pred_ret_5d_pct,ceiling,risk_cap,supervisor,confidence,evidence_view,evidence_calls,debate_rounds,decisions,citations_valid,point_in_time,numbers_grounded,advice_free,saved,seconds,errors
+MU 2026-11-18,1/99,1.17,high,high,medium,medium,mixed,1,1,3,True,True,1.0,True,True,57.4,
+AMD 2026-11-18,2/99,0.99,high,high,medium,medium,mixed,2,1,4,True,True,1.0,True,True,67.7,
+DUK 2026-11-18,98/99,-0.03,high,medium,medium,medium,contradicts,2,1,4,True,True,1.0,True,True,70.8,
+SO 2026-11-18,99/99,-0.09,high,high,medium,medium,mixed,2,1,4,True,True,1.0,True,True,63.8,
+MA 2026-11-18,49/99,0.31,low,low,low,low,mixed,1,1,3,True,True,1.0,True,True,46.0,
+UNP 2026-11-18,50/99,0.31,low,low,low,low,mixed,1,1,3,True,True,1.0,True,True,66.0,
+NVDA 2026-11-18,10/99,0.66,high,high,medium,medium,mixed,2,1,4,True,True,1.0,True,True,75.9,
+BA 2026-11-18,22/99,0.49,medium,low,low,low,mixed,2,2,5,True,True,1.0,True,True,76.5,
+JPM 2026-11-18,25/99,0.47,medium,medium,medium,medium,mixed,2,1,4,True,True,1.0,True,True,65.7,
+WMT 2026-11-18,55/99,0.29,low,low,low,low,mixed,2,2,5,True,True,1.0,True,True,73.4,
+NVDA 2026-11-13,14/99,0.55,medium,low,low,low,contradicts,2,2,5,True,True,1.0,True,True,77.1,
+WMT 2026-11-13,48/99,0.35,low,low,low,low,mixed,1,1,3,True,True,1.0,True,True,58.4,

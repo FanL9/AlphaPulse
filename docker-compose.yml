@@ -1,0 +1,115 @@
+# Full stack of AlphaPulse AI (SWE402 Data Mining), each component in its own container:
+#   frontend  nginx serving the web UI on http://localhost:8000 and proxying /api (with SSE streaming) to `api`
+#   api       FastAPI back end, prediction model API, FinRAG/XBRL, risk/portfolio lab & LangGraph agents
+#   mongo     MongoDB Atlas Local 8.0 (live store, user_requests, analyses, paper_orders, RAG vector & BM25 indexes)
+#   updater   scheduled daily close update + hourly intraday quote & SEC filing refresh
+#   rag-init  one-off bootstrapper creating Atlas vector/BM25 indexes and loading RAG corpus chunks if present
+#
+# Single-command start (pulls public Docker Hub images when DOCKERHUB_USER is set, or builds locally with --build):
+#   docker compose up -d
+#
+# API keys are read exclusively from .env (TIINGO_API_KEY, LLM_*, FINNHUB_API_KEY); never baked into images.
+# Setting LIVE_STORE=mongodb+srv://... in .env transparently points both local/Docker app and cloud-updater to Atlas.
+name: swe402
+
+x-app: &app
+  image: ${DOCKERHUB_USER:-swe402}/swe402-backend:latest
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  env_file: .env
+  environment:
+    LIVE_STORE: ${LIVE_STORE:-mongodb://mongo:27017/swe402?directConnection=true}
+    MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/?directConnection=true}
+    INTERNAL_API_URL: http://api:8000
+  depends_on:
+    mongo:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  mongo:
+    image: mongodb/mongodb-atlas-local:8.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    environment:
+      LIVE_STORE: ${LIVE_STORE:-mongodb://mongo:27017/swe402?directConnection=true}
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/?directConnection=true}
+      INTERNAL_API_URL: http://127.0.0.1:8000
+      RUN_UPDATER: "0"
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  frontend:
+    image: ${DOCKERHUB_USER:-swe402}/swe402-frontend:latest
+    build: ./frontend
+    ports:
+      - "8000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  updater:
+    <<: *app
+    command: ["python", "data_pipeline/live_update.py", "--schedule"]
+
+  rag-init:
+    <<: *app
+    volumes:
+      - ./data:/mnt/host_data:ro
+    restart: "no"
+    command:
+      - python
+      - -c
+      - |
+        import os, subprocess, sys
+        from pathlib import Path
+        import pandas as pd
+        from pymongo import MongoClient
+        from rag.store import create_atlas_indexes
+        create_atlas_indexes()
+        coll = MongoClient(os.environ["MONGO_URI"])[os.getenv("MONGO_DB", "swe402")]["rag_chunks"]
+        have = coll.count_documents({"meta.doc_type": "filing"})
+        chunks_path = Path("/mnt/host_data/processed/rag/chunks.parquet")
+        emb_path = Path("/mnt/host_data/processed/rag/embeddings.parquet")
+        if not chunks_path.exists() or not emb_path.exists():
+            print(f"RAG indexes ready (filing chunks in MongoDB: {have:,}; no local bulk parquet mounted, live ingestion active).", flush=True)
+            sys.exit(0)
+        need = len(pd.read_parquet(chunks_path, columns=["chunk_id"]))
+        print(f"filing chunks in MongoDB: {have:,} of {need:,}", flush=True)
+        if have >= need:
+            sys.exit(0)
+        env = {**os.environ}
+        from rag import config as rc
+        rc.CHUNKS_FILE = chunks_path
+        rc.EMBEDDINGS_FILE = emb_path
+        ns = Path("/mnt/host_data/processed/rag/news_snapshot.parquet")
+        if ns.exists():
+            rc.NEWS_SNAPSHOT = ns
+        from rag.store import all_chunks, load_embeddings, to_documents, write, atlas_store
+        n = write(to_documents(all_chunks(), load_embeddings()), atlas_store())
+        print(f"loaded {n:,} RAG chunks into MongoDB Atlas", flush=True)
+
+volumes:
+  mongo-data:
+  mongo-config:

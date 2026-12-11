@@ -1,0 +1,2842 @@
+{
+  "evaluated": [
+    {
+      "name": "r1_rev_x_8k_rank",
+      "formula": "-1 * (close / delay(close, 5) - 1) * rank(n_8k_30d)",
+      "hypothesis": "The cross-sectional reversal of a stock's recent 5-day return is concentrated in stocks with heavy recent 8-K filing activity: a factor of the form -1 * ret_5d * rank(n_8k_30d) (recent return flipped in sign and scaled up for stocks with many 8-Ks in the last 30 days) should have a positive and stable Rank IC for next-5-day returns, while the same reversal is weak or absent among stocks with few 8-Ks.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.90 with existing factor ret_5d",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 6,
+        "max_similarity": 0.429,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0029,
+          0.0197,
+          -0.0121,
+          0.0006,
+          0.0026
+        ],
+        "mean_ic": 0.0027,
+        "ic_t": 0.12,
+        "sign_folds": 4,
+        "max_corr": 0.897,
+        "max_corr_with": "ret_5d"
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Core hypothesis: 5-day reversal scaled up for stocks with heavy recent 8-K activity. Uses the raw 8-K count (not a rank of it) so the interaction stays defined and monotone in filing intensity.",
+      "parents": []
+    },
+    {
+      "name": "r1_rev_x_8k_ranked",
+      "formula": "-1 * rank(close / delay(close, 5) - 1) * rank(n_8k_30d)",
+      "hypothesis": "The cross-sectional reversal of a stock's recent 5-day return is concentrated in stocks with heavy recent 8-K filing activity: a factor of the form -1 * ret_5d * rank(n_8k_30d) (recent return flipped in sign and scaled up for stocks with many 8-Ks in the last 30 days) should have a positive and stable Rank IC for next-5-day returns, while the same reversal is weak or absent among stocks with few 8-Ks.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.73 with existing factor ret_5d",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 7,
+        "max_similarity": 0.5,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0008,
+          0.0185,
+          -0.0117,
+          -0.0011,
+          0.0198
+        ],
+        "mean_ic": 0.0053,
+        "ic_t": 0.51,
+        "sign_folds": 3,
+        "max_corr": 0.733,
+        "max_corr_with": "ret_5d"
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Same mechanism but with cross-sectional ranks on both legs, making the interaction robust to return and filing-count outliers; ranks the reversal so a single extreme move cannot dominate.",
+      "parents": []
+    },
+    {
+      "name": "r1_rev_x_8k_binary",
+      "formula": "-1 * (close / delay(close, 5) - 1) * sign(n_8k_30d)",
+      "hypothesis": "The cross-sectional reversal of a stock's recent 5-day return is concentrated in stocks with heavy recent 8-K filing activity: a factor of the form -1 * ret_5d * rank(n_8k_30d) (recent return flipped in sign and scaled up for stocks with many 8-Ks in the last 30 days) should have a positive and stable Rank IC for next-5-day returns, while the same reversal is weak or absent among stocks with few 8-Ks.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.74 with existing factor ret_5d",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 6,
+        "max_similarity": 0.556,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0005,
+          0.0199,
+          -0.0137,
+          0.0102,
+          -0.0018
+        ],
+        "mean_ic": 0.003,
+        "ic_t": 0.24,
+        "sign_folds": 3,
+        "max_corr": 0.745,
+        "max_corr_with": "ret_5d"
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Non-linear version: reversal applies only to stocks with at least one 8-K in the last 30 days, zero for quiet stocks. Tests whether the effect is a threshold (news-event presence) rather than a dose-response in filing count.",
+      "parents": []
+    },
+    {
+      "name": "r1_eightk_reversal_ratio",
+      "formula": "-1 * (close / delay(close, 5) - 1) * (1 + rank(n_8k_30d)) / (1 + rank(ts_mean(dollar_volume, 20)))",
+      "hypothesis": "The cross-sectional reversal of a stock's recent 5-day return is concentrated in stocks with heavy recent 8-K filing activity: a factor of the form -1 * ret_5d * rank(n_8k_30d) (recent return flipped in sign and scaled up for stocks with many 8-Ks in the last 30 days) should have a positive and stable Rank IC for next-5-day returns, while the same reversal is weak or absent among stocks with few 8-Ks.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.97 with existing factor ret_5d",
+      "metrics": {
+        "n_nodes": 20,
+        "depth": 7,
+        "max_similarity": 0.462,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0092,
+          0.0167,
+          -0.0086,
+          -0.0091,
+          0.0052
+        ],
+        "mean_ic": 0.0027,
+        "ic_t": 0.11,
+        "sign_folds": 3,
+        "max_corr": 0.973,
+        "max_corr_with": "ret_5d"
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Tests the same hypothesis that 5-day reversal is concentrated in stocks with heavy recent 8-K activity, but restructures it as a ratio: the flipped 5-day return is multiplied by a filing-intensity weight (1 + rank of 8-K count) and divided by a liquidity weight (1 + rank of 20-day dollar volume), so reversal signals are amplified for event-heavy, less-liquid names where investor reaction to news is slower and more prone to overshoot, and damped for liquid names where information is absorbed quickly. The ratio form (weight / liquidity) differs structurally from the plain product with sector_neutral, and the liquidity conditioning adds an economic mechanism the existing return and volatility factors do not contain.",
+      "parents": []
+    },
+    {
+      "name": "r2_tone_divergence_fresh",
+      "formula": "lm_neg_change * ts_sum(ret_intraday, 5) * (-1) / (1 + days_since_filing)",
+      "hypothesis": "For stocks with a recent 10-K/10-Q, next 5-day returns are higher when the filing shows an improvement in Loughran-McDonald tone (net tone up or negative-word share down versus the prior same-form filing) that has not been matched by the stock's sector-relative price move since the filing; the divergence should predict more strongly the fresher the filing.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0006 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 5,
+        "max_similarity": 0.083,
+        "coverage": 0.975,
+        "fold_ic": [
+          0.021,
+          0.0065,
+          0.0083,
+          0.0286,
+          0.0025
+        ],
+        "mean_ic": 0.0134,
+        "ic_t": 1.44,
+        "sign_folds": 5,
+        "max_corr": 0.057,
+        "max_corr_with": "lm_neg_change",
+        "judge_gain_seeds": [
+          -0.0025,
+          -0.0003,
+          -0.001,
+          -0.0015,
+          0.0021
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0153,
+        "judge_gain": -0.0006,
+        "judge_gain_folds": [
+          -0.0004,
+          -0.0012,
+          -0.0023,
+          -0.0002,
+          0.001
+        ]
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Negative-word share fell vs prior same-form filing (improving tone) while the stock's post-filing intraday drift has been weak/negative; dividing by freshness makes the divergence signal strongest for the freshest filings. Uses filing change + intraday drift, not raw close-to-close returns.",
+      "parents": []
+    },
+    {
+      "name": "r2_tone_vs_postfiling_drift",
+      "formula": "lm_net_tone - ts_mean(ret_intraday, 20)",
+      "hypothesis": "For stocks with a recent 10-K/10-Q, next 5-day returns are higher when the filing shows an improvement in Loughran-McDonald tone (net tone up or negative-word share down versus the prior same-form filing) that has not been matched by the stock's sector-relative price move since the filing; the divergence should predict more strongly the fresher the filing.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.89 with existing factor lm_net_tone",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 0.99,
+        "fold_ic": [
+          0.0297,
+          0.0124,
+          0.0272,
+          -0.0278,
+          0.0236
+        ],
+        "mean_ic": 0.013,
+        "ic_t": 1.24,
+        "sign_folds": 4,
+        "max_corr": 0.893,
+        "max_corr_with": "lm_net_tone"
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Spread between soft textual tone and the realized intraday price drift over the last month: stocks whose tone is better than their recent price behaviour (underreaction) should catch up over the next 5 days.",
+      "parents": []
+    },
+    {
+      "name": "r2_tone_improvement_low_reaction",
+      "formula": "-1 * lm_neg_change * ts_std(ret_intraday, 10)",
+      "hypothesis": "For stocks with a recent 10-K/10-Q, next 5-day returns are higher when the filing shows an improvement in Loughran-McDonald tone (net tone up or negative-word share down versus the prior same-form filing) that has not been matched by the stock's sector-relative price move since the filing; the divergence should predict more strongly the fresher the filing.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.98 with existing factor lm_neg_change",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.111,
+        "coverage": 0.975,
+        "fold_ic": [
+          0.0022,
+          0.0253,
+          -0.0172,
+          -0.0201,
+          -0.0103
+        ],
+        "mean_ic": -0.004,
+        "ic_t": -0.17,
+        "sign_folds": 3,
+        "max_corr": 0.979,
+        "max_corr_with": "lm_neg_change"
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Tone improvement (negative share down) only pays when the market has not reacted: the stock's recent intraday volatility stands in for unresolved information/attention. Built inside a time-series operator so it is not a raw return times a weight.",
+      "parents": []
+    },
+    {
+      "name": "r2_tone_minus_sector_drift",
+      "formula": "sector_neutral(lm_net_tone) - sector_neutral(ts_mean(ret_intraday, 10))",
+      "hypothesis": "For stocks with a recent 10-K/10-Q, next 5-day returns are higher when the filing shows an improvement in Loughran-McDonald tone (net tone up or negative-word share down versus the prior same-form filing) that has not been matched by the stock's sector-relative price move since the filing; the divergence should predict more strongly the fresher the filing.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0003 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.2,
+        "coverage": 0.99,
+        "fold_ic": [
+          0.0271,
+          0.0149,
+          0.024,
+          -0.0047,
+          0.0058
+        ],
+        "mean_ic": 0.0134,
+        "ic_t": 1.28,
+        "sign_folds": 4,
+        "max_corr": 0.692,
+        "max_corr_with": "lm_net_tone",
+        "judge_gain_seeds": [
+          -0.0006,
+          -0.0014,
+          -0.0009,
+          0.0013,
+          0.0031
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0163,
+        "judge_gain": 0.0003,
+        "judge_gain_folds": [
+          0.0009,
+          -0.0004,
+          -0.0,
+          0.001,
+          0.0
+        ]
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Sector-neutral tone gap versus sector-neutral post-filing intraday drift: captures firm-specific soft information that has not yet been priced relative to its sector peers, the cleanest form of the divergence hypothesis.",
+      "parents": []
+    },
+    {
+      "name": "r3_overnight_minus_intraday_20d",
+      "formula": "rank(sector_neutral(ts_sum(ret_overnight, 20) - ts_sum(ret_intraday, 20)))",
+      "hypothesis": "Within sectors, stocks with a higher cumulative overnight return minus cumulative intraday return over the past 20 trading days will earn higher next-5-day returns, because the overnight-minus-intraday spread isolates persistent informed accumulation from transient intraday liquidity noise.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2021)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 5,
+        "max_similarity": 0.1,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0272,
+          -0.0057,
+          -0.0168,
+          0.001,
+          0.0098
+        ],
+        "mean_ic": 0.0031,
+        "ic_t": 0.27,
+        "sign_folds": 3,
+        "max_corr": 0.33,
+        "max_corr_with": "resid_ret_20d"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Core test of the hypothesis: cumulative overnight return minus cumulative intraday return over 20 days, sector-neutralized then cross-sectionally ranked. Isolates the composition of the price path (informed after-hours accumulation vs. transient intraday liquidity noise) rather than the total move.",
+      "parents": []
+    },
+    {
+      "name": "r3_overnight_intraday_spread_ratio_20d",
+      "formula": "rank(sector_neutral(ts_mean(ret_overnight, 20) - ts_mean(ret_intraday, 20)))",
+      "hypothesis": "Within sectors, stocks with a higher cumulative overnight return minus cumulative intraday return over the past 20 trading days will earn higher next-5-day returns, because the overnight-minus-intraday spread isolates persistent informed accumulation from transient intraday liquidity noise.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2021)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 5,
+        "max_similarity": 0.167,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0272,
+          -0.0057,
+          -0.0168,
+          0.001,
+          0.0098
+        ],
+        "mean_ic": 0.0031,
+        "ic_t": 0.27,
+        "sign_folds": 3,
+        "max_corr": 0.33,
+        "max_corr_with": "resid_ret_20d"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Same economic mechanism expressed as a mean spread rather than a sum, so the signal is scaled by the number of days and comparable across stocks; sector-neutralization removes sector-level overnight/intraday patterns so only within-sector informed accumulation is ranked.",
+      "parents": []
+    },
+    {
+      "name": "r3_overnight_intraday_corr_20d",
+      "formula": "-1 * rank(sector_neutral(ts_corr(ret_overnight, ret_intraday, 20)))",
+      "hypothesis": "Within sectors, stocks with a higher cumulative overnight return minus cumulative intraday return over the past 20 trading days will earn higher next-5-day returns, because the overnight-minus-intraday spread isolates persistent informed accumulation from transient intraday liquidity noise.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0006 below 0.005",
+      "metrics": {
+        "n_nodes": 8,
+        "depth": 5,
+        "max_similarity": 0.125,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.002,
+          0.0133,
+          -0.0151,
+          0.0018,
+          0.0012
+        ],
+        "mean_ic": 0.0006,
+        "ic_t": 0.51,
+        "sign_folds": 4,
+        "max_corr": 0.323,
+        "max_corr_with": "vol_ratio"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Path-composition variant: when overnight and intraday returns are negatively correlated, the two legs offset each other and the day's move is driven by one channel (persistent overnight information); a negative correlation means overnight moves are not being undone intraday, indicating durable informed accumulation. Sector-neutralized and ranked.",
+      "parents": []
+    },
+    {
+      "name": "r3_overnight_share_of_move_20d",
+      "formula": "rank(sector_neutral(ts_sum(ret_overnight, 20) - ts_sum(ret_intraday, 20) * 0.5))",
+      "hypothesis": "Within sectors, stocks with a higher cumulative overnight return minus cumulative intraday return over the past 20 trading days will earn higher next-5-day returns, because the overnight-minus-intraday spread isolates persistent informed accumulation from transient intraday liquidity noise.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0009 below 0.005",
+      "metrics": {
+        "n_nodes": 9,
+        "depth": 6,
+        "max_similarity": 0.222,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0184,
+          0.0021,
+          -0.026,
+          0.0022,
+          0.0079
+        ],
+        "mean_ic": 0.0009,
+        "ic_t": 0.18,
+        "sign_folds": 4,
+        "max_corr": 0.142,
+        "max_corr_with": "resid_ret_20d"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Weighted composition variant: the overnight leg is weighted more heavily than the intraday leg so the factor emphasizes after-hours information processing while still netting out part of the intraday liquidity noise; sector-neutralized and ranked to isolate within-sector accumulation.",
+      "parents": []
+    },
+    {
+      "name": "r4_tone_change_x_informed_flow_corr",
+      "formula": "-1 * rank(lm_neg_change) * sector_neutral(ts_corr(volume, returns, 20))",
+      "hypothesis": "A filing's negative-word change predicts next-week returns only when it is confirmed by the stock's recent informed-trading footprint: tone improvement combined with a high 20-day volume\u2013return correlation should outperform, and tone deterioration with high volume\u2013return correlation should underperform, because the correlation reveals whether the filing surprise is being absorbed by informed flow rather than already priced by past returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 4,
+        "max_similarity": 0.111,
+        "coverage": 0.975,
+        "fold_ic": [
+          0.0152,
+          -0.012,
+          0.0061,
+          -0.0066,
+          0.0035
+        ],
+        "mean_ic": 0.0012,
+        "ic_t": 0.23,
+        "sign_folds": 3,
+        "max_corr": 0.428,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "Informed-flow confirmation of a tone surprise: when volume\u2013return correlation is high (informed accumulation/distribution), a rise in negative-word share predicts underperformance and a fall predicts outperformance. The signed correlation flips the tone-change ranking, and sector-neutralising removes sector-wide flow regimes.",
+      "parents": [
+        "lm_neg_change * ts_sum(ret_intraday, 5) * (-1) / (1 + days_since_filing)"
+      ]
+    },
+    {
+      "name": "r4_tone_change_x_flow_corr_diff",
+      "formula": "-1 * rank(lm_neg_change) * sector_neutral(ts_corr(volume, returns, 20) - ts_corr(volume, returns, 60))",
+      "hypothesis": "A filing's negative-word change predicts next-week returns only when it is confirmed by the stock's recent informed-trading footprint: tone improvement combined with a high 20-day volume\u2013return correlation should outperform, and tone deterioration with high volume\u2013return correlation should underperform, because the correlation reveals whether the filing surprise is being absorbed by informed flow rather than already priced by past returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2019, 2021, 2022)",
+      "metrics": {
+        "n_nodes": 14,
+        "depth": 5,
+        "max_similarity": 0.444,
+        "coverage": 0.975,
+        "fold_ic": [
+          0.0063,
+          -0.0172,
+          0.0079,
+          0.0042,
+          -0.0069
+        ],
+        "mean_ic": -0.0012,
+        "ic_t": 0.05,
+        "sign_folds": 2,
+        "max_corr": 0.294,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "Same confirmation idea but uses the short-vs-long change in volume\u2013return correlation, i.e. a fresh burst of informed flow relative to the stock's own baseline. Because the term is a difference of correlations it is centred near zero and is not spanned by the level of volatility or beta.",
+      "parents": [
+        "lm_neg_change * ts_sum(ret_intraday, 5) * (-1) / (1 + days_since_filing)"
+      ]
+    },
+    {
+      "name": "r4_tone_change_x_flow_corr_gated",
+      "formula": "-1 * rank(lm_neg_change) * max(sector_neutral(ts_corr(volume, returns, 20)), 0)",
+      "hypothesis": "A filing's negative-word change predicts next-week returns only when it is confirmed by the stock's recent informed-trading footprint: tone improvement combined with a high 20-day volume\u2013return correlation should outperform, and tone deterioration with high volume\u2013return correlation should underperform, because the correlation reveals whether the filing surprise is being absorbed by informed flow rather than already priced by past returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 5,
+        "max_similarity": 0.625,
+        "coverage": 0.975,
+        "fold_ic": [
+          0.013,
+          -0.0081,
+          0.0011,
+          -0.0047,
+          0.0052
+        ],
+        "mean_ic": 0.0013,
+        "ic_t": 0.17,
+        "sign_folds": 3,
+        "max_corr": 0.408,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "One-sided version: the tone surprise only matters when informed flow is present (positive volume\u2013return correlation); when correlation is negative (contrarian/noisy flow) the tone change is ignored. This asymmetry encodes that only informed confirmation, not noise, should produce drift.",
+      "parents": [
+        "lm_neg_change * ts_sum(ret_intraday, 5) * (-1) / (1 + days_since_filing)"
+      ]
+    },
+    {
+      "name": "r4_neg_tone_x_flow_corr_dollar_vol",
+      "formula": "-1 * rank(lm_negative) * sector_neutral(ts_corr(dollar_volume, returns, 20))",
+      "hypothesis": "A filing's negative-word change predicts next-week returns only when it is confirmed by the stock's recent informed-trading footprint: tone improvement combined with a high 20-day volume\u2013return correlation should outperform, and tone deterioration with high volume\u2013return correlation should underperform, because the correlation reveals whether the filing surprise is being absorbed by informed flow rather than already priced by past returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2019, 2021, 2023)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 4,
+        "max_similarity": 0.111,
+        "coverage": 0.99,
+        "fold_ic": [
+          0.0098,
+          -0.0217,
+          0.0113,
+          -0.0092,
+          0.0062
+        ],
+        "mean_ic": -0.0007,
+        "ic_t": -0.1,
+        "sign_folds": 2,
+        "max_corr": 0.421,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "Replaces the tone-change field with the raw negative-word share and the volume field with traded value, so the informed-flow correlation is measured in liquidity terms. High correlation of dollar volume with returns means large, directional participation; combined with a high negative-word share it predicts continuation of the bad-news drift.",
+      "parents": [
+        "lm_neg_change * ts_sum(ret_intraday, 5) * (-1) / (1 + days_since_filing)"
+      ]
+    },
+    {
+      "name": "r5_eff_ratio_20",
+      "formula": "rank(sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001)))",
+      "hypothesis": "A stock's recent price move predicts its next 5-day return only in proportion to how 'path-efficient' that move was: ranking stocks each day by the signed 20-day efficiency ratio \u2014 net 20-day move divided by the sum of the absolute daily moves over the same window, sector-neutralised \u2014 should carry a persistently positive validation Rank IC across 2019-2023, because efficient, straight-line advances reflect informed gradual accumulation (which continues), whereas an equal-sized net move delivered with high daily churn reflects noise/liquidity round-tripping (which mean-reverts), so the ratio separates the two regimes that make raw 20-day momentum flip sign year to year.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.78 with existing factor resid_ret_20d",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 7,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.019,
+          0.0134,
+          -0.0183,
+          0.0024,
+          -0.0135
+        ],
+        "mean_ic": -0.007,
+        "ic_t": -0.46,
+        "sign_folds": 3,
+        "max_corr": 0.781,
+        "max_corr_with": "resid_ret_20d"
+      },
+      "round": 5,
+      "mode": "explore",
+      "explanation": "Kaufman-style efficiency ratio: net 20-day move divided by total absolute daily variation, sector-neutralised. Ranks straight-line (informed) moves above churny moves of equal net size.",
+      "parents": []
+    },
+    {
+      "name": "r5_path_efficiency_60d",
+      "formula": "rank(sector_neutral(ts_sum(returns, 60) / (ts_mean(abs(returns), 60) + 0.001)))",
+      "hypothesis": "A stock's recent price move predicts its next 5-day return only in proportion to how 'path-efficient' that move was: ranking stocks each day by the signed 20-day efficiency ratio \u2014 net 20-day move divided by the sum of the absolute daily moves over the same window, sector-neutralised \u2014 should carry a persistently positive validation Rank IC across 2019-2023, because efficient, straight-line advances reflect informed gradual accumulation (which continues), whereas an equal-sized net move delivered with high daily churn reflects noise/liquidity round-tripping (which mean-reverts), so the ratio separates the two regimes that make raw 20-day momentum flip sign year to year.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.80 with existing factor ret_60d",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 7,
+        "max_similarity": 0.167,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0064,
+          0.0204,
+          -0.0132,
+          -0.01,
+          -0.0231
+        ],
+        "mean_ic": -0.0065,
+        "ic_t": -0.5,
+        "sign_folds": 4,
+        "max_corr": 0.795,
+        "max_corr_with": "ret_60d"
+      },
+      "round": 5,
+      "mode": "explore",
+      "explanation": "Same efficiency-ratio idea as the rejected 60-day version, but the denominator is a rolling mean of absolute daily moves instead of a rolling sum, so the structure differs (mean vs sum) rather than just the window; sector-neutral ranking keeps the ratio comparable across sectors.",
+      "parents": []
+    },
+    {
+      "name": "r5_signed_path_efficiency_20d",
+      "formula": "sign(ts_sum(returns, 20)) * sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))",
+      "hypothesis": "A stock's recent price move predicts its next 5-day return only in proportion to how 'path-efficient' that move was: ranking stocks each day by the signed 20-day efficiency ratio \u2014 net 20-day move divided by the sum of the absolute daily moves over the same window, sector-neutralised \u2014 should carry a persistently positive validation Rank IC across 2019-2023, because efficient, straight-line advances reflect informed gradual accumulation (which continues), whereas an equal-sized net move delivered with high daily churn reflects noise/liquidity round-tripping (which mean-reverts), so the ratio separates the two regimes that make raw 20-day momentum flip sign year to year.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0008 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 7,
+        "max_similarity": 0.667,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0058,
+          0.0405,
+          0.0088,
+          -0.0174,
+          0.0099
+        ],
+        "mean_ic": 0.0095,
+        "ic_t": 1.85,
+        "sign_folds": 4,
+        "max_corr": 0.101,
+        "max_corr_with": "volume_ratio",
+        "judge_gain_seeds": [
+          -0.0023,
+          -0.001,
+          -0.0021,
+          0.0,
+          0.0016
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0152,
+        "judge_gain": -0.0008,
+        "judge_gain_folds": [
+          -0.0001,
+          -0.0011,
+          -0.0023,
+          -0.001,
+          0.0006
+        ]
+      },
+      "round": 5,
+      "mode": "explore",
+      "explanation": "Drops the rank wrapper (the depth offender) so the signed efficiency ratio fits the depth limit: the sector-neutral efficiency ratio is multiplied by the sign of the net 20-day move, so only efficient moves in their own direction get a high value and choppy round-trips are pushed toward zero.",
+      "parents": []
+    },
+    {
+      "name": "r5_churn_drag_20d",
+      "formula": "-1 * sector_neutral(ts_sum(returns - abs(returns), 20) / (ts_sum(abs(returns), 20) + 0.001))",
+      "hypothesis": "A stock's recent price move predicts its next 5-day return only in proportion to how 'path-efficient' that move was: ranking stocks each day by the signed 20-day efficiency ratio \u2014 net 20-day move divided by the sum of the absolute daily moves over the same window, sector-neutralised \u2014 should carry a persistently positive validation Rank IC across 2019-2023, because efficient, straight-line advances reflect informed gradual accumulation (which continues), whereas an equal-sized net move delivered with high daily churn reflects noise/liquidity round-tripping (which mean-reverts), so the ratio separates the two regimes that make raw 20-day momentum flip sign year to year.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.78 with existing factor resid_ret_20d",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.231,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.019,
+          -0.0133,
+          0.0184,
+          -0.0026,
+          0.0136
+        ],
+        "mean_ic": 0.007,
+        "ic_t": 0.46,
+        "sign_folds": 3,
+        "max_corr": 0.781,
+        "max_corr_with": "resid_ret_20d"
+      },
+      "round": 5,
+      "mode": "explore",
+      "explanation": "Removes the rank wrapper to satisfy the depth limit and expresses the same idea from the churn side: returns - abs(returns) is zero on up days and -2|r| on down days, so the ratio measures how much of the window's absolute movement was down-side churn relative to total path length; high churn (noise round-tripping) is penalised, efficient accumulation is rewarded.",
+      "parents": []
+    },
+    {
+      "name": "r6_tone_surprise_minus_intraday_drift",
+      "formula": "rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) - rank(ts_mean(ret_intraday, 10))",
+      "hypothesis": "For stocks whose 10-K/10-Q tone is unusually positive relative to the firm's own one-year tone norm, next 5-day returns are higher when the stock's sector-relative intraday drift over the past 10 days has not yet caught up with that tone surprise: rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) - rank(ts_mean(ret_intraday, 10)).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2021, 2022)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 6,
+        "max_similarity": 0.125,
+        "coverage": 0.913,
+        "fold_ic": [
+          0.0394,
+          -0.004,
+          -0.0221,
+          -0.01,
+          0.0208
+        ],
+        "mean_ic": 0.0048,
+        "ic_t": 0.1,
+        "sign_folds": 2,
+        "max_corr": 0.466,
+        "max_corr_with": "rsi_14"
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Hypothesis as stated: firm-relative tone surprise (net tone minus its own 1-year norm, sector-neutralised) minus the sector-agnostic 10-day intraday drift. Positive tone surprise not yet priced should drift into prices; a surprise already absorbed by the tape should not.",
+      "parents": [
+        "sector_neutral(lm_net_tone) - sector_neutral(ts_mean(ret_intraday, 10))"
+      ]
+    },
+    {
+      "name": "r6_tone_surprise_vs_sector_drift",
+      "formula": "rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252) - ts_mean(ret_intraday, 10)))",
+      "hypothesis": "For stocks whose 10-K/10-Q tone is unusually positive relative to the firm's own one-year tone norm, next 5-day returns are higher when the stock's sector-relative intraday drift over the past 10 days has not yet caught up with that tone surprise: rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) - rank(ts_mean(ret_intraday, 10)).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 9,
+        "depth": 6,
+        "max_similarity": 0.3,
+        "coverage": 0.913,
+        "fold_ic": [
+          0.0344,
+          0.0134,
+          -0.0032,
+          -0.007,
+          0.0011
+        ],
+        "mean_ic": 0.0077,
+        "ic_t": 0.53,
+        "sign_folds": 3,
+        "max_corr": 0.374,
+        "max_corr_with": "rsi_14"
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Same mechanism but the 'not yet priced' gap is formed inside the sector-neutral operator: tone surprise minus the stock's own 10-day intraday drift, then sector-neutralised and ranked. Differs structurally from the parent (one rank instead of a difference of ranks, subtraction inside the time-series/sector layer).",
+      "parents": [
+        "sector_neutral(lm_net_tone) - sector_neutral(ts_mean(ret_intraday, 10))"
+      ]
+    },
+    {
+      "name": "r6_tone_surprise_times_quiet_tape",
+      "formula": "rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) * (1 - rank(ts_mean(abs(ret_intraday), 10)))",
+      "hypothesis": "For stocks whose 10-K/10-Q tone is unusually positive relative to the firm's own one-year tone norm, next 5-day returns are higher when the stock's sector-relative intraday drift over the past 10 days has not yet caught up with that tone surprise: rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) - rank(ts_mean(ret_intraday, 10)).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 6,
+        "max_similarity": 0.333,
+        "coverage": 0.913,
+        "fold_ic": [
+          -0.0088,
+          0.0078,
+          -0.023,
+          0.0248,
+          -0.0389
+        ],
+        "mean_ic": -0.0076,
+        "ic_t": -0.75,
+        "sign_folds": 3,
+        "max_corr": 0.54,
+        "max_corr_with": "hl_range_20d"
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Underreaction conditioned on how much of the news the tape has absorbed: a tone surprise is most informative when recent intraday movement is small (the market has not yet traded on it). Uses magnitude of intraday activity rather than signed drift, so it does not import intraday momentum.",
+      "parents": [
+        "sector_neutral(lm_net_tone) - sector_neutral(ts_mean(ret_intraday, 10))"
+      ]
+    },
+    {
+      "name": "r6_tone_surprise_vs_volume_reaction",
+      "formula": "rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) - rank(ts_mean(dollar_volume, 5) / ts_mean(dollar_volume, 60))",
+      "hypothesis": "For stocks whose 10-K/10-Q tone is unusually positive relative to the firm's own one-year tone norm, next 5-day returns are higher when the stock's sector-relative intraday drift over the past 10 days has not yet caught up with that tone surprise: rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) - rank(ts_mean(ret_intraday, 10)).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0003 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 6,
+        "max_similarity": 0.364,
+        "coverage": 0.913,
+        "fold_ic": [
+          0.0,
+          0.0126,
+          0.0062,
+          -0.0031,
+          0.0105
+        ],
+        "mean_ic": 0.0052,
+        "ic_t": 1.06,
+        "sign_folds": 4,
+        "max_corr": 0.667,
+        "max_corr_with": "volume_ratio",
+        "judge_gain_seeds": [
+          -0.0009,
+          0.0005,
+          -0.0005,
+          0.0003,
+          0.0023
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0163,
+        "judge_gain": 0.0003,
+        "judge_gain_folds": [
+          0.0018,
+          0.0004,
+          -0.0008,
+          -0.0001,
+          0.0004
+        ]
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Alternative 'already priced' proxy: a positive tone surprise paired with an abnormal trading-value surge means the market has already reacted; a surprise on normal volume has not been absorbed. Replaces the price-drift leg with a liquidity-reaction leg, giving a structurally different factor.",
+      "parents": [
+        "sector_neutral(lm_net_tone) - sector_neutral(ts_mean(ret_intraday, 10))"
+      ]
+    },
+    {
+      "name": "r7_vwap_close_spread_20d",
+      "formula": "rank(sector_neutral((ts_sum(vwap * volume, 20) - ts_sum(close * volume, 20)) / (ts_sum(close * volume, 20) + 1)))",
+      "hypothesis": "When a stock's volume-weighted traded price over the past 20 days sits above its simple 20-day mean close (i.e. heavy volume was transacted at high prices), that is distribution into strength and the stock underperforms over the next 5 days; when heavy volume was transacted below the simple mean close, quiet accumulation has occurred and the stock outperforms, so the sector-neutral, price-scaled spread (rolling VWAP minus rolling mean close) cross-sectionally ranks next-week returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 7,
+        "max_similarity": 0.091,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.026,
+          -0.0232,
+          0.0035,
+          -0.0067,
+          0.0078
+        ],
+        "mean_ic": 0.0015,
+        "ic_t": 0.16,
+        "sign_folds": 3,
+        "max_corr": 0.485,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 7,
+      "mode": "explore",
+      "explanation": "Volume-weighted average typical price over 20 days minus the volume-weighted average close, i.e. the price at which volume actually changed hands relative to the volume-weighted close, scaled by traded value. Positive spread = distribution into strength (overhead supply, weak holders) and should predict weaker next-week returns; negative spread = accumulation. Sector-neutral and rank-transformed for cross-sectional comparability.",
+      "parents": []
+    },
+    {
+      "name": "r7_vwap_close_spread_vol_wt",
+      "formula": "-1 * sector_neutral(ts_mean((vwap - close) * volume, 20) / ts_mean(close * volume, 20))",
+      "hypothesis": "When a stock's volume-weighted traded price over the past 20 days sits above its simple 20-day mean close (i.e. heavy volume was transacted at high prices), that is distribution into strength and the stock underperforms over the next 5 days; when heavy volume was transacted below the simple mean close, quiet accumulation has occurred and the stock outperforms, so the sector-neutral, price-scaled spread (rolling VWAP minus rolling mean close) cross-sectionally ranks next-week returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.2,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.026,
+          0.0232,
+          -0.0035,
+          0.0067,
+          -0.0078
+        ],
+        "mean_ic": -0.0015,
+        "ic_t": -0.16,
+        "sign_folds": 3,
+        "max_corr": 0.485,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 7,
+      "mode": "explore",
+      "explanation": "Volume-weighted average of (vwap - close) over 20 days, normalised by the volume-weighted average price level (a traded-value weighted spread). Positive when heavy volume transacted at prices above the mean close (distribution into strength) -> negative sign predicts underperformance. Sector-neutralised and already price-scaled, so no rank/division wrapper is needed, keeping depth within limits.",
+      "parents": []
+    },
+    {
+      "name": "r7_vwap_volume_corr_20d",
+      "formula": "-1 * rank(sector_neutral(ts_corr(vwap / close, volume, 20)))",
+      "hypothesis": "When a stock's volume-weighted traded price over the past 20 days sits above its simple 20-day mean close (i.e. heavy volume was transacted at high prices), that is distribution into strength and the stock underperforms over the next 5 days; when heavy volume was transacted below the simple mean close, quiet accumulation has occurred and the stock outperforms, so the sector-neutral, price-scaled spread (rolling VWAP minus rolling mean close) cross-sectionally ranks next-week returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 6,
+        "max_similarity": 0.111,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0213,
+          0.011,
+          -0.0029,
+          0.0138,
+          -0.0116
+        ],
+        "mean_ic": -0.0022,
+        "ic_t": -0.39,
+        "sign_folds": 3,
+        "max_corr": 0.255,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 7,
+      "mode": "explore",
+      "explanation": "Rolling correlation between the intraday typical price relative to the close and volume. A high correlation means volume expands when prices are high relative to the close (distribution into strength, heavy supply at elevated prices); a low/negative correlation means volume is concentrated at cheap prices (accumulation). Sign flipped so accumulation ranks high.",
+      "parents": []
+    },
+    {
+      "name": "r8_event_path_efficiency_cov",
+      "formula": "sector_neutral(ts_cov(returns / (ts_std(returns, 20) + 0.001), ts_mean(n_8k_30d, 30) + 1, 20))",
+      "hypothesis": "The next five-day return is predicted by event-anchored path efficiency: the 20-day efficiency of a stock's sector-neutral residual price path, conditioned inside a time-series covariance with recent 8-K/10-Q filing activity, because efficient post-event repricing reflects informed reassessment that continues, whereas high-churn moves without event support are liquidity noise that reverses.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 6,
+        "max_similarity": 0.143,
+        "coverage": 0.985,
+        "fold_ic": [
+          0.0073,
+          -0.0089,
+          0.0188,
+          -0.0002,
+          0.0104
+        ],
+        "mean_ic": 0.0055,
+        "ic_t": -0.36,
+        "sign_folds": 3,
+        "max_corr": 0.043,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "Path efficiency of the sector-neutral residual return stream measured as its time-series covariance with recent filing/8-K activity intensity: stocks whose standardized residual moves co-move with information flow (efficient, event-backed repricing) get a high value, churn without event support a low one. Covariance (not a product gate) keeps the signal continuous and avoids the near-binary days_since_filing weighting.",
+      "parents": [
+        "sign(ts_sum(returns, 20)) * sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))"
+      ]
+    },
+    {
+      "name": "r8_event_path_efficiency_corr",
+      "formula": "-1 * sector_neutral(ts_corr(returns, ts_mean(n_8k_30d, 60) + 1, 20))",
+      "hypothesis": "The next five-day return is predicted by event-anchored path efficiency: the 20-day efficiency of a stock's sector-neutral residual price path, conditioned inside a time-series covariance with recent 8-K/10-Q filing activity, because efficient post-event repricing reflects informed reassessment that continues, whereas high-churn moves without event support are liquidity noise that reverses.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0005 below 0.005",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 6,
+        "max_similarity": 0.182,
+        "coverage": 0.941,
+        "fold_ic": [
+          0.0109,
+          -0.0036,
+          -0.0004,
+          -0.0006,
+          -0.0086
+        ],
+        "mean_ic": -0.0005,
+        "ic_t": -0.11,
+        "sign_folds": 4,
+        "max_corr": 0.044,
+        "max_corr_with": "rsi_14"
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "Negative correlation between daily residual returns and the trailing 60-day 8-K activity level: a stock whose price path moves opposite to its own information flow is repricing on noise and should reverse, while event-aligned moves continue. Correlation form orthogonalises the magnitude and removes the return-level component.",
+      "parents": [
+        "sign(ts_sum(returns, 20)) * sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))"
+      ]
+    },
+    {
+      "name": "r8_efficiency_ratio_event_cov",
+      "formula": "sector_neutral(ts_cov(ts_sum(returns, 5) / (ts_sum(abs(returns), 5) + 0.001), ts_mean(n_8k_30d, 30) + 1, 40))",
+      "hypothesis": "The next five-day return is predicted by event-anchored path efficiency: the 20-day efficiency of a stock's sector-neutral residual price path, conditioned inside a time-series covariance with recent 8-K/10-Q filing activity, because efficient post-event repricing reflects informed reassessment that continues, whereas high-churn moves without event support are liquidity noise that reverses.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2023)",
+      "metrics": {
+        "n_nodes": 14,
+        "depth": 7,
+        "max_similarity": 0.455,
+        "coverage": 0.979,
+        "fold_ic": [
+          -0.0092,
+          -0.0273,
+          0.0137,
+          -0.0196,
+          0.0134
+        ],
+        "mean_ic": -0.0058,
+        "ic_t": -1.69,
+        "sign_folds": 3,
+        "max_corr": 0.027,
+        "max_corr_with": "ret_60d"
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "5-day path efficiency (net move over gross move, a bounded 0-1 shape measure with no return magnitude) covarying over 40 days with 8-K activity: efficient short-horizon paths that coincide with heavy filing activity are informed continuation, efficient paths without event support are noise. Boundedness of the efficiency ratio breaks the correlation with ret_20d/vol_20d.",
+      "parents": [
+        "sign(ts_sum(returns, 20)) * sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))"
+      ]
+    },
+    {
+      "name": "r8_tone_efficiency_cov",
+      "formula": "sector_neutral(ts_cov(returns / (ts_sum(abs(returns), 5) + 0.001), lm_net_tone, 60))",
+      "hypothesis": "The next five-day return is predicted by event-anchored path efficiency: the 20-day efficiency of a stock's sector-neutral residual price path, conditioned inside a time-series covariance with recent 8-K/10-Q filing activity, because efficient post-event repricing reflects informed reassessment that continues, whereas high-churn moves without event support are liquidity noise that reverses.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 7,
+        "max_similarity": 0.3,
+        "coverage": 0.972,
+        "fold_ic": [
+          0.0179,
+          0.0181,
+          -0.0103,
+          -0.0026,
+          0.025
+        ],
+        "mean_ic": 0.0096,
+        "ic_t": 0.93,
+        "sign_folds": 3,
+        "max_corr": 0.033,
+        "max_corr_with": "lm_uncertainty"
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "Covariance of daily residual return shape with the latest filing's net tone over a 60-day window: stocks whose price path is aligned with the direction of disclosed management tone (tone-confirmed repricing) are informative and continue; price moves at odds with tone are noise. Filing field enters only inside the covariance, so the factor is not a tone ranking.",
+      "parents": [
+        "sign(ts_sum(returns, 20)) * sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))"
+      ]
+    },
+    {
+      "name": "r9_signed_volume_imbalance_20",
+      "formula": "sector_neutral(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1))",
+      "hypothesis": "Stocks whose recent volume is disproportionately concentrated on up days (a high 20-day signed volume imbalance, sum(sign(returns)*volume)/sum(volume)) earn higher next-5-day returns than stocks whose volume is concentrated on down days, because directional volume is a proxy for net informed institutional accumulation that price momentum alone does not capture.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0003 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 6,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0175,
+          -0.0084,
+          -0.0072,
+          0.0067,
+          -0.0205
+        ],
+        "mean_ic": -0.0094,
+        "ic_t": -0.8,
+        "sign_folds": 4,
+        "max_corr": 0.564,
+        "max_corr_with": "resid_ret_20d",
+        "judge_gain_seeds": [
+          -0.0024,
+          -0.0004,
+          -0.0007,
+          -0.0003,
+          0.0022
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0157,
+        "judge_gain": -0.0003,
+        "judge_gain_folds": [
+          -0.0004,
+          -0.001,
+          -0.0016,
+          -0.0001,
+          0.0015
+        ]
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Core hypothesis: net signed volume over 20 days divided by total volume. Scale-free in liquidity, measures which side initiated volume (informed accumulation proxy) rather than the price change itself.",
+      "parents": []
+    },
+    {
+      "name": "r9_signed_vol_imbalance_cs",
+      "formula": "sector_neutral(rank(ts_sum(volume * sign(returns), 20)) - rank(ts_sum(volume, 20)))",
+      "hypothesis": "Stocks whose recent volume is disproportionately concentrated on up days (a high 20-day signed volume imbalance, sum(sign(returns)*volume)/sum(volume)) earn higher next-5-day returns than stocks whose volume is concentrated on down days, because directional volume is a proxy for net informed institutional accumulation that price momentum alone does not capture.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2021, 2022)",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 7,
+        "max_similarity": 0.364,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0125,
+          0.0068,
+          0.0015,
+          0.0014,
+          -0.0117
+        ],
+        "mean_ic": -0.0029,
+        "ic_t": -0.27,
+        "sign_folds": 2,
+        "max_corr": 0.42,
+        "max_corr_with": "ret_20d"
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Same mechanism (directional volume concentration as a proxy for informed accumulation) but restructured: instead of a ratio of sums, it takes the cross-sectional rank of the 20-day signed volume sum minus the cross-sectional rank of the 20-day total volume, then removes the sector mean. Ranking each leg separately makes the factor robust to the heavy tails of volume and to the level of turnover, so the imbalance signal is not dominated by a few huge-volume names; subtracting the volume rank keeps it distinct from pure liquidity/turnover, and sector_neutral strips the sector-level component. Stocks whose volume is concentrated on up days rank high and should outperform over the next 5 days.",
+      "parents": []
+    },
+    {
+      "name": "r9_updown_volume_ratio_20d",
+      "formula": "sector_neutral(ts_sum(max(returns, 0) * volume, 20) / ts_sum(max(0 - returns, 0) * volume, 20))",
+      "hypothesis": "Stocks whose recent volume is disproportionately concentrated on up days (a high 20-day signed volume imbalance, sum(sign(returns)*volume)/sum(volume)) earn higher next-5-day returns than stocks whose volume is concentrated on down days, because directional volume is a proxy for net informed institutional accumulation that price momentum alone does not capture.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0000 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 16,
+        "depth": 7,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0076,
+          -0.0005,
+          -0.0218,
+          0.006,
+          -0.0053
+        ],
+        "mean_ic": -0.0058,
+        "ic_t": -0.49,
+        "sign_folds": 4,
+        "max_corr": 0.629,
+        "max_corr_with": "resid_ret_20d",
+        "judge_gain_seeds": [
+          -0.0024,
+          -0.0002,
+          -0.0004,
+          0.0007,
+          0.0025
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.016,
+        "judge_gain": 0.0,
+        "judge_gain_folds": [
+          -0.0005,
+          0.0012,
+          -0.0013,
+          -0.0004,
+          0.0013
+        ]
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Same economic idea as the second rejected formula (up-day volume versus down-day volume), but written as a plain ratio of two sums instead of a log of a ratio of shifted sums and without the rank() wrapper, cutting depth from 11 to 7. The ratio up-volume/down-volume over 20 days measures directional (informed) accumulation, sector-neutralised; higher values should forecast higher next-5-day returns.",
+      "parents": []
+    },
+    {
+      "name": "r9_imbalance_persistence_60",
+      "formula": "sector_neutral(ts_mean(sign(returns) * volume / (volume + 1), 60))",
+      "hypothesis": "Stocks whose recent volume is disproportionately concentrated on up days (a high 20-day signed volume imbalance, sum(sign(returns)*volume)/sum(volume)) earn higher next-5-day returns than stocks whose volume is concentrated on down days, because directional volume is a proxy for net informed institutional accumulation that price momentum alone does not capture.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0000 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 6,
+        "max_similarity": 0.182,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0091,
+          0.0148,
+          -0.0075,
+          -0.0059,
+          -0.0277
+        ],
+        "mean_ic": -0.0071,
+        "ic_t": -0.98,
+        "sign_folds": 4,
+        "max_corr": 0.453,
+        "max_corr_with": "ret_60d",
+        "judge_gain_seeds": [
+          -0.0008,
+          -0.0007,
+          -0.0003,
+          -0.0002,
+          0.0021
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.016,
+        "judge_gain": 0.0,
+        "judge_gain_folds": [
+          0.0007,
+          -0.0008,
+          -0.0015,
+          0.0003,
+          0.0014
+        ]
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Persistence version: average over 60 days of the daily signed-volume share, so the signal is the sustained up-volume/down-volume fingerprint of gradual institutional accumulation rather than a 20-day spike.",
+      "parents": []
+    },
+    {
+      "name": "r10_tone_surprise_minus_flow_rank",
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - rank(ts_mean(sign(returns) * volume / volume, 20))",
+      "hypothesis": "Stocks whose filing-tone surprise (own 10-K/10-Q net tone minus its one-year norm, sector-neutralised) is high relative to their recent directional-volume imbalance (20-day sign(returns)*volume / volume, standardised against its own 120-day history) earn higher next-5-day returns, because good textual news that order flow has not yet absorbed (sellers still dominating up/down volume) under-reacts and drifts up, while heavy directional buying into deteriorating tone marks over-extended, flow-driven pricing that reverses.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 14,
+        "depth": 7,
+        "max_similarity": 0.231,
+        "coverage": 0.913,
+        "fold_ic": [
+          0.0388,
+          -0.0022,
+          0.0003,
+          -0.0197,
+          0.026
+        ],
+        "mean_ic": 0.0086,
+        "ic_t": 0.73,
+        "sign_folds": 3,
+        "max_corr": 0.616,
+        "max_corr_with": "resid_ret_20d"
+      },
+      "round": 10,
+      "mode": "crossover",
+      "explanation": "Same hypothesis expressed as cross-sectional ranks to remove the ts_zscore nesting: the sector-neutral tone surprise is compared with the cross-sectional rank of the 20-day directional-volume imbalance (mean of sign(returns), volume cancelling). Stocks with unabsorbed positive textual news rank high; stocks with heavy directional buying rank low.",
+      "parents": [
+        "sector_neutral(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1))",
+        "rank(sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252))) - rank(ts_mean(dollar_volume, 5) / ts_mean(dollar_volume, 60))"
+      ]
+    },
+    {
+      "name": "r11_down_beta_resid_120",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(mkt_ret, 120) + 0.001))",
+      "hypothesis": "Stocks whose returns co-move more strongly with SPY on down-market days than on up-market days (a trailing 120-day down-beta minus up-beta spread, built from ts_cov(returns, min(mkt_ret,0),120)/ts_std(min(mkt_ret,0),120)^2 minus the analogous up-market term) earn lower cross-sectional returns over the next 5 trading days.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0006 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 16,
+        "depth": 7,
+        "max_similarity": 0.091,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0212,
+          0.029,
+          0.0163,
+          -0.0108,
+          0.0403
+        ],
+        "mean_ic": 0.0192,
+        "ic_t": 1.68,
+        "sign_folds": 4,
+        "max_corr": 0.523,
+        "max_corr_with": "beta_60d",
+        "judge_gain_seeds": [
+          -0.0021,
+          -0.0008,
+          -0.0025,
+          -0.0001,
+          0.0028
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0154,
+        "judge_gain": -0.0006,
+        "judge_gain_folds": [
+          0.004,
+          -0.001,
+          -0.0041,
+          -0.0017,
+          -0.0
+        ]
+      },
+      "round": 11,
+      "mode": "explore",
+      "explanation": "Downside co-movement normalised by total market volatility (a down-beta alone, not a spread), sector-neutralised so the stress sensitivity is measured within industry peers rather than as a sector bet.",
+      "parents": []
+    },
+    {
+      "name": "r11_down_up_beta_spread_60",
+      "formula": "ts_corr(returns, min(mkt_ret, 0), 60) - ts_corr(returns, max(mkt_ret, 0), 60)",
+      "hypothesis": "Stocks whose returns co-move more strongly with SPY on down-market days than on up-market days (a trailing 120-day down-beta minus up-beta spread, built from ts_cov(returns, min(mkt_ret,0),120)/ts_std(min(mkt_ret,0),120)^2 minus the analogous up-market term) earn lower cross-sectional returns over the next 5 trading days.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 4,
+        "max_similarity": 0.083,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0108,
+          0.0411,
+          -0.0258,
+          0.0209,
+          -0.0257
+        ],
+        "mean_ic": -0.0001,
+        "ic_t": 0.35,
+        "sign_folds": 3,
+        "max_corr": 0.049,
+        "max_corr_with": "mom_12_1"
+      },
+      "round": 11,
+      "mode": "explore",
+      "explanation": "Correlation-based version of the asymmetry over a shorter 60-day window: correlation with market down-days minus correlation with market up-days, scale-free so it isolates the shape of the co-movement rather than its magnitude.",
+      "parents": []
+    },
+    {
+      "name": "r11_downside_beta_times_downside_vol",
+      "formula": "ts_cov(returns, min(mkt_ret, 0), 120) * ts_std(min(returns, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(min(mkt_ret, 0), 120) + 0.001)",
+      "hypothesis": "Stocks whose returns co-move more strongly with SPY on down-market days than on up-market days (a trailing 120-day down-beta minus up-beta spread, built from ts_cov(returns, min(mkt_ret,0),120)/ts_std(min(mkt_ret,0),120)^2 minus the analogous up-market term) earn lower cross-sectional returns over the next 5 trading days.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.82 with existing factor beta_60d",
+      "metrics": {
+        "n_nodes": 22,
+        "depth": 6,
+        "max_similarity": 0.214,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0209,
+          -0.0032,
+          0.0274,
+          -0.042,
+          0.0799
+        ],
+        "mean_ic": 0.0166,
+        "ic_t": 0.83,
+        "sign_folds": 3,
+        "max_corr": 0.821,
+        "max_corr_with": "beta_60d"
+      },
+      "round": 11,
+      "mode": "explore",
+      "explanation": "Keeps the down-market beta (cov(r, mkt^-)/var(mkt^-)) but scales it by the stock's own downside volatility rather than dividing by total volatility. This removes one nested ratio level (depth 7 instead of 8) while preserving the economic content: stocks that fall hard and with high downside dispersion when the market falls should underperform over the next 5 days.",
+      "parents": []
+    },
+    {
+      "name": "r12_down_timing_share",
+      "formula": "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / (ts_cov(returns, mkt_ret, 120) + 0.001))",
+      "hypothesis": "A stock's market co-movement concentrated on down days rather than up days \u2014 measured as the down-market share of its total 120-day covariance with SPY, sector-neutralised \u2014 predicts higher returns over the next 5 trading days: a crash-sensitivity (co-skewness) premium that is a shape of co-movement, not a level of market beta.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2020)",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 6,
+        "max_similarity": 0.167,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0116,
+          0.0039,
+          -0.0108,
+          -0.0002,
+          -0.019
+        ],
+        "mean_ic": -0.0029,
+        "ic_t": -0.09,
+        "sign_folds": 3,
+        "max_corr": 0.08,
+        "max_corr_with": "hl_range_20d"
+      },
+      "round": 12,
+      "mode": "mutate",
+      "explanation": "Down-day timing share: the excess covariance of the stock with falling markets over rising markets, scaled by its total market covariance. The beta scale factor cancels, leaving a dimensionless measure of how much of the stock's market sensitivity is realised when SPY falls. Sector-neutralised to remove industry-common beta loading; slow 120-day window keeps it smooth.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(mkt_ret, 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r12_down_up_cov_share_120d",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, mkt_ret, 120) + 0.000001))",
+      "hypothesis": "A stock's market co-movement concentrated on down days rather than up days \u2014 measured as the down-market share of its total 120-day covariance with SPY, sector-neutralised \u2014 predicts higher returns over the next 5 trading days: a crash-sensitivity (co-skewness) premium that is a shape of co-movement, not a level of market beta.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0025 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 5,
+        "max_similarity": 0.364,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0028,
+          -0.0086,
+          -0.0106,
+          -0.0149,
+          -0.0102
+        ],
+        "mean_ic": -0.0094,
+        "ic_t": -0.96,
+        "sign_folds": 5,
+        "max_corr": 0.074,
+        "max_corr_with": "hl_range_20d",
+        "judge_gain_seeds": [
+          -0.0036,
+          -0.0038,
+          -0.0025,
+          -0.0025,
+          0.0001
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0135,
+        "judge_gain": -0.0025,
+        "judge_gain_folds": [
+          0.0005,
+          -0.0007,
+          -0.011,
+          -0.0004,
+          -0.0007
+        ]
+      },
+      "round": 12,
+      "mode": "mutate",
+      "explanation": "Instead of a difference of two correlations (the rejected structure), this takes the share of the stock's total 120-day covariance with SPY that is attributable to down-market days: down-day covariance divided by full covariance. High values mean the stock's co-movement with the market is concentrated in declines (crash sensitivity / co-skewness), which should command a premium. Sector-neutralising removes industry-level beta/skew differences, so the factor captures the shape rather than the level of co-movement.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(mkt_ret, 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r12_down_cov_share_ratio",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001))",
+      "hypothesis": "A stock's market co-movement concentrated on down days rather than up days \u2014 measured as the down-market share of its total 120-day covariance with SPY, sector-neutralised \u2014 predicts higher returns over the next 5 trading days: a crash-sensitivity (co-skewness) premium that is a shape of co-movement, not a level of market beta.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0006 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 6,
+        "max_similarity": 0.182,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0214,
+          0.0284,
+          0.0159,
+          -0.0111,
+          0.0402
+        ],
+        "mean_ic": 0.019,
+        "ic_t": 1.69,
+        "sign_folds": 4,
+        "max_corr": 0.515,
+        "max_corr_with": "beta_60d",
+        "judge_gain_seeds": [
+          -0.0018,
+          -0.0014,
+          -0.0018,
+          -0.0015,
+          0.0034
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0154,
+        "judge_gain": -0.0006,
+        "judge_gain_folds": [
+          0.0018,
+          0.0004,
+          -0.0043,
+          -0.003,
+          0.0019
+        ]
+      },
+      "round": 12,
+      "mode": "mutate",
+      "explanation": "Share of total absolute-market covariance that is realised on down days: covariance with the negative part of SPY divided by covariance with |SPY|. Self-normalising by the stock's own co-movement scale so no beta level survives; ranks stocks by crash-sensitivity of co-movement. Sector-neutral to avoid 2020/2022 regime flips.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(mkt_ret, 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r12_down_cov_minus_up_cov_ratio_std",
+      "formula": "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / (ts_std(returns, 120) * ts_std(mkt_ret, 120) + 0.001))",
+      "hypothesis": "A stock's market co-movement concentrated on down days rather than up days \u2014 measured as the down-market share of its total 120-day covariance with SPY, sector-neutralised \u2014 predicts higher returns over the next 5 trading days: a crash-sensitivity (co-skewness) premium that is a shape of co-movement, not a level of market beta.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2020)",
+      "metrics": {
+        "n_nodes": 20,
+        "depth": 6,
+        "max_similarity": 0.333,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0108,
+          0.0033,
+          -0.0112,
+          -0.0004,
+          -0.0194
+        ],
+        "mean_ic": -0.0034,
+        "ic_t": -0.17,
+        "sign_folds": 3,
+        "max_corr": 0.078,
+        "max_corr_with": "hl_range_20d"
+      },
+      "round": 12,
+      "mode": "mutate",
+      "explanation": "Asymmetry of co-movement expressed as a difference in correlation units: the down-covariance minus up-covariance divided by the product of return and market standard deviations, so the scale is a correlation gap rather than a covariance. Captures co-skewness timing while removing the beta level that beta_60d and vol_60d already hold; sector-neutralised and smoothed over 120 days.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(mkt_ret, 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r13_coskew_resid_corr",
+      "formula": "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) - ts_corr(returns, mkt_ret, 120))",
+      "hypothesis": "Stocks whose daily returns are unusually sensitive to the square of the market return (high co-skewness with market variance, measured net of their linear beta co-movement) earn lower subsequent 5-day returns, so sector_neutral(ts_corr(returns, mkt_ret*mkt_ret, 120) - ts_corr(returns, mkt_ret, 120)) has a negative cross-sectional Rank IC in at least 4 of the 5 validation years.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 5,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0061,
+          0.0001,
+          -0.0076,
+          0.0201,
+          -0.0152
+        ],
+        "mean_ic": -0.0017,
+        "ic_t": -0.27,
+        "sign_folds": 3,
+        "max_corr": 0.229,
+        "max_corr_with": "beta_60d"
+      },
+      "round": 13,
+      "mode": "explore",
+      "explanation": "The hypothesis as stated: co-skewness with market variance net of linear beta co-movement, self-normalised, sector-neutralised.",
+      "parents": []
+    },
+    {
+      "name": "r13_coskew_resid_ratio",
+      "formula": "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) / (abs(ts_corr(returns, mkt_ret, 120)) + 0.1))",
+      "hypothesis": "Stocks whose daily returns are unusually sensitive to the square of the market return (high co-skewness with market variance, measured net of their linear beta co-movement) earn lower subsequent 5-day returns, so sector_neutral(ts_corr(returns, mkt_ret*mkt_ret, 120) - ts_corr(returns, mkt_ret, 120)) has a negative cross-sectional Rank IC in at least 4 of the 5 validation years.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0006 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 6,
+        "max_similarity": 0.333,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0086,
+          0.0104,
+          0.0096,
+          0.0052,
+          0.0194
+        ],
+        "mean_ic": 0.0107,
+        "ic_t": 0.98,
+        "sign_folds": 5,
+        "max_corr": 0.046,
+        "max_corr_with": "hl_range_20d",
+        "judge_gain_seeds": [
+          -0.0023,
+          -0.0002,
+          -0.0014,
+          -0.0013,
+          0.0023
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0154,
+        "judge_gain": -0.0006,
+        "judge_gain_folds": [
+          -0.0004,
+          -0.0014,
+          -0.0023,
+          0.0001,
+          0.0012
+        ]
+      },
+      "round": 13,
+      "mode": "explore",
+      "explanation": "Same third co-moment but as a ratio to |beta correlation|, so tail amplification is scaled by the stock's linear market sensitivity rather than differenced out.",
+      "parents": []
+    },
+    {
+      "name": "r13_coskew_rank_resid",
+      "formula": "sector_neutral(ts_corr(rank(returns), rank(mkt_ret * mkt_ret), 120) - ts_corr(rank(returns), rank(abs(mkt_ret)), 120))",
+      "hypothesis": "Stocks whose daily returns are unusually sensitive to the square of the market return (high co-skewness with market variance, measured net of their linear beta co-movement) earn lower subsequent 5-day returns, so sector_neutral(ts_corr(returns, mkt_ret*mkt_ret, 120) - ts_corr(returns, mkt_ret, 120)) has a negative cross-sectional Rank IC in at least 4 of the 5 validation years.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 6,
+        "max_similarity": 0.077,
+        "coverage": 0.0
+      },
+      "round": 13,
+      "mode": "explore",
+      "explanation": "Rank-based (Spearman) co-skewness minus rank co-movement with market magnitude, stripping out how volatile the market was and focusing on tail amplification of large moves.",
+      "parents": []
+    },
+    {
+      "name": "r14_downcap_x_8k",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d)",
+      "hypothesis": "The crash-sensitivity premium is only priced where the firm's information set is currently being refreshed: the sector-neutralised share of a stock's market co-movement that occurs on down days pays off mainly when it is scaled by recent material-event filing intensity (8-K activity), because downside-beta risk is repriced when investors are actively reassessing firm-specific exposure.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0011 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 17,
+        "depth": 7,
+        "max_similarity": 0.778,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0184,
+          0.0272,
+          0.013,
+          -0.0074,
+          0.0397
+        ],
+        "mean_ic": 0.0182,
+        "ic_t": 1.71,
+        "sign_folds": 4,
+        "max_corr": 0.502,
+        "max_corr_with": "beta_60d",
+        "judge_gain_seeds": [
+          -0.0026,
+          -0.0019,
+          -0.0017,
+          -0.0013,
+          0.0023
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0149,
+        "judge_gain": -0.0011,
+        "judge_gain_folds": [
+          0.0022,
+          -0.002,
+          -0.0017,
+          -0.0031,
+          -0.0007
+        ]
+      },
+      "round": 14,
+      "mode": "mutate",
+      "explanation": "Parent down-capture ratio scaled by recent 8-K filing intensity: crash-risk exposure reprices only when firm-specific event uncertainty is being refreshed by material-event flow.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r14_downcap_plus_8k_signed",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) + 0.5 * sector_neutral(n_8k_30d)",
+      "hypothesis": "The crash-sensitivity premium is only priced where the firm's information set is currently being refreshed: the sector-neutralised share of a stock's market co-movement that occurs on down days pays off mainly when it is scaled by recent material-event filing intensity (8-K activity), because downside-beta risk is repriced when investors are actively reassessing firm-specific exposure.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.86 with existing factor n_8k_30d",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 7,
+        "max_similarity": 0.7,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0023,
+          0.0188,
+          -0.0049,
+          -0.0143,
+          -0.0072
+        ],
+        "mean_ic": -0.0011,
+        "ic_t": 0.44,
+        "sign_folds": 3,
+        "max_corr": 0.855,
+        "max_corr_with": "n_8k_30d"
+      },
+      "round": 14,
+      "mode": "mutate",
+      "explanation": "Additive rather than multiplicative conditioning: the down-capture premium plus a sector-neutral event-flow term, so names with active 8-K flow are promoted without letting the sparse counter dominate the ranking.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r14_downcap_x_event_freshness",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d / (1 + days_since_filing))",
+      "hypothesis": "The crash-sensitivity premium is only priced where the firm's information set is currently being refreshed: the sector-neutralised share of a stock's market co-movement that occurs on down days pays off mainly when it is scaled by recent material-event filing intensity (8-K activity), because downside-beta risk is repriced when investors are actively reassessing firm-specific exposure.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0010 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 21,
+        "depth": 7,
+        "max_similarity": 0.636,
+        "coverage": 0.99,
+        "fold_ic": [
+          0.0204,
+          0.0273,
+          0.0152,
+          -0.0096,
+          0.0379
+        ],
+        "mean_ic": 0.0182,
+        "ic_t": 1.68,
+        "sign_folds": 4,
+        "max_corr": 0.51,
+        "max_corr_with": "beta_60d",
+        "judge_gain_seeds": [
+          -0.0027,
+          -0.0004,
+          -0.0022,
+          -0.0016,
+          0.0021
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.015,
+        "judge_gain": -0.001,
+        "judge_gain_folds": [
+          0.0023,
+          0.0001,
+          -0.0053,
+          -0.0015,
+          -0.0005
+        ]
+      },
+      "round": 14,
+      "mode": "mutate",
+      "explanation": "Crash-sensitivity weighted by event intensity discounted by filing staleness: downside co-movement is repriced when both 8-K flow is high and the firm's disclosure is fresh.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r14_downside_comove_8k",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / ts_std(returns, 120)) * (1 + n_8k_30d)",
+      "hypothesis": "The crash-sensitivity premium is only priced where the firm's information set is currently being refreshed: the sector-neutralised share of a stock's market co-movement that occurs on down days pays off mainly when it is scaled by recent material-event filing intensity (8-K activity), because downside-beta risk is repriced when investors are actively reassessing firm-specific exposure.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 6,
+        "max_similarity": 0.231,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0041,
+          -0.003,
+          0.0047,
+          -0.0203,
+          0.0247
+        ],
+        "mean_ic": 0.0021,
+        "ic_t": 0.2,
+        "sign_folds": 3,
+        "max_corr": 0.235,
+        "max_corr_with": "beta_60d"
+      },
+      "round": 14,
+      "mode": "mutate",
+      "explanation": "Downside co-movement share (covariance of stock returns with the market's negative-day returns, scaled by total stock volatility) measures crash sensitivity; sector-neutralised to remove sector-wide beta effects, then scaled by recent 8-K filing intensity so the crash-risk premium is only counted where the firm's information set is actively being refreshed. Flattened the original nested ratio (denominator now a plain ts_std instead of a covariance with abs(mkt_ret)) and dropped the extra range-rank wrapper to fit the depth limit.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001))"
+      ]
+    },
+    {
+      "name": "r15_downcov_x_varsens",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) - ts_corr(returns, mkt_ret, 120))",
+      "hypothesis": "Downside co-movement (crash sensitivity) is only repriced when it is state-dependent \u2014 i.e. when the stock's non-linear market-variance exposure is positive \u2014 so the payoff to 5-day returns comes from the product of a sector-neutralised down-day co-movement ratio and a sector-neutralised co-skewness residual (co-movement with mkt_ret^2 net of linear beta), rather than from either leg alone or from scaling by sparse 8-K counts.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0010 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 24,
+        "depth": 7,
+        "max_similarity": 0.538,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0166,
+          -0.01,
+          0.001,
+          0.0101,
+          0.0114
+        ],
+        "mean_ic": 0.0058,
+        "ic_t": 0.71,
+        "sign_folds": 4,
+        "max_corr": 0.105,
+        "max_corr_with": "log_dollar_vol",
+        "judge_gain_seeds": [
+          -0.0021,
+          -0.0009,
+          -0.0019,
+          -0.0004,
+          0.0003
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.015,
+        "judge_gain": -0.001,
+        "judge_gain_folds": [
+          -0.0011,
+          -0.0012,
+          -0.0055,
+          -0.0007,
+          0.0036
+        ]
+      },
+      "round": 15,
+      "mode": "crossover",
+      "explanation": "Product of the down-day co-movement ratio (Parent A, amplitude) and the market-variance sensitivity residual (Parent B, sign stability). Only stocks whose downside co-movement intensifies when market variance rises get a large value; the product is a distinct quantity from either marginal.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d)",
+        "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) / (abs(ts_corr(returns, mkt_ret, 120)) + 0.1))"
+      ]
+    },
+    {
+      "name": "r15_downcov_x_varsens_signed",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * sector_neutral(ts_cov(returns, mkt_ret * mkt_ret, 120) - ts_cov(returns, mkt_ret, 120))",
+      "hypothesis": "Downside co-movement (crash sensitivity) is only repriced when it is state-dependent \u2014 i.e. when the stock's non-linear market-variance exposure is positive \u2014 so the payoff to 5-day returns comes from the product of a sector-neutralised down-day co-movement ratio and a sector-neutralised co-skewness residual (co-movement with mkt_ret^2 net of linear beta), rather than from either leg alone or from scaling by sparse 8-K counts.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2019, 2021, 2023)",
+      "metrics": {
+        "n_nodes": 24,
+        "depth": 7,
+        "max_similarity": 0.538,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0189,
+          0.0143,
+          -0.0027,
+          0.0275,
+          -0.0168
+        ],
+        "mean_ic": 0.0007,
+        "ic_t": -0.3,
+        "sign_folds": 2,
+        "max_corr": 0.201,
+        "max_corr_with": "vol_60d"
+      },
+      "round": 15,
+      "mode": "crossover",
+      "explanation": "Same interaction but the state variable is the covariance residual (co-skewness minus linear beta term) rather than the correlation residual, so the state leg is in return units and the product is a co-movement-weighted crash-variance exposure, not a pure correlation product.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d)",
+        "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) / (abs(ts_corr(returns, mkt_ret, 120)) + 0.1))"
+      ]
+    },
+    {
+      "name": "r15_downcov_gated_by_varsens_sign",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * max(sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) - ts_corr(returns, mkt_ret, 120)), 0)",
+      "hypothesis": "Downside co-movement (crash sensitivity) is only repriced when it is state-dependent \u2014 i.e. when the stock's non-linear market-variance exposure is positive \u2014 so the payoff to 5-day returns comes from the product of a sector-neutralised down-day co-movement ratio and a sector-neutralised co-skewness residual (co-movement with mkt_ret^2 net of linear beta), rather than from either leg alone or from scaling by sparse 8-K counts.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0022 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 26,
+        "depth": 7,
+        "max_similarity": 0.8,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0258,
+          0.0047,
+          0.0146,
+          -0.0034,
+          0.029
+        ],
+        "mean_ic": 0.0142,
+        "ic_t": 1.42,
+        "sign_folds": 4,
+        "max_corr": 0.445,
+        "max_corr_with": "beta_60d",
+        "judge_gain_seeds": [
+          -0.0021,
+          -0.0022,
+          -0.0038,
+          -0.0021,
+          -0.0008
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0138,
+        "judge_gain": -0.0022,
+        "judge_gain_folds": [
+          0.0043,
+          0.0041,
+          -0.0223,
+          0.0062,
+          -0.0033
+        ]
+      },
+      "round": 15,
+      "mode": "crossover",
+      "explanation": "State-dependent gate: the down-day co-movement ratio is only rewarded when the market-variance sensitivity residual is positive (crash exposure that grows with market variance), and zeroed otherwise, so high-beta stocks with flat variance sensitivity are not repriced.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d)",
+        "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) / (abs(ts_corr(returns, mkt_ret, 120)) + 0.1))"
+      ]
+    },
+    {
+      "name": "r15_downside_comove_x_coskew",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * sector_neutral(ts_cov(returns, mkt_ret * mkt_ret, 120) / (ts_cov(returns, mkt_ret, 120) + 0.001))",
+      "hypothesis": "Downside co-movement (crash sensitivity) is only repriced when it is state-dependent \u2014 i.e. when the stock's non-linear market-variance exposure is positive \u2014 so the payoff to 5-day returns comes from the product of a sector-neutralised down-day co-movement ratio and a sector-neutralised co-skewness residual (co-movement with mkt_ret^2 net of linear beta), rather than from either leg alone or from scaling by sparse 8-K counts.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2023)",
+      "metrics": {
+        "n_nodes": 26,
+        "depth": 7,
+        "max_similarity": 0.588,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0001,
+          -0.0031,
+          0.0123,
+          0.012,
+          -0.0093
+        ],
+        "mean_ic": 0.0024,
+        "ic_t": -0.09,
+        "sign_folds": 3,
+        "max_corr": 0.083,
+        "max_corr_with": "hl_range_20d"
+      },
+      "round": 15,
+      "mode": "crossover",
+      "explanation": "Same hypothesis, one level shallower: the down-day co-movement ratio (cov with min(mkt_ret,0) over cov with |mkt_ret|) is multiplied by a state-dependent co-skewness term written as a ratio of covariances (cov with mkt_ret^2 over cov with mkt_ret, i.e. the non-linear market-variance exposure per unit of linear beta) instead of a difference of two ts_corr's. Both legs are sector-neutralised, so the payoff to 5-day returns comes from stocks whose crash sensitivity is paired with positive downside state dependence.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d)",
+        "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) / (abs(ts_corr(returns, mkt_ret, 120)) + 0.1))"
+      ]
+    },
+    {
+      "name": "r16_down_up_cov_asym_vol",
+      "formula": "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / ts_std(returns, 120))",
+      "hypothesis": "Stocks whose returns co-move more with the market on down days than on up days carry a crash-asymmetry risk premium that total beta and volatility do not capture, so the sector-neutralised difference between downside and upside market covariance, normalised by total volatility, should positively rank next-5-day returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0008 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 6,
+        "max_similarity": 0.462,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0035,
+          -0.0107,
+          -0.0109,
+          -0.0057,
+          -0.0175
+        ],
+        "mean_ic": -0.0097,
+        "ic_t": -1.07,
+        "sign_folds": 5,
+        "max_corr": 0.056,
+        "max_corr_with": "hl_range_20d",
+        "judge_gain_seeds": [
+          -0.0016,
+          -0.0019,
+          -0.0006,
+          -0.0011,
+          0.0013
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0152,
+        "judge_gain": -0.0008,
+        "judge_gain_folds": [
+          -0.0003,
+          -0.001,
+          -0.0026,
+          -0.0013,
+          0.0013
+        ]
+      },
+      "round": 16,
+      "mode": "mutate",
+      "explanation": "Pure crash asymmetry: covariance with the market on down days minus covariance on up days, scaled by total volatility. Removes the beta level (which appears in both legs) and keeps only the asymmetric loss amplification, so it is a different axis from beta_60d and vol_60d.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d / (1 + days_since_filing))"
+      ]
+    },
+    {
+      "name": "r16_down_up_beta_gap_60d",
+      "formula": "sector_neutral(ts_cov(returns, mkt_ret * sign(-mkt_ret), 60) - ts_cov(returns, mkt_ret * sign(mkt_ret), 60))",
+      "hypothesis": "Stocks whose returns co-move more with the market on down days than on up days carry a crash-asymmetry risk premium that total beta and volatility do not capture, so the sector-neutralised difference between downside and upside market covariance, normalised by total volatility, should positively rank next-5-day returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2023)",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0052,
+          0.0281,
+          -0.0042,
+          0.0252,
+          -0.029
+        ],
+        "mean_ic": 0.005,
+        "ic_t": 1.02,
+        "sign_folds": 3,
+        "max_corr": 0.048,
+        "max_corr_with": "hl_range_20d"
+      },
+      "round": 16,
+      "mode": "mutate",
+      "explanation": "Instead of correlating with clipped market returns, this decomposes the market return into its down-day and up-day components using mkt_ret*sign(-mkt_ret) (equals |mkt_ret| on down days, 0 on up days) and mkt_ret*sign(mkt_ret) (equals |mkt_ret| on up days, 0 on down days), then takes the covariance of stock returns with each component. The difference is the crash-asymmetry covariance: how much extra co-movement the stock has with the market on down days versus up days. Different structure from the rejected clipped-correlation difference (no correlations, no min/max, no division), captures the same economic hypothesis of an asymmetric-beta risk premium, sector-neutralised.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d / (1 + days_since_filing))"
+      ]
+    },
+    {
+      "name": "r16_down_up_beta_ratio_120d",
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, mkt_ret, 120) + 0.001) - ts_cov(returns, max(mkt_ret, 0), 120) / (ts_cov(returns, mkt_ret, 120) + 0.001))",
+      "hypothesis": "Stocks whose returns co-move more with the market on down days than on up days carry a crash-asymmetry risk premium that total beta and volatility do not capture, so the sector-neutralised difference between downside and upside market covariance, normalised by total volatility, should positively rank next-5-day returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2020)",
+      "metrics": {
+        "n_nodes": 24,
+        "depth": 6,
+        "max_similarity": 0.462,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0116,
+          0.0039,
+          -0.0108,
+          -0.0002,
+          -0.019
+        ],
+        "mean_ic": -0.0029,
+        "ic_t": -0.09,
+        "sign_folds": 3,
+        "max_corr": 0.08,
+        "max_corr_with": "hl_range_20d"
+      },
+      "round": 16,
+      "mode": "mutate",
+      "explanation": "Same hypothesis but expressed as a ratio of downside-covariance minus upside-covariance to total market covariance, i.e. the fraction of the stock's total beta that comes from down days minus the fraction from up days. Normalising by total covariance (instead of by the product of two rolling standard deviations) keeps the node count at 30 and removes the redundant ts_std terms, while the ratio form is structurally different from the rejected correlation-difference candidate.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d / (1 + days_since_filing))"
+      ]
+    },
+    {
+      "name": "r16_asym_cov_8k_attention",
+      "formula": "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / ts_std(returns, 120)) * (1 + n_8k_30d)",
+      "hypothesis": "Stocks whose returns co-move more with the market on down days than on up days carry a crash-asymmetry risk premium that total beta and volatility do not capture, so the sector-neutralised difference between downside and upside market covariance, normalised by total volatility, should positively rank next-5-day returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0004 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 19,
+        "depth": 7,
+        "max_similarity": 0.8,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0013,
+          -0.013,
+          -0.0097,
+          -0.0037,
+          -0.019
+        ],
+        "mean_ic": -0.0093,
+        "ic_t": -1.0,
+        "sign_folds": 5,
+        "max_corr": 0.054,
+        "max_corr_with": "mom_12_1",
+        "judge_gain_seeds": [
+          -0.0022,
+          -0.0004,
+          -0.0006,
+          -0.0006,
+          0.0018
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0156,
+        "judge_gain": -0.0004,
+        "judge_gain_folds": [
+          -0.0001,
+          -0.0013,
+          -0.0016,
+          -0.0005,
+          0.0015
+        ]
+      },
+      "round": 16,
+      "mode": "mutate",
+      "explanation": "The covariance asymmetry core combined additively (via a positive multiplier) with recent 8-K event intensity, so that crash sensitivity is weighted up for firms currently in a high-information-flow state, where asymmetric risk is more likely to be priced.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d / (1 + days_since_filing))"
+      ]
+    },
+    {
+      "name": "r17_filing_tone_attention_gap",
+      "formula": "cs_zscore(lm_neg_change) * (1 / (1 + days_since_filing)) * (1 - ts_rank(ts_mean(volume, 5) / ts_mean(volume, 60), 120))",
+      "hypothesis": "For stocks whose latest 10-K/10-Q was filed within the last 20 trading days, a deterioration in Loughran-McDonald negative tone (positive lm_neg_change) that has NOT been accompanied by a large post-filing price move should predict negative next-5-day returns, with the effect decaying as days_since_filing increases.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.92 with existing factor lm_neg_change",
+      "metrics": {
+        "n_nodes": 17,
+        "depth": 6,
+        "max_similarity": 0.222,
+        "coverage": 0.975,
+        "fold_ic": [
+          -0.0054,
+          -0.0278,
+          0.0266,
+          0.0133,
+          0.0174
+        ],
+        "mean_ic": 0.0048,
+        "ic_t": 0.85,
+        "sign_folds": 3,
+        "max_corr": 0.925,
+        "max_corr_with": "lm_neg_change"
+      },
+      "round": 17,
+      "mode": "explore",
+      "explanation": "Negative-tone revision weighted by filing freshness and by low relative trading attention (volume ratio rank). If the market has not yet paid attention (volume not elevated) to a fresh negative revision, the information diffuses slowly and produces negative drift; high-attention filings are already absorbed.",
+      "parents": []
+    },
+    {
+      "name": "r17_stale_negative_tone_drift",
+      "formula": "rank(lm_negative) * ts_rank(days_since_filing, 120) * (1 - ts_rank(abs(ts_mean(returns, 5)), 120))",
+      "hypothesis": "For stocks whose latest 10-K/10-Q was filed within the last 20 trading days, a deterioration in Loughran-McDonald negative tone (positive lm_neg_change) that has NOT been accompanied by a large post-filing price move should predict negative next-5-day returns, with the effect decaying as days_since_filing increases.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2022, 2023)",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 6,
+        "max_similarity": 0.077,
+        "coverage": 0.953,
+        "fold_ic": [
+          -0.019,
+          -0.0115,
+          -0.0398,
+          0.0337,
+          0.0081
+        ],
+        "mean_ic": -0.0057,
+        "ic_t": -0.56,
+        "sign_folds": 3,
+        "max_corr": 0.597,
+        "max_corr_with": "lm_negative"
+      },
+      "round": 17,
+      "mode": "explore",
+      "explanation": "Alternative timing story: persistent high negative tone in reports whose information is old (high days_since_filing) but whose recent price path is flat. Stale, unpriced negative disclosure accumulates into slow negative drift. Uses the level of negative tone rather than its change, and the freshness leg is inverted relative to the first formula.",
+      "parents": []
+    },
+    {
+      "name": "r17_fresh_filing_tone_8k_quiet",
+      "formula": "rank(lm_neg_change) * (1 + n_8k_30d) / (1 + days_since_filing) * (1 - ts_rank(ts_std(returns, 20), 120))",
+      "hypothesis": "For stocks whose latest 10-K/10-Q was filed within the last 20 trading days, a deterioration in Loughran-McDonald negative tone (positive lm_neg_change) that has NOT been accompanied by a large post-filing price move should predict negative next-5-day returns, with the effect decaying as days_since_filing increases.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 16,
+        "depth": 5,
+        "max_similarity": 0.143,
+        "coverage": 0.974,
+        "fold_ic": [
+          -0.0229,
+          -0.032,
+          0.0241,
+          0.0129,
+          -0.0136
+        ],
+        "mean_ic": -0.0063,
+        "ic_t": -0.3,
+        "sign_folds": 3,
+        "max_corr": 0.547,
+        "max_corr_with": "lm_neg_change"
+      },
+      "round": 17,
+      "mode": "explore",
+      "explanation": "Fix 2: hl_range_20d is not a field, so use the primitive range series (high - low) / close directly, wrapped in ts_mean(...,20) and ts_rank(...,120) to get the recent-range percentile (depth 7). Keeps the hypothesis structure: negative-tone deterioration in a fresh filing (decay 1/(1+days_since_filing)), amplified by recent 8-K event flow, and penalised when the market has already moved the price (high recent range percentile), so only the 'unpriced bad news' cases are favoured.",
+      "parents": []
+    },
+    {
+      "name": "r18_tone_accel_sector_neutral",
+      "formula": "-1 * sector_neutral(lm_neg_change - ts_mean(lm_neg_change, 250))",
+      "hypothesis": "Investors anchor on the persistent level of disclosure negativity and only slowly impound a shift in its trend, so stocks whose filing tone has deteriorated faster than their own multi-quarter norm (a sector-neutralised 'tone acceleration', not the tone level) should underperform over the next five trading days.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 86% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 8,
+        "depth": 5,
+        "max_similarity": 0.125,
+        "coverage": 0.855
+      },
+      "round": 18,
+      "mode": "mutate",
+      "explanation": "Tone acceleration: the deviation of the latest negative-word-share change from its own trailing 250-day (multi-quarter) norm, sector-neutralised. Strips the persistent tone level and the shared 2022 tone-regime component; a firm whose negativity is deteriorating faster than its own history should underperform.",
+      "parents": [
+        "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / ts_std(returns, 120))"
+      ]
+    },
+    {
+      "name": "r18_neg_tone_zscore_250",
+      "formula": "-1 * sector_neutral(ts_zscore(lm_negative, 250))",
+      "hypothesis": "Investors anchor on the persistent level of disclosure negativity and only slowly impound a shift in its trend, so stocks whose filing tone has deteriorated faster than their own multi-quarter norm (a sector-neutralised 'tone acceleration', not the tone level) should underperform over the next five trading days.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.143,
+        "coverage": 0.913,
+        "fold_ic": [
+          0.0273,
+          0.0091,
+          -0.0134,
+          -0.0055,
+          0.0087
+        ],
+        "mean_ic": 0.0052,
+        "ic_t": 0.95,
+        "sign_folds": 3,
+        "max_corr": 0.493,
+        "max_corr_with": "lm_neg_change"
+      },
+      "round": 18,
+      "mode": "mutate",
+      "explanation": "Equivalent second-order tone signal expressed as a 250-day z-score of the negative-word share: how unusual today's negativity is relative to the firm's own multi-quarter distribution, not its level. Sector neutralisation removes industry-wide sentiment regimes.",
+      "parents": [
+        "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / ts_std(returns, 120))"
+      ]
+    },
+    {
+      "name": "r18_tone_accel_persistence",
+      "formula": "-1 * sector_neutral(ts_mean(lm_neg_change, 60) - ts_mean(lm_neg_change, 250))",
+      "hypothesis": "Investors anchor on the persistent level of disclosure negativity and only slowly impound a shift in its trend, so stocks whose filing tone has deteriorated faster than their own multi-quarter norm (a sector-neutralised 'tone acceleration', not the tone level) should underperform over the next five trading days.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 86% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 9,
+        "depth": 5,
+        "max_similarity": 0.25,
+        "coverage": 0.855
+      },
+      "round": 18,
+      "mode": "mutate",
+      "explanation": "Slow-vs-slow tone acceleration: the recent quarterly tone change averaged over ~one quarter minus its multi-quarter baseline. Both legs are well-smoothed filing information, so the factor is a pure trend-in-tone shift with no fast price/volume leg and no shared level component.",
+      "parents": [
+        "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / ts_std(returns, 120))"
+      ]
+    },
+    {
+      "name": "r18_neg_tone_rank_breakout",
+      "formula": "-1 * sector_neutral(ts_rank(lm_negative, 250) - 0.5)",
+      "hypothesis": "Investors anchor on the persistent level of disclosure negativity and only slowly impound a shift in its trend, so stocks whose filing tone has deteriorated faster than their own multi-quarter norm (a sector-neutralised 'tone acceleration', not the tone level) should underperform over the next five trading days.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 8,
+        "depth": 5,
+        "max_similarity": 0.125,
+        "coverage": 0.913,
+        "fold_ic": [
+          0.0205,
+          0.0101,
+          -0.0098,
+          -0.007,
+          0.0059
+        ],
+        "mean_ic": 0.0039,
+        "ic_t": 0.72,
+        "sign_folds": 3,
+        "max_corr": 0.545,
+        "max_corr_with": "lm_neg_change"
+      },
+      "round": 18,
+      "mode": "mutate",
+      "explanation": "Ranked tone acceleration: where today's negative-word share sits within the firm's own trailing 250-day history (percentile), sector-neutralised. A high percentile means negativity is breaking out of its own norm, an un-priced downgrade path over the next five days.",
+      "parents": [
+        "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / ts_std(returns, 120))"
+      ]
+    },
+    {
+      "name": "r19_unc_resid_vol",
+      "formula": "sector_neutral(rank(lm_uncertainty) - ts_rank(ts_std(returns, 60), 250))",
+      "hypothesis": "Stocks whose latest 10-K/10-Q contains unusually high uncertainty language relative to their own realised 60-day return volatility (a positive uncertainty residual) will earn higher next-5-day returns, because the market under-reacts to unconfirmed information risk that is later priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.75 with existing factor lm_uncertainty",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 5,
+        "max_similarity": 0.2,
+        "coverage": 0.972,
+        "fold_ic": [
+          -0.0178,
+          0.0118,
+          0.0122,
+          -0.0004,
+          -0.0005
+        ],
+        "mean_ic": 0.0011,
+        "ic_t": -0.01,
+        "sign_folds": 2,
+        "max_corr": 0.746,
+        "max_corr_with": "lm_uncertainty"
+      },
+      "round": 19,
+      "mode": "explore",
+      "explanation": "Uncertainty not yet confirmed by realised risk: cross-sectional rank of filing uncertainty minus the stock's own percentile of 60-day volatility. High residual = disclosure risk not priced into recent trading, expected to earn higher next-5-day returns.",
+      "parents": []
+    },
+    {
+      "name": "r19_unc_calm_ratio",
+      "formula": "sector_neutral(lm_uncertainty / (ts_mean(abs(returns), 60) + 0.01))",
+      "hypothesis": "Stocks whose latest 10-K/10-Q contains unusually high uncertainty language relative to their own realised 60-day return volatility (a positive uncertainty residual) will earn higher next-5-day returns, because the market under-reacts to unconfirmed information risk that is later priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.77 with existing factor lm_uncertainty",
+      "metrics": {
+        "n_nodes": 8,
+        "depth": 6,
+        "max_similarity": 0.333,
+        "coverage": 0.99,
+        "fold_ic": [
+          -0.0169,
+          -0.0053,
+          0.0008,
+          0.0125,
+          -0.0124
+        ],
+        "mean_ic": -0.0042,
+        "ic_t": -1.3,
+        "sign_folds": 3,
+        "max_corr": 0.771,
+        "max_corr_with": "lm_uncertainty"
+      },
+      "round": 19,
+      "mode": "explore",
+      "explanation": "Direct version of the hypothesis: uncertainty language per unit of realised average absolute return. Firms whose filings are uncertain but whose prices have been calm are the neglected-information-risk names.",
+      "parents": []
+    },
+    {
+      "name": "r19_unc_days_vol_gate",
+      "formula": "sector_neutral(lm_uncertainty * (1 - ts_rank(ts_std(returns, 20), 120)))",
+      "hypothesis": "Stocks whose latest 10-K/10-Q contains unusually high uncertainty language relative to their own realised 60-day return volatility (a positive uncertainty residual) will earn higher next-5-day returns, because the market under-reacts to unconfirmed information risk that is later priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2021)",
+      "metrics": {
+        "n_nodes": 8,
+        "depth": 6,
+        "max_similarity": 0.273,
+        "coverage": 0.99,
+        "fold_ic": [
+          -0.0296,
+          0.0135,
+          -0.0032,
+          0.0217,
+          0.0008
+        ],
+        "mean_ic": 0.0006,
+        "ic_t": 0.34,
+        "sign_folds": 3,
+        "max_corr": 0.529,
+        "max_corr_with": "vol_ratio"
+      },
+      "round": 19,
+      "mode": "explore",
+      "explanation": "Tone-level uncertainty interacted with a calm-recent-volatility gate: uncertainty is only informative when the market has not been trading the name violently in the last month; sector neutral removes the sector tone level.",
+      "parents": []
+    },
+    {
+      "name": "r19_unc_minus_volz",
+      "formula": "sector_neutral(cs_zscore(lm_uncertainty) - cs_zscore(ts_std(returns, 60)))",
+      "hypothesis": "Stocks whose latest 10-K/10-Q contains unusually high uncertainty language relative to their own realised 60-day return volatility (a positive uncertainty residual) will earn higher next-5-day returns, because the market under-reacts to unconfirmed information risk that is later priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 5,
+        "max_similarity": 0.2,
+        "coverage": 0.99,
+        "fold_ic": [
+          -0.021,
+          -0.012,
+          0.0009,
+          0.0048,
+          -0.0204
+        ],
+        "mean_ic": -0.0095,
+        "ic_t": -1.72,
+        "sign_folds": 3,
+        "max_corr": 0.617,
+        "max_corr_with": "lm_uncertainty"
+      },
+      "round": 19,
+      "mode": "explore",
+      "explanation": "Standardised mismatch between disclosure uncertainty and market-confirmed risk; the difference of two cross-sectional z-scores isolates information risk that realised volatility has not absorbed, differing structurally from the rank-difference and ratio forms.",
+      "parents": []
+    },
+    {
+      "name": "r20_post_8k_flow_reversal_gated",
+      "formula": "-1 * sector_neutral(ts_mean(ret_intraday, 3)) * sign(n_8k_30d - ts_mean(n_8k_30d, 120)) * sign(ts_cov(returns, min(mkt_ret, 0), 60))",
+      "hypothesis": "Crash-sensitivity is not a slow risk level that is priced on its own but a conditional amplifier of filing-event reversal: among stocks that have just released a 10-K/10-Q (or have heavy 8-K flow), those with the most asymmetric downside market co-movement over the past quarter overreact to that event, so the sector-neutral product of the crash-asymmetry sign and the pre-announcement/fresh-window return should positively rank next-5-day returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0002 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 19,
+        "depth": 6,
+        "max_similarity": 0.143,
+        "coverage": 0.963,
+        "fold_ic": [
+          -0.0107,
+          0.0061,
+          -0.0294,
+          -0.0054,
+          -0.0072
+        ],
+        "mean_ic": -0.0093,
+        "ic_t": -0.9,
+        "sign_folds": 4,
+        "max_corr": 0.027,
+        "max_corr_with": "ret_1d",
+        "judge_gain_seeds": [
+          -0.0026,
+          -0.0004,
+          -0.0007,
+          0.0004,
+          0.0024
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0158,
+        "judge_gain": -0.0002,
+        "judge_gain_folds": [
+          0.0003,
+          -0.001,
+          -0.0013,
+          -0.0002,
+          0.0015
+        ]
+      },
+      "round": 20,
+      "mode": "crossover",
+      "explanation": "Short-horizon intraday overreaction (3-day mean intraday return) is reversed only when 8-K flow is currently elevated relative to its own history, and the direction is set by the sign of downside co-movement. Uses event intensity as a gate and asymmetry as a sign, adding amplitude the tree does not have.",
+      "parents": [
+        "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, mkt_ret, 120) + 0.000001))",
+        "sector_neutral((ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) / ts_std(returns, 120)) * (1 + n_8k_30d)"
+      ]
+    }
+  ],
+  "drafts": [
+    {
+      "round": 1,
+      "attempt": 0,
+      "formula": "sector_neutral(-1 * (close / delay(close, 5) - 1) * rank(n_8k_30d))",
+      "stage": "originality",
+      "reason": "structure is 88% the same as formula 1 of this round (-1 * (close / delay(close, 5) - 1) * rank(n_8k_30d))"
+    },
+    {
+      "round": 5,
+      "attempt": 0,
+      "formula": "rank(sector_neutral(ts_sum(returns, 60) / (ts_sum(abs(returns), 60) + 0.001)))",
+      "stage": "originality",
+      "reason": "structure is 100% the same as formula 1 of this round (rank(sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))))"
+    },
+    {
+      "round": 5,
+      "attempt": 0,
+      "formula": "sign(ts_sum(returns, 20)) * rank(sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > rank > sector_neutral > / > + > ts_sum > abs > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 5,
+      "attempt": 0,
+      "formula": "-1 * rank(sector_neutral(ts_sum(returns - abs(returns), 20) / (ts_sum(abs(returns), 20) + 0.001)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > rank > sector_neutral > / > ts_sum > - > abs > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 7,
+      "attempt": 0,
+      "formula": "-1 * rank(sector_neutral(ts_mean((vwap - close) * volume / (ts_mean(volume, 20) + 1), 20) / (close + 0.001)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: * > rank > sector_neutral > / > ts_mean > / > * > - > vwap. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 7,
+      "attempt": 0,
+      "formula": "-1 * rank(sector_neutral(ts_mean(sign(vwap - close) * volume, 20) / (ts_mean(volume, 20) + 1)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: * > rank > sector_neutral > / > ts_mean > * > sign > - > vwap. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 7,
+      "attempt": 1,
+      "formula": "-1 * sector_neutral(ts_mean(sign(vwap - close) * volume, 20) / ts_mean(volume, 20))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > sector_neutral > / > ts_mean > * > sign > - > vwap. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 7,
+      "attempt": 2,
+      "formula": "-1 * sector_neutral(ts_mean((vwap - close) * volume, 20) / ts_mean(close * volume, 20))",
+      "stage": "originality",
+      "reason": "structure is 100% the same as formula 2 of this round (-1 * sector_neutral(ts_mean((vwap - close) * volume, 20) / ts_mean(close * volume, 20)))"
+    },
+    {
+      "round": 9,
+      "attempt": 0,
+      "formula": "rank(sector_neutral(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1) - ts_mean(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1), 60)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: rank > sector_neutral > - > ts_mean > / > ts_sum > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 9,
+      "attempt": 0,
+      "formula": "rank(sector_neutral(log((ts_sum(max(returns, 0) * volume, 20) + 1) / (ts_sum(max(-1 * returns, 0) * volume, 20) + 1))))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 11 (limit 7); deepest chain: rank > sector_neutral > log > / > + > ts_sum > * > max > * > -x > 1. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 9,
+      "attempt": 1,
+      "formula": "sector_neutral(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1))",
+      "stage": "originality",
+      "reason": "structure is 100% the same as formula 1 of this round (sector_neutral(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1)))"
+    },
+    {
+      "round": 10,
+      "attempt": 0,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - 0.5 * sector_neutral(ts_zscore(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1), 120))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: - > * > sector_neutral > ts_zscore > / > ts_sum > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 0,
+      "formula": "rank(sector_neutral(lm_net_tone)) - rank(sector_neutral(ts_zscore(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1), 120)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: - > rank > sector_neutral > ts_zscore > / > ts_sum > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 0,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - sector_neutral(ts_zscore(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1), 120)) + 0.3 * sector_neutral(lm_neg_change)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: + > - > sector_neutral > ts_zscore > / > ts_sum > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 0,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - 0.5 * sector_neutral(ts_zscore(ts_mean(sign(returns) * volume / (volume + 1), 20), 120))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: - > * > sector_neutral > ts_zscore > ts_mean > / > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 1,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - 0.5 * ts_zscore(ts_mean(sign(returns) * volume / volume, 20), 120)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: - > * > ts_zscore > ts_mean > / > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 1,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - 0.5 * ts_zscore(delta(ts_mean(sign(returns) * volume / volume, 20), 5), 120)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: - > * > ts_zscore > delta > ts_mean > / > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 1,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) + 0.3 * sector_neutral(lm_neg_change) - 0.5 * rank(ts_mean(sign(returns) * volume / volume, 20))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: - > * > rank > ts_mean > / > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 2,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - 0.5 * ts_zscore(ts_mean(sign(returns) * volume, 20) / ts_mean(volume, 20), 120)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: - > * > ts_zscore > / > ts_mean > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 2,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) - 0.5 * ts_zscore(delta(ts_mean(sign(returns) * volume, 20), 5) / ts_mean(volume, 20), 120)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 9 (limit 7); deepest chain: - > * > ts_zscore > / > delta > ts_mean > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 2,
+      "formula": "sector_neutral(lm_net_tone - ts_mean(lm_net_tone, 252)) + 0.3 * sector_neutral(lm_neg_change) - 0.5 * ts_rank(ts_mean(sign(returns) * volume, 20) / ts_mean(volume, 20), 120)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: - > * > ts_rank > / > ts_mean > * > sign > returns. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 11,
+      "attempt": 0,
+      "formula": "ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(min(mkt_ret, 0), 120) + 0.001) - ts_cov(returns, max(mkt_ret, 0), 120) / (ts_std(max(mkt_ret, 0), 120) * ts_std(max(mkt_ret, 0), 120) + 0.001)",
+      "stage": "syntax",
+      "reason": "too complex: 35 nodes (limit 30)"
+    },
+    {
+      "round": 11,
+      "attempt": 0,
+      "formula": "ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(min(mkt_ret, 0), 120) + 0.001) * ts_std(min(returns, 0), 120) / (ts_std(returns, 120) + 0.001)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: / > * > / > + > * > ts_std > min > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 11,
+      "attempt": 1,
+      "formula": "ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(min(mkt_ret, 0), 120) + 0.001) - ts_cov(returns, max(mkt_ret, 0), 120) / (ts_std(max(mkt_ret, 0), 120) * ts_std(max(mkt_ret, 0), 120) + 0.001)",
+      "stage": "syntax",
+      "reason": "too complex: 35 nodes (limit 30)"
+    },
+    {
+      "round": 11,
+      "attempt": 2,
+      "formula": "ts_corr(returns, min(mkt_ret, 0), 120) * ts_std(returns, 120) / (ts_std(min(mkt_ret, 0), 120) + 0.001) - ts_corr(returns, max(mkt_ret, 0), 120) * ts_std(returns, 120) / (ts_std(max(mkt_ret, 0), 120) + 0.001)",
+      "stage": "syntax",
+      "reason": "too complex: 31 nodes (limit 30)"
+    },
+    {
+      "round": 12,
+      "attempt": 0,
+      "formula": "sector_neutral(ts_corr(returns, min(mkt_ret, 0), 120) - ts_corr(returns, max(mkt_ret, 0), 120))",
+      "stage": "originality",
+      "reason": "structure is 83% the same as earlier candidate 38 (ts_corr(returns, min(mkt_ret, 0), 60) - ts_corr(returns, max(mkt_ret, 0), 60))"
+    },
+    {
+      "round": 13,
+      "attempt": 0,
+      "formula": "sector_neutral(ts_cov(returns, mkt_ret * mkt_ret, 120) / (ts_std(returns, 120) * ts_std(mkt_ret * mkt_ret, 120) + 0.001) - ts_cov(returns, mkt_ret, 120) / (ts_std(returns, 120) * ts_std(mkt_ret, 120) + 0.001))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > - > / > + > * > ts_std > * > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 13,
+      "attempt": 1,
+      "formula": "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) - ts_corr(returns, mkt_ret, 120))",
+      "stage": "originality",
+      "reason": "structure is 100% the same as formula 1 of this round (sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) - ts_corr(returns, mkt_ret, 120)))"
+    },
+    {
+      "round": 13,
+      "attempt": 2,
+      "formula": "sector_neutral(ts_corr(returns - ts_cov(returns, mkt_ret, 120) / (ts_std(mkt_ret, 120) * ts_std(mkt_ret, 120)) * mkt_ret, mkt_ret * mkt_ret, 120))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > ts_corr > - > * > / > * > ts_std > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 14,
+      "attempt": 0,
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + n_8k_30d) * ts_rank(ts_mean((high - low) / close, 5), 120)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > * > sector_neutral > / > + > ts_cov > abs > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 15,
+      "attempt": 0,
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_cov(returns, abs(mkt_ret), 120) + 0.001)) * (1 + 2 * sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) - ts_corr(returns, mkt_ret, 120)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > + > * > sector_neutral > - > ts_corr > * > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 16,
+      "attempt": 0,
+      "formula": "sector_neutral(ts_corr(returns, min(mkt_ret, 0), 120) - ts_corr(returns, max(mkt_ret, 0), 120))",
+      "stage": "originality",
+      "reason": "structure is 83% the same as earlier candidate 38 (ts_corr(returns, min(mkt_ret, 0), 60) - ts_corr(returns, max(mkt_ret, 0), 60))"
+    },
+    {
+      "round": 16,
+      "attempt": 0,
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(returns, 120) + 0.001) - ts_cov(returns, max(mkt_ret, 0), 120) / (ts_std(max(mkt_ret, 0), 120) * ts_std(returns, 120) + 0.001))",
+      "stage": "syntax",
+      "reason": "too complex: 32 nodes (limit 30)"
+    },
+    {
+      "round": 17,
+      "attempt": 0,
+      "formula": "rank(lm_neg_change) * (1 - ts_rank(days_since_filing, 60)) * (1 - ts_rank(abs(close / delay(close, 20) - 1), 120))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > - > ts_rank > abs > - > / > delay > close. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 17,
+      "attempt": 0,
+      "formula": "rank(lm_neg_change) * (1 + n_8k_30d) * (1 - ts_rank(hl_range_20d, 120)) * (1 / (1 + days_since_filing))",
+      "stage": "syntax",
+      "reason": "unknown field 'hl_range_20d'; allowed fields: open, high, low, close, vwap, volume, returns, mkt_ret, ret_overnight, ret_intraday, dollar_volume, lm_net_tone, lm_negative, lm_uncertainty, lm_neg_change, days_since_filing, n_8k_30d"
+    },
+    {
+      "round": 17,
+      "attempt": 1,
+      "formula": "rank(lm_neg_change) * (1 - ts_rank(days_since_filing, 60)) * (1 - ts_rank(abs(close / delay(close, 20) - 1), 120))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > - > ts_rank > abs > - > / > delay > close. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 17,
+      "attempt": 2,
+      "formula": "rank(lm_neg_change) * (1 - ts_rank(days_since_filing, 60)) * (1 - ts_rank(abs(close / delay(close, 20) - 1), 120))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > - > ts_rank > abs > - > / > delay > close. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 0,
+      "formula": "-1 * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) * sector_neutral(close / delay(close, 5) - 1) * max(0, 6 - days_since_filing)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: * > * > * > sign > - > ts_cov > min > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 0,
+      "formula": "-1 * sector_neutral(lm_net_tone * sign(delta(close, 5)) * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120))) * max(0, 21 - days_since_filing) / 21",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 10 (limit 7); deepest chain: / > * > * > sector_neutral > * > sign > - > ts_cov > min > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 0,
+      "formula": "-1 * sector_neutral(ts_corr(returns, log(volume), 5)) * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) * (1 + n_8k_30d) / (1 + days_since_filing)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: / > * > * > * > sector_neutral > ts_corr > log > volume. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 1,
+      "formula": "-1 * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) * sector_neutral(close / delay(close, 5) - 1) * max(0, 6 - days_since_filing) / 6",
+      "stage": "syntax",
+      "reason": "too complex: 31 nodes (limit 30)"
+    },
+    {
+      "round": 20,
+      "attempt": 1,
+      "formula": "-1 * sector_neutral(lm_net_tone * sign(delta(close, 5)) * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120))) * max(0, 21 - days_since_filing) / 21",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 10 (limit 7); deepest chain: / > * > * > sector_neutral > * > sign > - > ts_cov > min > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 1,
+      "formula": "-1 * sector_neutral(ts_corr(returns, log(volume), 5)) * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) * (1 + n_8k_30d) / (2 + days_since_filing)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: / > * > * > * > sector_neutral > ts_corr > log > volume. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 2,
+      "formula": "sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) * sector_neutral(close / delay(close, 5) - 1) * max(0, 6 - days_since_filing) / 6",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: / > * > * > sign > - > ts_cov > min > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 2,
+      "formula": "sector_neutral(lm_net_tone * sign(delta(close, 5)) * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120))) / (1 + days_since_filing)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: / > sector_neutral > * > sign > - > ts_cov > min > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 20,
+      "attempt": 2,
+      "formula": "sector_neutral(ts_corr(returns, log(volume), 5)) * sign(ts_cov(returns, min(mkt_ret, 0), 120) - ts_cov(returns, max(mkt_ret, 0), 120)) * min(3, n_8k_30d) / (1 + days_since_filing)",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: / > * > * > sign > - > ts_cov > min > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    }
+  ]
+}

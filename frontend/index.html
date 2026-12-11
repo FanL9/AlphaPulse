@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlphaPulse AI — Quantitative Research Terminal</title>
+  <script>
+    /* Apply the saved theme before first paint (default: dark terminal). */
+    (function () {
+      try {
+        var t = localStorage.getItem("alphapulse-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* storage blocked: keep the default */ }
+    })();
+  </script>
+  <!-- Optional web fonts: loaded without blocking rendering; local fallbacks are used until (or unless) they arrive. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css?v=11">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+  <!-- ============================================================ top bar -->
+  <header class="topbar">
+    <div class="brand" title="AlphaPulse AI · Five-day multi-factor forecaster, FinRAG/XBRL and multi-agent risk lab">
+      <span class="brand-mark">AP</span>
+      <span class="brand-name">AlphaPulse AI</span>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab active" data-view="stock">Workspace</button>
+      <button class="tab" data-view="portfolio">Portfolio Lab</button>
+      <button class="tab" data-view="fund">AI Paper Fund</button>
+      <button class="tab" data-view="ranking">Market Map &amp; Ranking</button>
+      <button class="tab" data-view="forward">Forward Test</button>
+      <button class="tab" data-view="about">Methodology</button>
+    </nav>
+    <div class="top-right">
+      <span id="regime-pill" class="pill regime-pill" title="Market regime">Regime –</span>
+      <button type="button" id="search-trigger" class="kbd-btn" title="Search a ticker (Ctrl+K)">
+        <span class="kbd-icon" aria-hidden="true">&#9906;</span><span class="kbd-text">Search</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="theme-toggle" title="Switch between dark and light theme" aria-label="Toggle theme">
+        <span data-t="dark">Dark</span><span data-t="light">Light</span>
+      </button>
+      <span id="status" class="status" title="Loading…"><span class="dot"></span><span class="status-text">Loading…</span></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================ Workspace: 3-pane terminal -->
+    <section class="view active" id="view-stock">
+      <!-- Left pane: watchlist -->
+      <aside class="pane pane-left" aria-label="Watchlist">
+        <div class="wl-head">
+          <input id="search" type="search" placeholder="Ticker or company" autocomplete="off" spellcheck="false" aria-label="Search ticker or company">
+          <div class="seg seg-full seg-sm" id="wl-sort" role="group" aria-label="Sort watchlist">
+            <button type="button" data-sort="sector" class="active">By Sector</button><button type="button" data-sort="top">Top Alpha</button><button type="button" data-sort="bottom">Bottom Alpha</button>
+          </div>
+          <div class="wl-meta muted"><span id="wl-count">–</span><span>5D fcst · alpha</span></div>
+        </div>
+        <div id="stock-list" class="stock-list"></div>
+      </aside>
+
+      <!-- Center pane: analytical canvas -->
+      <div class="pane pane-center">
+        <!-- Hero decision strip -->
+        <div class="card hero" id="stock-head">
+          <div class="hero-cell hero-id" id="hero-id"><span class="muted">Loading…</span></div>
+          <div class="hero-cell" id="hero-close"></div>
+          <div class="hero-cell" id="hero-fc"></div>
+          <div class="hero-cell" id="hero-alpha"></div>
+          <div class="hero-cell" id="hero-risk"></div>
+          <div class="hero-cell" id="hero-cat"></div>
+        </div>
+
+        <!-- Candlestick & calibrated forecast fan -->
+        <div class="card chart-card">
+          <div class="card-title">
+            <span class="title-help">
+              <span>Price &amp; 5-Day Forecast Fan</span>
+              <span class="help-wrap">
+                <button type="button" class="help" aria-label="How to read this chart" aria-describedby="chart-help">?</button>
+                <span class="popover" id="chart-help" role="tooltip">
+                  The fan shows calibrated 80% and 95% out-of-fold prediction bands that widen with &radic;t; the dashed curve is the expected path.
+                  Simulated candles reuse real 5-day volatility shapes of this stock, shifted to match either the expected return (<i>Typical</i>) or a random draw from the calibrated distribution (<i>Random</i>).
+                </span>
+              </span>
+            </span>
+            <span class="legend">
+              <i class="sw sw-fc"></i>expected <i class="sw-box sw-80"></i>80% <i class="sw-box sw-95"></i>95% <i class="sw-candle"></i>scenario
+            </span>
+          </div>
+          <div class="chart-tools">
+            <div class="seg" id="range-btns" role="group" aria-label="Date range">
+              <button type="button" data-r="21">1M</button><button type="button" data-r="63" class="active">3M</button><button type="button" data-r="126">6M</button><button type="button" data-r="252">1Y</button><button type="button" data-r="756">3Y</button><button type="button" data-r="0">All</button>
+            </div>
+            <div class="seg" id="chart-opts" role="group" aria-label="Chart options">
+              <button type="button" data-opt="ma" class="active" title="20- and 60-day moving averages">MA 20/60</button><button type="button" data-opt="log" title="Logarithmic price axis">Log</button>
+            </div>
+            <div class="seg" id="scenario-btns" role="group" aria-label="Forecast-day candles" title="Daily candles of the forecast days">
+              <button type="button" data-s="typical" class="active">Typical</button><button type="button" data-s="random">Random &#8635;</button>
+            </div>
+            <span id="scenario-info" class="muted small mono"></span>
+            <span id="chart-span" class="muted small chart-span"></span>
+          </div>
+          <div id="chart" class="chart chart-main"></div>
+        </div>
+
+        <!-- Tabbed bottom detail drawer -->
+        <div class="card drawer">
+          <div class="drawer-tabs" id="drawer-tabs" role="tablist" aria-label="Stock details">
+            <button type="button" role="tab" data-tab="factors" class="active">Factors &amp; Risk</button>
+            <button type="button" role="tab" data-tab="xbrl">SEC XBRL &amp; Filings</button>
+            <button type="button" role="tab" data-tab="catalysts">Live Catalysts</button>
+            <button type="button" role="tab" data-tab="runs">Saved Runs &amp; Orders</button>
+          </div>
+
+          <div class="drawer-panel active" id="tab-factors" role="tabpanel">
+            <div class="split">
+              <div class="split-col">
+                <h4 class="subhead">Why This Forecast · Factor Decomposition</h4>
+                <div id="contrib"></div>
+              </div>
+              <div class="split-col">
+                <div class="subhead-row">
+                  <h4 class="subhead">Quantitative Risk Firewall</h4>
+                  <div class="inline-controls">
+                    <label class="ctl">Profile
+                      <select id="risk-profile" title="Risk tolerance profile">
+                        <option value="conservative">Conservative (10% vol)</option>
+                        <option value="moderate" selected>Moderate (15% vol)</option>
+                        <option value="aggressive">Aggressive (22% vol)</option>
+                      </select>
+                    </label>
+                    <label class="ctl">Capital ($)
+                      <input id="risk-capital" type="number" value="100000" min="1000" step="10000" title="Portfolio capital (USD)">
+                    </label>
+                  </div>
+                </div>
+                <div id="risk-card"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer-panel" id="tab-xbrl" role="tabpanel">
+            <div class="split">
+              <div class="split-col">
+                <div class="subhead-row">
+                  <h4 class="subhead">SEC XBRL Point-in-Time Financials</h4>
+                  <span class="muted small">CompanyFacts · last 4 quarters</span>
+                </div>
+                <div id="xbrl-chart" class="chart chart-xbrl"></div>
+                <div id="xbrl-box"></div>
+              </div>
+              <div class="split-col">
+                <h4 class="subhead">Latest SEC EDGAR Filings &amp; LM Tone</h4>
+                <div id="filings"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer-panel" id="tab-catalysts" role="tabpanel">
+            <div id="catalyst-box"></div>
+          </div>
+
+          <div class="drawer-panel" id="tab-runs" role="tabpanel">
+            <div class="split">
+              <div class="split-col">
+                <h4 class="subhead">Saved Agent Runs</h4>
+                <div id="agent-history"></div>
+              </div>
+              <div class="split-col">
+                <h4 class="subhead">Simulated Paper Orders</h4>
+                <div class="table-wrap"><table id="ticker-orders" class="table"></table></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right pane: AI Copilot -->
+      <aside class="pane pane-right copilot" aria-label="AI Copilot">
+        <div class="copilot-head">
+          <div class="copilot-title">
+            <span class="copilot-name">AI Copilot</span>
+            <span class="badge mono" id="copilot-ticker">–</span>
+            <span class="badge badge-live">LangGraph · SSE</span>
+          </div>
+          <div class="seg seg-full" id="copilot-mode" role="tablist" aria-label="Copilot mode">
+            <button type="button" data-mode="agents" class="active">Multi-Agent Research</button><button type="button" data-mode="ask">Fast FinRAG Q&amp;A</button>
+          </div>
+        </div>
+
+        <div class="copilot-body">
+          <!-- Mode A: multi-agent research -->
+          <div class="mode-panel active" id="mode-agents">
+            <ol class="pipeline" id="pipeline" aria-label="Agent pipeline"></ol>
+            <div class="preset-chips" id="agent-presets">
+              <button type="button" class="chip" data-q="Evaluate bull vs. bear catalysts, verify XBRL cash-flow quality, and size a position under current risk limits.">Full thesis &amp; sizing</button>
+              <button type="button" class="chip" data-q="Audit downside risks, upcoming earnings blackout, recent 8-K events, and regulatory/macro headwinds.">Downside &amp; 8-K risks</button>
+              <button type="button" class="chip" data-q="Check revenue growth, margins, capital return (buybacks/dividends) in SEC XBRL and compare with management MD&amp;A guidance.">XBRL vs. MD&amp;A</button>
+            </div>
+            <div class="agent-form">
+              <textarea id="agent-req" rows="2" placeholder="Optional research goal for the Supervisor, e.g. 'Assess AI demand vs export-control risk for a $50k allocation'"></textarea>
+              <div class="agent-form-row">
+                <span class="muted small" id="agent-sizing-note"></span>
+                <button type="button" id="analyze-btn" class="btn-primary">Run Agents</button>
+              </div>
+            </div>
+            <div id="agent-stream" class="agent-stream"></div>
+            <div id="agent-out" class="agent-out"></div>
+          </div>
+
+          <!-- Mode B: fast FinRAG Q&A -->
+          <div class="mode-panel" id="mode-ask">
+            <form id="ask-form" class="ask-form">
+              <textarea id="ask-q" rows="3" placeholder="e.g. What are the main operational risks, capex plans, or latest quarterly revenue figures?"></textarea>
+              <div class="ask-row">
+                <label class="toggle"><input type="checkbox" id="ask-this" checked><span class="toggle-ui" aria-hidden="true"></span>Scope to <b id="ask-ticker" class="mono">this stock</b></label>
+                <button type="submit" id="ask-btn" class="btn-primary">Ask FinRAG</button>
+              </div>
+              <p class="muted small ask-hint">Hybrid BM25 + dense retrieval over SEC filings, point-in-time XBRL facts and 15-minute live news.</p>
+            </form>
+            <div id="ask-out" class="ask-out"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============================================================ Portfolio & Risk Lab -->
+    <section class="view" id="view-portfolio">
+      <div class="card">
+        <div class="card-title">
+          <span>Cross-Sectional Portfolio Optimizer &amp; Risk Budgeting <span class="muted">· 99 S&amp;P 500 leaders</span></span>
+          <button type="button" id="opt-run-btn" class="btn-primary">Optimize Portfolio</button>
+        </div>
+        <div class="opt-controls">
+          <label>Method
+            <select id="opt-method">
+              <option value="hrp" selected>Hierarchical Risk Parity (HRP + Alpha Tilt)</option>
+              <option value="mean_variance">Mean-Variance (Ledoit-Wolf Shrinkage)</option>
+              <option value="inv_vol">Alpha-Tilted Inverse Volatility</option>
+            </select>
+          </label>
+          <label>Book Mode
+            <select id="opt-mode">
+              <option value="long_only" selected>Long-Only Active Top-K</option>
+              <option value="long_short">Dollar-Neutral Long-Short (50/50)</option>
+            </select>
+          </label>
+          <label>Holdings per Leg (K)
+            <select id="opt-topk">
+              <option value="10">10 stocks</option>
+              <option value="15" selected>15 stocks</option>
+              <option value="20">20 stocks</option>
+              <option value="25">25 stocks</option>
+            </select>
+          </label>
+          <label>Capital (USD)
+            <input id="opt-capital" type="number" value="100000" min="10000" step="10000">
+          </label>
+          <label>Max Single Name
+            <select id="opt-max-single">
+              <option value="0.05">5%</option>
+              <option value="0.08" selected>8%</option>
+              <option value="0.12">12%</option>
+            </select>
+          </label>
+          <label>Max Sector Cap
+            <select id="opt-max-sector">
+              <option value="0.20">20%</option>
+              <option value="0.25" selected>25%</option>
+              <option value="0.35">35%</option>
+            </select>
+          </label>
+          <label class="chk"><input type="checkbox" id="opt-regime" checked> Apply Regime Gate</label>
+        </div>
+        <div id="opt-summary" class="tiles"></div>
+        <div class="grid2 gap-top">
+          <div class="sub-card">
+            <h4 class="subhead">GICS Sector Weight vs. Risk Contribution</h4>
+            <div id="opt-sector-chart" class="chart chart-mid"></div>
+          </div>
+          <div class="sub-card">
+            <h4 class="subhead">Top Holdings Allocation</h4>
+            <div id="opt-hold-chart" class="chart chart-mid"></div>
+          </div>
+        </div>
+        <div class="grid2 gap-top">
+          <div>
+            <h4 class="subhead">Target Holdings &amp; Risk Contributions</h4>
+            <div class="table-wrap"><table id="opt-holdings" class="table"></table></div>
+          </div>
+          <div>
+            <h4 class="subhead">GICS Sector Exposure &amp; Risk Budget</h4>
+            <div class="table-wrap"><table id="opt-sectors" class="table"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Walk-Forward Net-of-Cost Portfolio Backtest <span class="muted">· 2024–2026 out-of-sample</span></span>
+          <div class="inline-controls">
+            <label class="ctl">One-way cost
+              <select id="bt-cost">
+                <option value="0">0 bps (Gross)</option>
+                <option value="5">5 bps</option>
+                <option value="10" selected>10 bps (Realistic)</option>
+                <option value="20">20 bps (Conservative)</option>
+              </select>
+            </label>
+            <label class="ctl">Top-K
+              <select id="bt-topk">
+                <option value="10">10</option>
+                <option value="12" selected>12</option>
+                <option value="15">15</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="muted small card-note">Non-overlapping 5-trading-day rebalances on the held-out walk-forward period, deducting two-sided turnover costs at every rebalance.</p>
+        <div id="bt-tiles" class="tiles"></div>
+        <div id="bt-chart" class="chart gap-top"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Simulated Paper Orders Logged by the Multi-Agent Action Tool</span></div>
+        <div class="table-wrap"><table id="orders-table" class="table"></table></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ $1,000,000 AI Paper-Trading Fund -->
+    <section class="view" id="view-fund">
+      <div class="card">
+        <div class="card-title">
+          <span>AlphaPulse AI $1,000,000 Paper-Trading Fund <span class="muted" id="fund-meta"></span></span>
+          <div class="inline-controls">
+            <span id="fund-mgr-pill" class="pill neutral">LLM –</span>
+            <button type="button" id="fund-mtm-btn" class="btn-ghost" title="Revalue holdings at latest prices and check ATR stops">Refresh MTM</button>
+            <button type="button" id="fund-reset-btn" class="btn-ghost" title="Reset paper fund back to $1,000,000 cash">Reset $1M</button>
+          </div>
+        </div>
+        <div class="fund-rules">
+          <span class="pill neutral">Initial Capital: $1,000,000</span>
+          <span class="pill neutral">Long-Only</span>
+          <span class="pill neutral">10% Max Stock</span>
+          <span class="pill neutral" title="Stocks whose market-neutral 60-day returns correlate at 0.75 or more with each other count as one bet">18% Max Correlated Cluster</span>
+          <span class="pill neutral">30% Max Sector</span>
+          <span class="pill neutral">10 bps Cost</span>
+          <span class="pill neutral" title="Stop = highest price since entry − 2 × ATR20; it only moves up. Checked every hour on weekdays.">Trailing 2× ATR Stop (hourly)</span>
+          <span class="pill neutral" title="Sell half once the gain reaches max(8%, 3 × ATR20)">Take Profit ½ at max(8%, 3× ATR)</span>
+          <span id="fund-cash-floor" class="pill neutral">Regime Cash Floor: –</span>
+        </div>
+        <div class="fund-bar">
+          <input id="fund-instruction" type="text" placeholder="Optional directive for the DeepSeek Portfolio Manager (e.g. 'Favor high-FCF tech/healthcare leaders; keep 20% cash buffer')…">
+          <select id="fund-tier" title="DeepSeek model tier from .env">
+            <option value="deep" selected>Deep Tier (Reasoner)</option>
+            <option value="fast">Fast Tier (Chat)</option>
+          </select>
+          <button type="button" id="fund-rebalance-btn">Run AI Rebalance</button>
+        </div>
+        <div id="fund-status" class="small muted" style="margin-top:6px"></div>
+        <div id="fund-tiles" class="tiles gap-top"></div>
+      </div>
+
+      <div class="fund-grid-top gap-top">
+        <div class="card">
+          <div class="card-title">
+            <span>Live Net Asset Value vs. Benchmarks ($1,000,000 Inception)</span>
+            <span class="muted small">AI Fund vs. SPY Buy-and-Hold vs. Pure-Quant HRP</span>
+          </div>
+          <div id="fund-nav-chart" class="chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Portfolio Allocation (Sectors &amp; Cash)</span></div>
+          <div id="fund-alloc-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Active Portfolio Holdings <span class="muted" id="fund-hold-count"></span></span>
+          <span class="muted small">Click any row to inspect in Workspace</span>
+        </div>
+        <div class="table-wrap"><table id="fund-holdings" class="table"></table></div>
+      </div>
+
+      <div class="grid2 gap-top">
+        <div class="card">
+          <div class="card-title"><span>AI Portfolio Manager Decision Journal</span></div>
+          <div id="fund-decisions" class="fund-decisions"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Trade Execution Blotter (Net of 10 bps Cost)</span></div>
+          <div class="table-wrap"><table id="fund-trades" class="table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ Market Map & Ranking -->
+    <section class="view" id="view-ranking">
+      <div class="card">
+        <div class="card-title">
+          <span>S&amp;P 500 Sector Alpha Map <span class="muted" id="tm-sub"></span></span>
+          <div class="inline-controls">
+            <div class="seg" id="tm-metric" role="group" aria-label="Treemap colour metric">
+              <button type="button" data-m="stock_alpha_5d" class="active">Pure Stock Alpha</button><button type="button" data-m="pred_ret_5d">5D Expected Return</button>
+            </div>
+          </div>
+        </div>
+        <div id="treemap" class="chart chart-treemap"></div>
+        <div class="tm-legend" id="tm-legend"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span id="rank-title">Cross-Sectional Forecasts of All 99 Stocks</span>
+          <select id="sector-filter" aria-label="Sector"><option value="">All sectors</option></select>
+        </div>
+        <p class="muted small card-note">Ranked by expected 5-day return; pure stock alpha strips the market-wide drift. Click a row to open it in the Workspace.</p>
+        <div class="table-wrap"><table id="rank-table" class="table"></table></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ Forward test -->
+    <section class="view" id="view-forward">
+      <div class="card">
+        <div class="card-title">
+          <span>Live Forward Test: Forecasts Logged Before Outcomes Existed</span>
+          <a class="btn-link" href="/api/forward-test/accuracy.csv" download>Accuracy CSV</a>
+        </div>
+        <p class="muted small card-note" id="ft-intro"></p>
+        <div id="ft-tiles" class="tiles"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Open Forecasts So Far: Day k of 5</span></div>
+        <p class="muted small card-note" id="fp-intro"></p>
+        <div class="table-wrap"><table id="fp-cohorts" class="table"></table></div>
+        <p class="muted small card-note" id="fp-stock-title"></p>
+        <div class="table-wrap"><table id="fp-stocks" class="table"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Daily Rank IC of Settled Forecasts</span></div>
+        <div id="ft-chart" class="chart chart-small"></div>
+        <div class="table-wrap"><table id="ft-table" class="table"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Reference: Walk-Forward Out-of-Sample Benchmark (2024–2026)</span></div>
+        <div id="test-ref"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ Methodology -->
+    <section class="view" id="view-about">
+      <div class="card prose" id="about"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>For educational &amp; academic research purposes only (SWE402 Data Mining). Not investment advice.</span>
+    <span class="muted">Forecasts carry calibrated uncertainty bands; position sizes and orders are paper-trading calculations only.</span>
+  </footer>
+
+  <script src="app.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+[
+  {
+    "created": "2026-11-20T07:09:36+00:00",
+    "version": "v1",
+    "llm": {
+      "provider": "deepseek",
+      "deep_model": "deepseek-chat",
+      "fast_model": "deepseek-chat"
+    },
+    "rounds": 10,
+    "candidates_tried": 30,
+    "drafts_rejected_before_data": 0,
+    "accepted_count": 0,
+    "tokens": 82281,
+    "runtime_s": 138,
+    "stop_reason": "stop_rounds",
+    "accepted": [],
+    "note": "plain hypothesis-formula-evaluate-reflect loop with a single-seed judge; 12 of the 30 candidates failed the syntax or originality check; superseded by v2"
+  },
+  {
+    "created": "2026-11-20T08:11:06+00:00",
+    "version": "v2",
+    "llm": {
+      "provider": "deepseek",
+      "deep_model": "deepseek-reasoner",
+      "fast_model": "deepseek-chat",
+      "structured": {
+        "deep": "json_mode",
+        "fast": "function_calling"
+      }
+    },
+    "rounds": 18,
+    "candidates_tried": 62,
+    "drafts_rejected_before_data": 48,
+    "accepted_count": 5,
+    "tokens": 471196,
+    "runtime_s": 1508,
+    "stop_reason": "stop_target",
+    "accepted": [
+      "ts_skew(returns - mkt_ret, 60) * (ts_mean(volume, 60) / ts_mean(volume, 250) - 1)",
+      "rank(ts_std(min(returns - mkt_ret, 0), 60) / ts_std(returns - mkt_ret, 60)) - rank(ts_mean(volume, 60) / ts_mean(volume, 250))",
+      "rank(ts_std(min(sector_neutral(returns), 0), 60) / ts_std(sector_neutral(returns), 60)) - rank(sector_neutral(close / delay(close, 20) - 1))",
+      "rank(ts_std(min(returns, 0), 60) / ts_std(returns, 60)) - rank(ts_mean((open - vwap) / close, 20))",
+      "ts_corr(min(close / open - 1, 0), volume / ts_mean(volume, 60), 60)"
+    ],
+    "note": "repair loop, planning, mutation/crossover, frequent subtree avoidance, 5-seed judge; increment threshold calibrated on all random formulas (0.0). The matched random control passed the same gates 4 of 62 times (agent 5 of 62), so the gate did not separate the agent from chance; superseded by v3 (null conditional on gates 1-5, seed-robust gain)",
+    "random_control_accepted": 4
+  },
+  {
+    "created": "2026-11-20T09:08:32+00:00",
+    "version": "v3",
+    "llm": {
+      "provider": "deepseek",
+      "deep_model": "deepseek-reasoner",
+      "fast_model": "deepseek-chat",
+      "structured": {
+        "deep": "json_mode",
+        "fast": "function_calling"
+      }
+    },
+    "rounds": 20,
+    "candidates_tried": 69,
+    "drafts_rejected_before_data": 62,
+    "accepted_count": 0,
+    "tokens": 508807,
+    "runtime_s": 1275,
+    "stop_reason": "stop_rounds",
+    "accepted": [],
+    "random_control_accepted": 0,
+    "note": "v2 plus a null calibrated on random formulas that pass gates 1-5 (threshold +0.0015) and a seed-robust gain; price/volume fields only. No candidate came close (best gain +0.0003); the matched random control also accepted 0 of 69. Superseded by v4 (derived price fields and SEC filing fields in the language)"
+  },
+  {
+    "created": "2026-11-20T10:17:32+00:00",
+    "version": "v4",
+    "llm": {
+      "provider": "deepseek",
+      "deep_model": "deepseek-reasoner",
+      "fast_model": "deepseek-chat",
+      "structured": {
+        "deep": "json_mode",
+        "fast": "function_calling"
+      }
+    },
+    "rounds": 20,
+    "candidates_tried": 70,
+    "drafts_rejected_before_data": 46,
+    "accepted_count": 0,
+    "tokens": 531882,
+    "runtime_s": 1783,
+    "stop_reason": "stop_rounds",
+    "accepted": [],
+    "random_control_accepted": 0,
+    "note": "v3 plus derived price fields and point-in-time SEC filing fields. No single candidate cleared the increment gate (threshold +0.0008); the matched random control accepted 0 of 70. Set-level test of the 18 candidates that passed gates 1-5: the decorrelated set of 8 raised the judge by +0.0012 and beat all 30 equally selected random sets (final, frozen)",
+    "pool_test": {
+      "accepted": true,
+      "set_size": 8,
+      "gain": 0.00124,
+      "random_sets_mean": -0.00338,
+      "random_sets_q95": -0.00036,
+      "share_beaten": 1.0
+    }
+  },
+  {
+    "created": "2026-11-24T16:21:58+00:00",
+    "version": "v5",
+    "llm": {
+      "provider": "deepseek",
+      "deep_model": "deepseek-reasoner",
+      "fast_model": "deepseek-chat",
+      "structured": {
+        "deep": "json_mode",
+        "fast": "function_calling"
+      }
+    },
+    "rounds": 20,
+    "candidates_tried": 44,
+    "drafts_rejected_before_data": 21,
+    "accepted_count": 0,
+    "tokens": 357003,
+    "runtime_s": 538,
+    "stop_reason": "stop_llm_unavailable (recorded as stop_rounds by the run; see note)",
+    "accepted": [],
+    "effective_rounds": 11,
+    "note": "The LLM provider refused every request from round 12 on (DeepSeek 402 Insufficient Balance), so rounds 12-20 produced no candidates; the run has 11 effective rounds. The loop now stops on such errors (stop_llm_unavailable).",
+    "random_control_accepted": 1,
+    "pool_test": {
+      "accepted": false,
+      "set_size": 8,
+      "gain": -0.00061,
+      "random_sets_mean": 0.00168,
+      "random_sets_q95": 0.00611,
+      "share_beaten": 0.367
+    },
+    "judge": "ridge (alpha 1000) on the 32 enhanced factors"
+  }
+]

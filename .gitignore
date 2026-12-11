@@ -1,0 +1,18 @@
+# Secrets & local virtual environment (never commit)
+.env
+.venv/
+**/__pycache__/
+*.pyc
+
+# Large intermediate offline-research caches (>50 MB, reproducible via scripts; excluded for GitHub 100 MB limit)
+data/live_store_local/
+data/raw/_cache*
+data/raw/sec_10k_text/
+data/raw/sec_10q_text/
+data/processed/factor_library/values.parquet
+data/processed/model_dataset.parquet
+data/processed/rag/embeddings.parquet
+data/processed/model_selection/**/experiments/*.parquet
+data/processed/model_selection/agent_factor_values.parquet
+data/processed/model_selection/v2/*.parquet
+data/processed/model_selection/v3/inst_factor_values.parquet

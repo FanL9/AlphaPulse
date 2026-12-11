@@ -1,0 +1,26 @@
+# Back-end image (backend/Dockerfile): includes application code, the saved final model, and the compact (~44 MB)
+# core snapshot files so the image runs out of the box when pulled from Docker Hub; multi-hundred-MB research caches
+# and secrets (.env) are excluded.
+.env
+.venv/
+**/__pycache__/
+notebooks/
+.git/
+.gitignore
+frontend/
+data/raw/sec_10k_text/
+data/raw/sec_10q_text/
+data/raw/prices_yfinance.parquet
+data/raw/_cache*
+data/processed/model_dataset.parquet
+data/processed/factor_library/
+data/processed/factor_agent/
+data/processed/agents/
+data/processed/rag/embeddings.parquet
+data/processed/rag/chunks.parquet
+data/processed/rag/news_snapshot.parquet
+data/processed/model_selection/agent_factor_values.parquet
+data/processed/model_selection/experiments/
+data/processed/model_selection/v2/
+data/processed/model_selection/v3/experiments/
+data/processed/model_selection/v3/inst_factor_values.parquet

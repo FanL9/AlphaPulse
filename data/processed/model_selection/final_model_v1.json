@@ -1,0 +1,73 @@
+{
+ "created": "2026-11-21T03:56:20+00:00",
+ "candidate": "ridge|enhanced",
+ "model": "ridge",
+ "feature_set": "enhanced",
+ "columns": [
+  "z_ret_1d",
+  "z_ret_5d",
+  "z_ret_20d",
+  "z_ret_60d",
+  "z_ret_120d",
+  "z_mom_12_1",
+  "z_vol_20d",
+  "z_vol_60d",
+  "z_vol_ratio",
+  "z_beta_60d",
+  "z_hl_range_20d",
+  "z_rsi_14",
+  "z_dist_52w_high",
+  "z_volume_ratio",
+  "z_log_dollar_vol",
+  "z_resid_ret_20d",
+  "z_lm_negative",
+  "z_lm_positive",
+  "z_lm_uncertainty",
+  "z_lm_litigious",
+  "z_lm_net_tone",
+  "z_lm_neg_change",
+  "z_days_since_filing",
+  "z_n_8k_30d",
+  "agent_1",
+  "agent_2",
+  "agent_3",
+  "agent_4",
+  "agent_5",
+  "agent_6",
+  "agent_7",
+  "agent_8"
+ ],
+ "agent_formulas": {
+  "agent_1": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(mkt_ret, 120) + 0.001))",
+  "agent_2": "lm_neg_change * ts_sum(ret_intraday, 5) * (-1) / (1 + days_since_filing)",
+  "agent_3": "sector_neutral(lm_net_tone) - sector_neutral(ts_mean(ret_intraday, 10))",
+  "agent_4": "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) / (abs(ts_corr(returns, mkt_ret, 120)) + 0.1))",
+  "agent_5": "sign(ts_sum(returns, 20)) * sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))",
+  "agent_6": "sector_neutral(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1))",
+  "agent_7": "-1 * sector_neutral(ts_mean(ret_intraday, 3)) * sign(n_8k_30d - ts_mean(n_8k_30d, 120)) * sign(ts_cov(returns, min(mkt_ret, 0), 60))",
+  "agent_8": "sector_neutral(ts_mean(sign(returns) * volume / (volume + 1), 60))"
+ },
+ "components": {
+  "ridge": {
+   "alpha": 1000
+  }
+ },
+ "trained_on": [
+  "2011-01-03",
+  "2026-11-11"
+ ],
+ "training_rows": 390291,
+ "missing_inputs": "set to 0 (the cross-sectional mean)",
+ "prediction": "single model",
+ "band": {
+  "q025": -2.3021,
+  "q10": -1.2449,
+  "q90": 1.1889,
+  "q975": 2.0053,
+  "calibrated_on": "standardised out-of-fold residuals of the 5 CV folds (2019-2023)",
+  "test_coverage": {
+   "80": 0.7889,
+   "95": 0.9495
+  }
+ }
+}

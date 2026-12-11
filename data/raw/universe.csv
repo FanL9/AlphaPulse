@@ -1,0 +1,101 @@
+ticker,name,sector,sub_industry,cik,date_added,market_cap,first_trade_date,is_benchmark,snapshot_date
+GOOGL,Alphabet Inc. (Class A),Communication Services,Interactive Media & Services,1652044,2006-04-03,3472317390014.6484,2004-08-01,False,2026-11-19
+META,Meta Platforms,Communication Services,Interactive Media & Services,1326801,2013-12-23,1575615996005.7866,2012-05-01,False,2026-11-19
+NFLX,Netflix,Communication Services,Movies & Entertainment,1065280,2010-12-20,245640414264.30878,2002-05-01,False,2026-11-19
+DIS,Walt Disney Company (The),Communication Services,Movies & Entertainment,1744489,1976-06-30,208994511218.97858,1985-01-01,False,2026-11-19
+VZ,Verizon,Communication Services,Integrated Telecommunication Services,732712,1983-11-30,191190325666.58862,1985-01-01,False,2026-11-19
+TMUS,T-Mobile US,Communication Services,Wireless Telecommunication Services,1283699,2019-07-15,173741891621.12067,2007-04-01,False,2026-11-19
+T,AT&T,Communication Services,Integrated Telecommunication Services,732717,1983-11-30,147865596993.87137,1983-11-01,False,2026-11-19
+CMCSA,Comcast,Communication Services,Cable & Satellite,1166691,2002-11-19,89627399082.63914,1980-03-01,False,2026-11-19
+LYV,Live Nation Entertainment,Communication Services,Movies & Entertainment,1335258,2019-12-23,42793063771.64899,2005-12-01,False,2026-11-19
+AMZN,Amazon,Consumer Discretionary,Broadline Retail,1018724,2005-11-18,2895109544451.386,1997-05-01,False,2026-11-19
+TSLA,"Tesla, Inc.",Consumer Discretionary,Automobile Manufacturers,1318605,2020-12-21,1516752283864.264,2010-06-01,False,2026-11-19
+HD,Home Depot (The),Consumer Discretionary,Home Improvement Retail,354950,1988-03-31,336859939937.23413,1985-01-01,False,2026-11-19
+MCD,McDonald's,Consumer Discretionary,Restaurants,63908,1970-06-30,193406192536.76636,1985-01-01,False,2026-11-19
+TJX,TJX Companies,Consumer Discretionary,Apparel Retail,109198,1985-09-30,154990037145.09042,1987-06-01,False,2026-11-19
+LOW,Lowe's,Consumer Discretionary,Home Improvement Retail,60667,1984-02-29,124991613667.9396,1985-01-01,False,2026-11-19
+SBUX,Starbucks,Consumer Discretionary,Restaurants,829224,2000-06-07,124396311695.86182,1992-06-01,False,2026-11-19
+BKNG,Booking Holdings,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1075531,2009-11-06,113994527765.12155,1999-03-01,False,2026-11-19
+MAR,Marriott International,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1048286,1998-05-29,109671121110.61789,1998-03-01,False,2026-11-19
+WMT,Walmart,Consumer Staples,Consumer Staples Merchandise Retail,104169,1982-08-31,1010441926096.1344,1972-08-01,False,2026-11-19
+COST,Costco,Consumer Staples,Consumer Staples Merchandise Retail,909832,1993-10-01,485944504536.6625,1986-07-01,False,2026-11-19
+KO,Coca-Cola Company (The),Consumer Staples,Soft Drinks & Non-alcoholic Beverages,21344,1957-03-04,421973584286.11316,1985-01-01,False,2026-11-19
+PG,Procter & Gamble,Consumer Staples,Personal Care Products,80424,1957-03-04,394695275860.1818,1985-01-01,False,2026-11-19
+PM,Philip Morris International,Consumer Staples,Tobacco,1413329,2008-03-31,300399692717.8747,2008-03-01,False,2026-11-19
+PEP,PepsiCo,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,77476,1957-03-04,193332072068.03076,1985-01-01,False,2026-11-19
+MO,Altria,Consumer Staples,Tobacco,764180,1957-03-04,126853702691.38461,1985-01-01,False,2026-11-19
+MNST,Monster Beverage,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,865752,2012-06-28,87911860118.3274,1985-12-01,False,2026-11-19
+MDLZ,Mondelez International,Consumer Staples,Packaged Foods & Meats,1103982,2012-10-02,84266860503.72678,2001-06-01,False,2026-11-19
+XOM,ExxonMobil,Energy,Integrated Oil & Gas,2115436,1957-03-04,655041547526.7993,1985-01-01,False,2026-11-19
+CVX,Chevron Corporation,Energy,Integrated Oil & Gas,93410,1957-03-04,401724118401.2859,1985-01-01,False,2026-11-19
+COP,ConocoPhillips,Energy,Oil & Gas Exploration & Production,1163165,1957-03-04,158905824444.3995,1985-01-01,False,2026-11-19
+MPC,Marathon Petroleum,Energy,Oil & Gas Refining & Marketing,1510295,2011-07-01,101795449212.29004,2011-06-01,False,2026-11-19
+VLO,Valero Energy,Energy,Oil & Gas Refining & Marketing,1035002,2002-12-20,95852571684.35059,1985-01-01,False,2026-11-19
+PSX,Phillips 66,Energy,Oil & Gas Refining & Marketing,1534701,2012-05-01,95501417102.70383,2012-04-01,False,2026-11-19
+WMB,Williams Companies,Energy,Oil & Gas Storage & Transportation,107263,1975-03-31,84051119347.52682,1985-01-01,False,2026-11-19
+EOG,EOG Resources,Energy,Oil & Gas Exploration & Production,821189,2000-11-02,77611904756.39062,1989-10-01,False,2026-11-19
+SLB,Schlumberger,Energy,Oil & Gas Equipment & Services,87347,1957-03-04,71454593340.10576,1985-01-01,False,2026-11-19
+BRK-B,Berkshire Hathaway,Financials,Multi-Sector Holdings,1067983,2010-02-16,1220791231292.831,1996-05-01,False,2026-11-19
+JPM,JPMorgan Chase,Financials,Diversified Banks,19617,1975-06-30,860709559061.4601,1985-01-01,False,2026-11-19
+V,Visa Inc.,Financials,Transaction & Payment Processing Services,1403161,2009-12-21,774717499869.028,2008-03-01,False,2026-11-19
+MA,Mastercard,Financials,Transaction & Payment Processing Services,1141391,2008-07-18,560488572210.3904,2006-05-01,False,2026-11-19
+BAC,Bank of America,Financials,Diversified Banks,70858,1976-06-30,337489221430.57166,1985-01-01,False,2026-11-19
+MS,Morgan Stanley,Financials,Investment Banking & Brokerage,895421,1993-07-29,283176654160.0312,1993-02-01,False,2026-11-19
+GS,Goldman Sachs,Financials,Investment Banking & Brokerage,886982,2002-07-22,251855307071.38202,1999-05-01,False,2026-11-19
+WFC,Wells Fargo,Financials,Diversified Banks,72971,1976-06-30,242909722155.0879,1985-01-01,False,2026-11-19
+AXP,American Express,Financials,Consumer Finance,4962,1976-06-30,211492102384.47528,1985-01-01,False,2026-11-19
+LLY,Lilly (Eli),Health Care,Pharmaceuticals,59478,1970-12-31,1231677691615.25,1985-01-01,False,2026-11-19
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals,200406,1973-06-30,656473538924.3116,1985-01-01,False,2026-11-19
+ABBV,AbbVie,Health Care,Biotechnology,1551152,2012-12-31,505555956940.938,2013-01-01,False,2026-11-19
+MRK,Merck & Co.,Health Care,Pharmaceuticals,310158,1957-03-04,339661547883.3069,1985-01-01,False,2026-11-19
+UNH,UnitedHealth Group,Health Care,Managed Health Care,731766,1994-07-01,313527275096.3428,1985-01-01,False,2026-11-19
+TMO,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services,97745,2004-08-03,256671158780.00098,1985-01-01,False,2026-11-19
+AMGN,Amgen,Health Care,Biotechnology,318154,1992-01-02,240105209219.60815,1985-01-01,False,2026-11-19
+GILD,Gilead Sciences,Health Care,Biotechnology,882095,2004-07-01,209592413694.42172,1992-01-01,False,2026-11-19
+ABT,Abbott Laboratories,Health Care,Health Care Equipment,1800,1957-03-04,180953264286.49295,1985-01-01,False,2026-11-19
+GE,GE Aerospace,Industrials,Aerospace & Defense,40545,1957-03-04,339042771587.17957,1962-01-01,False,2026-11-19
+RTX,RTX Corporation,Industrials,Aerospace & Defense,101829,1957-03-04,266447032084.43427,1985-01-01,False,2026-11-19
+CAT,Caterpillar Inc.,Industrials,Construction Machinery & Heavy Transportation Equipment,18230,1957-03-04,255689905543.3662,1985-01-01,False,2026-11-19
+UNP,Union Pacific Corporation,Industrials,Rail Transportation,100885,1957-03-04,178809946547.3833,1985-01-01,False,2026-11-19
+DE,Deere & Company,Industrials,Agricultural & Farm Machinery,315189,1957-03-04,173840984387.0,1985-01-01,False,2026-11-19
+LMT,Lockheed Martin,Industrials,Aerospace & Defense,936468,1957-03-04,133564573365.57617,1985-01-01,False,2026-11-19
+ETN,Eaton Corporation,Industrials,Electrical Components & Equipment,1551182,1957-03-04,131445088577.27051,1985-01-01,False,2026-11-19
+BA,Boeing,Industrials,Aerospace & Defense,12927,1957-03-04,129098022627.43835,1985-01-01,False,2026-11-19
+ADP,Automatic Data Processing,Industrials,Human Resource & Employment Services,8670,1981-03-31,120626642527.54443,1985-01-01,False,2026-11-19
+AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",320193,1982-11-30,5121867723294.8,1985-01-01,False,2026-11-19
+MSFT,Microsoft,Information Technology,Systems Software,789019,1994-06-01,3774660492292.332,1986-03-01,False,2026-11-19
+NVDA,Nvidia,Information Technology,Semiconductors,1045810,2001-11-30,3645231282119.751,1999-01-01,False,2026-11-19
+AVGO,Broadcom,Information Technology,Semiconductors,1730168,2014-05-08,1690103595431.4011,2009-08-01,False,2026-11-19
+AMD,Advanced Micro Devices,Information Technology,Semiconductors,2488,2017-03-20,877416487114.3446,1985-01-01,False,2026-11-19
+MU,Micron Technology,Information Technology,Semiconductors,723125,1994-09-27,797958870825.3496,1985-01-01,False,2026-11-19
+CSCO,Cisco,Information Technology,Communications Equipment,858877,1993-12-01,382595727125.11096,1990-02-01,False,2026-11-19
+ORCL,Oracle Corporation,Information Technology,Application Software,1341439,1989-08-31,355075767456.042,1986-03-01,False,2026-11-19
+INTC,Intel,Information Technology,Semiconductors,50863,1976-12-31,290571040267.94434,1985-01-01,False,2026-11-19
+LIN,Linde plc,Materials,Industrial Gases,1707925,1992-07-01,235124335923.72992,1992-06-01,False,2026-11-19
+NEM,Newmont,Materials,Gold,1164727,1969-06-30,108626862359.50363,1985-01-01,False,2026-11-19
+ECL,Ecolab,Materials,Specialty Chemicals,31462,1989-01-31,84331051539.59259,1985-01-01,False,2026-11-19
+SHW,Sherwin-Williams,Materials,Specialty Chemicals,89800,1964-06-30,83734427229.73657,1985-01-01,False,2026-11-19
+FCX,Freeport-McMoRan,Materials,Copper,831259,2011-07-01,73827460044.0693,1995-07-01,False,2026-11-19
+APD,Air Products,Materials,Industrial Gases,2969,1985-04-30,68611635386.30493,1985-01-01,False,2026-11-19
+CRH,CRH plc,Materials,Construction Materials,849395,2025-12-22,61587064145.653885,1989-07-01,False,2026-11-19
+NUE,Nucor,Materials,Steel,73309,1985-04-30,56330520392.45491,1985-01-01,False,2026-11-19
+MLM,Martin Marietta Materials,Materials,Construction Materials,916076,2014-07-02,36876358231.23291,1994-02-01,False,2026-11-19
+WELL,Welltower,Real Estate,Health Care REITs,766704,2009-01-30,181385038626.75,1985-01-01,False,2026-11-19
+PLD,Prologis,Real Estate,Industrial REITs,1045609,2003-07-17,119023239020.29419,1997-11-01,False,2026-11-19
+EQIX,Equinix,Real Estate,Data Center REITs,1101239,2015-03-20,102601391607.0,2000-08-01,False,2026-11-19
+AMT,American Tower,Real Estate,Telecom Tower REITs,1053507,2007-11-19,85712783631.80573,1998-02-01,False,2026-11-19
+SPG,Simon Property Group,Real Estate,Retail REITs,1063761,2002-06-26,74613158995.74158,1993-12-01,False,2026-11-19
+DLR,Digital Realty,Real Estate,Data Center REITs,1297996,2016-05-18,67459287452.39282,2004-10-01,False,2026-11-19
+PSA,Public Storage,Real Estate,Self-Storage REITs,1393311,2005-08-19,61843311359.86694,1985-01-01,False,2026-11-19
+O,Realty Income,Real Estate,Retail REITs,726728,2015-04-07,55424106796.55493,1994-10-01,False,2026-11-19
+VMRK,Vivmark Residential,Real Estate,Multi-Family Residential REITs,906107,2001-12-03,49215203933.07463,1993-08-01,False,2026-11-19
+NEE,NextEra Energy,Utilities,Multi-Utilities,753308,1976-06-30,177809604274.03195,1985-01-01,False,2026-11-19
+SO,Southern Company,Utilities,Electric Utilities,92122,1957-03-04,109917888011.54123,1985-01-01,False,2026-11-19
+DUK,Duke Energy,Utilities,Electric Utilities,1326160,1976-06-30,101401066404.33089,1985-01-01,False,2026-11-19
+AEP,American Electric Power,Utilities,Electric Utilities,4904,1957-03-04,68882580745.0,1985-01-01,False,2026-11-19
+D,Dominion Energy,Utilities,Multi-Utilities,715957,2016-11-30,59273957459.57547,1985-01-01,False,2026-11-19
+XEL,Xcel Energy,Utilities,Multi-Utilities,72903,1957-03-04,51767175210.62268,1985-01-01,False,2026-11-19
+ETR,Entergy,Utilities,Electric Utilities,65984,1957-03-04,51605329068.0,1972-06-01,False,2026-11-19
+SRE,Sempra,Utilities,Multi-Utilities,1032208,2017-03-17,50707348498.48397,1998-06-01,False,2026-11-19
+EXC,Exelon,Utilities,Electric Utilities,1109357,1957-03-04,47625945963.45811,1973-05-01,False,2026-11-19
+SPY,SPDR S&P 500 ETF Trust,Benchmark,ETF,884394,,,,True,2026-11-19

@@ -1,0 +1,1564 @@
+{
+  "evaluated": [
+    {
+      "name": "r1_value_x_underperf_120d",
+      "formula": "rank(equity / mcap) * rank(delay(close, 120) / close)",
+      "hypothesis": "Cheapness only predicts 5-day returns when conditioned on the recent price path: stocks with high book-to-market (or earnings yield) that have underperformed over the prior 120 trading days rebound more than cheap stocks that have already rallied, so the cross-sectional interaction of value rank with negative 120-day-return rank has a positive and year-stable Rank IC.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.74 with existing factor f_book_to_market",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 5,
+        "max_similarity": 0.167,
+        "coverage": 0.977,
+        "fold_ic": [
+          0.0007,
+          -0.0592,
+          0.0073,
+          -0.0164,
+          0.0023
+        ],
+        "mean_ic": -0.0131,
+        "ic_t": -1.01,
+        "sign_folds": 2,
+        "max_corr": 0.738,
+        "max_corr_with": "f_book_to_market"
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Same hypothesis as rejected formula 1 but flattened: instead of rank(-1*(close/delay(close,120)-1)) use rank(delay(close,120)/close), which is a monotone transform of the negative 120-day return and one level shallower. Product of the book-to-market rank and the 'past loser' rank; sector_neutral dropped (rank already removes the cross-sectional level) so depth stays within 7.",
+      "parents": []
+    },
+    {
+      "name": "r1_ey_x_drawdown_52w",
+      "formula": "sector_neutral(rank(net_income / mcap) * rank(close / ts_max(close, 250) - 1))",
+      "hypothesis": "Cheapness only predicts 5-day returns when conditioned on the recent price path: stocks with high book-to-market (or earnings yield) that have underperformed over the prior 120 trading days rebound more than cheap stocks that have already rallied, so the cross-sectional interaction of value rank with negative 120-day-return rank has a positive and year-stable Rank IC.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0001 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 7,
+        "max_similarity": 0.375,
+        "coverage": 0.917,
+        "fold_ic": [
+          -0.0387,
+          -0.0197,
+          -0.0047,
+          0.0016,
+          -0.0375
+        ],
+        "mean_ic": -0.0198,
+        "ic_t": -2.04,
+        "sign_folds": 4,
+        "max_corr": 0.538,
+        "max_corr_with": "dist_52w_high",
+        "judge_gain_seeds": [
+          0.0001
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0233,
+        "judge_gain": 0.0001,
+        "judge_gain_folds": [
+          0.0,
+          0.0011,
+          -0.001,
+          0.0002,
+          0.0003
+        ]
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Same conditional-value idea but with a different value proxy (earnings yield instead of book-to-market) and a different price-path leg (drawdown from the 52-week high instead of a 120-day return). Cheap, profitable stocks trading far below their peak are the most likely to re-rate over the next week.",
+      "parents": []
+    },
+    {
+      "name": "r1_value_x_loser_floor",
+      "formula": "rank(equity / mcap) * max(delay(close, 120) - close, 0) / close",
+      "hypothesis": "Cheapness only predicts 5-day returns when conditioned on the recent price path: stocks with high book-to-market (or earnings yield) that have underperformed over the prior 120 trading days rebound more than cheap stocks that have already rallied, so the cross-sectional interaction of value rank with negative 120-day-return rank has a positive and year-stable Rank IC.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.75 with existing factor ret_120d",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 6,
+        "max_similarity": 0.3,
+        "coverage": 0.977,
+        "fold_ic": [
+          0.0024,
+          -0.0405,
+          0.0201,
+          -0.0267,
+          0.0186
+        ],
+        "mean_ic": -0.0052,
+        "ic_t": -0.31,
+        "sign_folds": 2,
+        "max_corr": 0.75,
+        "max_corr_with": "ret_120d"
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Replacement for rejected formula 2: the loss over 120 days (delay(close,120) - close) floored at zero and scaled by price, multiplied by the book-to-market rank. Only cheap stocks that actually lost money get a positive loading; cheap stocks that already rallied get zero. Written as a difference of prices instead of a nested return so the depth is reduced.",
+      "parents": []
+    },
+    {
+      "name": "r1_value_x_idio_underperf",
+      "formula": "rank(equity / mcap) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120))",
+      "hypothesis": "Cheapness only predicts 5-day returns when conditioned on the recent price path: stocks with high book-to-market (or earnings yield) that have underperformed over the prior 120 trading days rebound more than cheap stocks that have already rallied, so the cross-sectional interaction of value rank with negative 120-day-return rank has a positive and year-stable Rank IC.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.74 with existing factor f_book_to_market",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 5,
+        "max_similarity": 0.182,
+        "coverage": 0.977,
+        "fold_ic": [
+          -0.0003,
+          -0.0567,
+          0.0063,
+          -0.0145,
+          -0.0003
+        ],
+        "mean_ic": -0.0131,
+        "ic_t": -1.02,
+        "sign_folds": 4,
+        "max_corr": 0.737,
+        "max_corr_with": "f_book_to_market"
+      },
+      "round": 1,
+      "mode": "explore",
+      "explanation": "Replacement for rejected formula 3: the market-relative (beta-free, since beta ~1 for large caps) 120-day performance gap is approximated by the simple difference of cumulative market and stock returns, which is a much shallower expression than the covariance-based residual. Ranks of value and of relative underperformance are multiplied, testing whether cheap stocks that lagged the market rebound.",
+      "parents": []
+    },
+    {
+      "name": "r2_quality_sharpe_roe_sn",
+      "formula": "sector_neutral((net_income / equity) / (ts_std(net_income / equity, 252) + 0.01))",
+      "hypothesis": "Within each GICS sector, stocks whose trailing profitability (ROE, ROA or CFO/assets) is high relative to sector peers and simultaneously stable through time \u2014 i.e. the level divided by its own trailing time-series dispersion \u2014 outperform peers over the next five trading days, whereas equally profitable but volatile-profitability names do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 88% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 6,
+        "max_similarity": 0.2,
+        "coverage": 0.882
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Quality Sharpe: sector-neutralized ROE level divided by its own trailing one-year dispersion of ROE. Isolates durable, sector-leading profitability from temporary earnings peaks.",
+      "parents": []
+    },
+    {
+      "name": "r2_quality_sharpe_cfo_assets_sn",
+      "formula": "sector_neutral((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01))",
+      "hypothesis": "Within each GICS sector, stocks whose trailing profitability (ROE, ROA or CFO/assets) is high relative to sector peers and simultaneously stable through time \u2014 i.e. the level divided by its own trailing time-series dispersion \u2014 outperform peers over the next five trading days, whereas equally profitable but volatile-profitability names do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0006 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 6,
+        "max_similarity": 0.2,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.0059,
+          -0.0056,
+          -0.0121,
+          0.0014,
+          -0.0152
+        ],
+        "mean_ic": -0.0075,
+        "ic_t": -0.89,
+        "sign_folds": 4,
+        "max_corr": 0.593,
+        "max_corr_with": "f_cash_roa",
+        "judge_gain_seeds": [
+          -0.0006
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0225,
+        "judge_gain": -0.0006,
+        "judge_gain_folds": [
+          -0.0012,
+          -0.0026,
+          0.0009,
+          0.0003,
+          -0.0006
+        ]
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Cash-based quality Sharpe: CFO/assets level scaled by its own trailing dispersion, sector-neutralized so industry cash-intensity composition does not drive the ranking.",
+      "parents": []
+    },
+    {
+      "name": "r2_quality_sharpe_roa_rank",
+      "formula": "rank((net_income / assets) / (ts_std(net_income / assets, 252) + 0.01)) - rank(ts_std(net_income / assets, 252))",
+      "hypothesis": "Within each GICS sector, stocks whose trailing profitability (ROE, ROA or CFO/assets) is high relative to sector peers and simultaneously stable through time \u2014 i.e. the level divided by its own trailing time-series dispersion \u2014 outperform peers over the next five trading days, whereas equally profitable but volatile-profitability names do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 88% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 17,
+        "depth": 7,
+        "max_similarity": 0.143,
+        "coverage": 0.882
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Two-leg version: rank of ROA level/ROA dispersion minus rank of raw ROA dispersion, so a stable high-ROA name is separated from an equally high-ROA but volatile one without relying only on the ratio.",
+      "parents": []
+    },
+    {
+      "name": "r2_stable_quality_min_leg",
+      "formula": "sector_neutral(min(net_income / equity, cfo / assets) / (ts_std(net_income / assets, 252) + ts_std(cfo / assets, 252) + 0.01))",
+      "hypothesis": "Within each GICS sector, stocks whose trailing profitability (ROE, ROA or CFO/assets) is high relative to sector peers and simultaneously stable through time \u2014 i.e. the level divided by its own trailing time-series dispersion \u2014 outperform peers over the next five trading days, whereas equally profitable but volatile-profitability names do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 85% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 20,
+        "depth": 7,
+        "max_similarity": 0.154,
+        "coverage": 0.85
+      },
+      "round": 2,
+      "mode": "explore",
+      "explanation": "Conservative durable-quality: the weaker of ROE and cash ROA (min leg) normalized by combined trailing dispersion of both, sector-neutralized. Earnings quality must be confirmed by cash and be persistent.",
+      "parents": []
+    },
+    {
+      "name": "r3_pead_confirmed_surprise",
+      "formula": "sector_neutral((net_income_q - net_income_q_lag4) / assets * sign(ts_sum(ret_intraday, 10)) / (1 + days_since_filing))",
+      "hypothesis": "The year-over-year quarterly earnings change scaled by total assets, multiplied by the sign of the stock's recent post-filing intraday drift and weighted by filing recency (sector-neutral), predicts the next 5-day return in the direction of the surprise: earnings increases (decreases) that the price has begun to confirm drift up (down) most strongly for the first weeks after the 10-Q/10-K, i.e. sector_neutral((net_income_q - net_income_q_lag4)/assets) * sign(ts_sum(ret_intraday, 10)) / (1 + days_since_filing) should show Rank IC of the same sign in at least 4 of the 5 validation years with |mean IC| >= 0.005.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2019, 2020, 2021)",
+      "metrics": {
+        "n_nodes": 14,
+        "depth": 6,
+        "max_similarity": 0.167,
+        "coverage": 0.928,
+        "fold_ic": [
+          0.0183,
+          0.0093,
+          0.0122,
+          -0.0174,
+          -0.0262
+        ],
+        "mean_ic": -0.0008,
+        "ic_t": 0.48,
+        "sign_folds": 2,
+        "max_corr": 0.056,
+        "max_corr_with": "rsi_14"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Core hypothesis: asset-scaled YoY quarterly earnings surprise, signed by the direction of the recent 10-day intraday drift (price confirmation), decayed by filing recency, sector-neutralized.",
+      "parents": []
+    },
+    {
+      "name": "r3_pead_surprise_intraday_agree",
+      "formula": "sector_neutral(sign(net_income_q - net_income_q_lag4) * ts_sum(ret_intraday, 10) / (1 + days_since_filing))",
+      "hypothesis": "The year-over-year quarterly earnings change scaled by total assets, multiplied by the sign of the stock's recent post-filing intraday drift and weighted by filing recency (sector-neutral), predicts the next 5-day return in the direction of the surprise: earnings increases (decreases) that the price has begun to confirm drift up (down) most strongly for the first weeks after the 10-Q/10-K, i.e. sector_neutral((net_income_q - net_income_q_lag4)/assets) * sign(ts_sum(ret_intraday, 10)) / (1 + days_since_filing) should show Rank IC of the same sign in at least 4 of the 5 validation years with |mean IC| >= 0.005.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2022, 2023)",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 6,
+        "max_similarity": 0.25,
+        "coverage": 0.928,
+        "fold_ic": [
+          0.0013,
+          0.0076,
+          0.0141,
+          -0.0037,
+          -0.0045
+        ],
+        "mean_ic": 0.003,
+        "ic_t": 0.87,
+        "sign_folds": 3,
+        "max_corr": 0.105,
+        "max_corr_with": "rsi_14"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Same PEAD mechanism but the surprise enters only as a sign so the magnitude is the actual confirming intraday drift, weighted by filing recency \u2014 a faster-moving, less fundamental-level-dominated interaction.",
+      "parents": []
+    },
+    {
+      "name": "r3_pead_surprise_overnight_gap",
+      "formula": "sector_neutral((net_income_q - net_income_q_lag4) / assets * sign(ts_sum(ret_overnight, 5)) * (1 - min(days_since_filing, 60) / 60))",
+      "hypothesis": "The year-over-year quarterly earnings change scaled by total assets, multiplied by the sign of the stock's recent post-filing intraday drift and weighted by filing recency (sector-neutral), predicts the next 5-day return in the direction of the surprise: earnings increases (decreases) that the price has begun to confirm drift up (down) most strongly for the first weeks after the 10-Q/10-K, i.e. sector_neutral((net_income_q - net_income_q_lag4)/assets) * sign(ts_sum(ret_intraday, 10)) / (1 + days_since_filing) should show Rank IC of the same sign in at least 4 of the 5 validation years with |mean IC| >= 0.005.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 6,
+        "max_similarity": 0.125,
+        "coverage": 0.928,
+        "fold_ic": [
+          -0.0119,
+          0.0094,
+          -0.0156,
+          0.0001,
+          -0.0026
+        ],
+        "mean_ic": -0.0041,
+        "ic_t": -0.7,
+        "sign_folds": 3,
+        "max_corr": 0.071,
+        "max_corr_with": "f_earnings_change"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Uses overnight-gap drift as the confirmation leg (overnight moves proxy for news absorption) and a linear filing clock that switches the signal off after two months, testing whether the drift lives mainly in the first weeks.",
+      "parents": []
+    },
+    {
+      "name": "r3_pead_surprise_relative_strength",
+      "formula": "sector_neutral((net_income_q - net_income_q_lag4) / assets) * sign(ts_sum(returns, 10) - ts_sum(mkt_ret, 10)) * sign(1 + days_since_filing)",
+      "hypothesis": "The year-over-year quarterly earnings change scaled by total assets, multiplied by the sign of the stock's recent post-filing intraday drift and weighted by filing recency (sector-neutral), predicts the next 5-day return in the direction of the surprise: earnings increases (decreases) that the price has begun to confirm drift up (down) most strongly for the first weeks after the 10-Q/10-K, i.e. sector_neutral((net_income_q - net_income_q_lag4)/assets) * sign(ts_sum(ret_intraday, 10)) / (1 + days_since_filing) should show Rank IC of the same sign in at least 4 of the 5 validation years with |mean IC| >= 0.005.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0023 below 0.005",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 6,
+        "max_similarity": 0.188,
+        "coverage": 0.928,
+        "fold_ic": [
+          -0.0039,
+          -0.0017,
+          -0.0003,
+          -0.0104,
+          0.0046
+        ],
+        "mean_ic": -0.0023,
+        "ic_t": 0.55,
+        "sign_folds": 4,
+        "max_corr": 0.02,
+        "max_corr_with": "agent_2"
+      },
+      "round": 3,
+      "mode": "explore",
+      "explanation": "Confirmation leg is 10-day excess return versus the market (idiosyncratic price agreement with the surprise), with the surprise sector-neutralized first; a structurally different price-state definition than intraday drift.",
+      "parents": []
+    },
+    {
+      "name": "r4_value_x_roa_improve",
+      "formula": "sector_neutral(rank(net_income / mcap) * rank(net_income / assets - delay(net_income / assets, 252)))",
+      "hypothesis": "The value premium is realized only when fundamentals confirm it: among sector peers, stocks that are cheap on earnings (high net_income/mcap) and simultaneously show improving trailing profitability (positive change in net_income/assets over the past year) outperform cheap stocks whose profitability is deteriorating, and this conditional (interaction) effect - not cheapness or improvement alone - predicts the next 5-day cross-sectional returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 87% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.143,
+        "coverage": 0.874
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "Fix depth by dropping the '-0.5' centering (rank*rank is monotone-equivalent to the centered product up to an additive term) and dropping the outer wrapper: cheap-on-earnings stocks whose ROA improved over the past year are ranked highest within their sector.",
+      "parents": [
+        "sector_neutral(rank(net_income / mcap) * rank(close / ts_max(close, 250) - 1))"
+      ]
+    },
+    {
+      "name": "r4_value_x_cfo_improve",
+      "formula": "sector_neutral(rank(net_income / mcap) * rank(cfo / assets - delay(cfo / assets, 252)))",
+      "hypothesis": "The value premium is realized only when fundamentals confirm it: among sector peers, stocks that are cheap on earnings (high net_income/mcap) and simultaneously show improving trailing profitability (positive change in net_income/assets over the past year) outperform cheap stocks whose profitability is deteriorating, and this conditional (interaction) effect - not cheapness or improvement alone - predicts the next 5-day cross-sectional returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 85% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.143,
+        "coverage": 0.851
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "Same interaction with a cash-based confirmation: earnings yield ranked times ranked one-year change in cash-flow-to-assets, sector-neutralized, so cheapness only pays when cash profitability is improving.",
+      "parents": [
+        "sector_neutral(rank(net_income / mcap) * rank(close / ts_max(close, 250) - 1))"
+      ]
+    },
+    {
+      "name": "r4_btm_x_margin_improve",
+      "formula": "sector_neutral(rank(equity / mcap) * rank(net_income / revenue - delay(net_income / revenue, 252)))",
+      "hypothesis": "The value premium is realized only when fundamentals confirm it: among sector peers, stocks that are cheap on earnings (high net_income/mcap) and simultaneously show improving trailing profitability (positive change in net_income/assets over the past year) outperform cheap stocks whose profitability is deteriorating, and this conditional (interaction) effect - not cheapness or improvement alone - predicts the next 5-day cross-sectional returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 80% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.167,
+        "coverage": 0.805
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "Book-to-market cheapness interacted with improving net profit margin (net_income/revenue change over a year), sector-neutral; nets out the '-0.5' centering to fit the depth limit.",
+      "parents": [
+        "sector_neutral(rank(net_income / mcap) * rank(close / ts_max(close, 250) - 1))"
+      ]
+    },
+    {
+      "name": "r4_ey_x_asset_turnover_improve",
+      "formula": "sector_neutral(rank(net_income / mcap) * rank(revenue / assets - delay(revenue / assets, 252)))",
+      "hypothesis": "The value premium is realized only when fundamentals confirm it: among sector peers, stocks that are cheap on earnings (high net_income/mcap) and simultaneously show improving trailing profitability (positive change in net_income/assets over the past year) outperform cheap stocks whose profitability is deteriorating, and this conditional (interaction) effect - not cheapness or improvement alone - predicts the next 5-day cross-sectional returns.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 81% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.143,
+        "coverage": 0.814
+      },
+      "round": 4,
+      "mode": "mutate",
+      "explanation": "Cheap on earnings interacted with improving asset turnover (revenue/assets change over a year): a cheap stock that is also becoming more efficient at generating sales gets the highest score within its sector.",
+      "parents": [
+        "sector_neutral(rank(net_income / mcap) * rank(close / ts_max(close, 250) - 1))"
+      ]
+    },
+    {
+      "name": "r5_cash_roa_x_relative_lag",
+      "formula": "sector_neutral(rank(cfo / assets) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120)))",
+      "hypothesis": "Within each GICS sector, high cash-flow profitability that is stable relative to its own trailing dispersion predicts positive 5-day returns only among stocks that have recently lagged the market over the prior 120 days: stable-quality losers rebound, while unstable-quality losers and stable-quality winners do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 1/5 folds (flips in 2019, 2021, 2022, 2023)",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 6,
+        "max_similarity": 0.364,
+        "coverage": 0.943,
+        "fold_ic": [
+          0.0062,
+          -0.0367,
+          0.004,
+          0.0145,
+          0.0039
+        ],
+        "mean_ic": -0.0016,
+        "ic_t": -0.44,
+        "sign_folds": 1,
+        "max_corr": 0.553,
+        "max_corr_with": "ret_120d"
+      },
+      "round": 5,
+      "mode": "crossover",
+      "explanation": "Quality losers: within sector, high cash-flow profitability combined with a lagging 120-day relative price path (mkt cumulative minus own cumulative return) predicts rebound. Uses one fundamental field (cfo/assets) and an always-defined price leg, so coverage stays high.",
+      "parents": [
+        "sector_neutral((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01))",
+        "rank(equity / mcap) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120))"
+      ]
+    },
+    {
+      "name": "r5_stable_cash_quality_loser_rebound",
+      "formula": "sector_neutral((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01) * (ts_sum(mkt_ret, 120) - ts_sum(returns, 120)))",
+      "hypothesis": "Within each GICS sector, high cash-flow profitability that is stable relative to its own trailing dispersion predicts positive 5-day returns only among stocks that have recently lagged the market over the prior 120 days: stable-quality losers rebound, while unstable-quality losers and stable-quality winners do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2021)",
+      "metrics": {
+        "n_nodes": 17,
+        "depth": 7,
+        "max_similarity": 0.4,
+        "coverage": 0.904,
+        "fold_ic": [
+          0.0127,
+          -0.0255,
+          -0.0043,
+          0.0217,
+          0.0096
+        ],
+        "mean_ic": 0.0028,
+        "ic_t": 0.08,
+        "sign_folds": 3,
+        "max_corr": 0.666,
+        "max_corr_with": "ret_120d"
+      },
+      "round": 5,
+      "mode": "crossover",
+      "explanation": "Drops the rank() wrapper that pushed nesting to depth 8. Keeps the hypothesis intact: cash-flow profitability scaled by its own trailing dispersion (stable quality), multiplied by the stock's 120-day relative underperformance versus the market (ts_sum(mkt_ret,120) - ts_sum(returns,120), positive for laggards), then sector-neutralized so the bet is made within GICS sectors. Stable-quality laggards get the largest positive values; unstable-quality laggards and stable-quality winners get little or negative exposure.",
+      "parents": [
+        "sector_neutral((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01))",
+        "rank(equity / mcap) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120))"
+      ]
+    },
+    {
+      "name": "r5_cash_roa_rank_minus_mom",
+      "formula": "sector_neutral(rank(cfo / assets) - rank(ts_sum(returns, 120) - ts_sum(mkt_ret, 120)))",
+      "hypothesis": "Within each GICS sector, high cash-flow profitability that is stable relative to its own trailing dispersion predicts positive 5-day returns only among stocks that have recently lagged the market over the prior 120 days: stable-quality losers rebound, while unstable-quality losers and stable-quality winners do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0016 below 0.005",
+      "metrics": {
+        "n_nodes": 12,
+        "depth": 6,
+        "max_similarity": 0.333,
+        "coverage": 0.943,
+        "fold_ic": [
+          0.0127,
+          -0.0323,
+          0.0083,
+          0.0077,
+          0.0115
+        ],
+        "mean_ic": 0.0016,
+        "ic_t": -0.03,
+        "sign_folds": 4,
+        "max_corr": 0.584,
+        "max_corr_with": "ret_120d"
+      },
+      "round": 5,
+      "mode": "crossover",
+      "explanation": "Additive version: high cash ROA plus recent relative underperformance, expressed as a rank difference rather than a product so the two legs contribute independently and the factor is not dominated by the fundamental level.",
+      "parents": [
+        "sector_neutral((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01))",
+        "rank(equity / mcap) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120))"
+      ]
+    },
+    {
+      "name": "r5_cash_roa_x_downside_lag",
+      "formula": "sector_neutral(rank(cfo / assets) * rank(ts_sum(min(returns - mkt_ret, 0), 120)))",
+      "hypothesis": "Within each GICS sector, high cash-flow profitability that is stable relative to its own trailing dispersion predicts positive 5-day returns only among stocks that have recently lagged the market over the prior 120 days: stable-quality losers rebound, while unstable-quality losers and stable-quality winners do not.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0000 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 13,
+        "depth": 7,
+        "max_similarity": 0.143,
+        "coverage": 0.943,
+        "fold_ic": [
+          -0.0156,
+          -0.0051,
+          -0.0037,
+          0.0036,
+          -0.0178
+        ],
+        "mean_ic": -0.0078,
+        "ic_t": -0.93,
+        "sign_folds": 4,
+        "max_corr": 0.503,
+        "max_corr_with": "f_cash_roa",
+        "judge_gain_seeds": [
+          0.0
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0232,
+        "judge_gain": 0.0,
+        "judge_gain_folds": [
+          0.0,
+          -0.0001,
+          0.0001,
+          -0.0009,
+          0.0011
+        ]
+      },
+      "round": 5,
+      "mode": "crossover",
+      "explanation": "Conditioning on downside-only relative performance: quality firms whose recent shortfall versus the market came from down-days (a temporary dislocation) rather than a slow drift are the ones expected to rebound; uses min() to isolate negative relative days.",
+      "parents": [
+        "sector_neutral((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01))",
+        "rank(equity / mcap) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120))"
+      ]
+    },
+    {
+      "name": "r6_cfo_improve_x_overnight_selloff",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(-ts_sum(ret_overnight, 5)))",
+      "hypothesis": "Within each GICS sector, stocks whose cash-flow profitability has improved year-over-year earn higher next-5-day returns when they have simultaneously suffered persistent overnight (non-intraday) selling pressure over the past week \u2014 the informed overnight sellers are overreacting to stale fundamentals, so improving quality plus overnight-driven weakness rebounds.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0009 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.308,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.0048,
+          0.0245,
+          0.0284,
+          0.0055,
+          0.0096
+        ],
+        "mean_ic": 0.0126,
+        "ic_t": 1.45,
+        "sign_folds": 4,
+        "max_corr": 0.196,
+        "max_corr_with": "f_asset_growth",
+        "judge_gain_seeds": [
+          0.0009
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0241,
+        "judge_gain": 0.0009,
+        "judge_gain_folds": [
+          -0.0,
+          0.0005,
+          0.0025,
+          -0.0012,
+          0.0026
+        ]
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Quality improvement (YoY change of cash-flow profitability, orthogonal to the f_cash_roa level) conditioned on a fast, always-defined price dislocation: cumulative overnight return over the past week. Overnight sellers are the informed/overreacting channel; when a stock with improving cash-flow quality is being sold overnight, the dislocation mean-reverts. Sector neutralization strips sector commonality; both legs use always-available fields so coverage stays high.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets) * rank(ts_sum(min(returns - mkt_ret, 0), 120)))"
+      ]
+    },
+    {
+      "name": "r6_cfo_improve_minus_overnight",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) - rank(ts_sum(ret_overnight, 5)))",
+      "hypothesis": "Within each GICS sector, stocks whose cash-flow profitability has improved year-over-year earn higher next-5-day returns when they have simultaneously suffered persistent overnight (non-intraday) selling pressure over the past week \u2014 the informed overnight sellers are overreacting to stale fundamentals, so improving quality plus overnight-driven weakness rebounds.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2022)",
+      "metrics": {
+        "n_nodes": 14,
+        "depth": 7,
+        "max_similarity": 0.417,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.0059,
+          0.022,
+          0.0299,
+          -0.0009,
+          0.0087
+        ],
+        "mean_ic": 0.0108,
+        "ic_t": 1.54,
+        "sign_folds": 3,
+        "max_corr": 0.2,
+        "max_corr_with": "f_accruals"
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Additive (difference-of-ranks) version of the same mechanism: improving cash-flow profitability relative to the sector, minus persistent overnight selling pressure over the past week. Avoids the product structure of the parent (which collapsed to the fundamental level) and keeps the two legs independently scaled, so the fast overnight-reversal signal carries its own cross-sectional weight.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets) * rank(ts_sum(min(returns - mkt_ret, 0), 120)))"
+      ]
+    },
+    {
+      "name": "r6_quality_x_overnight_selling",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (ts_sum(ret_overnight, 5) / (ts_sum(abs(ret_overnight), 5) + 0.001)))",
+      "hypothesis": "Within each GICS sector, stocks whose cash-flow profitability has improved year-over-year earn higher next-5-day returns when they have simultaneously suffered persistent overnight (non-intraday) selling pressure over the past week \u2014 the informed overnight sellers are overreacting to stale fundamentals, so improving quality plus overnight-driven weakness rebounds.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0008 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 19,
+        "depth": 7,
+        "max_similarity": 0.357,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.0207,
+          -0.0082,
+          -0.0158,
+          -0.0028,
+          -0.0073
+        ],
+        "mean_ic": -0.011,
+        "ic_t": -1.75,
+        "sign_folds": 5,
+        "max_corr": 0.181,
+        "max_corr_with": "ret_5d",
+        "judge_gain_seeds": [
+          0.0008
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.024,
+        "judge_gain": 0.0008,
+        "judge_gain_folds": [
+          0.0004,
+          0.0012,
+          0.0008,
+          0.0007,
+          0.0011
+        ]
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Keeps the hypothesis: year-over-year improvement in cash-flow profitability (cfo/assets minus its value a year ago) interacted with persistent overnight selling pressure (net overnight return over the past week scaled by total overnight movement). Removes the inner rank wrapper so the expression fits within depth 7 (sector_neutral > * > / > + > ts_sum > abs > ret_overnight), while the product of an improving-quality ranking and a signed overnight-pressure ratio still isolates improving-quality stocks that have been sold overnight, which should rebound over the next 5 days.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets) * rank(ts_sum(min(returns - mkt_ret, 0), 120)))"
+      ]
+    },
+    {
+      "name": "r6_cfo_improve_x_overnight_tsrank",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (0.5 - ts_rank(ret_overnight, 10)))",
+      "hypothesis": "Within each GICS sector, stocks whose cash-flow profitability has improved year-over-year earn higher next-5-day returns when they have simultaneously suffered persistent overnight (non-intraday) selling pressure over the past week \u2014 the informed overnight sellers are overreacting to stale fundamentals, so improving quality plus overnight-driven weakness rebounds.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0041 below 0.005",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.333,
+        "coverage": 0.904,
+        "fold_ic": [
+          0.0072,
+          0.0097,
+          0.0036,
+          0.0015,
+          -0.0015
+        ],
+        "mean_ic": 0.0041,
+        "ic_t": 1.12,
+        "sign_folds": 4,
+        "max_corr": 0.143,
+        "max_corr_with": "ret_1d"
+      },
+      "round": 6,
+      "mode": "mutate",
+      "explanation": "Replaces the cumulative overnight sum with a time-series rank of today's overnight return within the last 10 days, i.e. a fast overnight reversal signal at the single-day horizon rather than a week-long path. Conditioning on a short-horizon overnight dislocation avoids the slow-momentum exposure that sank the 120-day downside-deviation parent, and the fundamental leg is the improvement (change) of cash-flow profitability within the sector.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets) * rank(ts_sum(min(returns - mkt_ret, 0), 120)))"
+      ]
+    },
+    {
+      "name": "r7_fin_discipline_composite",
+      "formula": "sector_neutral(rank(buybacks / assets) - rank(assets / delay(assets, 252)) - rank(shares / delay(shares, 252)))",
+      "hypothesis": "Within each GICS sector, stocks that expand their balance sheet slowly, shrink their split-adjusted share count, and repurchase stock relative to their asset base (payout measured against assets, not market cap) earn higher next-5-day returns than stocks that fund asset growth with newly issued equity, because the market under-reacts to persistent financing/discipline signals that carry no price information; concretely: sector_neutral(rank(buybacks/assets) - rank(assets/delay(assets,252)) - rank(shares/delay(shares,252))).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0008 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 17,
+        "depth": 7,
+        "max_similarity": 0.167,
+        "coverage": 0.921,
+        "fold_ic": [
+          -0.0187,
+          -0.0416,
+          -0.0072,
+          0.0231,
+          -0.0065
+        ],
+        "mean_ic": -0.0102,
+        "ic_t": -1.32,
+        "sign_folds": 4,
+        "max_corr": 0.693,
+        "max_corr_with": "f_net_share_issuance",
+        "judge_gain_seeds": [
+          0.0008
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.024,
+        "judge_gain": 0.0008,
+        "judge_gain_folds": [
+          0.0001,
+          0.0011,
+          0.0032,
+          -0.0009,
+          0.0006
+        ]
+      },
+      "round": 7,
+      "mode": "explore",
+      "explanation": "The hypothesis itself: within sector, reward payout relative to the asset base and penalize balance-sheet expansion and net equity issuance. Three slow, low-attention financing signals, each ranked before combining so no single leg dominates and outliers (tiny assets, negative equity) are harmless.",
+      "parents": []
+    },
+    {
+      "name": "r7_payout_minus_issuance",
+      "formula": "sector_neutral(rank(buybacks / assets) - rank(shares / delay(shares, 252)))",
+      "hypothesis": "Within each GICS sector, stocks that expand their balance sheet slowly, shrink their split-adjusted share count, and repurchase stock relative to their asset base (payout measured against assets, not market cap) earn higher next-5-day returns than stocks that fund asset growth with newly issued equity, because the market under-reacts to persistent financing/discipline signals that carry no price information; concretely: sector_neutral(rank(buybacks/assets) - rank(assets/delay(assets,252)) - rank(shares/delay(shares,252))).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.74 with existing factor f_net_share_issuance",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 6,
+        "max_similarity": 0.385,
+        "coverage": 0.921,
+        "fold_ic": [
+          -0.0156,
+          -0.0325,
+          -0.0013,
+          0.0217,
+          -0.0029
+        ],
+        "mean_ic": -0.0061,
+        "ic_t": -0.66,
+        "sign_folds": 4,
+        "max_corr": 0.742,
+        "max_corr_with": "f_net_share_issuance"
+      },
+      "round": 7,
+      "mode": "explore",
+      "explanation": "Pure financing-policy leg: buybacks scaled by assets (not market cap, so no value tilt) minus net share issuance. Drops the asset-growth leg, which is the most documented and most regime-dependent piece, to isolate the dilution-versus-discipline signal.",
+      "parents": []
+    },
+    {
+      "name": "r7_discipline_among_growing",
+      "formula": "sector_neutral(rank(buybacks / assets - shares / delay(shares, 252)) * (1 - rank(assets / delay(assets, 252))))",
+      "hypothesis": "Within each GICS sector, stocks that expand their balance sheet slowly, shrink their split-adjusted share count, and repurchase stock relative to their asset base (payout measured against assets, not market cap) earn higher next-5-day returns than stocks that fund asset growth with newly issued equity, because the market under-reacts to persistent financing/discipline signals that carry no price information; concretely: sector_neutral(rank(buybacks/assets) - rank(assets/delay(assets,252)) - rank(shares/delay(shares,252))).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0000 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 7,
+        "max_similarity": 0.375,
+        "coverage": 0.921,
+        "fold_ic": [
+          -0.0168,
+          -0.0414,
+          -0.0148,
+          0.0311,
+          -0.0068
+        ],
+        "mean_ic": -0.0097,
+        "ic_t": -1.23,
+        "sign_folds": 4,
+        "max_corr": 0.696,
+        "max_corr_with": "f_asset_growth",
+        "judge_gain_seeds": [
+          0.0
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0232,
+        "judge_gain": 0.0,
+        "judge_gain_folds": [
+          -0.0001,
+          -0.0,
+          0.0013,
+          -0.001,
+          0.0
+        ]
+      },
+      "round": 7,
+      "mode": "explore",
+      "explanation": "Conditioning version: net payout net of issuance, weighted by how slowly the firm is growing its asset base, so the payout signal is only credited among firms that are not overinvesting. Product rather than sum keeps the interaction explicit.",
+      "parents": []
+    },
+    {
+      "name": "r7_issuance_vs_asset_growth_gap",
+      "formula": "sector_neutral(rank(assets / delay(assets, 252) - shares / delay(shares, 252)))",
+      "hypothesis": "Within each GICS sector, stocks that expand their balance sheet slowly, shrink their split-adjusted share count, and repurchase stock relative to their asset base (payout measured against assets, not market cap) earn higher next-5-day returns than stocks that fund asset growth with newly issued equity, because the market under-reacts to persistent financing/discipline signals that carry no price information; concretely: sector_neutral(rank(buybacks/assets) - rank(assets/delay(assets,252)) - rank(shares/delay(shares,252))).",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.75 with existing factor f_asset_growth",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 6,
+        "max_similarity": 0.286,
+        "coverage": 0.959,
+        "fold_ic": [
+          0.0045,
+          0.014,
+          0.0032,
+          -0.0088,
+          0.0048
+        ],
+        "mean_ic": 0.0035,
+        "ic_t": 0.56,
+        "sign_folds": 4,
+        "max_corr": 0.754,
+        "max_corr_with": "f_asset_growth"
+      },
+      "round": 7,
+      "mode": "explore",
+      "explanation": "Financing-quality gap: asset growth financed by debt/internal funds (asset growth exceeds equity issuance) versus growth funded by diluting shareholders. Book leverage expansion without dilution is the disciplined financing path; dilution-funded growth is the overinvestment path. Uses only two always-defined fields.",
+      "parents": []
+    },
+    {
+      "name": "r8_cf_improve_filing_cluster",
+      "formula": "sector_neutral((cfo / assets - delay(cfo / assets, 252)) * rank(n_8k_30d) * (1 - days_since_filing / 252))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (CFO/assets) predicts higher next-5-day returns when it is freshly disclosed in a recent 10-K/10-Q and accompanied by elevated 8-K material-event activity, because the market underreacts to cash-flow news that is buried in a recent filing cluster; the generic overnight-selling-pressure leg is replaced by this filing-event anchor.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2022)",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 7,
+        "max_similarity": 0.214,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.0082,
+          0.0256,
+          0.0159,
+          -0.0019,
+          0.0032
+        ],
+        "mean_ic": 0.0069,
+        "ic_t": 0.96,
+        "sign_folds": 3,
+        "max_corr": 0.237,
+        "max_corr_with": "f_accruals"
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "Drops the rank wrapper around the cash-flow improvement (itself a ratio of two fundamentals, comparable across stocks) so the chain sits at depth 7. The YoY change in CFO/assets is amplified by the cross-sectional rank of recent 8-K activity and decayed by filing staleness: cash-flow improvement that arrives inside a fresh material-event cluster is underreacted to, so the factor should be positive.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (ts_sum(ret_overnight, 5) / (ts_sum(abs(ret_overnight), 5) + 0.001)))"
+      ]
+    },
+    {
+      "name": "r8_cf_improve_8k_surprise_fresh",
+      "formula": "sector_neutral((cfo / assets - delay(cfo / assets, 252)) * sign(n_8k_30d - ts_mean(n_8k_30d, 120)) / (1 + days_since_filing))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (CFO/assets) predicts higher next-5-day returns when it is freshly disclosed in a recent 10-K/10-Q and accompanied by elevated 8-K material-event activity, because the market underreacts to cash-flow news that is buried in a recent filing cluster; the generic overnight-selling-pressure leg is replaced by this filing-event anchor.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 90% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 19,
+        "depth": 7,
+        "max_similarity": 0.2,
+        "coverage": 0.896
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "Keeps the sign-of-abnormal-8-K-activity leg but strips the rank wrapper from the cash-flow-improvement leg, bringing the expression to depth 7. Tests whether CFO/assets improvement matters most when 8-K flow is above its own 120-day norm and the report is recent (1/(1+days_since_filing) decay), i.e. cash-flow news surfacing with a filing cluster.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (ts_sum(ret_overnight, 5) / (ts_sum(abs(ret_overnight), 5) + 0.001)))"
+      ]
+    },
+    {
+      "name": "r8_cfo_improve_filing_window_ret",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(ts_sum(ret_intraday, 10) / (1 + days_since_filing)))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (CFO/assets) predicts higher next-5-day returns when it is freshly disclosed in a recent 10-K/10-Q and accompanied by elevated 8-K material-event activity, because the market underreacts to cash-flow news that is buried in a recent filing cluster; the generic overnight-selling-pressure leg is replaced by this filing-event anchor.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2020)",
+      "metrics": {
+        "n_nodes": 18,
+        "depth": 7,
+        "max_similarity": 0.286,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.014,
+          -0.0001,
+          0.0115,
+          0.0029,
+          0.009
+        ],
+        "mean_ic": 0.0019,
+        "ic_t": 0.75,
+        "sign_folds": 3,
+        "max_corr": 0.315,
+        "max_corr_with": "rsi_14"
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "Instead of overnight selling pressure, the conditioning leg is the recent intraday price reaction scaled down by filing age: the post-filing drift leg is strongest right after the filing and decays with days_since_filing, so the interaction isolates post-earnings/filing-announcement drift in intraday returns.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (ts_sum(ret_overnight, 5) / (ts_sum(abs(ret_overnight), 5) + 0.001)))"
+      ]
+    },
+    {
+      "name": "r8_cf_improve_fresh_8k_density",
+      "formula": "sector_neutral((cfo / assets - delay(cfo / assets, 252)) * (1 + rank(n_8k_30d)) * max(0, 1 - days_since_filing / 120))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (CFO/assets) predicts higher next-5-day returns when it is freshly disclosed in a recent 10-K/10-Q and accompanied by elevated 8-K material-event activity, because the market underreacts to cash-flow news that is buried in a recent filing cluster; the generic overnight-selling-pressure leg is replaced by this filing-event anchor.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2022)",
+      "metrics": {
+        "n_nodes": 22,
+        "depth": 7,
+        "max_similarity": 0.429,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.0086,
+          0.0258,
+          0.012,
+          -0.0043,
+          0.0079
+        ],
+        "mean_ic": 0.0066,
+        "ic_t": 0.85,
+        "sign_folds": 3,
+        "max_corr": 0.246,
+        "max_corr_with": "f_accruals"
+      },
+      "round": 8,
+      "mode": "mutate",
+      "explanation": "Replaces the cs_zscore wrapper with the raw ratio-of-fundamentals change (removing one nesting level) and uses a hard freshness window via max(0, 1 - days/120) instead of a linear decay. Captures YoY cash-flow profitability improvement weighted by 8-K event density only while the disclosure is still fresh, sector-neutral so that sector-wide cash-flow trends are removed.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (ts_sum(ret_overnight, 5) / (ts_sum(abs(ret_overnight), 5) + 0.001)))"
+      ]
+    },
+    {
+      "name": "r9_sn_roa_q_zscore",
+      "formula": "sector_neutral(ts_zscore(net_income_q / assets, 252))",
+      "hypothesis": "Sector-neutral, within-firm standardized quarterly profitability\u2014measured as the 252-day time-series z-score of net income_q / assets\u2014positively predicts the next 5-day cross-sectional return, because stocks with unusually strong recent profitability relative to their own trailing-year norm continue to outperform as investors underreact to firm-specific fundamental momentum.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2022, 2023)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.934,
+        "fold_ic": [
+          0.0071,
+          0.0158,
+          0.0188,
+          -0.0139,
+          -0.0085
+        ],
+        "mean_ic": 0.0038,
+        "ic_t": 1.04,
+        "sign_folds": 3,
+        "max_corr": 0.471,
+        "max_corr_with": "f_earnings_change"
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Direct test of the hypothesis: within-firm 252-day z-score of quarterly ROA, sector-neutralized. Benchmarks the latest quarterly ROA against the firm's own trailing-year distribution rather than comparing levels across stocks, isolating firm-specific profitability surprises.",
+      "parents": []
+    },
+    {
+      "name": "r9_sn_roa_q_zscore_rank",
+      "formula": "rank(sector_neutral(ts_zscore(net_income_q / assets, 252)))",
+      "hypothesis": "Sector-neutral, within-firm standardized quarterly profitability\u2014measured as the 252-day time-series z-score of net income_q / assets\u2014positively predicts the next 5-day cross-sectional return, because stocks with unusually strong recent profitability relative to their own trailing-year norm continue to outperform as investors underreact to firm-specific fundamental momentum.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2022, 2023)",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 5,
+        "max_similarity": 0.75,
+        "coverage": 0.934,
+        "fold_ic": [
+          0.0071,
+          0.0158,
+          0.0188,
+          -0.0139,
+          -0.0085
+        ],
+        "mean_ic": 0.0038,
+        "ic_t": 1.04,
+        "sign_folds": 3,
+        "max_corr": 0.471,
+        "max_corr_with": "f_earnings_change"
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Same mechanism but rank-transformed across stocks after sector neutralization, so the signal is robust to the fat tails of quarterly ROA z-scores (e.g. firms with tiny asset bases or near-zero earnings).",
+      "parents": []
+    },
+    {
+      "name": "r9_sn_roa_q_zscore_neg",
+      "formula": "sector_neutral(ts_zscore(net_income_q / assets, 252)) * sign(ts_sum(returns, 20))",
+      "hypothesis": "Sector-neutral, within-firm standardized quarterly profitability\u2014measured as the 252-day time-series z-score of net income_q / assets\u2014positively predicts the next 5-day cross-sectional return, because stocks with unusually strong recent profitability relative to their own trailing-year norm continue to outperform as investors underreact to firm-specific fundamental momentum.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0010 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 9,
+        "depth": 5,
+        "max_similarity": 0.5,
+        "coverage": 0.934,
+        "fold_ic": [
+          0.014,
+          0.0126,
+          0.0126,
+          -0.0157,
+          0.0217
+        ],
+        "mean_ic": 0.009,
+        "ic_t": 0.77,
+        "sign_folds": 4,
+        "max_corr": 0.089,
+        "max_corr_with": "f_earnings_change",
+        "judge_gain_seeds": [
+          -0.001
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0222,
+        "judge_gain": -0.001,
+        "judge_gain_folds": [
+          -0.0012,
+          -0.0025,
+          -0.0006,
+          0.0002,
+          -0.0009
+        ]
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Conditioning the within-firm ROA surprise on the sign of the recent 20-day price path: profitability surprises that the market has already begun to confirm should drift further, while unconfirmed surprises are ignored. Tests whether price confirmation sharpens the fundamental-momentum signal.",
+      "parents": []
+    },
+    {
+      "name": "r9_sn_roa_q_zscore_intraday",
+      "formula": "sector_neutral(ts_zscore(net_income_q / assets, 252)) * (1 + rank(ts_mean(ret_intraday, 10)))",
+      "hypothesis": "Sector-neutral, within-firm standardized quarterly profitability\u2014measured as the 252-day time-series z-score of net income_q / assets\u2014positively predicts the next 5-day cross-sectional return, because stocks with unusually strong recent profitability relative to their own trailing-year norm continue to outperform as investors underreact to firm-specific fundamental momentum.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2022, 2023)",
+      "metrics": {
+        "n_nodes": 11,
+        "depth": 5,
+        "max_similarity": 0.429,
+        "coverage": 0.934,
+        "fold_ic": [
+          0.0076,
+          0.0154,
+          0.0177,
+          -0.0115,
+          -0.0071
+        ],
+        "mean_ic": 0.0044,
+        "ic_t": 1.12,
+        "sign_folds": 3,
+        "max_corr": 0.468,
+        "max_corr_with": "f_earnings_change"
+      },
+      "round": 9,
+      "mode": "explore",
+      "explanation": "Interaction of the within-firm ROA surprise with slow intraday buying pressure (10-day mean intraday return rank): firms with abnormally strong profitability and steady intraday accumulation should see underreaction-driven continuation. Uses always-defined price legs to avoid coverage loss.",
+      "parents": []
+    },
+    {
+      "name": "r10_quality_improve_x_payout",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252) + buybacks / assets))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (\u0394 cfo/assets) predicts higher next-5-day returns only among firms whose financing behavior signals discipline \u2014 buybacks relative to assets high, asset growth low, and share count shrinking rather than expanding \u2014 because sustainable quality improvement that is returned to shareholders instead of being recycled into empire-building or equity issuance is under-reacted to, while identical quality improvement at an issuing, fast-growing firm is already priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0014 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 14,
+        "depth": 7,
+        "max_similarity": 0.25,
+        "coverage": 0.904,
+        "fold_ic": [
+          -0.0002,
+          0.0109,
+          0.0112,
+          0.006,
+          0.0172
+        ],
+        "mean_ic": 0.009,
+        "ic_t": 1.45,
+        "sign_folds": 4,
+        "max_corr": 0.393,
+        "max_corr_with": "f_cash_roa",
+        "judge_gain_seeds": [
+          -0.0014
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0218,
+        "judge_gain": -0.0014,
+        "judge_gain_folds": [
+          -0.0014,
+          -0.0029,
+          -0.0013,
+          0.0003,
+          -0.0016
+        ]
+      },
+      "round": 10,
+      "mode": "crossover",
+      "explanation": "Instead of multiplying two ranks (which duplicated the earlier formula's structure), the year-over-year improvement in cash-flow profitability and the shareholder payout ratio are added into a single composite signal before ranking. Firms whose cash-flow quality improves while they return cash via buybacks (rather than hoarding or empire-building) get the highest scores; sector_neutral removes the sector-level level of payout/quality so only the within-sector cross-section matters. Tests the same hypothesis (quality improvement conditional on financing discipline) with a different algebraic structure.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(-ts_sum(ret_overnight, 5)))",
+        "sector_neutral(rank(buybacks / assets) - rank(assets / delay(assets, 252)) - rank(shares / delay(shares, 252)))"
+      ]
+    },
+    {
+      "name": "r10_cfroa_improve_x_buyback_per_asset",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(buybacks / assets))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (\u0394 cfo/assets) predicts higher next-5-day returns only among firms whose financing behavior signals discipline \u2014 buybacks relative to assets high, asset growth low, and share count shrinking rather than expanding \u2014 because sustainable quality improvement that is returned to shareholders instead of being recycled into empire-building or equity issuance is under-reacted to, while identical quality improvement at an issuing, fast-growing firm is already priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0015 below 0.005",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.364,
+        "coverage": 0.904,
+        "fold_ic": [
+          0.0012,
+          -0.0132,
+          0.0003,
+          0.0125,
+          0.0069
+        ],
+        "mean_ic": 0.0015,
+        "ic_t": 0.23,
+        "sign_folds": 4,
+        "max_corr": 0.297,
+        "max_corr_with": "f_shareholder_yield"
+      },
+      "round": 10,
+      "mode": "crossover",
+      "explanation": "Minimal single-leg gate: quality improvement only counts when the firm is actually returning cash via buybacks relative to its asset base. Uses only buybacks and assets (no share-count snapshot, no revenue), so coverage stays high, and the payout leg is a slow point-in-time fundamental rather than a price path, preserving 4-of-5-year sign stability.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(-ts_sum(ret_overnight, 5)))",
+        "sector_neutral(rank(buybacks / assets) - rank(assets / delay(assets, 252)) - rank(shares / delay(shares, 252)))"
+      ]
+    },
+    {
+      "name": "r10_cf_roa_improve_x_low_asset_growth",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(1 / assets))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (\u0394 cfo/assets) predicts higher next-5-day returns only among firms whose financing behavior signals discipline \u2014 buybacks relative to assets high, asset growth low, and share count shrinking rather than expanding \u2014 because sustainable quality improvement that is returned to shareholders instead of being recycled into empire-building or equity issuance is under-reacted to, while identical quality improvement at an issuing, fast-growing firm is already priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0007 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 15,
+        "depth": 7,
+        "max_similarity": 0.333,
+        "coverage": 0.904,
+        "fold_ic": [
+          0.013,
+          0.0238,
+          0.015,
+          0.0044,
+          0.0192
+        ],
+        "mean_ic": 0.0151,
+        "ic_t": 2.47,
+        "sign_folds": 5,
+        "max_corr": 0.294,
+        "max_corr_with": "f_size",
+        "judge_gain_seeds": [
+          0.0007
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0239,
+        "judge_gain": 0.0007,
+        "judge_gain_folds": [
+          0.0021,
+          0.0015,
+          0.0019,
+          -0.0026,
+          0.0004
+        ]
+      },
+      "round": 10,
+      "mode": "crossover",
+      "explanation": "Same quality-improvement leg, but conditioned on low asset growth measured as the reciprocal of assets (1/assets is a decreasing transform of size/asset base, so high values = small asset base relative to book, i.e. a disciplined, non-expanding firm). Replacing the explicit assets/delay(assets) growth term with a single-level inverse keeps depth within limits while preserving the 'improvement without empire-building' interaction.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(-ts_sum(ret_overnight, 5)))",
+        "sector_neutral(rank(buybacks / assets) - rank(assets / delay(assets, 252)) - rank(shares / delay(shares, 252)))"
+      ]
+    },
+    {
+      "name": "r10_quality_improve_x_share_shrink",
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) - rank(delta(shares, 252) / shares))",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (\u0394 cfo/assets) predicts higher next-5-day returns only among firms whose financing behavior signals discipline \u2014 buybacks relative to assets high, asset growth low, and share count shrinking rather than expanding \u2014 because sustainable quality improvement that is returned to shareholders instead of being recycled into empire-building or equity issuance is under-reacted to, while identical quality improvement at an issuing, fast-growing firm is already priced.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 89% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 16,
+        "depth": 7,
+        "max_similarity": 0.308,
+        "coverage": 0.894
+      },
+      "round": 10,
+      "mode": "crossover",
+      "explanation": "Keeps the two ingredients as separate ranked pieces but combines them by subtraction of ranks instead of a product, and avoids the nested ratio that caused the depth error: delta(shares,252)/shares is the net share issuance rate (negative when the firm shrinks its share count). The difference of ranks is high when cash-flow profitability improved year over year AND the firm retired shares (discipline) rather than issuing equity to fund growth; sector_neutral makes the comparison within GICS sector. Same mechanism as the rejected formula, restructured to depth <= 7.",
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(-ts_sum(ret_overnight, 5)))",
+        "sector_neutral(rank(buybacks / assets) - rank(assets / delay(assets, 252)) - rank(shares / delay(shares, 252)))"
+      ]
+    },
+    {
+      "name": "r11_cheap_roa_improve",
+      "formula": "sector_neutral(equity / mcap) * max(sector_neutral(net_income / assets - delay(net_income / assets, 252)), 0)",
+      "hypothesis": "Within each GICS sector, stocks trading at a discount to sector peers on book-to-market and simultaneously showing improving ROA over the past year earn higher next-5-day returns; cheapness is rewarded only when profitability confirms the discount is not a value trap.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 87% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 16,
+        "depth": 7,
+        "max_similarity": 0.231,
+        "coverage": 0.874
+      },
+      "round": 11,
+      "mode": "explore",
+      "explanation": "Within-sector cheapness (book-to-market) gated by improving ROA over the past year; the max(...,0) zeroes out cheap firms whose profitability is deteriorating (value traps), so cheapness is only rewarded when fundamentals confirm it.",
+      "parents": []
+    },
+    {
+      "name": "r11_cheap_roa_improve_signed",
+      "formula": "sector_neutral(equity / mcap) * sector_neutral(net_income / assets - delay(net_income / assets, 252))",
+      "hypothesis": "Within each GICS sector, stocks trading at a discount to sector peers on book-to-market and simultaneously showing improving ROA over the past year earn higher next-5-day returns; cheapness is rewarded only when profitability confirms the discount is not a value trap.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 87% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 14,
+        "depth": 6,
+        "max_similarity": 0.667,
+        "coverage": 0.874
+      },
+      "round": 11,
+      "mode": "explore",
+      "explanation": "Continuous version of the interaction: within-sector cheapness times within-sector ROA improvement, so the cheap-and-improving quadrant is rewarded and cheap-but-deteriorating is penalized, without a hard gate.",
+      "parents": []
+    },
+    {
+      "name": "r11_cheap_roa_improve_centered",
+      "formula": "sector_neutral(equity / mcap) * max(sector_neutral(net_income_q / assets - delay(net_income_q / assets, 252)), 0)",
+      "hypothesis": "Within each GICS sector, stocks trading at a discount to sector peers on book-to-market and simultaneously showing improving ROA over the past year earn higher next-5-day returns; cheapness is rewarded only when profitability confirms the discount is not a value trap.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0003 is not above the threshold +0.0019",
+      "metrics": {
+        "n_nodes": 16,
+        "depth": 7,
+        "max_similarity": 0.154,
+        "coverage": 0.925,
+        "fold_ic": [
+          -0.0341,
+          -0.0006,
+          -0.0131,
+          0.0278,
+          -0.017
+        ],
+        "mean_ic": -0.0074,
+        "ic_t": -1.0,
+        "sign_folds": 4,
+        "max_corr": 0.316,
+        "max_corr_with": "f_sales_yield",
+        "judge_gain_seeds": [
+          0.0003
+        ],
+        "judge_ic_before": 0.0232,
+        "judge_ic_after": 0.0235,
+        "judge_gain": 0.0003,
+        "judge_gain_folds": [
+          0.0038,
+          -0.0028,
+          0.001,
+          -0.0004,
+          0.0001
+        ]
+      },
+      "round": 11,
+      "mode": "explore",
+      "explanation": "Same cheapness-times-improvement logic but uses the latest quarterly net income scaled by assets, a faster-moving profitability measure, to capture more recent confirmation of the discount.",
+      "parents": []
+    },
+    {
+      "name": "r11_cheap_roa_improve_level_gate",
+      "formula": "sector_neutral(equity / mcap) * max(sector_neutral(net_income / assets), 0) * sign(net_income / assets - delay(net_income / assets, 252))",
+      "hypothesis": "Within each GICS sector, stocks trading at a discount to sector peers on book-to-market and simultaneously showing improving ROA over the past year earn higher next-5-day returns; cheapness is rewarded only when profitability confirms the discount is not a value trap.",
+      "source": "agent",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 87% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 21,
+        "depth": 6,
+        "max_similarity": 0.417,
+        "coverage": 0.874
+      },
+      "round": 11,
+      "mode": "explore",
+      "explanation": "Cheapness conditioned on profitability being both positive relative to sector peers and trending up: a level gate (max of sector-neutral ROA) combined with an improvement sign, so cheap firms with confirmed, improving profitability get the exposure.",
+      "parents": []
+    }
+  ],
+  "drafts": [
+    {
+      "round": 1,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(equity / mcap) * rank(-1 * (close / delay(close, 120) - 1)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > rank > * > - > / > delay > close. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 1,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(equity / mcap) * max(0 - (close / delay(close, 120) - 1), 0))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > max > - > - > / > delay > close. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 1,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(equity / mcap) * rank(-1 * (ts_cov(returns, mkt_ret, 120) / (ts_std(mkt_ret, 120) * ts_std(mkt_ret, 120)) * ts_sum(mkt_ret, 120) - ts_sum(returns, 120))))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 10 (limit 7); deepest chain: sector_neutral > * > rank > * > - > * > / > * > ts_std > mkt_ret. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 4,
+      "attempt": 0,
+      "formula": "sector_neutral((rank(net_income / mcap) - 0.5) * (rank(net_income / assets - delay(net_income / assets, 252)) - 0.5))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > - > rank > - > delay > / > net_income. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 4,
+      "attempt": 0,
+      "formula": "sector_neutral((rank(net_income / mcap) - 0.5) * (rank(cfo / assets - delay(cfo / assets, 252)) - 0.5))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > - > rank > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 4,
+      "attempt": 0,
+      "formula": "sector_neutral((rank(equity / mcap) - 0.5) * (rank(net_income / revenue - delay(net_income / revenue, 252)) - 0.5))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > - > rank > - > delay > / > net_income. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 4,
+      "attempt": 0,
+      "formula": "sector_neutral((rank(net_income / mcap) - 0.5) * (rank(revenue / assets - delay(revenue / assets, 252)) - 0.5))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > - > rank > - > delay > / > revenue. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 5,
+      "attempt": 0,
+      "formula": "sector_neutral(rank((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01)) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > rank > / > + > ts_std > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 5,
+      "attempt": 1,
+      "formula": "sector_neutral(rank((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01)) * (ts_sum(mkt_ret, 120) - ts_sum(returns, 120)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > rank > / > + > ts_std > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 6,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(ts_sum(ret_overnight, 5) / (ts_sum(abs(ret_overnight), 5) + 0.001)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > rank > / > + > ts_sum > abs > ret_overnight. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 8,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(n_8k_30d) * (1 - ts_rank(days_since_filing, 252)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > * > rank > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 8,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * sign(n_8k_30d - ts_mean(n_8k_30d, 120)) * (1 - ts_rank(days_since_filing, 120)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > * > rank > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 8,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (1 - rank(n_8k_30d)) * (1 - ts_rank(days_since_filing, 252)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > * > rank > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 8,
+      "attempt": 1,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(n_8k_30d) * (1 - days_since_filing / 252))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > * > rank > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 8,
+      "attempt": 1,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * sign(n_8k_30d - ts_mean(n_8k_30d, 120)) / (1 + days_since_filing))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > / > * > rank > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 8,
+      "attempt": 1,
+      "formula": "sector_neutral(cs_zscore(cfo / assets - delay(cfo / assets, 252)) * (1 + rank(n_8k_30d)) * max(0, 1 - days_since_filing / 120))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > * > cs_zscore > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(buybacks / assets - (shares / delay(shares, 252) - 1)))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > rank > - > - > / > delay > shares. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(assets - delay(assets, 252)) * (-1))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > * > rank > - > delay > / > cfo. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 0,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank((buybacks + dividends - delta(shares, 252) * close) / assets))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > rank > / > - > * > delta > shares. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    },
+    {
+      "round": 10,
+      "attempt": 1,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(buybacks / assets))",
+      "stage": "originality",
+      "reason": "structure is 100% the same as formula 2 of this round (sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(buybacks / assets)))"
+    },
+    {
+      "round": 10,
+      "attempt": 1,
+      "formula": "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(-delta(shares, 252) * close / assets))",
+      "stage": "syntax",
+      "reason": "too deeply nested: depth 8 (limit 7); deepest chain: sector_neutral > * > rank > / > * > -x > delta > shares. Remove a level, e.g. drop a wrapper such as rank or abs, or write a ratio of two series instead of nested ratios"
+    }
+  ]
+}

@@ -1,0 +1,1944 @@
+{
+  "created": "2026-11-20T10:26:14+00:00",
+  "n": 70,
+  "seed": 49,
+  "accepted": 0,
+  "gates": {
+    "min_coverage": 0.9,
+    "max_similarity": 0.8,
+    "max_abs_corr": 0.7,
+    "min_sign_folds": 4,
+    "min_abs_ic": 0.005,
+    "min_gain_folds": 3,
+    "min_gain_seeds": 4,
+    "judge": {
+      "num_leaves": 3,
+      "min_child_samples": 1000,
+      "n_estimators": 150,
+      "reg_lambda": 0,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8
+    },
+    "judge_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "threshold": 0.00077,
+  "candidates": [
+    {
+      "name": "random_1",
+      "formula": "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0006 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.97,
+        "fold_ic": [
+          -0.0185,
+          -0.0059,
+          -0.0178,
+          -0.0081,
+          -0.0053
+        ],
+        "mean_ic": -0.0111,
+        "ic_t": -2.18,
+        "sign_folds": 5,
+        "max_corr": 0.275,
+        "max_corr_with": "n_8k_30d",
+        "judge_gain_seeds": [
+          -0.0005,
+          -0.0018,
+          -0.0007,
+          -0.0008,
+          0.0009
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0154,
+        "judge_gain": -0.0006,
+        "judge_gain_folds": [
+          -0.0017,
+          0.002,
+          -0.0016,
+          -0.0033,
+          0.0017
+        ]
+      }
+    },
+    {
+      "name": "random_2",
+      "formula": "ts_rank((ts_zscore(returns, 60) + decay_linear(vwap, 10)), 10)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0037 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0146,
+          -0.0127,
+          -0.006,
+          0.013,
+          -0.0177
+        ],
+        "mean_ic": -0.0076,
+        "ic_t": -0.78,
+        "sign_folds": 4,
+        "max_corr": 0.626,
+        "max_corr_with": "ret_1d",
+        "judge_gain_seeds": [
+          -0.0051,
+          -0.0034,
+          -0.0044,
+          -0.0036,
+          -0.0022
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0122,
+        "judge_gain": -0.0037,
+        "judge_gain_folds": [
+          -0.005,
+          -0.0004,
+          -0.0112,
+          -0.0045,
+          0.0024
+        ]
+      }
+    },
+    {
+      "name": "random_3",
+      "formula": "ts_max(sector_neutral(sign(open)), 40)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "name": "random_4",
+      "formula": "ts_min((ts_corr(high, lm_uncertainty, 10) * ts_cov(ret_intraday, days_since_filing, 20)), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 11% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 8,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.108
+      }
+    },
+    {
+      "name": "random_5",
+      "formula": "ts_corr(ts_std(rank(mkt_ret), 60), ts_mean(lm_net_tone, 60), 20)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "name": "random_6",
+      "formula": "(lm_net_tone - delta(lm_negative, 10))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.98 with existing factor lm_net_tone",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 0.987,
+        "fold_ic": [
+          0.0181,
+          0.023,
+          0.0308,
+          -0.0386,
+          0.0167
+        ],
+        "mean_ic": 0.01,
+        "ic_t": 1.08,
+        "sign_folds": 4,
+        "max_corr": 0.982,
+        "max_corr_with": "lm_net_tone"
+      }
+    },
+    {
+      "name": "random_7",
+      "formula": "ts_std(ts_zscore(decay_linear(mkt_ret, 60), 60), 10)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 0/5 folds (flips in 2019, 2020, 2021, 2022, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.955,
+        "fold_ic": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "mean_ic": NaN,
+        "ic_t": NaN,
+        "sign_folds": 0,
+        "max_corr": 0.0,
+        "max_corr_with": ""
+      }
+    },
+    {
+      "name": "random_8",
+      "formula": "ts_max(cs_zscore(max(close, lm_neg_change)), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2023)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.915,
+        "fold_ic": [
+          -0.0019,
+          0.0071,
+          -0.0006,
+          -0.0365,
+          0.0207
+        ],
+        "mean_ic": -0.0022,
+        "ic_t": 0.12,
+        "sign_folds": 3,
+        "max_corr": 0.216,
+        "max_corr_with": "lm_positive"
+      }
+    },
+    {
+      "name": "random_9",
+      "formula": "rank(delta(cs_zscore(lm_net_tone), 2))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2022, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.989,
+        "fold_ic": [
+          -0.0032,
+          -0.0125,
+          -0.0067,
+          0.0085,
+          0.0029
+        ],
+        "mean_ic": -0.0022,
+        "ic_t": -1.1,
+        "sign_folds": 3,
+        "max_corr": 0.038,
+        "max_corr_with": "lm_neg_change"
+      }
+    },
+    {
+      "name": "random_10",
+      "formula": "ts_zscore(ts_std(ts_corr(ret_overnight, returns, 10), 40), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2023)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0041,
+          0.0182,
+          0.0081,
+          0.0203,
+          -0.0146
+        ],
+        "mean_ic": 0.0056,
+        "ic_t": 1.35,
+        "sign_folds": 3,
+        "max_corr": 0.05,
+        "max_corr_with": "vol_ratio"
+      }
+    },
+    {
+      "name": "random_11",
+      "formula": "cs_zscore((rank(dollar_volume) - close))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2023)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0112,
+          -0.0083,
+          0.0004,
+          0.0339,
+          -0.0101
+        ],
+        "mean_ic": 0.0054,
+        "ic_t": 0.31,
+        "sign_folds": 3,
+        "max_corr": 0.221,
+        "max_corr_with": "dist_52w_high"
+      }
+    },
+    {
+      "name": "random_12",
+      "formula": "(lm_uncertainty - (n_8k_30d * vwap))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.79 with existing factor n_8k_30d",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 0.99,
+        "fold_ic": [
+          -0.0123,
+          0.0039,
+          -0.0086,
+          0.0378,
+          -0.0042
+        ],
+        "mean_ic": 0.0033,
+        "ic_t": 0.43,
+        "sign_folds": 2,
+        "max_corr": 0.794,
+        "max_corr_with": "n_8k_30d"
+      }
+    },
+    {
+      "name": "random_13",
+      "formula": "(mkt_ret + days_since_filing)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 1.00 with existing factor days_since_filing",
+      "metrics": {
+        "n_nodes": 3,
+        "depth": 2,
+        "max_similarity": 0.0,
+        "coverage": 0.99,
+        "fold_ic": [
+          0.0107,
+          0.0218,
+          -0.0019,
+          -0.0199,
+          0.0252
+        ],
+        "mean_ic": 0.0072,
+        "ic_t": 0.95,
+        "sign_folds": 3,
+        "max_corr": 1.0,
+        "max_corr_with": "days_since_filing"
+      }
+    },
+    {
+      "name": "random_14",
+      "formula": "ts_min(ts_max(low, 20), 10)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2021, 2023)",
+      "metrics": {
+        "n_nodes": 3,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0097,
+          0.0087,
+          0.0005,
+          -0.0347,
+          0.0136
+        ],
+        "mean_ic": -0.0043,
+        "ic_t": -0.15,
+        "sign_folds": 2,
+        "max_corr": 0.213,
+        "max_corr_with": "lm_positive"
+      }
+    },
+    {
+      "name": "random_15",
+      "formula": "delay(ts_corr(n_8k_30d, ret_intraday, 60), 20)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0029 below 0.005",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 0.965,
+        "fold_ic": [
+          0.0007,
+          -0.0209,
+          0.0166,
+          0.0094,
+          0.0086
+        ],
+        "mean_ic": 0.0029,
+        "ic_t": 0.3,
+        "sign_folds": 4,
+        "max_corr": 0.035,
+        "max_corr_with": "lm_net_tone"
+      }
+    },
+    {
+      "name": "random_16",
+      "formula": "ts_zscore((ts_mean(dollar_volume, 10) / ret_overnight), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2021, 2022, 2023)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.933,
+        "fold_ic": [
+          0.0007,
+          0.0154,
+          -0.0,
+          -0.011,
+          -0.001
+        ],
+        "mean_ic": 0.0008,
+        "ic_t": -0.87,
+        "sign_folds": 2,
+        "max_corr": 0.053,
+        "max_corr_with": "ret_1d"
+      }
+    },
+    {
+      "name": "random_17",
+      "formula": "ts_skew(ts_max(decay_linear(returns, 3), 20), 40)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0189,
+          0.0261,
+          0.0184,
+          0.0151,
+          -0.0028
+        ],
+        "mean_ic": 0.0076,
+        "ic_t": 0.6,
+        "sign_folds": 3,
+        "max_corr": 0.094,
+        "max_corr_with": "ret_20d"
+      }
+    },
+    {
+      "name": "random_18",
+      "formula": "ts_cov(ts_corr(ts_max(n_8k_30d, 10), n_8k_30d, 3), (decay_linear(days_since_filing, 5) / days_since_filing), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 9,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.001
+      }
+    },
+    {
+      "name": "random_19",
+      "formula": "decay_linear(decay_linear(ret_overnight, 120), 10)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 3,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.014,
+          0.0062,
+          -0.0411,
+          0.001,
+          -0.0367
+        ],
+        "mean_ic": -0.0169,
+        "ic_t": -1.22,
+        "sign_folds": 3,
+        "max_corr": 0.344,
+        "max_corr_with": "ret_120d"
+      }
+    },
+    {
+      "name": "random_20",
+      "formula": "decay_linear(sign(returns), 60)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 3,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0376,
+          0.0181,
+          -0.0345,
+          0.0143,
+          -0.0442
+        ],
+        "mean_ic": -0.0168,
+        "ic_t": -1.4,
+        "sign_folds": 3,
+        "max_corr": 0.587,
+        "max_corr_with": "rsi_14"
+      }
+    },
+    {
+      "name": "random_21",
+      "formula": "ts_rank(cs_zscore(ts_min(mkt_ret, 40)), 60)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "name": "random_22",
+      "formula": "ts_min(sector_neutral((close * vwap)), 40)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0129,
+          0.0139,
+          -0.0078,
+          -0.0054,
+          0.0082
+        ],
+        "mean_ic": 0.0044,
+        "ic_t": 0.33,
+        "sign_folds": 3,
+        "max_corr": 0.136,
+        "max_corr_with": "log_dollar_vol"
+      }
+    },
+    {
+      "name": "random_23",
+      "formula": "ts_rank(ts_corr(ts_cov(lm_uncertainty, lm_neg_change, 20), sector_neutral(mkt_ret), 20), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "name": "random_24",
+      "formula": "cs_zscore(ts_corr(max(returns, lm_negative), ts_std(dollar_volume, 120), 40))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2023)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.955,
+        "fold_ic": [
+          -0.0128,
+          -0.0187,
+          0.0099,
+          -0.0005,
+          0.0193
+        ],
+        "mean_ic": -0.0006,
+        "ic_t": -0.78,
+        "sign_folds": 3,
+        "max_corr": 0.035,
+        "max_corr_with": "volume_ratio"
+      }
+    },
+    {
+      "name": "random_25",
+      "formula": "ts_sum(delay(ts_max(days_since_filing, 10), 20), 20)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2022, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.975,
+        "fold_ic": [
+          -0.0078,
+          0.0021,
+          -0.016,
+          0.0001,
+          0.0173
+        ],
+        "mean_ic": -0.0009,
+        "ic_t": 0.13,
+        "sign_folds": 2,
+        "max_corr": 0.152,
+        "max_corr_with": "days_since_filing"
+      }
+    },
+    {
+      "name": "random_26",
+      "formula": "(ts_max(ts_corr(dollar_volume, days_since_filing, 40), 10) - rank((vwap - ret_intraday)))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0017 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 9,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.975,
+        "fold_ic": [
+          0.0115,
+          0.0042,
+          0.0021,
+          0.0252,
+          -0.002
+        ],
+        "mean_ic": 0.0082,
+        "ic_t": 0.82,
+        "sign_folds": 4,
+        "max_corr": 0.176,
+        "max_corr_with": "hl_range_20d",
+        "judge_gain_seeds": [
+          -0.0026,
+          -0.0039,
+          -0.0016,
+          -0.0018,
+          0.0015
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0143,
+        "judge_gain": -0.0017,
+        "judge_gain_folds": [
+          0.0006,
+          -0.0022,
+          -0.0102,
+          0.0051,
+          -0.0018
+        ]
+      }
+    },
+    {
+      "name": "random_27",
+      "formula": "cs_zscore(max(ts_rank(days_since_filing, 20), min(low, vwap)))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2023)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.984,
+        "fold_ic": [
+          -0.0095,
+          0.0097,
+          -0.0009,
+          -0.0347,
+          0.0132
+        ],
+        "mean_ic": -0.0044,
+        "ic_t": -0.15,
+        "sign_folds": 3,
+        "max_corr": 0.22,
+        "max_corr_with": "dist_52w_high"
+      }
+    },
+    {
+      "name": "random_28",
+      "formula": "(ts_sum(ts_sum(open, 20), 5) + ts_sum(rank(n_8k_30d), 3))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2021, 2023)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.999,
+        "fold_ic": [
+          -0.0102,
+          0.0085,
+          0.0003,
+          -0.0343,
+          0.0121
+        ],
+        "mean_ic": -0.0047,
+        "ic_t": -0.19,
+        "sign_folds": 2,
+        "max_corr": 0.214,
+        "max_corr_with": "lm_positive"
+      }
+    },
+    {
+      "name": "random_29",
+      "formula": "ts_min(ts_mean(ts_sum(lm_uncertainty, 3), 40), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.81 with existing factor lm_uncertainty",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.941,
+        "fold_ic": [
+          0.001,
+          0.0077,
+          0.0196,
+          -0.0067,
+          0.002
+        ],
+        "mean_ic": 0.0047,
+        "ic_t": 0.91,
+        "sign_folds": 4,
+        "max_corr": 0.806,
+        "max_corr_with": "lm_uncertainty"
+      }
+    },
+    {
+      "name": "random_30",
+      "formula": "sign(delta(cs_zscore(volume), 3))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0046 below 0.005",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0038,
+          -0.0022,
+          0.0014,
+          0.0147,
+          0.0053
+        ],
+        "mean_ic": 0.0046,
+        "ic_t": 1.46,
+        "sign_folds": 4,
+        "max_corr": 0.021,
+        "max_corr_with": "days_since_filing"
+      }
+    },
+    {
+      "name": "random_31",
+      "formula": "decay_linear(max(rank(lm_neg_change), ts_min(low, 10)), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2023)",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.974,
+        "fold_ic": [
+          -0.0084,
+          0.0109,
+          -0.0011,
+          -0.0343,
+          0.0126
+        ],
+        "mean_ic": -0.0041,
+        "ic_t": -0.13,
+        "sign_folds": 3,
+        "max_corr": 0.228,
+        "max_corr_with": "hl_range_20d"
+      }
+    },
+    {
+      "name": "random_32",
+      "formula": "ts_corr(ts_zscore(dollar_volume, 10), min(sector_neutral(lm_neg_change), ts_corr(high, returns, 40)), 10)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 74% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 9,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.738
+      }
+    },
+    {
+      "name": "random_33",
+      "formula": "sqrt(delay((vwap * returns), 5))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2021)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0051,
+          -0.0036,
+          0.001,
+          -0.01,
+          -0.006
+        ],
+        "mean_ic": -0.0027,
+        "ic_t": -2.81,
+        "sign_folds": 3,
+        "max_corr": 0.195,
+        "max_corr_with": "rsi_14"
+      }
+    },
+    {
+      "name": "random_34",
+      "formula": "ts_min(log(lm_negative), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 1.00 with existing factor lm_negative",
+      "metrics": {
+        "n_nodes": 3,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 0.989,
+        "fold_ic": [
+          -0.0285,
+          -0.0244,
+          -0.0276,
+          0.0464,
+          -0.0232
+        ],
+        "mean_ic": -0.0115,
+        "ic_t": -1.19,
+        "sign_folds": 4,
+        "max_corr": 0.995,
+        "max_corr_with": "lm_negative"
+      }
+    },
+    {
+      "name": "random_35",
+      "formula": "ts_corr(abs(ts_max(lm_negative, 5)), ts_corr(min(lm_neg_change, dollar_volume), delay(close, 10), 10), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 1% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 4,
+        "max_similarity": 0.125,
+        "coverage": 0.014
+      }
+    },
+    {
+      "name": "random_36",
+      "formula": "(ts_mean((days_since_filing * mkt_ret), 120) - ts_max(high, 20))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2021, 2023)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.953,
+        "fold_ic": [
+          0.008,
+          -0.0098,
+          -0.0002,
+          0.0357,
+          -0.017
+        ],
+        "mean_ic": 0.0033,
+        "ic_t": -0.01,
+        "sign_folds": 2,
+        "max_corr": 0.214,
+        "max_corr_with": "lm_positive"
+      }
+    },
+    {
+      "name": "random_37",
+      "formula": "sector_neutral(ts_min(cs_zscore(ret_intraday), 20))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2022)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0154,
+          0.0009,
+          -0.0061,
+          0.0039,
+          -0.0077
+        ],
+        "mean_ic": -0.0049,
+        "ic_t": -1.06,
+        "sign_folds": 3,
+        "max_corr": 0.477,
+        "max_corr_with": "hl_range_20d"
+      }
+    },
+    {
+      "name": "random_38",
+      "formula": "ts_zscore(ts_min(rank(vwap), 10), 60)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0004 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.983,
+        "fold_ic": [
+          -0.0389,
+          0.027,
+          -0.051,
+          -0.0008,
+          -0.0443
+        ],
+        "mean_ic": -0.0216,
+        "ic_t": -1.78,
+        "sign_folds": 4,
+        "max_corr": 0.65,
+        "max_corr_with": "ret_60d",
+        "judge_gain_seeds": [
+          -0.0012,
+          -0.0008,
+          -0.0011,
+          -0.0003,
+          0.0015
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0156,
+        "judge_gain": -0.0004,
+        "judge_gain_folds": [
+          -0.0008,
+          -0.0014,
+          -0.0017,
+          -0.0002,
+          0.0024
+        ]
+      }
+    },
+    {
+      "name": "random_39",
+      "formula": "delta(ts_mean(sector_neutral(returns), 20), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0131,
+          -0.0285,
+          -0.0071,
+          -0.0014,
+          0.0028
+        ],
+        "mean_ic": -0.0042,
+        "ic_t": -0.66,
+        "sign_folds": 3,
+        "max_corr": 0.383,
+        "max_corr_with": "ret_5d"
+      }
+    },
+    {
+      "name": "random_40",
+      "formula": "(min(ts_zscore(lm_negative, 120), delay(lm_negative, 10)) / cs_zscore(ts_corr(dollar_volume, volume, 3)))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.953,
+        "fold_ic": [
+          -0.0145,
+          -0.0127,
+          0.0167,
+          0.0149,
+          -0.0096
+        ],
+        "mean_ic": -0.0011,
+        "ic_t": -0.2,
+        "sign_folds": 3,
+        "max_corr": 0.383,
+        "max_corr_with": "lm_neg_change"
+      }
+    },
+    {
+      "name": "random_41",
+      "formula": "ts_rank((volume + ts_max(lm_uncertainty, 20)), 40)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0003 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.972,
+        "fold_ic": [
+          0.0197,
+          -0.0196,
+          0.0139,
+          0.0054,
+          0.0118
+        ],
+        "mean_ic": 0.0063,
+        "ic_t": 1.4,
+        "sign_folds": 4,
+        "max_corr": 0.548,
+        "max_corr_with": "volume_ratio",
+        "judge_gain_seeds": [
+          -0.0025,
+          -0.0004,
+          -0.0005,
+          -0.0001,
+          0.002
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0157,
+        "judge_gain": -0.0003,
+        "judge_gain_folds": [
+          -0.0004,
+          -0.001,
+          -0.0013,
+          -0.0002,
+          0.0015
+        ]
+      }
+    },
+    {
+      "name": "random_42",
+      "formula": "(cs_zscore(min(open, ret_overnight)) / ts_sum(volume, 5))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0002 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0087,
+          -0.0216,
+          -0.0146,
+          -0.0007,
+          -0.0043
+        ],
+        "mean_ic": -0.0065,
+        "ic_t": 0.53,
+        "sign_folds": 4,
+        "max_corr": 0.305,
+        "max_corr_with": "ret_1d",
+        "judge_gain_seeds": [
+          -0.0022,
+          -0.0003,
+          -0.0004,
+          -0.0003,
+          0.002
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0157,
+        "judge_gain": -0.0002,
+        "judge_gain_folds": [
+          -0.0004,
+          -0.001,
+          -0.0013,
+          -0.0002,
+          0.0017
+        ]
+      }
+    },
+    {
+      "name": "random_43",
+      "formula": "delta((days_since_filing - decay_linear(days_since_filing, 20)), 5)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2022)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.143,
+        "coverage": 0.982,
+        "fold_ic": [
+          0.0045,
+          -0.0079,
+          -0.0141,
+          0.0014,
+          -0.0059
+        ],
+        "mean_ic": -0.0044,
+        "ic_t": 0.76,
+        "sign_folds": 3,
+        "max_corr": 0.21,
+        "max_corr_with": "days_since_filing"
+      }
+    },
+    {
+      "name": "random_44",
+      "formula": "ts_std(sector_neutral(dollar_volume), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2021, 2022)",
+      "metrics": {
+        "n_nodes": 3,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0207,
+          0.0254,
+          -0.0183,
+          -0.0487,
+          0.04
+        ],
+        "mean_ic": 0.0038,
+        "ic_t": 0.63,
+        "sign_folds": 3,
+        "max_corr": 0.599,
+        "max_corr_with": "log_dollar_vol"
+      }
+    },
+    {
+      "name": "random_45",
+      "formula": "ts_zscore(decay_linear(ts_zscore(lm_neg_change, 10), 120), 20)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "name": "random_46",
+      "formula": "decay_linear(ts_corr(ts_rank(vwap, 5), dollar_volume, 40), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2023)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0083,
+          0.0018,
+          -0.0199,
+          -0.005,
+          0.0014
+        ],
+        "mean_ic": -0.006,
+        "ic_t": -0.28,
+        "sign_folds": 3,
+        "max_corr": 0.31,
+        "max_corr_with": "ret_120d"
+      }
+    },
+    {
+      "name": "random_47",
+      "formula": "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0004 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0038,
+          0.007,
+          -0.0377,
+          -0.025,
+          -0.0103
+        ],
+        "mean_ic": -0.014,
+        "ic_t": -1.48,
+        "sign_folds": 4,
+        "max_corr": 0.24,
+        "max_corr_with": "ret_60d",
+        "judge_gain_seeds": [
+          -0.0014,
+          -0.0007,
+          -0.0006,
+          -0.0004,
+          0.0012
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0156,
+        "judge_gain": -0.0004,
+        "judge_gain_folds": [
+          0.002,
+          -0.0009,
+          -0.004,
+          -0.0002,
+          0.0012
+        ]
+      }
+    },
+    {
+      "name": "random_48",
+      "formula": "ts_mean(ts_sum(log(high), 40), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2021, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0067,
+          0.0071,
+          0.0056,
+          -0.0365,
+          0.016
+        ],
+        "mean_ic": -0.0029,
+        "ic_t": -0.01,
+        "sign_folds": 2,
+        "max_corr": 0.214,
+        "max_corr_with": "lm_positive"
+      }
+    },
+    {
+      "name": "random_49",
+      "formula": "sqrt(((lm_neg_change * returns) + ts_sum(days_since_filing, 20)))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0012 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.969,
+        "fold_ic": [
+          0.0107,
+          0.0385,
+          0.0021,
+          0.002,
+          -0.0122
+        ],
+        "mean_ic": 0.0082,
+        "ic_t": 1.42,
+        "sign_folds": 4,
+        "max_corr": 0.421,
+        "max_corr_with": "days_since_filing",
+        "judge_gain_seeds": [
+          -0.003,
+          -0.0016,
+          -0.0008,
+          -0.0022,
+          0.0015
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0147,
+        "judge_gain": -0.0012,
+        "judge_gain_folds": [
+          0.0014,
+          0.0006,
+          -0.0032,
+          0.0009,
+          -0.0058
+        ]
+      }
+    },
+    {
+      "name": "random_50",
+      "formula": "ts_zscore((low / ts_skew(lm_negative, 120)), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 48% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.484
+      }
+    },
+    {
+      "name": "random_51",
+      "formula": "(ts_zscore(sector_neutral(ret_intraday), 40) / rank(sector_neutral(open)))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2021, 2022, 2023)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0031,
+          -0.0104,
+          0.0022,
+          0.0009,
+          0.0041
+        ],
+        "mean_ic": -0.0013,
+        "ic_t": -0.65,
+        "sign_folds": 2,
+        "max_corr": 0.598,
+        "max_corr_with": "ret_1d"
+      }
+    },
+    {
+      "name": "random_52",
+      "formula": "cs_zscore(ts_cov(n_8k_30d, ts_cov(dollar_volume, n_8k_30d, 5), 120))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2023)",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.962,
+        "fold_ic": [
+          0.0094,
+          -0.0211,
+          -0.0035,
+          -0.034,
+          0.0252
+        ],
+        "mean_ic": -0.0048,
+        "ic_t": -0.19,
+        "sign_folds": 3,
+        "max_corr": 0.137,
+        "max_corr_with": "lm_negative"
+      }
+    },
+    {
+      "name": "random_53",
+      "formula": "(days_since_filing + max(log(n_8k_30d), lm_uncertainty))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 0.99 with existing factor days_since_filing",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.99,
+        "fold_ic": [
+          0.0091,
+          0.0227,
+          -0.0005,
+          -0.0216,
+          0.0267
+        ],
+        "mean_ic": 0.0073,
+        "ic_t": 1.0,
+        "sign_folds": 3,
+        "max_corr": 0.992,
+        "max_corr_with": "days_since_filing"
+      }
+    },
+    {
+      "name": "random_54",
+      "formula": "ts_cov(open, (ts_rank(lm_uncertainty, 10) * sign(lm_net_tone)), 20)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain +0.0001 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.981,
+        "fold_ic": [
+          0.0034,
+          0.0287,
+          0.0003,
+          0.0024,
+          -0.0032
+        ],
+        "mean_ic": 0.0063,
+        "ic_t": 0.33,
+        "sign_folds": 4,
+        "max_corr": 0.021,
+        "max_corr_with": "resid_ret_20d",
+        "judge_gain_seeds": [
+          -0.0007,
+          0.0,
+          -0.0017,
+          0.0011,
+          0.0019
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0161,
+        "judge_gain": 0.0001,
+        "judge_gain_folds": [
+          0.0065,
+          -0.0019,
+          0.0044,
+          0.0043,
+          -0.0129
+        ]
+      }
+    },
+    {
+      "name": "random_55",
+      "formula": "ts_sum(delay(ts_cov(low, ret_overnight, 20), 5), 40)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2022)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0,
+          0.0029,
+          0.0132,
+          -0.0228,
+          0.0269
+        ],
+        "mean_ic": 0.004,
+        "ic_t": 0.26,
+        "sign_folds": 3,
+        "max_corr": 0.353,
+        "max_corr_with": "vol_60d"
+      }
+    },
+    {
+      "name": "random_56",
+      "formula": "(ret_intraday * delta(ts_mean(lm_neg_change, 10), 2))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0021 below 0.005",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.941,
+        "fold_ic": [
+          0.005,
+          0.0001,
+          0.0068,
+          0.0031,
+          -0.0044
+        ],
+        "mean_ic": 0.0021,
+        "ic_t": 0.71,
+        "sign_folds": 4,
+        "max_corr": 0.013,
+        "max_corr_with": "lm_neg_change"
+      }
+    },
+    {
+      "name": "random_57",
+      "formula": "ts_corr(close, delay(ts_rank(ret_intraday, 60), 3), 20)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2020, 2022, 2023)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0249,
+          -0.0038,
+          0.0361,
+          -0.0146,
+          -0.023
+        ],
+        "mean_ic": 0.0039,
+        "ic_t": 0.67,
+        "sign_folds": 2,
+        "max_corr": 0.071,
+        "max_corr_with": "ret_60d"
+      }
+    },
+    {
+      "name": "random_58",
+      "formula": "ts_mean(ts_corr(log(ret_intraday), (lm_uncertainty * returns), 3), 5)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2022)",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.988,
+        "fold_ic": [
+          -0.0041,
+          0.0316,
+          0.0181,
+          -0.0132,
+          0.0008
+        ],
+        "mean_ic": 0.0067,
+        "ic_t": 0.79,
+        "sign_folds": 3,
+        "max_corr": 0.106,
+        "max_corr_with": "log_dollar_vol"
+      }
+    },
+    {
+      "name": "random_59",
+      "formula": "ts_min(cs_zscore((lm_net_tone / returns)), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 54% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 5,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.543
+      }
+    },
+    {
+      "name": "random_60",
+      "formula": "delay(ts_std(ts_zscore(n_8k_30d, 5), 40), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 0% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "name": "random_61",
+      "formula": "ts_rank(ts_max(rank(open), 3), 60)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0014 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0363,
+          0.021,
+          -0.0446,
+          -0.0013,
+          -0.0377
+        ],
+        "mean_ic": -0.0198,
+        "ic_t": -1.13,
+        "sign_folds": 4,
+        "max_corr": 0.627,
+        "max_corr_with": "rsi_14",
+        "judge_gain_seeds": [
+          -0.0013,
+          -0.0021,
+          -0.0009,
+          -0.0024,
+          -0.0001
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0146,
+        "judge_gain": -0.0014,
+        "judge_gain_folds": [
+          -0.0007,
+          -0.0037,
+          -0.0028,
+          -0.0026,
+          0.003
+        ]
+      }
+    },
+    {
+      "name": "random_62",
+      "formula": "ts_rank(ts_corr(ts_std(high, 3), delay(dollar_volume, 2), 10), 3)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2021)",
+      "metrics": {
+        "n_nodes": 6,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0005,
+          0.0055,
+          0.006,
+          -0.01,
+          -0.0025
+        ],
+        "mean_ic": -0.0003,
+        "ic_t": -0.67,
+        "sign_folds": 3,
+        "max_corr": 0.07,
+        "max_corr_with": "volume_ratio"
+      }
+    },
+    {
+      "name": "random_63",
+      "formula": "rank(ts_skew(ts_mean(returns, 5), 10))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "increment",
+      "reason": "judge Rank IC gain -0.0004 is not above the threshold +0.0008",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0371,
+          -0.0132,
+          -0.0086,
+          0.0151,
+          -0.0153
+        ],
+        "mean_ic": -0.0118,
+        "ic_t": -1.54,
+        "sign_folds": 4,
+        "max_corr": 0.111,
+        "max_corr_with": "ret_5d",
+        "judge_gain_seeds": [
+          -0.0025,
+          -0.0004,
+          -0.0008,
+          -0.0002,
+          0.0018
+        ],
+        "judge_ic_before": 0.016,
+        "judge_ic_after": 0.0156,
+        "judge_gain": -0.0004,
+        "judge_gain_folds": [
+          -0.001,
+          -0.001,
+          -0.0013,
+          -0.0002,
+          0.0015
+        ]
+      }
+    },
+    {
+      "name": "random_64",
+      "formula": "cs_zscore((ret_intraday + open))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2020, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 3,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.011,
+          0.0089,
+          -0.0005,
+          -0.0341,
+          0.0103
+        ],
+        "mean_ic": -0.0053,
+        "ic_t": -0.24,
+        "sign_folds": 3,
+        "max_corr": 0.218,
+        "max_corr_with": "dist_52w_high"
+      }
+    },
+    {
+      "name": "random_65",
+      "formula": "ts_std(ts_zscore(sector_neutral(ret_intraday), 5), 20)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 3/5 folds (flips in 2019, 2022)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.333,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.0184,
+          -0.0269,
+          -0.0164,
+          0.013,
+          -0.0047
+        ],
+        "mean_ic": -0.0033,
+        "ic_t": -0.15,
+        "sign_folds": 3,
+        "max_corr": 0.122,
+        "max_corr_with": "volume_ratio"
+      }
+    },
+    {
+      "name": "random_66",
+      "formula": "sqrt(rank(sqrt(lm_negative)))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "redundancy",
+      "reason": "mean |rank correlation| 1.00 with existing factor lm_negative",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.99,
+        "fold_ic": [
+          -0.0294,
+          -0.024,
+          -0.0272,
+          0.0458,
+          -0.0231
+        ],
+        "mean_ic": -0.0116,
+        "ic_t": -1.19,
+        "sign_folds": 4,
+        "max_corr": 1.0,
+        "max_corr_with": "lm_negative"
+      }
+    },
+    {
+      "name": "random_67",
+      "formula": "ts_sum(ts_corr((volume + dollar_volume), ts_mean(mkt_ret, 20), 3), 120)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "mean validation |IC| 0.0012 below 0.005",
+      "metrics": {
+        "n_nodes": 7,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          -0.0082,
+          -0.0202,
+          -0.0011,
+          -0.0121,
+          0.0358
+        ],
+        "mean_ic": -0.0012,
+        "ic_t": 0.12,
+        "sign_folds": 4,
+        "max_corr": 0.077,
+        "max_corr_with": "ret_120d"
+      }
+    },
+    {
+      "name": "random_68",
+      "formula": "cs_zscore(ts_skew(ts_min(n_8k_30d, 60), 120))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 33% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.333
+      }
+    },
+    {
+      "name": "random_69",
+      "formula": "(delta(ts_cov(vwap, low, 20), 2) * ts_cov(ts_max(open, 120), abs(lm_negative), 5))",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "coverage",
+      "reason": "defined on only 44% of rows (minimum 90%)",
+      "metrics": {
+        "n_nodes": 10,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 0.444
+      }
+    },
+    {
+      "name": "random_70",
+      "formula": "ts_rank(ts_zscore(delay(open, 10), 120), 5)",
+      "hypothesis": "",
+      "source": "random",
+      "status": "rejected",
+      "stage": "stability",
+      "reason": "IC sign is consistent in only 2/5 folds (flips in 2019, 2020, 2023)",
+      "metrics": {
+        "n_nodes": 4,
+        "depth": 4,
+        "max_similarity": 0.0,
+        "coverage": 1.0,
+        "fold_ic": [
+          0.003,
+          0.0022,
+          -0.0059,
+          -0.0075,
+          0.004
+        ],
+        "mean_ic": -0.0009,
+        "ic_t": -1.28,
+        "sign_folds": 2,
+        "max_corr": 0.237,
+        "max_corr_with": "ret_20d"
+      }
+    }
+  ]
+}

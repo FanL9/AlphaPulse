@@ -1,0 +1,468 @@
+{
+  "created": "2026-11-20T09:47:31+00:00",
+  "n": 40,
+  "seed": 1042,
+  "conditional_on": "gates 1-5 (syntax, originality, coverage, redundancy, stability)",
+  "random_formulas_screened": 254,
+  "judge_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "quantile": 0.95,
+  "quantile_value": 0.00077,
+  "threshold": 0.00077,
+  "judge_baseline_fold_ic": [
+    0.005,
+    0.0249,
+    0.0265,
+    -0.0274,
+    0.0508
+  ],
+  "gain_mean": -0.00135,
+  "gain_std": 0.00243,
+  "samples": [
+    {
+      "formula": "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+      "judge_gain": -0.00125,
+      "fold_ic": [
+        0.0253,
+        0.0176,
+        0.0141,
+        -0.0046,
+        0.007
+      ]
+    },
+    {
+      "formula": "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+      "judge_gain": -0.0,
+      "fold_ic": [
+        0.0224,
+        0.0228,
+        0.0117,
+        -0.011,
+        0.0204
+      ]
+    },
+    {
+      "formula": "sector_neutral((ts_min(ret_overnight, 120) * (ret_intraday * mkt_ret)))",
+      "judge_gain": -0.00029,
+      "fold_ic": [
+        -0.009,
+        -0.0098,
+        -0.0108,
+        0.0008,
+        -0.0071
+      ]
+    },
+    {
+      "formula": "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+      "judge_gain": -0.00037,
+      "fold_ic": [
+        -0.049,
+        -0.0029,
+        -0.0036,
+        -0.0044,
+        -0.0343
+      ]
+    },
+    {
+      "formula": "(ts_min(lm_net_tone, 3) / volume)",
+      "judge_gain": -0.00185,
+      "fold_ic": [
+        0.019,
+        0.012,
+        0.0197,
+        -0.048,
+        0.0338
+      ]
+    },
+    {
+      "formula": "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+      "judge_gain": -0.00433,
+      "fold_ic": [
+        -0.0203,
+        -0.041,
+        -0.0044,
+        -0.0099,
+        0.0019
+      ]
+    },
+    {
+      "formula": "((lm_negative / ts_max(mkt_ret, 120)) + rank(sector_neutral(days_since_filing)))",
+      "judge_gain": -0.0004,
+      "fold_ic": [
+        0.0017,
+        0.0089,
+        0.0004,
+        0.031,
+        0.0113
+      ]
+    },
+    {
+      "formula": "sector_neutral(ts_mean((returns * open), 10))",
+      "judge_gain": -0.00227,
+      "fold_ic": [
+        -0.0048,
+        -0.0122,
+        -0.0185,
+        0.0047,
+        -0.008
+      ]
+    },
+    {
+      "formula": "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+      "judge_gain": -0.0003,
+      "fold_ic": [
+        -0.0044,
+        0.0257,
+        0.0023,
+        0.0237,
+        0.0079
+      ]
+    },
+    {
+      "formula": "ts_max(decay_linear(sign(lm_net_tone), 10), 60)",
+      "judge_gain": 0.00077,
+      "fold_ic": [
+        0.0061,
+        0.009,
+        0.0377,
+        -0.0225,
+        0.0059
+      ]
+    },
+    {
+      "formula": "ts_min(ts_max((n_8k_30d - mkt_ret), 120), 60)",
+      "judge_gain": -0.00134,
+      "fold_ic": [
+        -0.0219,
+        -0.0092,
+        -0.0115,
+        0.0153,
+        -0.0101
+      ]
+    },
+    {
+      "formula": "decay_linear(delay(ts_std(lm_net_tone, 120), 20), 3)",
+      "judge_gain": -0.00065,
+      "fold_ic": [
+        0.014,
+        0.0168,
+        0.0068,
+        0.0176,
+        -0.0191
+      ]
+    },
+    {
+      "formula": "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+      "judge_gain": -0.00098,
+      "fold_ic": [
+        0.0099,
+        0.0248,
+        0.0064,
+        0.0146,
+        0.0074
+      ]
+    },
+    {
+      "formula": "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+      "judge_gain": -0.00224,
+      "fold_ic": [
+        -0.028,
+        -0.0066,
+        -0.0191,
+        -0.0177,
+        -0.0202
+      ]
+    },
+    {
+      "formula": "sign(ts_cov(ts_corr(vwap, days_since_filing, 60), ts_cov(days_since_filing, lm_net_tone, 20), 60))",
+      "judge_gain": -0.00645,
+      "fold_ic": [
+        0.0244,
+        0.0093,
+        0.0135,
+        -0.0077,
+        0.0072
+      ]
+    },
+    {
+      "formula": "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)",
+      "judge_gain": -0.00046,
+      "fold_ic": [
+        -0.005,
+        -0.0142,
+        0.0006,
+        -0.0162,
+        -0.0184
+      ]
+    },
+    {
+      "formula": "cs_zscore(ts_skew(decay_linear(vwap, 10), 10))",
+      "judge_gain": -0.00066,
+      "fold_ic": [
+        -0.0044,
+        -0.0249,
+        0.0093,
+        -0.0045,
+        -0.0089
+      ]
+    },
+    {
+      "formula": "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+      "judge_gain": -0.00101,
+      "fold_ic": [
+        -0.0109,
+        -0.0042,
+        -0.0252,
+        -0.0259,
+        -0.003
+      ]
+    },
+    {
+      "formula": "(delta(low, 2) - lm_neg_change)",
+      "judge_gain": -0.00036,
+      "fold_ic": [
+        -0.0195,
+        -0.0201,
+        0.0012,
+        -0.0024,
+        -0.0088
+      ]
+    },
+    {
+      "formula": "ts_corr(cs_zscore(min(dollar_volume, days_since_filing)), max(dollar_volume, ret_intraday), 60)",
+      "judge_gain": 0.00038,
+      "fold_ic": [
+        0.0022,
+        0.0251,
+        -0.0114,
+        0.022,
+        0.009
+      ]
+    },
+    {
+      "formula": "delta(max(ret_overnight, (ret_overnight + n_8k_30d)), 20)",
+      "judge_gain": -0.00036,
+      "fold_ic": [
+        0.0217,
+        0.0069,
+        0.0225,
+        -0.0205,
+        0.0038
+      ]
+    },
+    {
+      "formula": "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)",
+      "judge_gain": -0.00037,
+      "fold_ic": [
+        0.0181,
+        0.0078,
+        0.0176,
+        0.0164,
+        -0.0044
+      ]
+    },
+    {
+      "formula": "min((ts_cov(ret_intraday, n_8k_30d, 10) * ret_overnight), cs_zscore(delta(high, 10)))",
+      "judge_gain": 0.00387,
+      "fold_ic": [
+        -0.0203,
+        -0.0044,
+        -0.0038,
+        0.0114,
+        -0.0234
+      ]
+    },
+    {
+      "formula": "ts_mean(delay(lm_neg_change, 5), 60)",
+      "judge_gain": -0.00107,
+      "fold_ic": [
+        -0.0341,
+        -0.0442,
+        -0.0084,
+        0.0224,
+        -0.0022
+      ]
+    },
+    {
+      "formula": "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+      "judge_gain": 0.00087,
+      "fold_ic": [
+        -0.0016,
+        0.0368,
+        0.0044,
+        0.0067,
+        0.0184
+      ]
+    },
+    {
+      "formula": "ts_zscore(((lm_net_tone + close) + (lm_neg_change + volume)), 40)",
+      "judge_gain": -0.00046,
+      "fold_ic": [
+        0.0177,
+        -0.0242,
+        0.0187,
+        0.0057,
+        0.011
+      ]
+    },
+    {
+      "formula": "sector_neutral(decay_linear(ts_rank(days_since_filing, 5), 5))",
+      "judge_gain": -0.00815,
+      "fold_ic": [
+        0.0083,
+        0.0188,
+        0.0239,
+        -0.0071,
+        0.0064
+      ]
+    },
+    {
+      "formula": "delta(max(max(returns, low), sign(ret_overnight)), 10)",
+      "judge_gain": -0.00142,
+      "fold_ic": [
+        -0.0206,
+        -0.0066,
+        -0.0026,
+        0.0135,
+        -0.0212
+      ]
+    },
+    {
+      "formula": "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+      "judge_gain": -0.00055,
+      "fold_ic": [
+        -0.0246,
+        -0.0057,
+        -0.0118,
+        -0.0074,
+        -0.0141
+      ]
+    },
+    {
+      "formula": "(cs_zscore(ts_max(vwap, 20)) + sector_neutral(delta(close, 10)))",
+      "judge_gain": -0.00082,
+      "fold_ic": [
+        -0.008,
+        -0.0098,
+        -0.0183,
+        0.0002,
+        -0.0063
+      ]
+    },
+    {
+      "formula": "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+      "judge_gain": -0.00126,
+      "fold_ic": [
+        -0.0197,
+        -0.0309,
+        -0.013,
+        0.0046,
+        -0.0013
+      ]
+    },
+    {
+      "formula": "ts_zscore(sector_neutral(ts_rank(low, 5)), 20)",
+      "judge_gain": -0.00014,
+      "fold_ic": [
+        -0.005,
+        -0.0243,
+        0.0024,
+        -0.0049,
+        -0.0062
+      ]
+    },
+    {
+      "formula": "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)",
+      "judge_gain": -0.00218,
+      "fold_ic": [
+        -0.0089,
+        -0.0012,
+        -0.0032,
+        -0.0044,
+        -0.0391
+      ]
+    },
+    {
+      "formula": "ts_mean(ts_std(ts_skew(close, 5), 20), 120)",
+      "judge_gain": -0.00073,
+      "fold_ic": [
+        0.0052,
+        0.0141,
+        0.0063,
+        -0.003,
+        0.0257
+      ]
+    },
+    {
+      "formula": "cs_zscore(sector_neutral(delay(volume, 10)))",
+      "judge_gain": -0.00224,
+      "fold_ic": [
+        -0.0075,
+        -0.0198,
+        -0.0052,
+        0.0153,
+        -0.0152
+      ]
+    },
+    {
+      "formula": "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)",
+      "judge_gain": -0.00048,
+      "fold_ic": [
+        -0.0177,
+        -0.0155,
+        -0.0101,
+        -0.0046,
+        -0.0042
+      ]
+    },
+    {
+      "formula": "ts_std((rank(lm_net_tone) * ts_std(low, 5)), 10)",
+      "judge_gain": -0.00156,
+      "fold_ic": [
+        0.0115,
+        0.0207,
+        0.0109,
+        -0.0498,
+        0.0402
+      ]
+    },
+    {
+      "formula": "ts_corr(decay_linear(max(high, low), 120), decay_linear(ts_min(high, 3), 10), 5)",
+      "judge_gain": -0.01119,
+      "fold_ic": [
+        -0.0244,
+        -0.0068,
+        0.0175,
+        -0.0181,
+        -0.0163
+      ]
+    },
+    {
+      "formula": "(delay(ts_cov(lm_negative, lm_uncertainty, 60), 1) * log(lm_net_tone))",
+      "judge_gain": -0.00068,
+      "fold_ic": [
+        0.0132,
+        -0.0114,
+        0.0079,
+        0.0069,
+        0.0202
+      ]
+    },
+    {
+      "formula": "((low / cs_zscore(lm_negative)) + sign(lm_uncertainty))",
+      "judge_gain": -0.00122,
+      "fold_ic": [
+        -0.0216,
+        -0.0141,
+        -0.0164,
+        0.0355,
+        -0.0183
+      ]
+    }
+  ]
+}

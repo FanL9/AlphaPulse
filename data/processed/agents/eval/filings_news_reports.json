@@ -1,0 +1,2767 @@
+[
+ {
+  "agent": "filings_news",
+  "ticker": "BA",
+  "as_of": "2026-11-20T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "Recent news is mixed: Boeing achieved 737-10 certification in October 2026 and won a 140-jet 737-10 order from Avolon, but it is cutting 5% of commercial airplane workers because the production increase is taking longer than expected, and the Q3 2026 update included a 737 MAX delivery guidance reset [2][3][4][6]. The 10-Q confirms the rate-47 stabilization is now expected in 2027 rather than 2026, with the delay described as adversely affecting financial position, results of operations and cash flows [6]. With no new filing since 2026-10-27 and the next earnings release not expected until around late January 2027, the next five trading days are likely driven by news flow around deliveries, the workforce reduction and certification follow-through [1][2][3].",
+  "news_tone": "mixed",
+  "evidence_strength": "moderate",
+  "gaps": [
+   "No passages cover the actual Q3 2026 revenue, earnings per share, free cash flow or backlog figures beyond the statement of a third-quarter loss",
+   "No updated 2026 or 2027 full-year financial guidance figures are given",
+   "No passages cover the 777X first-delivery timing beyond the April 2026 10-Q statement of 2027",
+   "No passages cover defense (BDS) contract awards, charges or the KC-46A tanker in the recent period",
+   "No passages cover analyst estimates, order/delivery data for October or November 2026, or any events after 2026-11-18"
+  ],
+  "findings": [
+   {
+    "claim": "Boeing said on 2026-11-09 it will cut 5% of commercial airplane workers as the production increase takes longer than expected, while it works to stabilize 737 MAX production rates [2].",
+    "citations": [
+     2
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "The 10-Q filed 2026-10-27 states Boeing now expects to stabilize 737 production at 47 per month in 2027 (previously planned for 2026) and that the delay in future production rate increases is adversely affecting its financial position, results of operations and cash flows [6][7].",
+    "citations": [
+     6,
+     7
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "The Q3 2026 earnings release on 2026-10-27 reported a third-quarter loss and said 737 MAX deliveries would miss targets, and the stock plunged after earnings [4].",
+    "citations": [
+     4
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Boeing achieved certification of the 737-7 and the engine anti-ice solution in Q3 2026 and certification of the 737-10 in October 2026, with about 45 737-7 and 737-10 aircraft in inventory as of September 30, 2026 [6]; a 2026-11-18 article said BA has cleared key 737 MAX certification hurdles but that delivery execution remains critical [1].",
+    "citations": [
+     1,
+     6
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "filing+news"
+   },
+   {
+    "claim": "Avolon's record purchase of 140 Boeing 737-10 jets highlighted fresh demand for larger single-aisle aircraft and the existing order backlog, though the 2026-11-06 article noted the share price at US$172.50 after a 1-month return of down 9.12% and a 90-day return of down 26.41% following the Q3 2026 update and delivery guidance reset [3].",
+    "citations": [
+     3
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "The 10-Q filed 2026-10-27 repeats standing risk language that a number of fixed-price development programs have reach-forward losses and that additional reach-forward losses may be required in future periods [9].",
+    "citations": [
+     9
+    ],
+    "stance": "neutral",
+    "importance": "low",
+    "source": "filing"
+   }
+  ],
+  "overview": {
+   "ticker": "BA",
+   "as_of": "2026-11-20T20:00:00",
+   "index_up_to": "2026-11-18",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2026-01-30",
+     "period": "2025-12-31",
+     "days_ago": 294,
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-10-27",
+     "period": "2026-09-30",
+     "days_ago": 24,
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2026-10-27",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "item_names": [
+      "Results of operations and financial condition (earnings release)"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067411/ba-20261027.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2026-10-27",
+    "days_since_last_release": 24,
+    "estimated_next_release": "2027-01-25",
+    "days_to_estimated_next_release": 66,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2026-01-30",
+     "part": "MD&A",
+     "negative_pct": 2.298,
+     "uncertainty_pct": 1.228,
+     "previous_filed": "2025-02-03",
+     "negative_change_pp": -0.162,
+     "uncertainty_change_pp": 0.043
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-10-27",
+     "part": "MD&A",
+     "negative_pct": 2.569,
+     "uncertainty_pct": 1.087,
+     "previous_filed": "2026-07-28",
+     "negative_change_pp": 0.174,
+     "uncertainty_change_pp": -0.005
+    }
+   ],
+   "news_count": {
+    "last_7_days": 35,
+    "last_30_days": 293
+   }
+  },
+  "sources": [
+   {
+    "n": 1,
+    "doc_type": "news",
+    "ticker": "BA",
+    "form": "news",
+    "date": "2026-11-18",
+    "section": "News",
+    "heading": "Can Boeing's 737 MAX Certifications Accelerate Its Recovery?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/boeings-737-max-certifications-accelerate-112400466.html",
+    "chunk_id": "c29f1e0e1bf5594d86362bc6e0d2057e2de7f348",
+    "text": "Can Boeing's 737 MAX Certifications Accelerate Its Recovery?. BA clears key 737 MAX certification hurdles, advances production plans and benefits from strong aircraft demand, but delivery execution remains critical."
+   },
+   {
+    "n": 2,
+    "doc_type": "news",
+    "ticker": "BA",
+    "form": "news",
+    "date": "2026-11-09",
+    "section": "News",
+    "heading": "Boeing to cut 5% of commercial airplane workers as production increase takes longer than expected",
+    "url": "https://finnhub.io/api/news?id=8a061cddeb45b88e9cce69ab4aa61d70b661ef869d28e148c18d1087bd5a6399",
+    "chunk_id": "9c88e4f20c40879b56650f669ebb08368a9cf57e",
+    "text": "Boeing to cut 5% of commercial airplane workers as production increase takes longer than expected. Boeing has been working to stabilize production rates of its bestselling 737 Max planes, which are made outside of Seattle."
+   },
+   {
+    "n": 3,
+    "doc_type": "news",
+    "ticker": "BA",
+    "form": "news",
+    "date": "2026-11-06",
+    "section": "News",
+    "heading": "Boeing (BA) Looks 8% Overvalued Following Avolon\u2019s 140 Jet Order",
+    "url": "https://finnhub.io/api/news?id=eb9bde43beead2c56ad9b7a1be5de46db2c7293d29eee7bf34e704c5e45a29e7",
+    "chunk_id": "775b2508a83c4de62268ad65df73cdbc66f5fd53",
+    "text": "Boeing (BA) Looks 8% Overvalued Following Avolon\u2019s 140 Jet Order. Avolon\u2019s record purchase of 140 Boeing 737-10 jets has put Boeing (BA) back in focus for investors, highlighting fresh demand for larger single aisle aircraft and the company\u2019s existing order backlog. Boeing\u2019s recent headlines have not translated into strength for the ticker, with the share price at US$172.50 after a 1 month share price return of down 9.12% and a 90 day share price return of down 26.41% following the Q3 2026 update and delivery guidance reset. Over the past year the picture..."
+   },
+   {
+    "n": 4,
+    "doc_type": "news",
+    "ticker": "BA",
+    "form": "news",
+    "date": "2026-10-27",
+    "section": "News",
+    "heading": "Boeing Stock Plunges After Earnings. Two Big Issues Are Delaying Progress.",
+    "url": "https://finnhub.io/api/news?id=9dce3509dde3cf4e66c4d659970d0b0a284ee6db25a43dbace6bee26b20bfe52",
+    "chunk_id": "3a730a786228dab565555cd5af04702f5054a290",
+    "text": "Boeing Stock Plunges After Earnings. Two Big Issues Are Delaying Progress.. The company reports a third-quarter loss and says 737 MAX deliveries would miss targets."
+   },
+   {
+    "n": 6,
+    "doc_type": "filing",
+    "ticker": "BA",
+    "form": "10-Q",
+    "date": "2026-10-27",
+    "section": "Item 2 MD&A",
+    "heading": "Cumulative firm orders",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+    "chunk_id": "f34ee9e8ab28a8b9b524beb3ae0b3613db2fd028",
+    "text": "All revenues and costs associated with military derivative aircraft production are reported in the BDS segment.\n\u2020 Customer financing aircraft orders are identified in parentheses.\n* Approximate undelivered orders by minor model for September 30, 2026 and December 31, 2025: 737-7 (6%, 6%), 737-8 (58%, 60%), 737-9 (3%, 5%) and 737-10 (33%, 29%).\n737 Program We increased the accounting quantity by 400 units during the nine months ended September 30, 2026, due to the program's normal progress of obtaining additional orders and delivering airplanes. The accounting quantity was unchanged during the three months ended September 30, 2026. During the second quarter of 2026, the 737 program began to transition from a production rate of 42 to 47 per month with the concurrence of the Federal Aviation Administration (FAA). We continue to work toward stabilizing production at 47 per month and now expect to stabilize in 2027. Consistent with our focus on safety and quality, after demonstrating stability at rate 47 for a period of time, we plan to increase to rate 52. We began low-rate production on a new 737 production line in July 2026. The new production line must be production-certified by the FAA prior to first delivery.\nIn the third quarter of 2026, we achieved certification of the 737-7 and the engine anti-ice solution. In October 2026, we achieved certification of the 737-10. As of September 30, 2026, we had approximately 45 737-7 and 737-10 aircraft in inventory.\nThe delay in future production rate increases is adversely affecting our financial position, results of operations and cash flows. If we are unable to deliver aircraft and/or increase production rates consistent with our assumptions, our financial position, results of operations and cash flows will be further adversely affected.\nSee further discussion of the 737 MAX in Note 7 and Note 11 to our Condensed Consolidated Financial Statements ."
+   },
+   {
+    "n": 7,
+    "doc_type": "filing",
+    "ticker": "BA",
+    "form": "10-Q",
+    "date": "2026-04-22",
+    "section": "Item 2 MD&A",
+    "heading": "Backlog",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026026458/ba-20260331.htm",
+    "chunk_id": "7aa56fec4c60132f836a025abd4b5afb70173174",
+    "text": "ASC 606 adjustments include consideration of aircraft orders where a customer-controlled contingency may exist, as well as an assessment of whether the customer is committed to\nperform, impacts of geopolitical events or related sanctions, or whether it is probable that the customer will pay the full amount of consideration when it is due. We may experience reductions to backlog and/or significant order cancellations due to various factors including delivery delays, production disruptions and delays to entry into service of the 777X, 737-7 and/or 737-10.\nThe following table provides details of the accounting quantities and firm orders by program. Cumulative firm orders represent the cumulative number of commercial jet aircraft deliveries plus undelivered firm orders. Firm orders include certain military derivative aircraft that are not included in program accounting quantities. All revenues and costs associated with military derivative aircraft production are reported in the BDS segment.\n\u2020 Customer financing aircraft orders are identified in parentheses.\n* Approximate undelivered orders by minor model for March 31, 2026 and December 31, 2025: 737-7 (6%, 6%), 737-8 (60%, 60%), 737-9 (5%, 5%) and 737-10 (29%, 29%).\n737 Program During the first quarter of 2026, the 737 program continued to produce at a rate of 42 per month. The program plans to increase the production rate from 42 to 47 in 2026 with the concurrence of the Federal Aviation Administration (FAA). We are also planning for additional production rate increases beyond 47 per month as well as adding a fourth 737 production line. We expect to begin low-rate production on the new 737 production line later in 2026. The new production line will have to be production-certified by the FAA prior to first delivery.\nWe continue to expect certification of the 737-7 and 737-10 in 2026, including the final certification of the engine anti-ice solution. As of March 31, 2026, we had approximately 35 737-7 and 737-10 aircraft in inventory. We are following the lead of the FAA as we work through the certification process and the ultimate timing will be determined by the regulators."
+   },
+   {
+    "n": 9,
+    "doc_type": "filing",
+    "ticker": "BA",
+    "form": "10-Q",
+    "date": "2026-10-27",
+    "section": "Item 2 MD&A",
+    "heading": "Additional Considerations",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+    "chunk_id": "58fed23ee937285ff33096dfc52501535d0276a0",
+    "text": "The increase reflects the timing of awards, partially offset by revenue recognized on contracts awarded in prior periods.\nOur BDS business includes a variety of development programs which have complex design and technical challenges. Some of these programs have cost-type contracting arrangements. In these cases, the associated financial risks are primarily reduced award or incentive fees, lower profit rates or program cancellation if cost, schedule or technical performance issues arise. Examples of these programs include Ground-based Midcourse Defense, Proprietary and Space Launch System programs.\nSome of our development programs are contracted on a fixed-price basis. Examples of significant fixed-price development programs include Commercial Crew, KC-46A Tanker, MQ-25, T-7A Red Hawk, VC-25B, and commercial and military satellites. A number of our ongoing fixed-price development programs have reach-forward losses. New programs could also have risk for reach-forward loss upon contract award and during the period of contract performance. Many development programs have highly complex designs. As technical or quality issues arise during development, we may experience schedule delays and cost impacts, which could increase our estimated cost to perform the work or reduce our estimated price, either of which could result in a material charge or otherwise adversely affect our financial condition. These programs are ongoing, and while we believe the cost and fee estimates incorporated in the financial statements are appropriate, the technical complexity of these programs creates financial risk as additional completion costs may become necessary or scheduled delivery dates could be extended, which could trigger termination provisions or other financially significant exposure. Risk remains that we may be required to record additional reach-forward losses in future periods."
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_news",
+    "query": "Boeing latest news stock guidance deliveries 737 MAX 787",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "737 MAX production rate delivery guidance cash flow liquidity charges",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "777X reach-forward loss charges defense BDS fixed-price development programs cash burn debt",
+    "passages": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 3,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "NVDA",
+  "as_of": "2026-11-20T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "Nvidia's 2026-11-17 earnings release (reported 2026-11-18) showed Q3 revenue of $115.8B and guidance of about $130B for the fourth quarter, with no China data center compute assumed, and shares rose as the CFO reassured on demand and supply [2][3]. Offsetting this, the company faces a leadership shock (CEO Jensen Huang resigned; CFO Colette Kress interim CEO) and escalating China export-control scrutiny, including a new export control panel and analyst expectations of stricter controls [4][6][8].",
+  "news_tone": "mixed",
+  "evidence_strength": "strong",
+  "gaps": [
+   "No passage gives Q3 gross margin, EPS, or segment-level detail beyond the revenue figure and the 56% net margin / $48.3B operating cash flow cited in a commentary piece [1]",
+   "No passage quantifies the impact of the CEO resignation on operations or names a permanent CEO successor",
+   "No passage details the scope or findings of the new export control panel [6]",
+   "No passage covers the 2026-11-12 8-K on director/officer departure or any post-2026-11-18 filings"
+  ],
+  "findings": [
+   {
+    "claim": "Nvidia guided fourth-quarter revenue to about $130 billion, with no China data center compute assumed, and shares rose as CFO Colette Kress reassured on demand and supply (news 2026-11-18). [3]",
+    "citations": [
+     3
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Nvidia reported Q3 revenue of $115.8B driven by AI and data center demand, announced new supply partnerships on the earnings call, and said former CEO Jensen Huang will not be reinstated after an affair with an alleged Chinese spy, per Board Chairman Harvey Jones (news 2026-11-18). [2]",
+    "citations": [
+     2
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Nvidia formed an export control panel amid concerns it allowed restricted products to reach China (news 2026-11-17), and an analyst said the controversy will likely result in stricter US export controls toward China (news 2026-11-13). [6][8]",
+    "citations": [
+     6,
+     8
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "CFO Colette Kress took over as interim CEO after CEO Jensen Huang's resignation, adding to leadership uncertainty, and NVDA stock had been under pressure ahead of the 2026-11-17 report (news 2026-11-16). [4]",
+    "citations": [
+     4
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "President Donald Trump said the US could potentially allow sales of Nvidia's Blackwell chips to China in the future, once they were no longer among the most advanced on the market (news 2026-11-19). [5]",
+    "citations": [
+     5
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "The 10-K filed 2026-02-25 states that as of the end of fiscal year 2026 Nvidia was effectively foreclosed from competing in China's data center computing market, and that export controls have in the past and may in the future negatively impact demand, including a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 excess inventory and purchase obligations. [11][12]",
+    "citations": [
+     11,
+     12
+    ],
+    "stance": "negative",
+    "importance": "low",
+    "source": "filing"
+   }
+  ],
+  "overview": {
+   "ticker": "NVDA",
+   "as_of": "2026-11-20T20:00:00",
+   "index_up_to": "2026-11-18",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "period": "2026-01-25",
+     "days_ago": 268,
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-26",
+     "period": "2026-07-26",
+     "days_ago": 86,
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2026-11-17",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "item_names": [
+      "Results of operations and financial condition (earnings release)"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+    },
+    {
+     "filed": "2026-11-12",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "item_names": [
+      "Departure or appointment of directors or officers"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2026-11-17",
+    "days_since_last_release": 3,
+    "estimated_next_release": "2027-02-16",
+    "days_to_estimated_next_release": 88,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "part": "MD&A",
+     "negative_pct": 0.795,
+     "uncertainty_pct": 1.256,
+     "previous_filed": "2025-02-26",
+     "negative_change_pp": -0.013,
+     "uncertainty_change_pp": -0.173
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-26",
+     "part": "MD&A",
+     "negative_pct": 0.907,
+     "uncertainty_pct": 1.544,
+     "previous_filed": "2026-05-20",
+     "negative_change_pp": -0.006,
+     "uncertainty_change_pp": -0.156
+    }
+   ],
+   "news_count": {
+    "last_7_days": 815,
+    "last_30_days": 2173
+   }
+  },
+  "sources": [
+   {
+    "n": 2,
+    "doc_type": "news",
+    "ticker": "NVDA",
+    "form": "news",
+    "date": "2026-11-18",
+    "section": "News",
+    "heading": "AI, data center demand drive Nvidia revenue to $115.8B in Q3",
+    "url": "https://finnhub.io/api/news?id=129eb194e9ae545b125f69d8143c20ce84f5b5899ceb3479dd6012e24b58c2b4",
+    "chunk_id": "4c0b18781ab1dd1290e1e6aa0e1dd7e7200b0429",
+    "text": "AI, data center demand drive Nvidia revenue to $115.8B in Q3. Nvidia announced new supply partnerships on an earnings call Wednesday. Former CEO Jensen Huang will not be reinstated after an affair with an alleged Chinese spy, Board Chairman Harvey Jones said."
+   },
+   {
+    "n": 3,
+    "doc_type": "news",
+    "ticker": "NVDA",
+    "form": "news",
+    "date": "2026-11-18",
+    "section": "News",
+    "heading": "Nvidia Shares Rise as Kress Reassures on Demand and Supply",
+    "url": "https://finnhub.io/api/news?id=9903859b4a2ab2c68d47218df9d935831251dfb13656c7cf2953796a357b945a",
+    "chunk_id": "3c82fa7410fb62c2e1a08bbf92132d82bf9c8357",
+    "text": "Nvidia Shares Rise as Kress Reassures on Demand and Supply. Nvidia expects fourth-quarter revenue of about $130 billion, with no China data center compute assumed"
+   },
+   {
+    "n": 4,
+    "doc_type": "news",
+    "ticker": "NVDA",
+    "form": "news",
+    "date": "2026-11-16",
+    "section": "News",
+    "heading": "Nvidia Earnings Preview: Can Data Center Growth Sustain Its Profit Boom?",
+    "url": "https://finnhub.io/api/news?id=2edf526c53fffb489b4fd932383622e04c631b5767a07e7b220bcac87dfa74ad",
+    "chunk_id": "fd05ae3b76ebbb3792820b21e8073e79e6508489",
+    "text": "Nvidia Earnings Preview: Can Data Center Growth Sustain Its Profit Boom?. Nvidia (NVDA) is set to report its fiscal third-quarter 2027 results on November 17, after the market closes. Investors will be closely watching its Data Center business, which accounts for the bulk of the company\u2019s revenue and remains central to its AI growth story. Meanwhile, NVDA stock has been under pressure, following reports about CEO Jensen Huang\u2019s alleged affairs and his subsequent resignation. CFO Colette Kress has taken over as interim CEO, adding to leadership uncertainty. Wall Street"
+   },
+   {
+    "n": 5,
+    "doc_type": "news",
+    "ticker": "NVDA",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Trump Suggests US Can Sell Blackwell Chips to China in Future",
+    "url": "https://finnhub.io/api/news?id=48429f814fcecd4456db3e4cc0349ea847ccfefce45f9d78e7f48dbe1e3d979a",
+    "chunk_id": "3edda9f05bf99f1d6ffb53a6a299b4af92b3b733",
+    "text": "Trump Suggests US Can Sell Blackwell Chips to China in Future. President Donald Trump said that the US could potentially allow the sale of Nvidia Corp.\u2019s highly sought Blackwell chips to China in the future, when they were no longer among the most advanced on the market."
+   },
+   {
+    "n": 6,
+    "doc_type": "news",
+    "ticker": "NVDA",
+    "form": "news",
+    "date": "2026-11-17",
+    "section": "News",
+    "heading": "Nvidia forms export control panel amid concerns over China sales",
+    "url": "https://finnhub.io/api/news?id=a90baa724c889e2c945a5bb1e9df346283038677cdb571483c997aba206b0759",
+    "chunk_id": "f8f951b6e31f8911a4ced4b982708358a1d5f29c",
+    "text": "Nvidia forms export control panel amid concerns over China sales. Chipmaker creates new committee amid growing concerns that it has allowed restricted products to reach China."
+   },
+   {
+    "n": 8,
+    "doc_type": "news",
+    "ticker": "NVDA",
+    "form": "news",
+    "date": "2026-11-13",
+    "section": "News",
+    "heading": "Analyst Sees Stricter US Export Controls After Nvidia",
+    "url": "https://finnhub.io/api/news?id=ebae8206087a464cc7afb3dd9b88642ac1190d0f65a34ece526893c94461ab3a",
+    "chunk_id": "b38b7b85e4b7de36f50e126d572c55b2f8d5c161",
+    "text": "Analyst Sees Stricter US Export Controls After Nvidia. Anna Ashton, Founder of Ashton Analytics, says the Nvidia controversy will likely result in stricter US export controls toward China and deepen restrictions on technology products. She speaks on \"Bloomberg: The China Show\"."
+   },
+   {
+    "n": 11,
+    "doc_type": "filing",
+    "ticker": "NVDA",
+    "form": "10-K",
+    "date": "2026-02-25",
+    "section": "Item 1A Risk Factors",
+    "heading": "Risks Related to Regulatory, Legal, Our Stock and Other Matters",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "chunk_id": "42f59e719fa06cf0b8ea482cbba5b08d2fa6845a",
+    "text": "Over the past three years, we have been subject to a series of shifting and expanding export control restrictions, impacting our ability to serve customers outside the United States.\nIn August 2022, the USG announced export restrictions and export licensing requirements targeting China's semiconductor and supercomputing industries. These restrictions impacted exports of certain chips, as well as software, hardware, equipment and technology used to develop, produce and manufacture certain chips to China (including Hong Kong and Macau) and Russia, and specifically impact our A100 and H100 integrated circuits, DGX or any other systems or boards which incorporate A100 or H100 integrated circuits.\nIn July 2023, the USG also informed us of an additional licensing requirement for a subset of A100 and H100 products destined to certain customers and other regions, including some countries in the Middle East.\nIn October 2023, the USG announced new and updated licensing requirements for exports to China and Country Groups D:1, D:4, and D:5 (including but not limited to, Saudi Arabia, the United Arab Emirates, and Vietnam, but excluding Israel) of our products exceeding certain performance thresholds, including, but not limited to, the A100, A800, H100, H800, L4, L40, L40S RTX 4090, GB200 NVL72, and B200. The licensing requirements also apply to the export of products exceeding certain performance thresholds to a party headquartered in, or with an ultimate parent headquartered in, Country Group D5, including China.\nIn April 2025, the USG informed us that it requires a license for export to China (including Hong Kong and Macau) and D:5 countries, or to companies headquartered or with an ultimate parent therein, of our H20 integrated circuits and any other circuits achieving the H20's memory bandwidth, interconnect bandwidth, or combination thereof. As a result of these requirements, we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations, as the demand for H20 products diminished."
+   },
+   {
+    "n": 12,
+    "doc_type": "filing",
+    "ticker": "NVDA",
+    "form": "10-K",
+    "date": "2026-02-25",
+    "section": "Item 1A Risk Factors",
+    "heading": "Risks Related to Regulatory, Legal, Our Stock and Other Matters",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "chunk_id": "86123ec52b71ed337b4817b510d6927e0272d5e8",
+    "text": "In the event that we are able to sell licensed products into the China market, we may not be able to pass along all or any of the tariff to our customers, and may be subject to litigation, increased costs, and a harmed competitive position.\nThe export controls applicable to China are complex and address a variety of parameters, including the total processing performance of a chip, the \"performance density\" of a chip, the interconnect bandwidth of a chip, and the memory bandwidth of a chip. Under the current rules and geopolitical landscape, we are unable to create and deliver a competitive product for China's data center market that receives approval from both the USG and the Chinese government. As of the end of fiscal year 2026, we were effectively foreclosed from competing in China's data center computing/compute market, and our effective foreclosure from the China market helped our competitors build larger developer and customer ecosystems to challenge us worldwide. Unless we are able to return with a product that meets the approval of both the USG and the Chinese government, our lost opportunity and the benefit to our competitors will have a material and adverse impact on our business, operating results, and financial condition.\nIn addition to controls targeting D:1, D:4 and D:5 countries, the USG has also imposed worldwide export controls impacting our products, and may impose additional controls in the future.\nIn January 2025, the USG published the AI Diffusion IFR in the Federal Register. The IFR would have imposed a worldwide licensing requirement on our data center products, such as our H200, GB200 and GB300. The AI Diffusion IFR would have divided the world into three tiers, relegating most countries to \"Tier 2\" status, and would have created a complex and burdensome scheme for licensing approvals."
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_news",
+    "query": "Nvidia quarterly results guidance outlook data center revenue",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_news",
+    "query": "Nvidia China export restrictions H20 Blackwell demand supply margins gross margin",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "China export controls licensing risk factors demand concentration supply commitments inventory purchase obligations",
+    "passages": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 3,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "WMT",
+  "as_of": "2026-11-20T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "Walmart reported fiscal Q3 2027 results on 2026-11-19, beating profit and sales estimates and raising its fiscal 2027 outlook for the third time this year, with e-commerce, advertising and membership growth cited as drivers [3][4][1]. However, the guidance was described as more conservative than analysts expected and the shares fell, with investors seeking a clearer read on the holiday season [3][7][6]. The 10-K risk factors are standing language from 2026-03-13 and add no new information [9][10][11][12].",
+  "news_tone": "mixed",
+  "evidence_strength": "strong",
+  "gaps": [
+   "Actual reported figures for Q3 fiscal 2027 (revenue, EPS, comparable sales) are not given in the passages",
+   "The specific magnitude of the raised fiscal 2027 sales and profit guidance is not stated",
+   "No detail on the 8-K filed 2026-11-16 regarding director or officer departure/appointment",
+   "No detail on the 8-K filed 2026-10-23 'Other events'",
+   "No information on holiday season sales trends or post-earnings analyst reactions/target changes"
+  ],
+  "findings": [
+   {
+    "claim": "Walmart reported fiscal third-quarter 2027 results on 2026-11-19, beating Wall Street's profit and sales projections on e-commerce, advertising and membership growth [3][4].",
+    "citations": [
+     3,
+     4
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Walmart raised its fiscal 2027 sales and profit outlook for the third time this year, citing surging e-commerce, improving online margins and membership gains [1][3][4].",
+    "citations": [
+     1,
+     3,
+     4
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "The raised annual guidance was described as more conservative than industry analysts had expected, and Walmart shares fell as the forecast left Wall Street asking for more [3][7][6].",
+    "citations": [
+     3,
+     6,
+     7
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Investors are looking for a clearer read on how the holidays will shape up at Walmart, leaving the holiday outlook unresolved after the 2026-11-19 report [7].",
+    "citations": [
+     7
+    ],
+    "stance": "negative",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "Walmart shares slipped 0.69% in premarket trading on 2026-11-19 ahead of the third-quarter earnings release [5].",
+    "citations": [
+     5
+    ],
+    "stance": "neutral",
+    "importance": "low",
+    "source": "news"
+   },
+   {
+    "claim": "The 10-K filed 2026-03-13 lists standing risk factors including consumer spending and economic conditions, tariffs and trade barriers, e-commerce and technology investment costs, and competitive consolidation [9][10][11][12].",
+    "citations": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "stance": "neutral",
+    "importance": "low",
+    "source": "filing"
+   }
+  ],
+  "overview": {
+   "ticker": "WMT",
+   "as_of": "2026-11-20T20:00:00",
+   "index_up_to": "2026-11-18",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2026-03-13",
+     "period": "2026-01-31",
+     "days_ago": 252,
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-28",
+     "period": "2026-07-31",
+     "days_ago": 84,
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2026-11-16",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "item_names": [
+      "Departure or appointment of directors or officers"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000165/wmt-20261113.htm"
+    },
+    {
+     "filed": "2026-10-23",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "item_names": [
+      "Other events"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312526429539/d184548d8k.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2026-08-20",
+    "days_since_last_release": 92,
+    "estimated_next_release": "2026-11-19",
+    "days_to_estimated_next_release": -1,
+    "release_may_fall_in_forecast_window": true,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2026-03-13",
+     "part": "MD&A",
+     "negative_pct": 0.868,
+     "uncertainty_pct": 1.284,
+     "previous_filed": "2025-03-14",
+     "negative_change_pp": -0.049,
+     "uncertainty_change_pp": 0.007
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-08-28",
+     "part": "MD&A",
+     "negative_pct": 0.818,
+     "uncertainty_pct": 0.962,
+     "previous_filed": "2026-05-29",
+     "negative_change_pp": 0.065,
+     "uncertainty_change_pp": -0.089
+    }
+   ],
+   "news_count": {
+    "last_7_days": 154,
+    "last_30_days": 361
+   }
+  },
+  "sources": [
+   {
+    "n": 1,
+    "doc_type": "news",
+    "ticker": "WMT",
+    "form": "news",
+    "date": "2026-11-20",
+    "section": "News",
+    "heading": "WMT Q3 Earnings Call Takeaways as Sales and Profit Outlooks Rise",
+    "url": "https://finnhub.io/api/news?id=20a36ebdd588bd07ec5d6096d3d3024401726d5bf7ae27944f897c997ebfcb5a",
+    "chunk_id": "84463f7d0157b3af7be3e4ad2838843a10a94f96",
+    "text": "WMT Q3 Earnings Call Takeaways as Sales and Profit Outlooks Rise. Walmart raises its fiscal 2027 sales and profit outlook as e-commerce surges, online margins improve and membership gains fuel optimism ahead of the holidays."
+   },
+   {
+    "n": 3,
+    "doc_type": "news",
+    "ticker": "WMT",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Walmart raises its outlook for the year for the 3rd time after a solid quarter",
+    "url": "https://finnhub.io/api/news?id=78e246d2be04a1b0892155cc781298ef801eaec833cd9a792aa0b08999eeae9d",
+    "chunk_id": "db396983dcc16ef668834545d492fd1e1490df43",
+    "text": "Walmart raises its outlook for the year for the 3rd time after a solid quarter. NEW YORK (AP) \u2014 Walmart reported solid third quarter sales gains as the retailer continues to attract a growing number of customers across the economic spectrum that are seeking to cut costs in the face of rising prices. The company topped Wall Street\u2019s profit and sales projections and it raised its annual guidance for the third time this year, but the outlook released Thursday was more conservative than industry analysts had expected."
+   },
+   {
+    "n": 4,
+    "doc_type": "news",
+    "ticker": "WMT",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "WMT Q3 Earnings Beat Estimates, Strong Digital Sales Lift Outlook",
+    "url": "https://finnhub.io/api/news?id=29533be01da62e0370f0a96c6095c52e5008bc055b522a937eb55e6a44bc40b3",
+    "chunk_id": "9b1e8ab2788e93fb199a66a4c9211e639ddfb8b1",
+    "text": "WMT Q3 Earnings Beat Estimates, Strong Digital Sales Lift Outlook. Walmart beats Q3 earnings and revenue estimates as e-commerce, advertising and membership growth drive results, prompting higher fiscal 2027 guidance."
+   },
+   {
+    "n": 5,
+    "doc_type": "news",
+    "ticker": "WMT",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Walmart (WMT) Stock Is Trending in Pre-Market Ahead of Q3 Earnings",
+    "url": "https://finnhub.io/api/news?id=99ac8f62ed3d396cb57316f64a8ca07eb1e319ac48178fddb408c25368d5ecc1",
+    "chunk_id": "ee9b301aa2942b21b066e244b150f1f5b349d00f",
+    "text": "Walmart (WMT) Stock Is Trending in Pre-Market Ahead of Q3 Earnings. Walmart shares slip 0.69% premarket as investors await third-quarter earnings results following last quarter&#39;s revenue and profit beat."
+   },
+   {
+    "n": 6,
+    "doc_type": "news",
+    "ticker": "WMT",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Top Midday Stories: Anthropic Makes Nasdaq Debut; Walmart Raises Guidance But Shares Fall",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-anthropic-makes-172225485.html",
+    "chunk_id": "9316d0ee968a3fe7281595c78efacb99dd5d0175",
+    "text": "Top Midday Stories: Anthropic Makes Nasdaq Debut; Walmart Raises Guidance But Shares Fall. All three major US stock indexes were down in late-morning trading Thursday as investors weighed Ant"
+   },
+   {
+    "n": 7,
+    "doc_type": "news",
+    "ticker": "WMT",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Walmart Stock Falls as Forecast Leaves Wall Street Asking for More",
+    "url": "https://www.barrons.com/articles/walmart-earnings-stock-price-bdd280be?siteid=yhoof2&yptr=yahoo",
+    "chunk_id": "866f470581a51ca192615c95a1f4b633b047eae7",
+    "text": "Walmart Stock Falls as Forecast Leaves Wall Street Asking for More. Investors are looking for a clearer read on how the holidays will shape up at Walmart."
+   },
+   {
+    "n": 9,
+    "doc_type": "filing",
+    "ticker": "WMT",
+    "form": "10-K",
+    "date": "2026-03-13",
+    "section": "Item 1A Risk Factors",
+    "heading": "Strategic Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+    "chunk_id": "ab0bdeff9a73380216ca7b9e526865da9d3fc6e9",
+    "text": "consumer credit, higher consumer debt levels, changes in consumer spending and shopping patterns, fluctuations in currency exchange rates, higher tax rates, imposition of new taxes or other changes in tax laws, changes in healthcare laws, other regulatory changes, the imposition of export and import restrictions, tariffs, trade barriers or other measures that create barriers to or increase the costs associated with international trade, overall economic slowdown or recession and other economic factors in the U.S., or in any of the other markets in which we operate, could adversely affect consumer demand for the products and services we sell in the U.S. or such other markets, change the mix of products we sell to any one or more markets with a lower average gross margin, cause a slowdown in discretionary purchases of goods, adversely affect our net sales, growth rates, operating income and result in slower inventory turnover and greater markdowns of inventory, or otherwise materially adversely affect our operations and operating results and could result in impairment charges to intangible assets, goodwill or other long-lived assets.\nIn addition, the economic factors listed above, any other economic factors or circumstances resulting in higher transportation, labor, insurance or healthcare costs or commodity prices, including energy prices, and other economic factors in the U.S. and other countries in which we operate can increase our cost of sales and operating, selling, general and administrative expenses and otherwise materially adversely affect our operations and operating results.\nThe economic factors that affect our operations may also adversely affect the operations of our suppliers, which can result in an increase in the cost to us of the goods we sell to our customers or, in more extreme cases, in certain suppliers not producing goods in the volume typically available to us for sale, or adversely impact product margins due to higher labor and material costs of our suppliers that we are unable, or choose not, to pass on to our customers.\nThe performance of strategic alliances and other business relationships to support the expansion of our business could materially adversely affect our financial performance."
+   },
+   {
+    "n": 10,
+    "doc_type": "filing",
+    "ticker": "WMT",
+    "form": "10-K",
+    "date": "2026-03-13",
+    "section": "Item 1A Risk Factors",
+    "heading": "Strategic Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+    "chunk_id": "f78e8bce7d5aece8c738fd0a4db96fe18ef2ebdf",
+    "text": "As a result, the portion of total consumer expenditures with retailers and wholesale clubs occurring through digital platforms is increasing and the pace of this increase could continue to accelerate.\nOur strategy, which includes investments in eCommerce, technology, AI, talent, supply chain automation and enhancements, advertising, acquisitions, joint ventures, new store and club openings and remodels and other customer initiatives, may not adequately or effectively allow us to continue to grow our omnichannel business offerings, increase comparable sales or maintain or grow our overall market position. The success of this strategy will depend in large measure on our ability to continue building and delivering a seamless omnichannel shopping experience and interconnected ecosystem for our customers that deepens and maintains our relationships with our customers across our various businesses and partnerships. Customers are using digital means, including websites, captive and third-party digital applications, social media, and emerging agentic platforms to shop with us and our competitors and to do comparison shopping, and we use these digital means along with digital advertising, text messages and email to interact with our customers and enhance their shopping experience.\nThe success of this strategy is further subject to the related risks discussed in this Item 1A . With the interconnected components of this enterprise strategy and an increasing allocation of capital expenditures focused on these initiatives, changes in customer or member perceptions about our reputation in general, or our failure to successfully execute on individual components of this strategy may adversely affect our market position, net sales and financial performance, which could also result in impairment charges to intangible assets or other long-lived assets. In addition, a greater concentration of eCommerce sales, including increasing online grocery sales and the increasing role of AI-enabled platforms in product search, discovery, advertising and purchasing, could result in a reduction in the amount of traffic in our stores and clubs, which would, in turn, reduce the opportunities for cross-store or cross-club sales of merchandise that such traffic creates and could reduce our sales within our stores and clubs and materially adversely affect our financial performance."
+   },
+   {
+    "n": 11,
+    "doc_type": "filing",
+    "ticker": "WMT",
+    "form": "10-K",
+    "date": "2026-03-13",
+    "section": "Item 1A Risk Factors",
+    "heading": "Strategic Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+    "chunk_id": "d6dbadc27e402cccc4c1b4c5436dcd7477f7c9cf",
+    "text": "Furthermore, the cost of certain investments in eCommerce, technology, talent and automation, including any operating losses incurred for those initiatives, will adversely impact our financial performance in the short-term and failure to realize the benefits of these investments may adversely impact our financial performance over the longer term.\nIf we do not timely identify or effectively respond to consumer trends or preferences, it could negatively affect our reputation, relationship with our customers, demand for the products and services we sell, our market share and the growth of our business.\nIt is difficult to predict consistently and successfully the products and services our customers will demand and changes in their shopping patterns, tastes and preferences. The success of our business depends in part on how accurately we predict consumer demand, availability of merchandise, the related impact on the demand for existing products and services and the competitive environment. Our business is dependent on our ability to make critical decisions and predictions with respect to merchandise categories that quickly respond to changing consumer spending patterns, tastes and preferences, and any incorrect calculations by us may result in lower sales, spoilage and inventory markdowns, which could adversely impact our results of operations. Our ability to predict and adapt to changing tastes and preferences depends on many factors, including obtaining accurate and relevant data on customer preferences, emphasizing relevant merchandise categories, effectively managing our inventory levels, implementing competitive and effective pricing and promotion strategies. Price transparency, assortment of products, customer experience, convenience, ease and the speed and cost of shipping are of primary importance to customers and continue to increase in importance, particularly as a result of digital tools, social media, and emerging agentic tools available to consumers and the choices available to consumers for purchasing products. In addition, to remain competitive, we must continue to develop, integrate and scale digital tools, including AI-powered search and discovery platforms and capabilities, useful interfaces and other marketing tools such as third-party recommendation engines, paid search and mobile applications. We must continue to preserve our reputation, which is impacted by public perceptions and customer experiences. It may be difficult to address negative publicity across media channels, regardless of whether it is accurate. Negative incidents, including the loss of merchandise as a result of shrink or theft, ineffective use or misuse of AI technologies, inaccurate, biased or otherwise flawed"
+   },
+   {
+    "n": 12,
+    "doc_type": "filing",
+    "ticker": "WMT",
+    "form": "10-K",
+    "date": "2026-03-13",
+    "section": "Item 1A Risk Factors",
+    "heading": "Strategic Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+    "chunk_id": "9d68553e59c30967ef7703e7c16436418277715d",
+    "text": "Business \" above for additional discussion of the competitive landscape of our business.\nFurther, the protection of our proprietary rights, including our trademarks, copyrights, domain names, patents and trade secrets, is important to our business. Effective protection of our proprietary rights may not be available in every jurisdiction in which we offer our products and services, and we may not be able to prevent or deter third parties from infringing or misappropriating our intellectual property, or ensure that third parties will not independently develop equivalent or superior intellectual property rights, which could affect our ability to maintain a competitive advantage and adversely impact our business.\nCertain segments of the retail industry are undergoing consolidation or substantially reducing operations, whether due to bankruptcy, economics or other factors. Such consolidation, or other business combinations or alliances, competitive omnichannel ecosystems or reductions in operations may result in competitors with improved financial resources, improved access to merchandise, greater market penetration and other improvements in their competitive positions. Such business combinations or alliances could allow these companies to provide a wider variety of products and services at competitive prices, which could adversely affect our financial performance.\nGeneral or macro-economic factors, both domestically and internationally, may materially adversely affect our financial performance.\nGeneral economic conditions and other economic factors, globally or in one or more of the markets we serve, may adversely affect our financial performance. Higher interest rates, higher prices of petroleum products, including crude oil, natural gas, gasoline and diesel fuel, increased costs for electricity and other energy, weakness in the housing market, inflation, deflation, increased costs of essential services, such as medical care and utilities, higher levels of unemployment, decreases in GDP and consumer purchasing power (including from reductions resulting from changes to government programs), unavailability of"
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_news",
+    "query": "Walmart third quarter fiscal 2027 earnings results guidance outlook",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_news",
+    "query": "Walmart stock reaction shares fall guidance conservative margins consumer spending tariffs",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "margin pressure tariffs consumer discretionary spending e-commerce advertising membership guidance liquidity",
+    "passages": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 3,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "AAPL",
+  "as_of": "2025-06-30T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "The only recent company-specific information is the 10-Q filed 2025-05-02, which shows Services net sales and Services gross margin increasing in the second quarter and first six months of 2025, while Wearables, Home and Accessories net sales decreased and Products gross margin percentage declined on product mix and foreign-currency weakness [1][3]. The remaining passages are standing risk-factor language from the 2024 10-K (trade restrictions, supply interruption, litigation and DMA/antitrust exposure) and an old 2024 10-Q, none of which is new [4][5][6][7][8]. With no news items in the last 30 days and no 8-K in the last 30 days, the passages offer little fresh catalyst for the next five trading days.",
+  "news_tone": "no_news",
+  "evidence_strength": "weak",
+  "gaps": [
+   "No news items or 8-K filings in the last 30 days, so no fresh catalysts or events are covered",
+   "No guidance figures or updated outlook; the passages contain no forward guidance",
+   "No actual revenue, EPS or margin dollar figures (tables are blank in the passages)",
+   "No iPhone or Mac segment detail, and no regional sales breakdown",
+   "No information on the upcoming earnings date or expectations for the next quarter",
+   "No coverage of capital returns, product launches, AI initiatives or management commentary"
+  ],
+  "findings": [
+   {
+    "claim": "Services net sales increased during the second quarter and first six months of 2025 compared to the same periods in 2024, driven primarily by higher net sales from advertising, the App Store and cloud services [1].",
+    "citations": [
+     1
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "Services gross margin and Services gross margin percentage increased during the second quarter and first six months of 2025 compared to the same periods in 2024, due primarily to higher Services net sales and a different mix of services, partially offset by higher Services costs and weakness in foreign currencies relative to the U.S. dollar [3].",
+    "citations": [
+     3
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "Products gross margin percentage decreased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to a different mix of products and weakness in foreign currencies relative to the U.S. dollar, partially offset by favorable costs [1][3].",
+    "citations": [
+     1,
+     3
+    ],
+    "stance": "negative",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "Wearables, Home and Accessories net sales decreased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to lower net sales of Wearables, while iPad net sales increased on higher iPad Air sales [1].",
+    "citations": [
+     1
+    ],
+    "stance": "negative",
+    "importance": "low",
+    "source": "filing"
+   },
+   {
+    "claim": "The 10-Q states that future gross margins can be impacted by various factors and that the Company believes gross margins will in general be subject to volatility and downward pressure [3].",
+    "citations": [
+     3
+    ],
+    "stance": "negative",
+    "importance": "low",
+    "source": "filing"
+   },
+   {
+    "claim": "The 2024 10-K risk factors flag that restrictions on international trade such as tariffs can materially adversely affect the business and supply chain, that such restrictions can be announced with little or no advance notice, and that the Company is subject to antitrust investigations and litigation and DMA compliance challenges that could result in significant fines [5][8].",
+    "citations": [
+     5,
+     8
+    ],
+    "stance": "neutral",
+    "importance": "low",
+    "source": "filing"
+   }
+  ],
+  "overview": {
+   "ticker": "AAPL",
+   "as_of": "2025-06-30T20:00:00",
+   "index_up_to": "2025-06-30",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2024-11-01",
+     "period": "2024-09-28",
+     "days_ago": 241,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-05-02",
+     "period": "2025-03-29",
+     "days_ago": 59,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000057/aapl-20250329.htm"
+    }
+   ],
+   "events_8k": [],
+   "earnings": {
+    "last_release": "2025-05-01",
+    "days_since_last_release": 60,
+    "estimated_next_release": "2025-07-31",
+    "days_to_estimated_next_release": 31,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2024-11-01",
+     "part": "MD&A",
+     "negative_pct": 0.85,
+     "uncertainty_pct": 1.099,
+     "previous_filed": "2023-11-03",
+     "negative_change_pp": 0.067,
+     "uncertainty_change_pp": -0.026
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-05-02",
+     "part": "MD&A",
+     "negative_pct": 1.186,
+     "uncertainty_pct": 1.012,
+     "previous_filed": "2025-01-31",
+     "negative_change_pp": 0.539,
+     "uncertainty_change_pp": -0.097
+    }
+   ],
+   "news_count": {
+    "last_7_days": 0,
+    "last_30_days": 0
+   }
+  },
+  "sources": [
+   {
+    "n": 1,
+    "doc_type": "filing",
+    "ticker": "AAPL",
+    "form": "10-Q",
+    "date": "2025-05-02",
+    "section": "Item 2 MD&A",
+    "heading": "Wearables, Home and Accessories",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000057/aapl-20250329.htm",
+    "chunk_id": "c50537b25b19e0baedace09f1c7c753d0c744374",
+    "text": "iPad net sales increased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to higher net sales of iPad Air.\nWearables, Home and Accessories net sales decreased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to lower net sales of Wearables.\nServices net sales increased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to higher net sales from advertising, the App Store \u00ae and cloud services.\nProducts and Services gross margin and gross margin percentage for the three- and six-month periods ended March 29, 2025 and March 30, 2024 were as follows (dollars in millions):\nThree Months Ended\nSix Months Ended\nMarch 29,\nMarch 30,\nMarch 29,\nMarch 30,\nGross margin:\nTotal gross margin\nGross margin percentage:\nTotal gross margin percentage\nProducts gross margin was relatively flat during the second quarter of 2025 compared to the second quarter of 2024. Year-over-year Products gross margin increased during the first six months of 2025 due primarily to favorable costs, partially offset by a different mix of products and weakness in foreign currencies relative to the U.S. dollar.\nProducts gross margin percentage decreased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to a different mix of products and weakness in foreign currencies relative to the U.S. dollar, partially offset by favorable costs."
+   },
+   {
+    "n": 3,
+    "doc_type": "filing",
+    "ticker": "AAPL",
+    "form": "10-Q",
+    "date": "2025-05-02",
+    "section": "Item 2 MD&A",
+    "heading": "Services Gross Margin",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000057/aapl-20250329.htm",
+    "chunk_id": "e012cc4e406171e6ea9eedf1f2c520cd57eeac93",
+    "text": "Products gross margin percentage decreased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to a different mix of products and weakness in foreign currencies relative to the U.S. dollar, partially offset by favorable costs.\nServices gross margin increased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to higher Services net sales.\nServices gross margin percentage increased during the second quarter and first six months of 2025 compared to the same periods in 2024 due primarily to a different mix of services, partially offset by higher Services costs and weakness in foreign currencies relative to the U.S. dollar.\nThe Company's future gross margins can be impacted by a variety of factors, as discussed in Part I, Item 1A of the 2024 Form 10-K and Part II, Item 1A of this Form 10-Q, in each case under the heading \"Risk Factors.\" As a result, the Company believes, in general, gross margins will be subject to volatility and downward pressure.\nOperating expenses for the three- and six-month periods ended March 29, 2025 and March 30, 2024 were as follows (dollars in millions):\nThree Months Ended\nSix Months Ended\nMarch 29,\nMarch 30,\nMarch 29,\nMarch 30,\nTotal operating expenses\nThe growth in research and development expense during the second quarter and first six months of 2025 compared to the same periods in 2024 was driven primarily by increases in headcount-related expenses and infrastructure-related costs."
+   },
+   {
+    "n": 4,
+    "doc_type": "filing",
+    "ticker": "AAPL",
+    "form": "10-Q",
+    "date": "2024-02-02",
+    "section": "Item 2 MD&A",
+    "heading": "Gross Margin",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000006/aapl-20231230.htm",
+    "chunk_id": "a42a767a8096b44e0f69fb7d39d78e4659a96030",
+    "text": "Services net sales increased 11% or $2.4 billion during the first quarter of 2024 compared to the same quarter in 2023 due primarily to higher net sales from advertising, video and cloud services.\nProducts and Services gross margin and gross margin percentage for the three months ended December 30, 2023 and December 31, 2022 were as follows (dollars in millions):\nThree Months Ended\nDecember 30,\nDecember 31,\nGross margin:\nTotal gross margin\nGross margin percentage:\nTotal gross margin percentage\nProducts gross margin increased during the first quarter of 2024 compared to the same quarter in 2023 due primarily to cost savings and a different Products mix, partially offset by the weakness in foreign currencies relative to the U.S. dollar and lower Products volume.\nProducts gross margin percentage increased during the first quarter of 2024 compared to the same quarter in 2023 due primarily to cost savings and a different Products mix, partially offset by the weakness in foreign currencies relative to the U.S. dollar.\nServices gross margin increased during the first quarter of 2024 compared to the same quarter in 2023 due primarily to higher Services net sales and a different Services mix.\nServices gross margin percentage increased during the first quarter of 2024 compared to the same quarter in 2023 due primarily to a different Services mix.\nThe Company's future gross margins can be impacted by a variety of factors, as discussed in Part I, Item 1A of the 2023 Form 10-K under the heading \"Risk Factors.\" As a result, the Company believes, in general, gross margins will be subject to volatility and downward pressure."
+   },
+   {
+    "n": 5,
+    "doc_type": "filing",
+    "ticker": "AAPL",
+    "form": "10-K",
+    "date": "2024-11-01",
+    "section": "Item 1A Risk Factors",
+    "heading": "Macroeconomic and Industry Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "chunk_id": "9d84d2f05886c7ca7381c828a6a61b2df3ec4c17",
+    "text": "Political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions can have a material adverse effect on the Company and its customers, employees, suppliers, contract manufacturers, logistics providers, distributors, cellular network carriers and other channel partners.\nThe Company has a large, global business with sales outside the U.S. representing a majority of the Company's total net sales, and the Company believes that it generally benefits from growth in international trade. Substantially all of the Company's manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam. Restrictions on international trade, such as tariffs and other controls on imports or exports of goods, technology or data, can materially adversely affect the Company's business and supply chain. The impact can be particularly significant if these restrictive measures apply to countries and regions where the Company derives a significant portion of its revenues and/or has significant supply chain operations. Restrictive measures can increase the cost of the Company's products and the components and raw materials that go into them, and can require the Company to take various actions, including changing suppliers, restructuring business relationships and operations, and ceasing to offer and distribute affected products, services and third-party applications to its customers. Changing the Company's business and supply chain in accordance with new or changed restrictions on international trade can be expensive, time-consuming and disruptive to the Company's operations. Such restrictions can be announced with little or no advance notice, which can create uncertainty, and the Company may not be able to effectively mitigate all adverse impacts from such measures. For example, tensions between governments, including the U.S. and China, have in the past led to tariffs and other restrictions affecting the Company's business. If disputes and conflicts further escalate in the future, actions by governments in response could be significantly more severe and restrictive and could materially adversely affect the Company's business."
+   },
+   {
+    "n": 6,
+    "doc_type": "filing",
+    "ticker": "AAPL",
+    "form": "10-K",
+    "date": "2024-11-01",
+    "section": "Item 1A Risk Factors",
+    "heading": "Macroeconomic and Industry Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "chunk_id": "0d5b560751bb6fe094cd01f834c357629f12b236",
+    "text": "Such events can make it difficult or impossible for the Company to manufacture and deliver products to its customers, create delays and inefficiencies in the Company's supply and manufacturing chain, result in slowdowns and outages to the Company's service offerings, increase the Company's costs, and negatively impact consumer spending and demand in affected areas.\nThe Company's operations are also subject to the risks of industrial accidents at its suppliers and contract manufacturers. While the Company's suppliers are required to maintain safe working environments and operations, an industrial accident could occur and could result in serious injuries or loss of life, disruption to the Company's business, and harm to the Company's reputation. Major public health issues, including pandemics such as the COVID-19 pandemic, have adversely affected, and could in the future materially adversely affect, the Company due to their impact on the global economy and demand for consumer products; the imposition of protective public safety measures, such as stringent employee travel restrictions and limitations on freight services and the movement of products between regions; and disruptions in the Company's operations, supply chain and sales and distribution channels, resulting in interruptions to the supply of current products and offering of existing services, and delays in production ramps of new products and development of new services.\nFollowing any interruption to its business, the Company can require substantial recovery time, experience significant expenditures to resume operations, and lose significant sales. Because the Company relies on single or limited sources for the supply and manufacture of many critical components, a business interruption affecting such sources would exacerbate any negative consequences to the Company. While the Company maintains insurance coverage for certain types of losses, such insurance coverage may be insufficient to cover all losses that may arise.\nGlobal markets for the Company's products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets."
+   },
+   {
+    "n": 7,
+    "doc_type": "filing",
+    "ticker": "AAPL",
+    "form": "10-K",
+    "date": "2024-11-01",
+    "section": "Item 1A Risk Factors",
+    "heading": "Legal and Regulatory Compliance Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "chunk_id": "5cc2c62ff15471f0a91b96cadb0b90bfbd67320b",
+    "text": "Other factors include the Company's ability to: manage costs associated with retail store construction and operation; manage relationships with existing retail partners; manage costs associated with fluctuations in the value of retail inventory; and obtain and renew leases in quality retail locations at a reasonable cost.\nThe Company's business, results of operations and financial condition could be adversely impacted by unfavorable results of legal proceedings or government investigations.\nThe Company is subject to various claims, legal proceedings and government investigations that have arisen in the ordinary course of business and have not yet been fully resolved, and new matters may arise in the future. In addition, agreements entered into by the Company sometimes include indemnification provisions which can subject the Company to costs and damages in the event of a claim against an indemnified third party. The number of claims, legal proceedings and government investigations involving the Company, and the alleged magnitude of such claims, proceedings and government investigations, has generally increased over time and may continue to increase.\nThe Company has faced and continues to face a significant number of patent claims relating to its cellular-enabled products, and new claims may arise in the future, including as a result of new legal or regulatory frameworks. For example, technology and other patent-holding companies frequently assert their patents and seek royalties and often enter into litigation based on allegations of patent infringement or other violations of intellectual property rights. The Company is vigorously defending infringement actions in courts in several U.S. jurisdictions, as well as internationally in various countries. The plaintiffs in these actions frequently seek broad injunctive relief and substantial damages.\nRegardless of the merit of particular claims, defending against litigation or responding to government investigations can be expensive, time-consuming and disruptive to the Company's operations. In recognition of these considerations, the Company may enter into agreements or other arrangements to settle litigation and resolve such challenges. There can be no assurance such agreements can be obtained on acceptable terms or that litigation will not occur. These agreements can also significantly increase the Company's cost of sales and operating expenses and require the Company to change its business practices and limit the Company's ability to offer certain products and services."
+   },
+   {
+    "n": 8,
+    "doc_type": "filing",
+    "ticker": "AAPL",
+    "form": "10-K",
+    "date": "2024-11-01",
+    "section": "Item 1A Risk Factors",
+    "heading": "Legal and Regulatory Compliance Risks",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "chunk_id": "5a19c44ca545207be6858b07265d37ba4921d1ed",
+    "text": "For example, in the U.S. the Company has implemented changes to how developers communicate with consumers within apps on the U.S. storefront of the iOS and iPadOS App Store regarding alternative purchasing mechanisms.\nThe Company has also implemented changes to iOS, iPadOS, the App Store and Safari in the EU as it seeks to comply with the DMA, including new business terms and alternative fee structures for iOS and iPadOS apps, alternative methods of distribution for iOS and iPadOS apps, alternative payment processing for apps across the Company's operating systems, and additional tools and APIs for developers. The Company has also continued to make changes to its compliance plan in response to feedback and engagement with the European Commission (the \"Commission\"). Although the Company's compliance plan is intended to address the DMA's obligations, it has been challenged by the Commission and may be challenged further by private litigants. The DMA provides for significant fines and penalties for noncompliance, and other jurisdictions may seek to require the Company to make changes to its business. While the changes introduced by the Company in the EU are intended to reduce new privacy and security risks that the DMA poses to EU users, many risks will remain.\nThe Company is also currently subject to antitrust investigations and litigation in various jurisdictions around the world, which can result in legal proceedings and claims against the Company that could, individually or in the aggregate, have a materially adverse impact on the Company's business, results of operations and financial condition. For example, the Company is subject to civil antitrust lawsuits in the U.S. alleging monopolization or attempted monopolization in the markets for \"performance smartphones\" and \"smartphones\" generally in violation of U.S. antitrust laws. In addition, the Company is the subject of investigations in Europe and other jurisdictions relating to App Store terms and conditions. If such investigations or litigation are resolved against the Company, the Company can be exposed to significant fines and may be required to make further changes to its business practices, all of which could materially adversely affect the Company's business, reputation, results of operations and financial condition."
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_filings",
+    "query": "quarterly results guidance outlook demand iPhone services gross margin",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "risk factors tariffs supply chain China trade restrictions App Store regulatory litigation",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 2,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "JPM",
+  "as_of": "2026-11-20T20:00:00",
+  "focus": "credit quality and net interest income",
+  "summary": "The most recent 10-Q (filed 2026-11-03) shows credit costs easing: quarterly provision of $2.0 billion versus $2.5 billion a year earlier, with net charge-offs flat at $2.0 billion and only a $50 million allowance build [9]; year-to-date provision of $7.8 billion compares with $9.6 billion in the prior year [11]. Net interest income rose 5% to $45.6 billion in the quarter, though the year-to-date net yield on interest-earning assets fell 3 bps to 2.46% on lower rates [9][10]. Recent news is dominated by a third-party vendor data breach affecting some cardholder emails [5][6][7][8], alongside ETF outflows and a valuation piece [2][3].",
+  "news_tone": "mixed",
+  "evidence_strength": "moderate",
+  "gaps": [
+   "No guidance or outlook for net interest income or the net interest margin beyond the reported quarter and year-to-date figures",
+   "No net interest income or credit figures for the period after 2026-09-30 (the 2026-10-13 earnings release and any later 8-Ks are not in the passages)",
+   "No detail on nonperforming loans, criticized assets or reserve coverage ratios by portfolio",
+   "No quantification of the financial or reputational impact of the third-party vendor data breach",
+   "No commentary from the 2026-11-17 8-K on officer or director changes"
+  ],
+  "findings": [
+   {
+    "claim": "In the quarter reported in the 10-Q filed 2026-11-03, the provision for credit losses was $2.0 billion with net charge-offs of $2.0 billion, relatively flat, and a net addition to the allowance of only $50 million, primarily driven by Card Services; the prior-year quarter had a $2.5 billion provision and a $575 million allowance addition [9].",
+    "citations": [
+     9
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Year to date, the provision for credit losses was $7.8 billion with net charge-offs of $6.9 billion and an $879 million net addition to the allowance, versus a prior-year provision of $9.6 billion, net charge-offs of $7.3 billion and a $2.2 billion allowance addition [11].",
+    "citations": [
+     11
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Net interest income was $45.6 billion, up 5%, driven by higher Card Services NII on higher revolving balances and higher net yield and higher BWM NII on higher average deposit balances, largely offset by lower deposit margin [9].",
+    "citations": [
+     9
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Year to date, the Firm's average interest-earning assets were $4.3 trillion, up $450 billion, with a yield of 4.82%, down 27 bps, and a net yield on an FTE basis of 2.46%, a decrease of 3 bps, as NII growth was partially offset by the impact of lower rates [10].",
+    "citations": [
+     10
+    ],
+    "stance": "negative",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "On 2026-11-19 JPMorgan disclosed that some select customer data, including emails, was accessed after a cyberattack on a third-party vendor, with about 16,700 Reserve card member records containing emails and ZIP codes but no names; the bank said the incident is unrelated to recent disruptions affecting customer transactions [5][7][8].",
+    "citations": [
+     5,
+     7,
+     8
+    ],
+    "stance": "negative",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "ETFs were net sellers of $151.2 million of JPMorgan Chase on Wednesday, Nov. 18, as reported on 2026-11-20 [2].",
+    "citations": [
+     2
+    ],
+    "stance": "negative",
+    "importance": "low",
+    "source": "news"
+   }
+  ],
+  "overview": {
+   "ticker": "JPM",
+   "as_of": "2026-11-20T20:00:00",
+   "index_up_to": "2026-11-18",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-13",
+     "period": "2025-12-31",
+     "days_ago": 280,
+     "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-11-03",
+     "period": "2026-09-30",
+     "days_ago": 17,
+     "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2026-11-17",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "item_names": [
+      "Departure or appointment of directors or officers"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2026-10-13",
+    "days_since_last_release": 38,
+    "estimated_next_release": "2027-01-12",
+    "days_to_estimated_next_release": 53,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-13",
+     "part": "whole document",
+     "negative_pct": 2.031,
+     "uncertainty_pct": 2.122,
+     "previous_filed": "2025-02-14",
+     "negative_change_pp": -0.08,
+     "uncertainty_change_pp": 0.085
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-11-03",
+     "part": "whole document",
+     "negative_pct": 1.422,
+     "uncertainty_pct": 1.438,
+     "previous_filed": "2026-08-06",
+     "negative_change_pp": 0.019,
+     "uncertainty_change_pp": -0.012
+    }
+   ],
+   "news_count": {
+    "last_7_days": 97,
+    "last_30_days": 252
+   }
+  },
+  "sources": [
+   {
+    "n": 2,
+    "doc_type": "news",
+    "ticker": "JPM",
+    "form": "news",
+    "date": "2026-11-20",
+    "section": "News",
+    "heading": "ETFs Are Net Sellers of JPMorgan Chase (JPM) on Nov. 18",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/etfs-net-sellers-jpmorgan-chase-110300552.html",
+    "chunk_id": "5d95272343121cb60b25c5b90780fb7ba6242e6c",
+    "text": "ETFs Are Net Sellers of JPMorgan Chase (JPM) on Nov. 18. ETFs sold a net $151.2 million of JPMorgan Chase on Wednesday, Nov. 18."
+   },
+   {
+    "n": 3,
+    "doc_type": "news",
+    "ticker": "JPM",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Why JPMorgan\u2019s 13x P/E isn\u2019t the bargain it looks like",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-jpmorgan-13x-p-e-202913875.html",
+    "chunk_id": "b5c6a81252dcf119f1ba519684bbeaaf726c5dfd",
+    "text": "Why JPMorgan\u2019s 13x P/E isn\u2019t the bargain it looks like. Investing.com and Yahoo Finance LLC may earn commission or revenue on some items through the links below."
+   },
+   {
+    "n": 5,
+    "doc_type": "news",
+    "ticker": "JPM",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Vendor attack exposes JPMorgan Reserve cardholder emails",
+    "url": "https://www.americanbanker.com/news/vendor-attack-exposes-jpmorgan-reserve-cardholder-emails",
+    "chunk_id": "28569bb3328fcc56fc3fa8dca499303f01aef105",
+    "text": "Vendor attack exposes JPMorgan Reserve cardholder emails. About 16,700 Reserve card member records, with emails and ZIP codes but no names, sit in the JPMorgan files. No company has named any vendor."
+   },
+   {
+    "n": 6,
+    "doc_type": "news",
+    "ticker": "JPM",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Hackers Leak Visa, Mastercard and JPMorgan Customer Data",
+    "url": "https://decrypt.co/383663/hackers-leak-visa-mastercard-jpmorgan-data",
+    "chunk_id": "33c22c97e31d824b806c2c83df4b56eae179e3bf",
+    "text": "Hackers Leak Visa, Mastercard and JPMorgan Customer Data. A ransomware group breached third-party vendors, not the companies\u2019 own systems. Visa said no card data was affected while Mastercard cited a limited cardholder subset."
+   },
+   {
+    "n": 7,
+    "doc_type": "news",
+    "ticker": "JPM",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "JPMorgan Chase Reveals Data Breach Involving Third-Party Vendors",
+    "url": "https://finance.yahoo.com/technology/articles/jpmorgan-chase-reveals-data-breach-184543857.html",
+    "chunk_id": "8078ba7cf8ef5fdf98f2d268e304900a7ef1aa5f",
+    "text": "JPMorgan Chase Reveals Data Breach Involving Third-Party Vendors. The bank says the security incident is unrelated to recent disruptions affecting customer transactions."
+   },
+   {
+    "n": 8,
+    "doc_type": "news",
+    "ticker": "JPM",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "JPMorgan, Visa, and Mastercard disclose cyberattack on third-party vendors",
+    "url": "https://finance.yahoo.com/markets/article/jpmorgan-visa-and-mastercard-disclose-cyberattack-on-third-party-vendors-190314490.html",
+    "chunk_id": "738e826ed87d27e8514728d98cbffdaa7368dbd8",
+    "text": "JPMorgan, Visa, and Mastercard disclose cyberattack on third-party vendors. JPMorgan Chase, Visa, and Mastercard said on Thursday that some select customer data, including emails, was accessed by attackers after a cyberattack on a vendor."
+   },
+   {
+    "n": 9,
+    "doc_type": "filing",
+    "ticker": "JPM",
+    "form": "10-Q",
+    "date": "2026-11-03",
+    "section": "Full document",
+    "heading": "Quarterly results",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+    "chunk_id": "5a6d3231f8a7843c5bc1239950d0413dbc3c5acd",
+    "text": "higher compensation expense, predominantly for advisors and bankers, including higher revenue-related compensation, and for employees in technology.\nThe provision for credit losses was $2.0 billion. Net charge-offs were $2.0 billion, relatively flat. The net addition to the allowance for credit losses was $50 million, primarily driven by Card Services.\nIn the prior year, the provision was $2.5 billion, net charge-offs were $2.0 billion and the net addition to the allowance for credit losses was $575 million.\nRefer to Credit and Investment Risk Management on pages 60-78 and Allowance for Credit Losses on pages 75-77 for a further discussion of the credit portfolios and the allowance for credit losses.\nNet income was $16.0 billion, up 9%.\nNet revenue was $61.0 billion, up 8%.\nNet interest income was $45.6 billion, up 5%, driven by:\nhigher Card Services NII on higher revolving balances and higher net yield, and\nhigher NII in BWM, driven by higher average deposit balances, largely offset by lower deposit margin.\nNoninterest revenue was $15.4 billion, up 16%, driven by:\nhigher auto operating lease income as a result of growth in volume,\nin BWM, higher asset management fees, reflecting higher average market levels and net inflows, as well as higher deposit-related fees as a result of higher transaction volume and new accounts, and\nhigher card income, driven by higher annual fees, largely offset by an increase in amortization related to new account origination costs and lower net interchange. Net interchange decreased as the impact of increased debit and credit card sales volume was more than offset by higher rewards costs and partner payments.\nRefer to Note 5 for additional information on deposit-related fees.\nNoninterest expense was $33.7 billion, up 12%, reflecting:\nhigher noncompensation expense, predominantly driven by continued investments in marketing and technology, higher auto lease depreciation on higher auto operating lease assets and higher legal expense, as well as"
+   },
+   {
+    "n": 10,
+    "doc_type": "filing",
+    "ticker": "JPM",
+    "form": "10-Q",
+    "date": "2026-11-03",
+    "section": "Full document",
+    "heading": "Year-to-date results",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+    "chunk_id": "aa64ceb310c5f6fb49f113025631bfd70e084c2e",
+    "text": "Net interest income increased driven by higher Markets net interest income, higher deposit balances across the LOBs and Corporate, higher revolving balances in Card Services, and higher wholesale loan balances, partially offset by the impact of lower rates.\nThe Firm's average interest-earning assets were $4.3 trillion, up $450 billion, and the yield was 4.82%, down 27 bps. The net yield on these assets, on an FTE basis, was 2.46%, a decrease of 3 bps. The net yield excluding Markets was 3.69%, down 5 bps.\nThree months ended September 30,\nNine months ended September 30,\n(in millions)\nChange\nChange\nTotal consumer\nTotal provision for credit losses\nThe provision for credit losses was $2.7 billion. Net charge-offs were $2.2 billion and the net addition to the allowance for credit losses was $539 million.\nThe provision for credit losses included:\n$2.1 billion in consumer , reflecting net charge-offs of $2.0 billion, predominantly driven by Card Services. The net addition to the allowance for credit losses was $104 million, driven by Card Services, and\n$667 million in wholesale , predominantly driven by the impact of net increases in the loan and lending-related commitment portfolios and changes in the credit quality of certain exposures. The net addition to the allowance for credit losses was $435 million and net charge-offs were $232 million.\nIn the prior year, the provision was $3.4 billion, net charge-offs were $2.6 billion and the net addition to the allowance for credit losses was $810 million.\nRefer to CCB, CIB and AWM segment and Corporate results on pages 23-27, pages 28-35, pages 36-40, and pages 41-43, respectively; Allowance for Credit Losses on pages 75-77; Critical Accounting Estimates Used by the Firm on pages 86-88; and Notes 11 and 12 for additional information on the credit portfolio and the allowance for credit losses."
+   },
+   {
+    "n": 11,
+    "doc_type": "filing",
+    "ticker": "JPM",
+    "form": "10-Q",
+    "date": "2026-11-03",
+    "section": "Full document",
+    "heading": "Year-to-date results",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+    "chunk_id": "65a81262868f1a56e963cc133b00301ead414301",
+    "text": "Refer to CCB, CIB and AWM segment and Corporate results on pages 23-27, pages 28-35, pages 36-40, and pages 41-43, respectively; Allowance for Credit Losses on pages 75-77; Critical Accounting Estimates Used by the Firm on pages 86-88; and Notes 11 and 12 for additional information on the credit portfolio and the allowance for credit losses.\nThe provision for credit losses was $7.8 billion. Net charge-offs were $6.9 billion and the net addition to the allowance for credit losses was $879 million.\nThe provision for credit losses included:\n$6.3 billion in consumer , reflecting net charge-offs of $6.3 billion, predominantly driven by Card Services. The net reduction in the allowance for credit losses was $24 million, driven by updates to certain macroeconomic variables, including improvements in home prices in the first quarter of 2026, predominantly offset by loan growth, and\n$1.5 billion in wholesale , driven by changes in the credit quality of certain exposures and the impact of net increases in the loan and lending-related commitment portfolios. The net addition to the allowance for credit losses was $914 million and net charge-offs were $561 million.\nIn the prior year, the provision was $9.6 billion, net charge-offs were $7.3 billion and the net addition to the allowance for credit losses was $2.2 billion.\n(in millions)\nThree months ended September 30,\nNine months ended September 30,\nChange\nChange"
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_news",
+    "query": "JPMorgan credit quality net interest income guidance outlook",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_news",
+    "query": "JPMorgan third quarter 2026 results provision for credit losses card charge-offs reserve build",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "net interest income outlook credit quality provision for credit losses card net charge-off rate reserves",
+    "passages": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 3,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "ECL",
+  "as_of": "2026-11-20T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "Ecolab's news flow over the past week is dominated by its 2026 Investor Day, where it raised long-term targets (organic sales growth of 6% to 8% for 2027 and beyond) and framed AI infrastructure as a $60 billion opportunity [5], alongside a new AI data center cooling platform targeting $4 billion in annual sales by 2030 [8]. Three brokers raised price targets with Outperform ratings on 2026-11-18/19 [2][3][4], while the company also expanded the One Ecolab initiative with anticipated restructuring costs of $485 million [1]. The main offset is the cost and execution burden of that restructuring, which follows a February 2026 expansion to $334 million in restructuring costs and $91 million in special charges [12].",
+  "news_tone": "positive",
+  "evidence_strength": "moderate",
+  "gaps": [
+   "No passage gives the specific third-quarter 2026 revenue, EPS or margin figures from the 2026-10-27 earnings release, or any updated 2026/2027 guidance figures beyond the long-term targets",
+   "No passage details the timing, cash outlay schedule or expected savings of the newly announced $485 million restructuring, or whether it changes earnings guidance",
+   "No passage covers the 2026-11-17 8-K on exit or disposal activities beyond the restructuring news item",
+   "No passage quantifies the size of the AI infrastructure opportunity in revenue terms beyond the $60 billion market figure and the $4 billion 2030 sales target",
+   "No passage addresses competitive, regulatory or input-cost risks that could affect the next week"
+  ],
+  "findings": [
+   {
+    "claim": "At its 2026 Investor Day (news dated 2026-11-20), Ecolab raised long-term targets, including organic sales growth of 6% to 8% for 2027 and beyond, citing technology, life sciences and AI infrastructure as expanding its market opportunities [5].",
+    "citations": [
+     5
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Ecolab expanded the One Ecolab initiative and anticipates $485 million in restructuring costs, per news dated 2026-11-18 [1].",
+    "citations": [
+     1
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Mizuho maintained Outperform and raised its price target to $350 from $327 on 2026-11-19 [2]; Baird raised its target to $324 from $317 and Oppenheimer to $331 from $320, both maintaining Outperform, on 2026-11-18 [3][4].",
+    "citations": [
+     2,
+     3,
+     4
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "Ecolab launched an integrated AI data center cooling platform, with the company targeting $4 billion in annual sales by 2030 (news dated 2026-11-17) [8].",
+    "citations": [
+     8
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "Several Wall Street firms lifted price targets into the US$344 to US$380 range following the latest quarterly results and transaction updates, citing pricing power, end-market exposure and contributions from CoolIT and Ovivo, while still flagging some volume and execution questions [6].",
+    "citations": [
+     6
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "The February 2026 10-K disclosed that the One Ecolab initiative was expanded to anticipate total restructuring costs of $334 million ($261 million after tax) or $0.91 per diluted share and special charges of $91 million ($71 million after tax) or $0.25 per diluted share by the end of 2027, with estimated annualized cost savings of $325 million in continuing operations by 2027 [12].",
+    "citations": [
+     12
+    ],
+    "stance": "neutral",
+    "importance": "low",
+    "source": "filing"
+   }
+  ],
+  "overview": {
+   "ticker": "ECL",
+   "as_of": "2026-11-20T20:00:00",
+   "index_up_to": "2026-11-18",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-23",
+     "period": "2025-12-31",
+     "days_ago": 270,
+     "url": "https://www.sec.gov/Archives/edgar/data/31462/000110465926018357/ecl-20251231x10k.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-10-29",
+     "period": "2026-09-30",
+     "days_ago": 22,
+     "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026068208/ecl-20260930.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2026-11-17",
+     "form": "8-K",
+     "items": [
+      "2.05"
+     ],
+     "item_names": [
+      "Costs associated with exit or disposal activities"
+     ],
+     "notable": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026074572/ecl-20261117.htm"
+    },
+    {
+     "filed": "2026-10-27",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "item_names": [
+      "Results of operations and financial condition (earnings release)"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026067418/ecl-20261027.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2026-10-27",
+    "days_since_last_release": 24,
+    "estimated_next_release": "2027-01-26",
+    "days_to_estimated_next_release": 67,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-23",
+     "part": "MD&A",
+     "negative_pct": 2.405,
+     "uncertainty_pct": 1.947,
+     "previous_filed": "2025-02-21",
+     "negative_change_pp": 0.067,
+     "uncertainty_change_pp": 0.072
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-10-29",
+     "part": "MD&A",
+     "negative_pct": 1.161,
+     "uncertainty_pct": 0.647,
+     "previous_filed": "2026-08-06",
+     "negative_change_pp": 0.041,
+     "uncertainty_change_pp": -0.016
+    }
+   ],
+   "news_count": {
+    "last_7_days": 17,
+    "last_30_days": 54
+   }
+  },
+  "sources": [
+   {
+    "n": 1,
+    "doc_type": "news",
+    "ticker": "ECL",
+    "form": "news",
+    "date": "2026-11-18",
+    "section": "News",
+    "heading": "Ecolab Inc. Expands One Ecolab Initiative, Anticipates $485 million in Restructuring Costs",
+    "url": "https://finnhub.io/api/news?id=41d7cb8ac7f3397aaae7dd4a2c63b88d6ea73276d6634172a6503c4bf2a61b34",
+    "chunk_id": "4a44ed4eb45ff2704cd5663426594650c3b5bcc3",
+    "text": "Ecolab Inc. Expands One Ecolab Initiative, Anticipates $485 million in Restructuring Costs."
+   },
+   {
+    "n": 2,
+    "doc_type": "news",
+    "ticker": "ECL",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Mizuho Maintains Outperform on Ecolab, Raises Price Target to $350",
+    "url": "https://finnhub.io/api/news?id=023871df6daf61df8f735d16459f11935125625ad27fbe81439a0019252f57f6",
+    "chunk_id": "8c3ae1d59cfaf43f27b7c64a10e5f816577f875e",
+    "text": "Mizuho Maintains Outperform on Ecolab, Raises Price Target to $350. Mizuho analyst John Roberts maintains Ecolab (NYSE:ECL) with a Outperform and raises the price target from $327 to $350."
+   },
+   {
+    "n": 3,
+    "doc_type": "news",
+    "ticker": "ECL",
+    "form": "news",
+    "date": "2026-11-18",
+    "section": "News",
+    "heading": "Baird Maintains Outperform on Ecolab, Raises Price Target to $324",
+    "url": "https://finnhub.io/api/news?id=ce9b2efad8e8d32a62fe31d977663a679baaabac83df90a08a6b1abb2b7cfd58",
+    "chunk_id": "dfd9ce5604b9d098451a9d02f558eee624b25a4d",
+    "text": "Baird Maintains Outperform on Ecolab, Raises Price Target to $324. Baird analyst Andrew Wittmann maintains Ecolab (NYSE:ECL) with a Outperform and raises the price target from $317 to $324."
+   },
+   {
+    "n": 4,
+    "doc_type": "news",
+    "ticker": "ECL",
+    "form": "news",
+    "date": "2026-11-18",
+    "section": "News",
+    "heading": "Oppenheimer Maintains Outperform on Ecolab, Raises Price Target to $331",
+    "url": "https://finnhub.io/api/news?id=7c430aa2d75a393b62a1b4edb7cfdc6336ce52a534b6c5340efa2ea5fcb20ba3",
+    "chunk_id": "f3f4dc417f1f01487bbe76d1117d3105c87ed000",
+    "text": "Oppenheimer Maintains Outperform on Ecolab, Raises Price Target to $331. Oppenheimer analyst Scott Schneeberger maintains Ecolab (NYSE:ECL) with a Outperform and raises the price target from $320 to $331."
+   },
+   {
+    "n": 5,
+    "doc_type": "news",
+    "ticker": "ECL",
+    "form": "news",
+    "date": "2026-11-20",
+    "section": "News",
+    "heading": "Ecolab Raises Long-Term Targets as AI Infrastructure Opens a $60 Billion Opportunity",
+    "url": "https://finnhub.io/api/news?id=0ce47d03a396411c98686b40e81346bb18c5ff431bee23ca088d5a3f961619f9",
+    "chunk_id": "ccf31becd530bc49e8df8360ea8b0cc93f23cb7a",
+    "text": "Ecolab Raises Long-Term Targets as AI Infrastructure Opens a $60 Billion Opportunity. Ecolab (NYSE:ECL) set higher long-term growth and profitability targets at its 2026 Investor Day, saying investments in technology, life sciences and AI infrastructure are expanding its market opportunities. The company is targeting organic sales growth of 6% to 8% for 2027 and beyond, up from its"
+   },
+   {
+    "n": 6,
+    "doc_type": "news",
+    "ticker": "ECL",
+    "form": "news",
+    "date": "2026-11-20",
+    "section": "News",
+    "heading": "Ecolab (ECL) Stock Sees Modest Fair Value Lift As Analysts Raise Targets",
+    "url": "https://finnhub.io/api/news?id=9b081251d36e8935184bfb95ffeffdb2b9a36d2bbb82fd45de04e0ee92095e44",
+    "chunk_id": "68aeee62afe2cd315d972f7049fb6546c4e3b569",
+    "text": "Ecolab (ECL) Stock Sees Modest Fair Value Lift As Analysts Raise Targets. Ecolab is back in focus after several Wall Street firms lifted their price targets into the US$344 to US$380 range, following the latest quarterly results and transaction updates. Analysts link these higher targets to a more constructive view on Ecolab's pricing power, its exposure to end markets seen as relatively attractive, and the contribution from CoolIT and Ovivo, while still flagging some volume and execution questions. As you read on, you will see how this evolving narrative may shape..."
+   },
+   {
+    "n": 8,
+    "doc_type": "news",
+    "ticker": "ECL",
+    "form": "news",
+    "date": "2026-11-17",
+    "section": "News",
+    "heading": "Ecolab Launches Integrated Cooling Platform to Tap AI Growth",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ecolab-launches-integrated-cooling-platform-154700031.html",
+    "chunk_id": "e7cd9e62f4592a32032dfef4a342f14019d0a166",
+    "text": "Ecolab Launches Integrated Cooling Platform to Tap AI Growth. ECL's new AI data center cooling platform boosts its High-Tech growth prospects as the company targets $4 billion in annual sales by 2030."
+   },
+   {
+    "n": 12,
+    "doc_type": "filing",
+    "ticker": "ECL",
+    "form": "10-K",
+    "date": "2026-02-23",
+    "section": "Item 7 MD&A",
+    "heading": "Non-GAAP adjusted COS and gross margin",
+    "url": "https://www.sec.gov/Archives/edgar/data/31462/000110465926018357/ecl-20251231x10k.htm",
+    "chunk_id": "7f7acd5aaa148a51bfce359aa9982836ed14c191",
+    "text": "Our adjusted gross margin increased when comparing 2025 against 2024 reflecting strong value pricing.\nExcluding the impact of special (gains) and charges, our adjusted gross margin was 43.5% and 40.4% for 2024 and 2023, respectively. The increase primarily reflected strong value pricing and lower delivered product costs.\n(percent)\nThe decreased SG&A ratio (SG&A expenses as a percentage of reported net sales) comparing 2025 against 2024 was driven by productivity which was partially offset by growth-oriented investments in the business. The increased SG&A ratio (SG&A expenses as a percentage of reported net sales) comparing 2024 against 2023 was driven by growth-oriented investments in the business which was partially offset by sales productivity.\nSpecial (gains) and charges reported on the Consolidated Statements of Income included the following items:\n(millions)\nTotal special (gains) and charges\nFor segment reporting purposes, special (gains) and charges are not allocated to reportable segments, which is consistent with our internal management reporting. Per share amounts do not necessarily sum due to rounding.\nOn July 30, 2024, we announced the One Ecolab initiative, which will enhance our growth and margin expansion journey. As a program within this initiative, we also announced that we commenced a restructuring plan to leverage our digital technologies to realign the functional work done in many countries into global centers of excellence. In February 2026, we expanded the One Ecolab initiative and anticipate total restructuring costs of $334 million ($261 million after tax) or $0.91 per diluted share and special charges of $91 million ($71 million after tax) or $0.25 per diluted share by the end of 2027. We anticipate that the restructuring costs will primarily be cash expenditures for severance costs relating to team realignment. We also expanded the estimated annualized cost savings to $325 million in continuing operations by 2027. One Ecolab has delivered $119 million of cumulative cost savings."
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_news",
+    "query": "Ecolab restructuring exit disposal costs charges",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_news",
+    "query": "Ecolab third quarter results organic growth guidance outlook 2027",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "restructuring charges cost savings program margin outlook raw material inflation pricing volume",
+    "passages": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 3,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "XOM",
+  "as_of": "2026-11-20T20:00:00",
+  "focus": "oil price, production and capital spending",
+  "summary": "Recent news is mixed: oil above $85/bbl is framed as an upstream tailwind [1], and ExxonMobil began production at Uaru in Guyana, lifting Guyana's installed capacity to 1.1 million barrels per day [4][6], while Bernstein cut price targets on XOM and peers after the midterm elections [3]. The latest 10-Q (filed 2026-11-02) shows 3Q 2026 oil-equivalent production of 4.5 million barrels per day, down 273 thousand barrels per day from 3Q 2025 on Middle East and Kazakhstan disruptions and lower Guyana entitlement volumes, partly offset by Permian and Guyana growth [11].",
+  "news_tone": "mixed",
+  "evidence_strength": "moderate",
+  "gaps": [
+   "No specific capital spending or capex guidance figures for 2026 or 2027 in the passages; the only capex figures are from the 2024 10-Q and the 2025 first-quarter 10-Q [9][12]",
+   "No current oil price level or forecast beyond the statement that oil is above $85 per barrel [1]",
+   "No 3Q 2026 earnings or cash flow figures, and no detail on the 2026-10-30 earnings release",
+   "No production guidance for 4Q 2026 or full-year 2027"
+  ],
+  "findings": [
+   {
+    "claim": "Bernstein cut its price target on ExxonMobil, Chevron and ConocoPhillips following the midterm elections, warning oil stocks may 'struggle to appreciate' (news dated 2026-11-13) [3].",
+    "citations": [
+     3
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "ExxonMobil began oil production at Uaru in Guyana's Stabroek block, and the Errea Wittu FPSO startup raises Guyana's total installed oil production capacity to 1.1 million barrels per day (news dated 2026-11-17) [4].",
+    "citations": [
+     4
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "3Q 2026 oil-equivalent production of 4.5 million barrels per day decreased 273 thousand oil-equivalent barrels per day from 3Q 2025, driven by Middle East and Kazakhstan disruption impacts and lower Guyana entitlement volumes, partly offset by Permian and Guyana growth [11].",
+    "citations": [
+     11
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Oil above $85 per barrel is described as boosting XOM's upstream outlook, backed by low-cost Permian and Guyana assets (news dated 2026-11-12) [1].",
+    "citations": [
+     1
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "ExxonMobil raised its dividend for the 44th straight year and plans $20 billion of buybacks in 2027 (news dated 2026-11-13) [7]; separately, the company launched a $3 billion debt buyback while XOM stock dipped amid a broader market sell-off (news dated 2026-11-16) [6].",
+    "citations": [
+     6,
+     7
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "Fisher Investments' latest 13F shows a new $5.20 billion ExxonMobil stake, its biggest new or added position of the third quarter (news dated 2026-11-13) [8].",
+    "citations": [
+     8
+    ],
+    "stance": "positive",
+    "importance": "low",
+    "source": "news"
+   }
+  ],
+  "overview": {
+   "ticker": "XOM",
+   "as_of": "2026-11-20T20:00:00",
+   "index_up_to": "2026-11-18",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-18",
+     "period": "2025-12-31",
+     "days_ago": 275,
+     "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-11-02",
+     "period": "2026-09-30",
+     "days_ago": 18,
+     "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2026-10-30",
+     "form": "8-K",
+     "items": [
+      "2.02",
+      "7.01"
+     ],
+     "item_names": [
+      "Results of operations and financial condition (earnings release)",
+      "Regulation FD disclosure"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/xom-20261030.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2026-10-30",
+    "days_since_last_release": 21,
+    "estimated_next_release": "2027-01-29",
+    "days_to_estimated_next_release": 70,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2026-02-18",
+     "part": "whole document",
+     "negative_pct": 1.411,
+     "uncertainty_pct": 1.145,
+     "previous_filed": "2025-02-19",
+     "negative_change_pp": 0.015,
+     "uncertainty_change_pp": -0.019
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-11-02",
+     "part": "MD&A",
+     "negative_pct": 1.543,
+     "uncertainty_pct": 0.752,
+     "previous_filed": "2026-08-03",
+     "negative_change_pp": -0.061,
+     "uncertainty_change_pp": 0.01
+    }
+   ],
+   "news_count": {
+    "last_7_days": 25,
+    "last_30_days": 172
+   }
+  },
+  "sources": [
+   {
+    "n": 1,
+    "doc_type": "news",
+    "ticker": "XOM",
+    "form": "news",
+    "date": "2026-11-12",
+    "section": "News",
+    "heading": "Oil Price is Still High: Boon for ExxonMobil's Upstream Business?",
+    "url": "https://finnhub.io/api/news?id=0aa46968aa40acbfcebeabd0694e6a25850bbf085500f0b05c1c547fc7d479cb",
+    "chunk_id": "2be8a50582be794fe5763dfad673666ab9427197",
+    "text": "Oil Price is Still High: Boon for ExxonMobil's Upstream Business?. Oil above $85 per barrel boosts XOM's upstream outlook, backed by low-cost Permian and Guyana assets."
+   },
+   {
+    "n": 3,
+    "doc_type": "news",
+    "ticker": "XOM",
+    "form": "news",
+    "date": "2026-11-13",
+    "section": "News",
+    "heading": "XOM, CVX, COP: This Analyst Trims Price Targets, Warns Oil Stocks May 'Struggle To Appreciate'",
+    "url": "https://finnhub.io/api/news?id=ea56ea14faedd43d7e22970df85d8ac52de0646d91adae6703f3a47c2bdda6d4",
+    "chunk_id": "31d0cd40781f47a4c59b46bd25c7b2f81ab1ae7e",
+    "text": "XOM, CVX, COP: This Analyst Trims Price Targets, Warns Oil Stocks May 'Struggle To Appreciate'. Bernstein cut the price targets on ExxonMobil, Chevron and Conoco Phillips following the midterm elections."
+   },
+   {
+    "n": 4,
+    "doc_type": "news",
+    "ticker": "XOM",
+    "form": "news",
+    "date": "2026-11-17",
+    "section": "News",
+    "heading": "ExxonMobil begins oil production at Uaru in Guyana\u2019s Stabroek block",
+    "url": "https://www.offshore-technology.com/news/exxonmobil-oil-production-uaru-stabroek-block/",
+    "chunk_id": "d6453296d5c4601943a1bd2604c8847e56cb9119",
+    "text": "ExxonMobil begins oil production at Uaru in Guyana\u2019s Stabroek block. Errea Wittu FPSO\u2019s startup raises Guyana\u2019s total installed oil production capacity to 1.1 million barrels per day."
+   },
+   {
+    "n": 6,
+    "doc_type": "news",
+    "ticker": "XOM",
+    "form": "news",
+    "date": "2026-11-16",
+    "section": "News",
+    "heading": "What's Going On With ExxonMobil Stock Monday?",
+    "url": "https://finnhub.io/api/news?id=a1392c9ad2fa2e144a283b6e89eb02f9377101ac08b17920fc2318246b788724",
+    "chunk_id": "a36df34ee976b6e88e5da9c829186d9d3cb82385",
+    "text": "What's Going On With ExxonMobil Stock Monday?. ExxonMobil starts oil production at Guyana&#39;s Uaru project and launches a $3B debt buyback, while XOM stock dips amid broader market sell-off."
+   },
+   {
+    "n": 7,
+    "doc_type": "news",
+    "ticker": "XOM",
+    "form": "news",
+    "date": "2026-11-13",
+    "section": "News",
+    "heading": "ExxonMobil Raised Its Dividend for the 44th Straight Year and Plans $20 Billion of Buybacks in 2027. Here's How It Can Afford Both.",
+    "url": "https://finnhub.io/api/news?id=a3a881aac93146a63e32e1ca84b68cc559c3d098944ef2ed52d15a26483ec1f0",
+    "chunk_id": "e700c6f593c47f1243fc8039e6afbe4af57b6642",
+    "text": "ExxonMobil Raised Its Dividend for the 44th Straight Year and Plans $20 Billion of Buybacks in 2027. Here's How It Can Afford Both.. ExxonMobil has rewarded shareholders massively over the past several years."
+   },
+   {
+    "n": 8,
+    "doc_type": "news",
+    "ticker": "XOM",
+    "form": "news",
+    "date": "2026-11-13",
+    "section": "News",
+    "heading": "Ken Fisher Is Buying ExxonMobil",
+    "url": "https://finnhub.io/api/news?id=38fb665366abb72d3a704ab60d548a914c81115a1c3d8bea171b015aceee5cd7",
+    "chunk_id": "3b46a9f3dad53c9047b3d4a81dc2f222ca44b104",
+    "text": "Ken Fisher Is Buying ExxonMobil. Key TakeawaysFisher Investments\u2019 latest 13F shows a new $5. 20 billion ExxonMobil stake, the biggest new or added position of its third quarter, ahead of its adds to GE Vernova and Cisco."
+   },
+   {
+    "n": 11,
+    "doc_type": "filing",
+    "ticker": "XOM",
+    "form": "10-Q",
+    "date": "2026-11-02",
+    "section": "Item 2 MD&A",
+    "heading": "Upstream Operational Results",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+    "chunk_id": "c58ff35c36687707c8610eac5ee4ee114dcfe115",
+    "text": "Identified Items - 2026 $(751) million loss from financial reserves, partly offset by gains on asset sales.\nThree Months Ended\nSeptember 30,\nNine Months Ended\nSeptember 30,\nsynthetic oil\n(thousands of barrels daily)\n(millions of cubic feet daily)\nOil-equivalent production (1)\n(thousands of oil-equivalent barrels daily)\n(1) Natural gas is converted to an oil-equivalent basis at six million cubic feet per one thousand barrels.\n(thousands of barrels daily)\nThree Months Ended\nSeptember 30,\nNine Months Ended\nSeptember 30,\nVolumes reconciliation (Oil-equivalent production) (1)\n(1) Natural gas is converted to an oil-equivalent basis at six million cubic feet per one thousand barrels.\nversus\n3Q 2026 production of 4.5 million oil-equivalent barrels per day decreased 273 thousand oil-\nequivalent barrels per day from 3Q 2025 , driven by Middle East and Kazakhstan disruption\nimpacts, and lower Guyana entitlement volumes, partly offset by Permian and Guyana growth.\nversus\n4.5 million oil-equivalent barrels per day in 2026 decreased 117 thousand oil-equivalent barrels\nper day from 2025 , driven by Middle East and Kazakhstan disruption impacts, mostly offset by\nPermian and Guyana growth.\nListed below are descriptions of ExxonMobil's volumes reconciliation drivers which are provided to facilitate understanding of\nthe terms.\nEntitlements - Net Interest are changes to ExxonMobil's share of production volumes caused by non-operational changes to\nvolume-determining drivers. These drivers consist of net interest changes specified in Production Sharing Contracts (PSCs),\nwhich typically occur when cumulative investment returns or production volumes achieve defined thresholds, changes in equity\nupon achieving pay-out in partner investment carry situations, equity redeterminations as specified in venture agreements, or as\na result of the termination or expiry of a concession. Once a net interest change has occurred, it typically will not be reversed by\nsubsequent events, such as lower crude oil prices.\nEntitlements - Price / Spend / Other are changes to ExxonMobil's share of production volumes resulting from temporary\nchanges to non-operational volume-determining drivers. These drivers include changes in oil and gas prices or spending levels"
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_news",
+    "query": "oil price outlook production guidance capital spending budget",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_news",
+    "query": "ExxonMobil third quarter 2026 earnings results dividend buyback capex",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "oil price realizations production volumes capital and exploration expenditures guidance liquidity",
+    "passages": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 3,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "TSLA",
+  "as_of": "2026-11-20T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "Recent news is mixed: Tesla's China demand picture is deteriorating (October mainland deliveries down 66.1%) even as Shanghai output is set to rise [2], and a commentator warns a SpaceX-Tesla merger could dilute shareholders [3], while Musk continues to promote Robotaxi, Optimus and merger ambitions [5][6][7]. The most recent filed results (10-Q for the quarter ended 2026-09-30) show automotive sales revenue down 1% and regulatory credits down 73% in the quarter, partly offset by segment gross margin improving to 18.0% [9][11].",
+  "news_tone": "mixed",
+  "evidence_strength": "moderate",
+  "gaps": [
+   "No guidance update or formal outlook from the company in the passages",
+   "No Q4 2026 or full-year 2026 consensus or company targets",
+   "No detail on margins, cash flow or balance sheet beyond the 10-Q segment commentary",
+   "No coverage of regulatory/legal or litigation risk items",
+   "No information on the next earnings date or any scheduled catalysts within the 5-day window"
+  ],
+  "findings": [
+   {
+    "claim": "Tesla plans to boost Shanghai production even as October mainland China deliveries plunged 66.1%, with exports surging and China EV demand weakening, per a 2026-11-20 report [2].",
+    "citations": [
+     2
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Gary Black warned on 2026-11-20 that a SpaceX-Tesla stock merger could cause 'massive dilution' and wipe out a 24% premium in weeks, dragging Tesla shares lower [3].",
+    "citations": [
+     3
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "news"
+   },
+   {
+    "claim": "Musk said on Monday (reported 2026-11-17) that trials letting Tesla owners add their own cars to the Robotaxi network 'may start' next month if things go well, a way to grow the fleet without buying cars as Tesla guides to about $20 billion of capital spending this year [6].",
+    "citations": [
+     6
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "Musk reaffirmed Tesla's commitment to China and the Shanghai factory was reported to have exceeded 810,000 vehicle deliveries, while he also said Tesla and SpaceX's work had converged on AI and robotics and called for a merger [1][5].",
+    "citations": [
+     1,
+     5
+    ],
+    "stance": "neutral",
+    "importance": "medium",
+    "source": "news"
+   },
+   {
+    "claim": "In the quarter ended 2026-09-30, automotive sales revenue fell 1% on roughly 2% fewer cash deliveries and automotive regulatory credits revenue fell 73%, while total automotive & services and other segment gross margin rose from 16.1% to 18.0% [9][11].",
+    "citations": [
+     9,
+     11
+    ],
+    "stance": "neutral",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "Musk said on 2026-11-18 that Optimus will be able to take out the trash and put away dishes in about 12 to 18 months, and the Cybercab reportedly remains invite-only ahead of December deliveries [4][7].",
+    "citations": [
+     4,
+     7
+    ],
+    "stance": "neutral",
+    "importance": "low",
+    "source": "news"
+   }
+  ],
+  "overview": {
+   "ticker": "TSLA",
+   "as_of": "2026-11-20T20:00:00",
+   "index_up_to": "2026-11-18",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2026-01-29",
+     "period": "2025-12-31",
+     "days_ago": 295,
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-10-22",
+     "period": "2026-09-30",
+     "days_ago": 29,
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2026-10-21",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "item_names": [
+      "Results of operations and financial condition (earnings release)"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/tsla-20261021.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2026-10-21",
+    "days_since_last_release": 30,
+    "estimated_next_release": "2026-12-31",
+    "days_to_estimated_next_release": 41,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2026-01-29",
+     "part": "MD&A",
+     "negative_pct": 0.787,
+     "uncertainty_pct": 1.277,
+     "previous_filed": "2025-01-30",
+     "negative_change_pp": 0.034,
+     "uncertainty_change_pp": 0.096
+    },
+    {
+     "form": "10-Q",
+     "filed": "2026-10-22",
+     "part": "MD&A",
+     "negative_pct": 0.668,
+     "uncertainty_pct": 0.928,
+     "previous_filed": "2026-07-23",
+     "negative_change_pp": -0.041,
+     "uncertainty_change_pp": -0.057
+    }
+   ],
+   "news_count": {
+    "last_7_days": 168,
+    "last_30_days": 738
+   }
+  },
+  "sources": [
+   {
+    "n": 1,
+    "doc_type": "news",
+    "ticker": "TSLA",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Tesla's China Business Sends Investors Two Very Different Signals",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/teslas-china-business-sends-investors-122724978.html",
+    "chunk_id": "aa3702c5b4a0c32da56f5fe1e9d3fefa609403e4",
+    "text": "Tesla's China Business Sends Investors Two Very Different Signals. Elon Musk reaffirms Tesla's commitment to China as Shanghai factory deliveries exceed 810,000 vehicles."
+   },
+   {
+    "n": 2,
+    "doc_type": "news",
+    "ticker": "TSLA",
+    "form": "news",
+    "date": "2026-11-20",
+    "section": "News",
+    "heading": "Can Tesla Revive China Sales While Ramping Up Shanghai Output?",
+    "url": "https://finnhub.io/api/news?id=0e49d86e5db658a3f39aebffaad57610c8a0f1d2cc0ab070296f7a08bffa9034",
+    "chunk_id": "587c5b1681e78a7a4370b33c9f9e7f9c21092980",
+    "text": "Can Tesla Revive China Sales While Ramping Up Shanghai Output?. TSLA plans to boost Shanghai production despite a 66.1% plunge in October mainland deliveries, as exports surge and China's EV demand weakens."
+   },
+   {
+    "n": 3,
+    "doc_type": "news",
+    "ticker": "TSLA",
+    "form": "news",
+    "date": "2026-11-20",
+    "section": "News",
+    "heading": "Gary Black Warns SpaceX-Tesla Merger Could Wipe Out 24% Premium in Weeks: 'Massive Dilution' Could Crush Shares",
+    "url": "https://finnhub.io/api/news?id=de9331d86f328fd8f4a2dbf84416bdb1959af9ba0bad98f07ce168e7d65a9b19",
+    "chunk_id": "edb13f9bc74d81913148b9ede9188a699d883532",
+    "text": "Gary Black Warns SpaceX-Tesla Merger Could Wipe Out 24% Premium in Weeks: 'Massive Dilution' Could Crush Shares. Gary Black warns a SpaceX-Tesla stock merger deal could cause dilution and sharply drag Tesla shares lower."
+   },
+   {
+    "n": 4,
+    "doc_type": "news",
+    "ticker": "TSLA",
+    "form": "news",
+    "date": "2026-11-16",
+    "section": "News",
+    "heading": "Elon Musk Admits Tesla Cybercab's $300 Monthly Fee Is Too High \u2014 MKBHD Says His Headshave Bet Isn't Over as Deliveries Remain Invite-Only",
+    "url": "https://finnhub.io/api/news?id=3a48d88c65815f8c781c5dd81de99e2a979f44b764ff418778d31573492e85d2",
+    "chunk_id": "ce6d80873b73df178424b4fa3a7e7e90b57256b7",
+    "text": "Elon Musk Admits Tesla Cybercab's $300 Monthly Fee Is Too High \u2014 MKBHD Says His Headshave Bet Isn't Over as Deliveries Remain Invite-Only. MKBHD says he may avoid shaving his head since Tesla\u2019s Cybercab remains invite-only and limited to private use ahead of December deliveries."
+   },
+   {
+    "n": 5,
+    "doc_type": "news",
+    "ticker": "TSLA",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Elon Musk's Latest Calls For Tesla-SpaceX Merger; Explains Pay Package",
+    "url": "https://www.investors.com/news/elon-musk-tesla-spacex-merger-artificial-intelligence-ai/?src=A00220&yptr=yahoo",
+    "chunk_id": "d6c4dc9617ada86286b70343fafa96d4a0e5b2c7",
+    "text": "Elon Musk's Latest Calls For Tesla-SpaceX Merger; Explains Pay Package. Elon Musk said Tesla and SpaceX's work had converged on AI and robotics."
+   },
+   {
+    "n": 6,
+    "doc_type": "news",
+    "ticker": "TSLA",
+    "form": "news",
+    "date": "2026-11-17",
+    "section": "News",
+    "heading": "Musk Says Owners\u2019 Tesla Robotaxi Trials \u201cMay Start\u201d Next Month. That\u2019s a Threat to Uber",
+    "url": "https://finnhub.io/api/news?id=8fafc515a021ffe18dd4af17b828d6ee957849350f18634ab9c4afd82fc6cf62",
+    "chunk_id": "59bd7ccc6f93d693ce4b77047b825b1b3df6521f",
+    "text": "Musk Says Owners\u2019 Tesla Robotaxi Trials \u201cMay Start\u201d Next Month. That\u2019s a Threat to Uber. Key TakeawaysElon Musk said on Monday that trials letting Tesla owners add their own cars to the Robotaxi network may start next month, if things go well. Owners\u2019 cars would let Tesla grow its fleet without buying the cars, as it guides to about $20 billion of capital spending this year."
+   },
+   {
+    "n": 7,
+    "doc_type": "news",
+    "ticker": "TSLA",
+    "form": "news",
+    "date": "2026-11-19",
+    "section": "News",
+    "heading": "Musk Says Optimus Will Do the Dishes \u201cWithin 12-18 Months.\u201d Here\u2019s Where Tesla\u2019s Robot Stands",
+    "url": "https://www.tikr.com/blog/musk-says-optimus-will-do-the-dishes-within-12-18-months-heres-where-teslas-robot-stands?ref=yahoofinance&tlnk=yf-261119-6gjh8j3r",
+    "chunk_id": "438f394459dc36d5789fac82ebd9f57d92036c14",
+    "text": "Musk Says Optimus Will Do the Dishes \u201cWithin 12-18 Months.\u201d Here\u2019s Where Tesla\u2019s Robot Stands. Key TakeawaysElon Musk said on Nov. 18 that Optimus will be able to take out the trash and put away dishes in about 12 to 18 months."
+   },
+   {
+    "n": 9,
+    "doc_type": "filing",
+    "ticker": "TSLA",
+    "form": "10-Q",
+    "date": "2026-10-22",
+    "section": "Item 2 MD&A",
+    "heading": "Automotive & Services and Other Segment",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "chunk_id": "9279566a05f236d837c3a7cc4c767b6446c2c6ea",
+    "text": "The increases were primarily due to the fluctuations in automotive sales revenue and cost of automotive sales revenue, partially offset by a decrease in regulatory credits revenue, as discussed above.\nGross margin for total automotive & services and other segment increased from 16.1% to 18.0% in the three months ended September 30, 2026 as compared to the three months ended September 30, 2025. Gross margin for total automotive & services and other segment increased from 15.4% to 17.7% in the nine months ended September 30, 2026 as compared to the nine months ended September 30, 2025. The increases in gross margin were primarily due to the increases in automotive sales gross margin, as discussed above, as well as from an improvement in services and other gross margin.\nCost of energy generation and storage revenue decreased $415 million, or 18%, in the three months ended September 30, 2026 as compared to the three months ended September 30, 2025. Cost of energy generation and storage revenue decreased $348 million, or 6%, in the nine months ended September 30, 2026 as compared to the nine months ended September 30, 2025. These decreases were primarily due to the deployment fluctuations as discussed above, favorable impacts from tariff refunds, and decreases in average cost per unit for Megapack.\nGross margin for energy generation and storage increased from 31.4% to 33.1% in the three months ended September 30, 2026 as compared to the three months ended September 30, 2025. Gross margin for energy generation and storage decreased from 30.3% to 30.2% in the nine months ended September 30, 2026 as compared to the nine months ended September 30, 2025. The changes in gross margin were primarily due to the changes in energy generation and storage revenue and cost of energy generation and storage revenue, as discussed above."
+   },
+   {
+    "n": 11,
+    "doc_type": "filing",
+    "ticker": "TSLA",
+    "form": "10-Q",
+    "date": "2026-10-22",
+    "section": "Item 2 MD&A",
+    "heading": "Revenues",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "chunk_id": "be811429b5ec53f9129f8237f52c5e4f1c2b64e1",
+    "text": "See Note 1, Summary of Significant Accounting Policies , to the consolidated financial statements included elsewhere in this Quarterly Report on Form 10-Q.\nThree Months Ended September 30,\nChange\nNine Months Ended September 30,\nChange\n(Dollars in millions)\nTotal automotive revenues\nTotal automotive & services and other segment revenue\nTotal revenues\nAutomotive sales revenue decreased $265 million, or 1%, in the three months ended September 30, 2026 as compared to the three months ended September 30, 2025, due to a decrease of approximately 2% in cash deliveries, primarily from fewer Model S and Model X deliveries after the product sunset in mid-2026, offset by a positive impact from the weakening of the United States dollar compared to foreign currencies year over year and an increase from higher revenue from FSD (Supervised) subscriptions in the current period.\nAutomotive sales revenue increased $6.50 billion, or 13%, in the nine months ended September 30, 2026 as compared to the nine months ended September 30, 2025, due to an increase of approximately 10% in cash deliveries, in part from bringing down all of our vehicle factories simultaneously for the changeover to the New Model Y in the prior period, partially offset by fewer Model S and Model X deliveries after the product sunset in mid-2026. Additionally, there was a positive impact from the weakening of the United States dollar when compared to foreign currencies year over year and an increase from higher revenue from FSD (Supervised) subscriptions in the current period.\nAutomotive regulatory credits revenue decreased $304 million, or 73%, in the three months ended September 30, 2026 as compared to the three months ended September 30, 2025. Automotive regulatory credits revenue decreased $812 million, or 56%, in the nine months ended September 30, 2026 as compared to the nine months ended September 30, 2025. Fluctuations in automotive regulatory credits are impacted by our supply of credits, subject to changes in regulation, production and sales. Recent governmental and regulatory actions have restricted certain regulatory credit programs tied to our products."
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_news",
+    "query": "Tesla quarterly results guidance deliveries margins",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_news",
+    "query": "Tesla robotaxi Optimus AI chip Musk pay package shareholder vote",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "capital expenditures liquidity automotive gross margin regulatory credits demand competition",
+    "passages": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 3,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "BA",
+  "as_of": "2025-12-15T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "The most recent specific disclosures are from the 10-Q filed 2025-10-29: operating cash use narrowed to $0.3 billion for the nine months ended September 30, 2025 versus $8.6 billion a year earlier, and total backlog rose, with BCA contractual backlog up $99,438 million [1][2]. Offsetting this, 737-7/737-10 certification is now expected in 2026 with about 35 aircraft in inventory, and further 767 reach-forward losses of $241 million were recorded in the nine months [5]. No news items were reported in the last 30 days, so the near-term evidence base is limited to these filings and older risk language [5][8].",
+  "news_tone": "no_news",
+  "evidence_strength": "moderate",
+  "gaps": [
+   "No coverage of the 8-K filed 2025-12-08 (Regulation FD disclosure) or the 8-K filed 2025-12-03 (officer/director departure or appointment) \u2014 the most recent events are not described in the passages",
+   "No updated guidance or outlook for Q4 2025 or full-year 2025; the latest results passages cover only the nine months ended September 30, 2025",
+   "No detail on 737 MAX production rate plans, delivery volumes by month, or the status of the Spirit AeroSystems acquisition closing",
+   "No liquidity, debt or cash balance figures as of the most recent quarter",
+   "No analyst, market or share-price reaction information, and no news items in the last 30 days"
+  ],
+  "findings": [
+   {
+    "claim": "Net cash used by operating activities was $0.3 billion during the nine months ended September 30, 2025, compared with $8.6 billion in the same period of 2024, an $8.3 billion decrease driven by higher commercial airplane deliveries, lower customer considerations and working capital improvements [1].",
+    "citations": [
+     1
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Contractual backlog increased $99,749 million during the nine months ended September 30, 2025, primarily due to a $99,438 million increase in BCA backlog, and BGS total backlog rose from $21,403 million at December 31, 2024 to $24,634 million at September 30, 2025 [1][2].",
+    "citations": [
+     1,
+     2
+    ],
+    "stance": "positive",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Boeing now expects 737-7 and 737-10 certification to occur in 2026, with approximately 35 of those aircraft in inventory as of September 30, 2025, and warns that failure to certify consistent with its assumptions would adversely affect financial position, results of operations and cash flows [5].",
+    "citations": [
+     5
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Further 767 reach-forward losses of $241 million were recorded during the nine months ended September 30, 2025, primarily driven by higher production costs, after $580 million of reach-forward losses in 2024 [5].",
+    "citations": [
+     5
+    ],
+    "stance": "negative",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "Cumulative firm orders for the 777X increased from 358 units at December 31, 2024 to 473 units at September 30, 2025, and the 777X accounting quantity was increased by 100 units to 600 units during the nine months [5].",
+    "citations": [
+     5
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "The 10-Q notes it is currently unclear whether U.S.-China trade tensions will impact future deliveries to China, and that considerable uncertainty exists regarding future U.S. government budget and program decisions [2][5].",
+    "citations": [
+     2,
+     5
+    ],
+    "stance": "negative",
+    "importance": "low",
+    "source": "filing"
+   }
+  ],
+  "overview": {
+   "ticker": "BA",
+   "as_of": "2025-12-15T20:00:00",
+   "index_up_to": "2025-12-15",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2025-02-03",
+     "period": "2024-12-31",
+     "days_ago": 315,
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-10-29",
+     "period": "2025-09-30",
+     "days_ago": 47,
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828025047023/ba-20250930.htm"
+    }
+   ],
+   "events_8k": [
+    {
+     "filed": "2025-12-08",
+     "form": "8-K",
+     "items": [
+      "7.01"
+     ],
+     "item_names": [
+      "Regulation FD disclosure"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828025055825/ba-20251208.htm"
+    },
+    {
+     "filed": "2025-12-03",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01"
+     ],
+     "item_names": [
+      "Departure or appointment of directors or officers",
+      "Regulation FD disclosure"
+     ],
+     "notable": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828025055122/ba-20251201.htm"
+    }
+   ],
+   "earnings": {
+    "last_release": "2025-10-29",
+    "days_since_last_release": 47,
+    "estimated_next_release": "2026-01-31",
+    "days_to_estimated_next_release": 47,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2025-02-03",
+     "part": "MD&A",
+     "negative_pct": 2.46,
+     "uncertainty_pct": 1.185,
+     "previous_filed": "2024-01-31",
+     "negative_change_pp": 0.299,
+     "uncertainty_change_pp": -0.05
+    },
+    {
+     "form": "10-Q",
+     "filed": "2025-10-29",
+     "part": "MD&A",
+     "negative_pct": 2.369,
+     "uncertainty_pct": 1.035,
+     "previous_filed": "2025-07-29",
+     "negative_change_pp": 0.167,
+     "uncertainty_change_pp": 0.001
+    }
+   ],
+   "news_count": {
+    "last_7_days": 0,
+    "last_30_days": 0
+   }
+  },
+  "sources": [
+   {
+    "n": 1,
+    "doc_type": "filing",
+    "ticker": "BA",
+    "form": "10-Q",
+    "date": "2025-10-29",
+    "section": "Item 2 MD&A",
+    "heading": "Backlog",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828025047023/ba-20250930.htm",
+    "chunk_id": "fbadd7eac1abcb450fc81c415d0b557e568a2cbf",
+    "text": "The net favorable impact of cumulative contract catch-up adjustments for the three months ended September 30, 2025 was $54 million higher than the net unfavorable impact in the prior year comparable period.\nBGS total backlog increased from $21,403 million at December 31, 2024 to $24,634 million at September 30, 2025, primarily due to the timing of awards, partially offset by revenue recognized on contracts awarded in prior years.\n(Dollars in millions)\nNine months ended September 30\nOperating Activities Net cash used by operating activities was $0.3 billion during the nine months ended September 30, 2025, compared with $8.6 billion during the same period in 2024. The $8.3 billion decrease in net cash used by operating activities was primarily driven by higher commercial airplane deliveries, lower customer considerations and working capital improvements.\nNon-cash items for the nine months ended September 30, 2025, was $8.3 billion compared with $6.3 billion during the same period in 2024. The change in Non-cash items was primarily due to higher 777X reach-forward losses recorded during the nine months ended September 30, 2025 compared with the same period in 2024."
+   },
+   {
+    "n": 2,
+    "doc_type": "filing",
+    "ticker": "BA",
+    "form": "10-Q",
+    "date": "2025-10-29",
+    "section": "Item 2 MD&A",
+    "heading": "Backlog",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828025047023/ba-20250930.htm",
+    "chunk_id": "a70976ccb430744e87bed73e9ae1c9f001d371a2",
+    "text": "The decrease in expense was primarily due to lower spending at BCA and BDS.\n(Dollars in millions)\nSeptember 30\nDecember 31\nTotal Backlog\nTotal Backlog\nContractual backlog of unfilled orders excludes purchase options, announced orders for which definitive contracts have not been executed, orders where customers have the unilateral right to terminate, and unobligated U.S. and non-U.S. government contract funding. The increase in contractual backlog of $99,749 million during the nine months ended September 30, 2025, was primarily due to a $99,438 million increase in BCA backlog. We may experience reductions to backlog and/or significant order cancellations due to various factors including delivery delays, production disruptions and delays to entry into service of the 777X, 737-7 and/or 737-10.\nUnobligated backlog includes U.S. and non-U.S. government definitive contracts for which funding has not been authorized. The increase of $14,603 million in unobligated backlog during the nine months ended September 30, 2025 was due to an increase in BDS backlog.\nU.S. Government Funding Considerable uncertainty exists regarding how future U.S. government budget and program decisions will unfold, including the spending priorities of the Administration and Congress.\nThe Full-Year Continuing Appropriations and Extensions Act, 2025, enacted on March 15, 2025, largely continued federal funding at fiscal year 2024 appropriated levels through September 30, 2025."
+   },
+   {
+    "n": 5,
+    "doc_type": "filing",
+    "ticker": "BA",
+    "form": "10-Q",
+    "date": "2025-10-29",
+    "section": "Item 2 MD&A",
+    "heading": "Program Highlights",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828025047023/ba-20250930.htm",
+    "chunk_id": "0c13634dc86b03a706ba03fc67c98858b4cdfb65",
+    "text": "It is currently unclear whether the trade tensions between the U.S. and China will impact future deliveries to China.\nWe are continuing to work through the certification process of the 737-7 and 737-10 models, which have been delayed, while we continue to work through the engineering solution for the engine anti-ice system. We now expect certification to occur in 2026. As of September 30, 2025, we had approximately 35 737-7 and 737-10 aircraft in inventory. We are following the lead of the FAA as we work through the certification process and the ultimate timing will be determined by the regulators.\nIf we are unable to deliver aircraft and/or increase future production rates, or certify the 737-7 and 737-10 models consistent with our assumptions, our financial position, results of operations and cash flows will be adversely affected.\nSee further discussion of the 737 MAX in Note 7 and Note 11 to our Condensed Consolidated Financial Statements .\n767 Program The 767 assembly line includes the commercial program and a derivative to support the KC-46A Tanker program. We are currently targeting a production rate of approximately three aircraft per month. We expect to complete production of the 767 commercial program by 2027. During 2024, we recorded reach-forward losses of $580 million. During the nine months ended September 30, 2025, we recorded further reach-forward losses of $241 million primarily driven by higher production costs.\nSee further discussion of the KC-46A Tanker program in Note 11 to our Condensed Consolidated Financial Statements.\n777 and 777X Programs The accounting quantity for the 777 program extends through year-end 2027. We increased the accounting quantity by six units during the nine months ended September 30, 2025, because we now expect to produce an additional six units in that timeframe. Cumulative firm orders for the 777X increased from 358 units at December 31, 2024, to 473 units at September 30, 2025. We increased the accounting quantity for the 777X program by 100 units to 600 units during the nine months ended September 30, 2025."
+   },
+   {
+    "n": 8,
+    "doc_type": "filing",
+    "ticker": "BA",
+    "form": "10-K",
+    "date": "2025-02-03",
+    "section": "Item 1A Risk Factors",
+    "heading": "Risks Related to Our Business and Operations",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+    "chunk_id": "2cd7f0adc4cc1ae9937b229b33181374bd112786",
+    "text": "These actions significantly impacted our financial position, results of operations and cash flows during the year ended December 31, 2024, and are expected to continue to impact our financial position, results of operations and cash flows as we work to increase production and improve factory performance.\nThe introduction of new aircraft programs and/or derivatives, such as the 777X, 737-7 and 737-10, involves risks associated with meeting development, testing, certification and production schedules. We are following the lead of the FAA as we work through the certification process, and the FAA will ultimately determine the timing of certification and entry into service. There have been delays on each of these development programs and if we experience additional delays in achieving certification, our financial position, results of operations and cash flows would be adversely impacted.\nA number of our customers have contractual remedies, including compensation for late deliveries or rights to reject individual airplane deliveries based on delivery delays. Delays on the 737, 777X and 787 programs have resulted in, and may continue to result in, customers having the right to terminate orders, be compensated for late deliveries and/or substitute orders for other Boeing aircraft.\nWe must minimize disruption caused by production changes, achieve operational stability and implement productivity improvements in order to meet customer demand and maintain our profitability. We have previously announced plans to adjust production rates on several of our commercial aircraft programs. In addition, we continue to seek opportunities to reduce the costs of building our aircraft, including working with our suppliers to reduce supplier costs, identifying and implementing productivity improvements and optimizing how we manage inventory. If production rate changes at any of our commercial aircraft assembly facilities are delayed or create significant disruption to our production system, or if our suppliers cannot timely deliver components that comply with design specifications to us at the cost and rates necessary to achieve our targets, we may be unable to meet delivery schedules and/or the financial performance of one or more of our programs may suffer."
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_filings",
+    "query": "December 2025 Regulation FD disclosure officer appointment",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "737 MAX 787 production rate certification liquidity cash burn",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 2,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ },
+ {
+  "agent": "filings_news",
+  "ticker": "KO",
+  "as_of": "2024-06-30T20:00:00",
+  "focus": "recent events, results, guidance and risks that could move the stock over the next 5 trading days",
+  "summary": "The most recent specific information is the 10-Q filed 2024-05-02, which shows first-quarter operating income falling 36% to $2,141 million on a 2% concentrate volume decline, higher costs and a 7% FX headwind, partly offset by pricing [3]. Management also guided that FX will unfavorably affect full year 2024 net operating revenues and operating income [2][4]. No news items were published in the last 30 days, and the remaining passages are standing risk-factor language [5][6][7][8].",
+  "news_tone": "no_news",
+  "evidence_strength": "weak",
+  "gaps": [
+   "No news items in the last 30 days, so no fresh catalysts are covered",
+   "No updated guidance beyond the FX commentary in the 10-Q filed 2024-05-02; no second-quarter 2024 results (next release estimated around 2024-07-30)",
+   "No analyst actions, price targets or valuation data",
+   "No detail on pricing actions, market share or competitor moves beyond the first-quarter commentary",
+   "No information on legal, regulatory or tax developments after the 10-Q filing"
+  ],
+  "findings": [
+   {
+    "claim": "In the 10-Q filed 2024-05-02, operating income for the three months ended March 29, 2024 was $2,141 million versus $3,367 million in the prior-year period, a decrease of $1,226 million, or 36%, driven by a 2% decline in concentrate sales volume, higher commodity costs, higher SG&A, higher other operating charges and a 7% unfavorable FX impact, partly offset by favorable pricing [3].",
+    "citations": [
+     3
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "The company stated that, based on current spot rates and hedging coverage in place, it expects foreign currency exchange rate fluctuations to have an unfavorable impact on full year 2024 net operating revenues [2] and on full year 2024 operating income [4].",
+    "citations": [
+     2,
+     4
+    ],
+    "stance": "negative",
+    "importance": "high",
+    "source": "filing"
+   },
+   {
+    "claim": "Corporate's operating loss for the three months ended March 29, 2024 was $1,191 million versus $407 million a year earlier, mainly on higher operating expenses and higher other operating charges from remeasuring the contingent consideration liability to fair value in conjunction with the fairlife acquisition [4].",
+    "citations": [
+     4
+    ],
+    "stance": "negative",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "Gross profit margin rose to 62.5% for the three months ended March 29, 2024 from 60.7% for the three months ended March 31, 2023, primarily on favorable pricing initiatives and structural changes, partly offset by unfavorable FX and higher commodity costs [2].",
+    "citations": [
+     2
+    ],
+    "stance": "positive",
+    "importance": "medium",
+    "source": "filing"
+   },
+   {
+    "claim": "Bottling Investments' operating income rose to $156 million for the three months ended March 29, 2024 from $139 million, driven by 6% unit case volume growth and favorable pricing, partly offset by higher commodity costs, higher operating expenses, a 3% unfavorable FX impact and refranchising in the Philippines, Bangladesh and certain territories in India [4].",
+    "citations": [
+     4
+    ],
+    "stance": "positive",
+    "importance": "low",
+    "source": "filing"
+   },
+   {
+    "claim": "The 10-K filed 2024-02-20 repeats standing risk-factor language on obesity and health-related concerns reducing demand for sweetened beverages [6], evolving consumer preferences [7], product safety and quality concerns [8], and managing new product launches and bottling partner relationships [5].",
+    "citations": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "stance": "neutral",
+    "importance": "low",
+    "source": "filing"
+   }
+  ],
+  "overview": {
+   "ticker": "KO",
+   "as_of": "2024-06-30T20:00:00",
+   "index_up_to": "2024-06-30",
+   "latest_reports": [
+    {
+     "form": "10-K",
+     "filed": "2024-02-20",
+     "period": "2023-12-31",
+     "days_ago": 131,
+     "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000009/ko-20231231.htm"
+    },
+    {
+     "form": "10-Q",
+     "filed": "2024-05-02",
+     "period": "2024-03-29",
+     "days_ago": 59,
+     "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000017/ko-20240329.htm"
+    }
+   ],
+   "events_8k": [],
+   "earnings": {
+    "last_release": "2024-04-30",
+    "days_since_last_release": 61,
+    "estimated_next_release": "2024-07-30",
+    "days_to_estimated_next_release": 30,
+    "release_may_fall_in_forecast_window": false,
+    "estimate_note": "median gap of the last quarterly release dates; not an announced date"
+   },
+   "tone": [
+    {
+     "form": "10-K",
+     "filed": "2024-02-20",
+     "part": "MD&A",
+     "negative_pct": 2.417,
+     "uncertainty_pct": 1.88,
+     "previous_filed": "2023-02-21",
+     "negative_change_pp": 0.033,
+     "uncertainty_change_pp": 0.029
+    },
+    {
+     "form": "10-Q",
+     "filed": "2024-05-02",
+     "part": "MD&A",
+     "negative_pct": 1.143,
+     "uncertainty_pct": 0.823,
+     "previous_filed": "2023-10-24",
+     "negative_change_pp": -0.347,
+     "uncertainty_change_pp": 0.041
+    }
+   ],
+   "news_count": {
+    "last_7_days": 0,
+    "last_30_days": 0
+   }
+  },
+  "sources": [
+   {
+    "n": 2,
+    "doc_type": "filing",
+    "ticker": "KO",
+    "form": "10-Q",
+    "date": "2024-05-02",
+    "section": "Item 2 MD&A",
+    "heading": "Bottling Investments",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000017/ko-20240329.htm",
+    "chunk_id": "9b3736a17d0394cbdd788578d1176fa84cec963c",
+    "text": "Refer to the heading \"Liquidity, Capital Resources and Financial Position - Foreign Exchange\" below.\n\"Acquisitions and divestitures\" generally refers to acquisitions and divestitures of brands or businesses, some of which the Company considers to be structural changes. The impact of acquisitions and divestitures is the difference between the change in net operating revenues and the change in what our net operating revenues would have been if we removed the net operating revenues associated with an acquisition or a divestiture from either the current year or the prior year, as applicable. Management believes that quantifying the impact that acquisitions and divestitures had on the Company's net operating revenues provides investors with useful information to enhance their understanding of the Company's net operating revenue performance by improving their ability to compare our period-to-period results. Management considers the impact of acquisitions and divestitures when evaluating the Company's performance. Refer to the heading \"Structural Changes, Acquired Brands and Newly Licensed Brands\" above for additional information related to acquisitions and divestitures.\nNet operating revenue growth rates are impacted by sales volume; price, product and geographic mix; foreign currency exchange rate fluctuations; and acquisitions and divestitures. The size and timing of acquisitions and divestitures are not consistent from period to period. Based on current spot rates and our hedging coverage in place, we expect foreign currency exchange rate fluctuations will have an unfavorable impact on our full year 2024 net operating revenues.\nGross profit margin is a ratio calculated by dividing gross profit by net operating revenues. Management believes gross profit margin provides investors with useful information related to the profitability of our business prior to considering all of the selling, general and administrative expenses and other operating charges incurred. Management uses this measure in making financial, operating and planning decisions and in evaluating the Company's performance.\nOur gross profit margin increased to 62.5% for the three months ended March 29, 2024, compared to 60.7% for the three months ended March 31, 2023. The increase was primarily due to the impact of favorable pricing initiatives and structural changes, partially offset by the unfavorable impact of foreign currency exchange rate fluctuations and higher commodity costs."
+   },
+   {
+    "n": 3,
+    "doc_type": "filing",
+    "ticker": "KO",
+    "form": "10-Q",
+    "date": "2024-05-02",
+    "section": "Item 2 MD&A",
+    "heading": "Corporate",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000017/ko-20240329.htm",
+    "chunk_id": "cdaf217693da2844203f47f2e908d2370dc9fa74",
+    "text": "March 31,\nTotal\nOperating margin is a ratio calculated by dividing operating income by net operating revenues. Management believes operating margin provides investors with useful information related to the profitability of our business after considering all of the selling, general and administrative expenses and other operating charges incurred. Management uses this measure in making financial, operating and planning decisions and in evaluating the Company's performance.\nInformation about our operating margin on a consolidated basis and for each of our operating segments and Corporate is as follows:\nThree Months Ended\nMarch 29,\nMarch 31,\n* Calculation is not meaningful.\nDuring the three months ended March 29, 2024, operating income was $2,141 million, compared to $3,367 million during the three months ended March 31, 2023, a decrease of $1,226 million, or 36%. The decrease was driven by a decline in concentrate sales volume of 2%; higher commodity costs; higher selling, general and administrative expenses; higher other operating charges; and an unfavorable foreign currency exchange rate impact of 7%. These items were partially offset by favorable pricing initiatives.\nDuring the three months ended March 29, 2024, fluctuations in foreign currency exchange rates unfavorably impacted consolidated operating income by 7% due to a stronger U.S. dollar compared to certain foreign currencies, including the Argentine peso, Zimbabwean dollar, Turkish lira, and Japanese yen, which had an unfavorable impact on our Latin America; Europe, Middle East and Africa; and Asia Pacific operating segments. The unfavorable impact of a stronger U.S. dollar compared to the currencies listed above was partially offset by the impact of a weaker U.S. dollar compared to certain other foreign currencies, including the Mexican peso, Brazilian real, and euro which had a favorable impact on our Latin America and Europe, Middle East and Africa operating segments. Refer to the heading \"Liquidity, Capital Resources and Financial Position - Foreign Exchange\" below."
+   },
+   {
+    "n": 4,
+    "doc_type": "filing",
+    "ticker": "KO",
+    "form": "10-Q",
+    "date": "2024-05-02",
+    "section": "Item 2 MD&A",
+    "heading": "Corporate",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000017/ko-20240329.htm",
+    "chunk_id": "f05d0d5a04bf24259a33175a3ad98250344490f7",
+    "text": "The increase in operating income was primarily driven by favorable pricing initiatives, lower operating expenses and the impact of acquired brands and structural changes, partially offset by a decline in concentrate sales volume of 1%, higher commodity costs and increased marketing spending.\nGlobal Ventures' operating income for the three months ended March 29, 2024 and March 31, 2023 was $55 million and $51 million, respectively. The increase in operating income was primarily driven by concentrate sales volume growth of 2%, lower commodity costs and a favorable foreign currency exchange rate impact of 3%, partially offset by higher marketing spending and higher operating expenses.\nBottling Investments' operating income for the three months ended March 29, 2024 and March 31, 2023 was $156 million and $139 million, respectively. The increase in operating income was primarily driven by unit case volume growth of 6% and favorable pricing initiatives, partially offset by higher commodity costs, higher operating expenses, an unfavorable foreign currency exchange rate impact of 3% and the impact of refranchising our bottling operations in the Philippines, Bangladesh and certain territories in India.\nCorporate's operating loss for the three months ended March 29, 2024 and March 31, 2023 was $1,191 million and $407 million, respectively. Operating loss in 2024 increased primarily as a result of higher operating expenses, higher other operating charges due to the remeasurement of our contingent consideration liability to fair value in conjunction with the fairlife acquisition, and an unfavorable foreign currency exchange rate impact of 1%. Refer to Note 16 of Notes to Consolidated Financial Statements for additional information on the fairlife acquisition.\nBased on current spot rates and our hedging coverage in place, we expect foreign currency exchange rate fluctuations will have an unfavorable impact on our full year 2024 operating income."
+   },
+   {
+    "n": 5,
+    "doc_type": "filing",
+    "ticker": "KO",
+    "form": "10-K",
+    "date": "2024-02-20",
+    "section": "Item 1A Risk Factors",
+    "heading": "RISKS RELATED TO CONSUMER DEMAND FOR OUR PRODUCTS",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000009/ko-20231231.htm",
+    "chunk_id": "482a5abee8e06d4ec98729dff204ff89859daa0c",
+    "text": "If we are unable to successfully manage new product launches, our business and financial results could be adversely affected.\nDue to the highly competitive nature of the commercial beverage industry, the Company continually introduces new products and evolves existing products to stimulate consumer demand. For instance, the Company has directly entered the alcohol beverage category in numerous markets outside the United States, and in the United States, the Company has established a wholly owned, indirect, firewalled subsidiary, which authorizes alcohol-licensed third parties to use certain of our trademarks and related intellectual property on alcohol beverages that contain Company beverage bases. The success of new and evolved products depends on several factors, including timely and successful product development, adherence to new global and/or local standards of practice, consumer acceptance and stakeholder perception. Such endeavors may also involve significant risks and uncertainties, including greater execution risks; higher costs; lower rates of sales; distraction of management from existing operations; lower product, category or industry knowledge and expertise; slower than expected or inadequate return on investments; increased competitive pressures; stakeholder scrutiny; and reliance on the performance of third parties. As we become subject to additional governmental regulations, including alcohol regulations related to licensing, trade and pricing practices, labeling, advertising, promotion and marketing practices, and relationships with distributors, we may become exposed to the risk of increased compliance costs and disruptions to our existing business.\nWe rely on our bottling partners for a significant portion of our business. If we are unable to maintain good relationships with our bottling partners, our business could suffer."
+   },
+   {
+    "n": 6,
+    "doc_type": "filing",
+    "ticker": "KO",
+    "form": "10-K",
+    "date": "2024-02-20",
+    "section": "Item 1A Risk Factors",
+    "heading": "RISKS RELATED TO CONSUMER DEMAND FOR OUR PRODUCTS",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000009/ko-20231231.htm",
+    "chunk_id": "45f9f13867c6f9d8fb828349d37525d0ffc608b3",
+    "text": "Obesity and other health-related concerns may reduce demand for some of our products.\nThere is concern among consumers, public health professionals and government agencies about the health problems associated with obesity. Ongoing public concern about obesity; other health-related public concerns surrounding consumption of sweetened beverages; the effects or perceived effects of the usage of weight-loss drugs on consumption patterns; potential new or increased taxes on sweetened beverages by government entities to reduce consumption or to raise revenue; additional governmental regulations concerning the advertising, marketing, labeling, packaging or sale of our sweetened beverages; and negative publicity resulting from actual or threatened legal actions against us or other companies in our industry relating to the marketing, labeling or sale of sweetened beverages may reduce demand for, or increase the cost of, our sweetened beverages, which could adversely affect our profitability.\nIf we do not address evolving consumer product and shopping preferences, our business could suffer."
+   },
+   {
+    "n": 7,
+    "doc_type": "filing",
+    "ticker": "KO",
+    "form": "10-K",
+    "date": "2024-02-20",
+    "section": "Item 1A Risk Factors",
+    "heading": "RISKS RELATED TO CONSUMER DEMAND FOR OUR PRODUCTS",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000009/ko-20231231.htm",
+    "chunk_id": "810db442739fc598d8ce17c601941aae1234dbcf",
+    "text": "If we do not address evolving consumer product and shopping preferences, our business could suffer.\nConsumer product preferences have evolved and continue to evolve as a result of, among other things, health, wellness and nutrition considerations, including concerns regarding caloric intake associated with sweetened beverages and the perceived undesirability of artificial ingredients; concerns regarding the perceived health effects of, or location of origin of, ingredients, raw materials or substances in our products or packaging, including due to the results of third-party studies (whether or not scientifically valid); shifting consumer demographics; changes in consumer tastes and needs coupled with a rapid expansion of beverage options and delivery methods; changes in consumer lifestyles; concerns regarding the environmental, social and sustainability impact of ingredient sources and the product manufacturing process; consumer emphasis on transparency related to ingredients we use in our products and collection and recyclability of, and amount of recycled content contained in, our packaging containers and other materials; concerns about the health and welfare of animals in our dairy supply chain; and competitive product and pricing pressures. In addition, in many of our markets, shopping patterns are being affected by the digital evolution, with consumers rapidly embracing shopping by way of mobile device applications, e-commerce retailers and e-commerce websites or platforms. If we fail to address changes in consumer product and shopping preferences, do not successfully anticipate and prepare for future changes in such preferences, or are ineffective or slow in developing and implementing appropriate digital transformation initiatives, our share of sales, revenue growth and overall financial results could be negatively affected.\nProduct safety and quality concerns could negatively affect our business."
+   },
+   {
+    "n": 8,
+    "doc_type": "filing",
+    "ticker": "KO",
+    "form": "10-K",
+    "date": "2024-02-20",
+    "section": "Item 1A Risk Factors",
+    "heading": "RISKS RELATED TO CONSUMER DEMAND FOR OUR PRODUCTS",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000009/ko-20231231.htm",
+    "chunk_id": "7af40879c379734f3329537fb979d0729adabbe6",
+    "text": "Product safety or quality issues, actual or perceived, or allegations of product contamination, even when false or unfounded, could tarnish the image of the affected brands and may cause consumers to choose other products.\nIn some emerging markets, the production and sale of counterfeit or \"spurious\" products, which we and our bottling partners may not be able to fully combat, may damage the image and reputation of our products.\nIn addition, from time to time, we and our executives have engaged, and may in the future engage, in public policy endeavors that are either directly related to our products and packaging or to our business operations and the general economic climate affecting the Company.\nThese engagements in public policy debates have been, and could in the future be, the subject of criticism from advocacy groups or others that have a differing point of view and could result in adverse media and consumer reaction, including product boycotts.\nSimilarly, our sponsorship relationships and associations with influencers have subjected us in the past, and could subject us in the future, to negative publicity as a result of actual or alleged misconduct by individuals, hosts or entities associated with organizations we sponsor or support financially or through in-kind contributions, as well as by the influencers we collaborate with who may engage in actions or express opinions that may negatively reflect on our brand.\nLikewise, campaigns by activists connecting us, or our bottling system or supply chain, with workplace, human rights or animal welfare issues, whether actual or perceived, could adversely impact our corporate image and reputation.\nAdditionally, negative postings or comments on social media or networking websites about the Company or one of its brands, even if inaccurate or malicious, have in the past, and could in the future, generate adverse publicity that could damage the reputation of our brands or the Company."
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search_filings",
+    "query": "quarterly results guidance outlook organic revenue growth operating margin",
+    "passages": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "tool": "search_filings",
+    "query": "risk factors competition regulation taxes litigation concentrate sales volume demand consumer preferences",
+    "passages": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "checks": {
+   "citations_valid": true,
+   "point_in_time": true,
+   "tool_calls_used": 2,
+   "repaired": false,
+   "dropped_findings": 0
+  },
+  "disclaimer": "For educational purposes only. Not investment advice."
+ }
+]

@@ -1,0 +1,361 @@
+{
+  "created": "2026-11-24T16:21:58+00:00",
+  "version": "v5",
+  "llm": {
+    "provider": "deepseek",
+    "deep_model": "deepseek-reasoner",
+    "fast_model": "deepseek-chat",
+    "structured": {
+      "deep": "json_mode",
+      "fast": "function_calling"
+    }
+  },
+  "seed": 42,
+  "stop_reason": "stop_llm_unavailable (recorded as stop_rounds by the run; see note)",
+  "rounds": 20,
+  "candidates_tried": 44,
+  "drafts_rejected_before_data": 21,
+  "accepted_count": 0,
+  "tokens": 357003,
+  "runtime_s": 538,
+  "budget": {
+    "max_rounds": 20,
+    "formulas_per_round": 4,
+    "target_accepted": 5,
+    "max_tokens": 1500000,
+    "max_repairs": 2
+  },
+  "gates": {
+    "min_coverage": 0.9,
+    "max_similarity": 0.8,
+    "max_abs_corr": 0.7,
+    "min_sign_folds": 4,
+    "min_abs_ic": 0.005,
+    "min_gain_folds": 3,
+    "min_gain_seeds": 1,
+    "judge_model": "ridge",
+    "judge_base": "enhanced",
+    "judge": {
+      "alpha": 1000.0
+    },
+    "judge_seeds": [
+      0
+    ],
+    "fields": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "vwap",
+      "volume",
+      "returns",
+      "mkt_ret",
+      "ret_overnight",
+      "ret_intraday",
+      "dollar_volume",
+      "lm_net_tone",
+      "lm_negative",
+      "lm_uncertainty",
+      "lm_neg_change",
+      "days_since_filing",
+      "n_8k_30d",
+      "mcap",
+      "shares",
+      "assets",
+      "equity",
+      "cash",
+      "revenue",
+      "net_income",
+      "cfo",
+      "capex",
+      "dividends",
+      "buybacks",
+      "rd",
+      "net_income_q",
+      "net_income_q_lag4"
+    ]
+  },
+  "threshold": 0.00186,
+  "judge_fold_ic_baseline": [
+    0.0049,
+    0.0453,
+    0.0053,
+    0.0212,
+    0.0393
+  ],
+  "judge_fold_ic_final": [
+    0.0049,
+    0.0453,
+    0.0053,
+    0.0212,
+    0.0393
+  ],
+  "accepted": [],
+  "lessons": [
+    "In this 99-name universe a factor dies at the coverage gate long before it reaches the IC gate: each additional fundamental field multiplies missing-data risk (revenue is missing by construction for ~9% of names, cfo and year-ago snapshots add more), so a cross-sectional fundamental factor should carry at most one fundamental field and pair it with price/volume legs, which are always defined.",
+    "In a 99-name large-cap universe, a slow-moving fundamental multiplied by a cumulative price path is a momentum proxy, not an interaction: the price leg carries ~60% rank correlation with 120d return, inherits momentum's regime flips, and adds nothing the ridge lacks. Also, cross-sectional dispersion of a quarterly step function is zero within a quarter, so ts_std/ts_zscore of a raw fundamental level are degenerate \u2014 only range-based or multi-quarter-change transforms actually measure 'stability' or 'improvement'.",
+    "In this 99-large-cap universe, low correlation with existing factors is not enough; fundamental-change interactions need a sharp event/filing anchor to produce ridge increment, while generic short-window overnight selling pressure adds only marginal residual signal.",
+    "In a 99-name large-cap universe, payout/issuance/asset-growth are effectively a single financing factor; recombining them (even with rank and sector_neutral) cannot escape the existing f_net_share_issuance and f_asset_growth exposures, and their residual IC only appears in the 2022 value rally - new alpha needs a second, orthogonal information source (text or filing-window price reaction) multiplied into the fundamental, not another ratio.",
+    "In 99 large caps, \u0394(CFO/assets) is nearly a clone of the accrual factor and flips sign in value-rally years (2019, 2022); multiplying a weak signal by slow, low-dispersion gates such as days_since_filing or 8-K counts shrinks |IC| instead of producing conditional alpha \u2014 only multiply by fast-moving, high-dispersion price information, and never condition away a regime dependence that lives in the core signal.",
+    "In 99 large caps, firm-specific fundamental momentum is not a stable anomaly but a regime exposure - it pays in low-rate, growth-led years and reverses in value-rally years like 2022 - so a within-firm z-score must be paired with a valuation/regime leg rather than sign-filtered by the price path, which only converts it into signals the ridge already owns.",
+    "In this 99-stock universe a stable raw IC is necessary but not sufficient \u2014 the gate is orthogonal information, so rank-by-rank products (non-centered, dominated by the conditioning variable's level) usually just re-express an existing level factor; condition on the price path or valuation, which the model does not already span, not on size, buybacks or cash ROA.",
+    "In this 99-name universe, TTM net_income and book equity are missing for roughly one stock-day in eight (financials), so any cross-sectional fundamental formula must be built on net_income_q, assets, cash or mcap; and any composite that multiplies by a value level inherits the 2022 value-rally sign flip, which shows up as a stable overall IC but no incremental gain over the existing value/quality/growth factors."
+  ],
+  "rounds_log": [
+    {
+      "round": 1,
+      "mode": "explore",
+      "hypothesis": "Cheapness only predicts 5-day returns when conditioned on the recent price path: stocks with high book-to-market (or earnings yield) that have underperformed over the prior 120 trading days rebound more than cheap stocks that have already rallied, so the cross-sectional interaction of value rank with negative 120-day-return rank has a positive and year-stable Rank IC.",
+      "direction": {
+        "family": "value combined with price trends (value among recent winners or losers)",
+        "idea": "Cheap stocks that have recently fallen (value plus long-horizon reversal) should rebound more than cheap stocks that have already run up; combine earnings or book yield with the sign or magnitude of the 60- to 120-day return."
+      },
+      "parents": [],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "All four candidates failed, and they failed in two distinct, informative ways. (1) The three 'value x price-path' products (equity/mcap rank times 120d-return rank, times the loser floor, times idiosyncratic underperformance) all landed at mean |rank corr| 0.74-0.75 with f_book_to_market or ret_120d. This is structural, not bad luck: the cross-sectional ranking of a product of two ranks is dominated by the more dispersed leg, so multiplying a value level by a monotone transform of a price path does not orthogonalize it against either parent. Their fold ICs were also near zero and sign-unstable (sign_folds 2, ic_t ~ -0.3 to -1.0), i.e. the conditional value effect simply is not there in 99 large caps in 2019-2023. (2) The one candidate that did clear redundancy (sector-neutral earnings-yield x 52w drawdown, max corr 0.54 with dist_52w_high) had sign_folds 4 and mean IC -0.02, yet delivered judge gain +0.0001 with gain_folds essentially flat across all five years. That is the decisive result: even a statistically stable value-vs-drawdown interaction lies inside the span of the existing ridge (dist_52w_high, ret_120d, the value yields, beta), so it adds no new information. The sector_neutral wrapper reduced correlation but did not create new content. Conclusion: the 'cheapness conditioned on the recent price path' hypothesis is both over-correlated and incrementally empty in this universe window; the price-path dimension is already saturated by ret_20/60/120d, dist_52w_high and the beta/vol factors. Next: Change direction: abandon the value x price-path interaction family entirely (all variants will hit the same 0.7 wall or the same zero-increment wall). Move to the two genuinely un-mined information combinations flagged in the guidelines: (a) earnings-news surprise with a recency/interaction weight that is NOT a monotone function of a level -- e.g. sector_neutral(rank((net_income_q - net_income_q_lag4) / mcap) / (1 + days_since_filing / 20)), or the same surprise multiplied by sign(ts_sum(ret_intraday, 3)) to capture post-earnings-announcement drift plus the reaction direction; the days_since_filing denominator attenuates correlation with f_earnings_change while adding a real timing axis; (b) conditioning among fundamental pairs that no existing factor spans, e.g. sector_neutral(rank(f_accruals-type (net_income - cfo)/assets) * rank(delta(net_income, 252)/assets)), or cash/assets combined with low (assets-equity)/assets (quality within conservative balance sheets). Keep two rules from this round: build both legs in normalized/spread form (ranks, ratios, ts_zscore) so neither leg dominates the product's ranking, and prefer combinations whose conditioning variable is a fundamental change or a filing-timing variable rather than a price path already in the model. Also report max_corr before submitting candidates that contain equity/mcap or a 120d return as a leg -- they are auto-fails."
+    },
+    {
+      "round": 2,
+      "mode": "explore",
+      "hypothesis": "Within each GICS sector, stocks whose trailing profitability (ROE, ROA or CFO/assets) is high relative to sector peers and simultaneously stable through time \u2014 i.e. the level divided by its own trailing time-series dispersion \u2014 outperform peers over the next five trading days, whereas equally profitable but volatile-profitability names do not.",
+      "direction": {
+        "family": "quality and profitability relative to sector peers",
+        "idea": "Within each sector, firms with high and stable ROE, ROA and cash generation relative to peers should earn a premium; use sector-neutral profitability levels and their stability rather than raw quality."
+      },
+      "parents": [],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "All four candidates died before the increment test could say anything new: three were killed by coverage (85-88% vs 90%), and the only one that reached the ridge (cfo/assets divided by its own 252-day dispersion, sector-neutral) added nothing (-0.0006 judge gain, IC by year [-0.0059,-0.0056,-0.0121,+0.0014,-0.0152]). Two lessons. (1) The coverage failures are mechanical, not economic: equity is missing or negative for a non-trivial chunk of large caps (heavy issuers/buyback names, banks), and a 252-day ts_std of a quarterly step function requires a long, uninterrupted history, so ~12% of stock-days become NaN and sector_neutral cannot repair them. Nothing about the hypothesis was tested there. (2) The one testable expression was, in effect, the quality *level* in disguise. Because net_income, cfo and assets are step functions that change ~4 times a year, ts_std(x,252) is almost a per-stock constant within a year; dividing by it is close to a static rescaling of f_cash_roa (max rank corr 0.593, its nearest neighbour by construction). The ridge already holds f_roa, f_cash_roa, f_roe and f_accruals, so the 'stability' dimension contributed no new cross-sectional ordering, only noise: negative in validation folds 1, 2, 3, 5 and positive only in 2022, whose sign flip mirrors exactly the quality-regime flip documented for the known quality factors. So the 'quality Sharpe ratio' hypothesis is not refuted, it is simply untested/undifferentiated: within-year, level/dispersion carries no information that the level does not, and the level is already in production. Next: Keep the quality theme but stop dividing a level by its own slow dispersion; make the conditioning variable genuinely fast-moving, i.e. price path or filing/news state, so the factor can differ from f_roa / f_cash_roa. Concretely: (a) fix coverage first \u2014 use assets, not equity, in denominators (or floor it, e.g. net_income / (abs(equity) + 0.05 * assets)), and replace ts_std(x,252) by ts_std(x,63) or ts_std(delta(x,63),126) so the window is short enough to stay defined and to actually vary within a year; check coverage stays >=92%. (b) Test quality *conditional on recent price action*: e.g. sector_neutral(net_income/assets) * sign(close/delay(close,60) - 1) (cheap quality), or sector_neutral((cfo - net_income)/assets) * sign(ts_sum(returns,20)) (accruals confirmed by price). (c) Test the PEAD route the guidelines point at, which the production list barely touches: sector_neutral((net_income_q - net_income_q_lag4)/assets) interacted with the drift variable, e.g. sign(ts_sum(ret_intraday,20)) or 1/(1+days_since_filing), keeping max correlation with f_earnings_change and agent_2 below ~0.5. Keep formulas at <=8 nodes, verify each has |mean IC| >= 0.005 with same sign in >=4 years *before* worrying about the ridge, and prefer one that is structurally unlike anything in the list (an interaction of a fundamental change with a price/filing state) rather than another rescaled level."
+    },
+    {
+      "round": 3,
+      "mode": "explore",
+      "hypothesis": "The year-over-year quarterly earnings change scaled by total assets, multiplied by the sign of the stock's recent post-filing intraday drift and weighted by filing recency (sector-neutral), predicts the next 5-day return in the direction of the surprise: earnings increases (decreases) that the price has begun to confirm drift up (down) most strongly for the first weeks after the 10-Q/10-K, i.e. sector_neutral((net_income_q - net_income_q_lag4)/assets) * sign(ts_sum(ret_intraday, 10)) / (1 + days_since_filing) should show Rank IC of the same sign in at least 4 of the 5 validation years with |mean IC| >= 0.005.",
+      "direction": {
+        "family": "earnings news and post-announcement drift (earnings changes and the price reaction to them)",
+        "idea": "Underreaction to earnings news should be strongest when the year-over-year earnings change and the immediate post-filing price reaction agree; combine the earnings-change surprise with the sign and size of the return around the filing date."
+      },
+      "parents": [],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "All four PEAD-conditioned variants failed, and they failed in a highly informative way. The core earnings-surprise term (net_income_q - net_income_q_lag4)/assets is essentially a rescaled f_earnings_change, which already has a weak, regime-dependent IC (flips to +0.0203 in 2022 but is negative in 2019, 2021, 2023). On 99 large caps this term has low cross-sectional dispersion and is heavily arbitraged. The conditioning layers made things worse, not better: sign(ts_sum(ret_intraday,10)), sign(ts_sum(ret_overnight,5)) and sign(returns-mkt_ret) are effectively momentum/short-term-reversal proxies that themselves flip sign across years. Multiplying two weak, sign-unstable signals produced near-zero mean IC (relative-strength version 0.0023, below the 0.005 floor) and 2-3/5 sign folds, with the flips clustering in 2022-2023, the value/rate-hike regime that reversed most momentum-style relationships in this universe. The 1/(1+days_since_filing) recency weighting added noise, since days_since_filing is a slow step function and the weight collapse is largely arbitrary. Crucially, max_corr is tiny (0.02-0.11), so these factors are novel and non-redundant; they simply carry no stable predictive signal. The hypothesis about confirmed PEAD drift is not supported in this large-cap sample. Next: Stop refining the sign-of-price-path PEAD family; the sign() masking is what destabilizes it and it cannot pass the 4/5 sign test. Change direction in two ways. (1) Replace sign-unstable conditioning with slow, sign-stable cross-sectional anchors (volatility or beta rank) rather than the sign of recent returns. Concrete candidate to test: sector_neutral(net_income/assets) * (1 - ts_rank(ts_std(returns, 60), 252)) \u2014 quality weighted toward low-volatility names, an interaction of fundamental and risk information that does not rely on a return-sign flip. (2) If keeping earnings surprise, use a continuous, sign-free reaction measure (e.g., the magnitude/z-score of the filing-period gap or intraday move) instead of sign(), and drop the 1/(1+days_since_filing) masking. Demand |mean IC| >= 0.01 before submission, since anything near 0.005 has no chance of surviving the 5-year sign test here, and explicitly inspect 2022 behavior as a regime stress test. Also consider sector-neutral fundamental change ratios without price-path conditioning (cash-to-assets, leverage change) as a cleaner orthogonal base."
+    },
+    {
+      "round": 4,
+      "mode": "mutate",
+      "hypothesis": "The value premium is realized only when fundamentals confirm it: among sector peers, stocks that are cheap on earnings (high net_income/mcap) and simultaneously show improving trailing profitability (positive change in net_income/assets over the past year) outperform cheap stocks whose profitability is deteriorating, and this conditional (interaction) effect - not cheapness or improvement alone - predicts the next 5-day cross-sectional returns.",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(net_income / mcap) * rank(close / ts_max(close, 250) - 1))"
+      ],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "All four candidates died at the coverage gate (80-87% vs 90%), so this round produced zero evidence about the hypothesis itself - the value x profitability-improvement interaction was never actually scored for IC, redundancy or increment. The cause is structural, not incidental: every formula stacked two or three fundamental legs, and missingness multiplies across legs. (1) revenue is absent for most banks by construction (~9% of a 99-name, 9-per-sector universe), which alone explains r4_btm_x_margin_improve (80%) and r4_ey_x_asset_turnover_improve (81%); (2) cfo and net_income have their own gaps (financials/REITs/foreign filers), which is why the two net_income x cfo/roa versions sit at 85-87% rather than ~100%; (3) every delay(x, 252) leg demands two point-in-time snapshots a year apart, so any name with a fiscal-year change, a filing gap or a recent listing loses the entire leg. rank() and sector_neutral() do nothing for coverage - they still return undefined. A secondary design flaw: multiplying two percentile ranks produces a low-variance product centred near 0.25, which further damps whatever IC the interaction might carry. The takeaway is that the coverage budget, not the economics, is what killed these formulas - the 'confirm with fundamentals' idea is still untested and should be re-expressed with a cheaper data footprint before being abandoned. Next: Keep the interaction hypothesis but re-engineer the data budget: no candidate should contain more than ONE fundamental field, and no delay(x, 252) chain; the confirming leg should come from price/volume, which is defined for 100% of rows. Rebuild along three lines and check coverage before submitting: (a) r5_value_x_drawdown = sector_neutral(rank(equity / mcap) - rank(close / ts_max(close, 250))) - cheap and already de-rated, the classic contrarian-value condition, uses only equity, mcap and close; (b) r5_ey_x_lowvol = sector_neutral(rank(net_income / mcap) * (1 - rank(ts_std(returns, 60)))) - cheapness conditioned on the volatility regime, which is where value actually pays (note vol_20d/vol_60d carry the strongest positive IC in production, so the conditioning variable is the informative one); (c) r5_cheap_x_reversal = sector_neutral(rank(equity / mcap) * rank(-ts_sum(returns, 5))) - buy cheap names after a short-term selloff, i.e. value plus a timing trigger rather than a fundamental trigger. Prefer differences/z-scores of ranks over products to keep variance. If a fundamental-improvement leg is still wanted, restrict it to near-complete balance-sheet items (equity/assets, cash/assets, assets/equity) and use delay(..., 63) rather than 252 so a single missing snapshot is survivable. Verify every proposed formula's coverage empirically against the field inventory (revenue and cfo are the two known offenders) before spending a round on it."
+    },
+    {
+      "round": 5,
+      "mode": "crossover",
+      "hypothesis": "Within each GICS sector, high cash-flow profitability that is stable relative to its own trailing dispersion predicts positive 5-day returns only among stocks that have recently lagged the market over the prior 120 days: stable-quality losers rebound, while unstable-quality losers and stable-quality winners do not.",
+      "direction": null,
+      "parents": [
+        "sector_neutral((cfo / assets) / (ts_std(cfo / assets, 252) + 0.01))",
+        "rank(equity / mcap) * rank(ts_sum(mkt_ret, 120) - ts_sum(returns, 120))"
+      ],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "All four candidates died on the same two failure modes, and both are structural to the design rather than to the exact windows. (1) Redundancy/dominance of the price leg: every formula multiplies (or differences) a slow step-function fundamental with a 120-day cumulative relative-return term, so the cross-sectional variance is almost entirely the price leg \u2014 max_corr with ret_120d is 0.55-0.67 in all four cases, right at the overlap limit. The candidate is therefore a re-parameterised momentum/reversal factor wearing a quality mask. (2) Stability: the loser-rebound effect it relies on is regime-dependent \u2014 it flips exactly in the 2020-2021 momentum-to-reversal whipsaw and again in 2022-2023, giving sign_folds of 1/5 and 3/5 for the two multiplicative versions. The additive version (rank(cfo/assets) - rank(rel_lag)) is the informative one: it is sign-consistent in 4/5 folds but |IC| collapses to 0.0016, i.e. the two legs offset each other and nothing is left \u2014 evidence that quality and lagged relative performance are not complementary in this 99-large-cap universe, they are substitutes. The downside-lag version shows the same thing from the other side: IC is real and stable-ish (4/5, up to -0.018) but judge_gain is literally 0.0000, so the ridge already spans it \u2014 downside semivariance times profitability is a known corner of vol_20d/beta_60d/f_cash_roa. Two design flaws made the 'stable-quality' leg a no-op: cfo/assets is a quarterly step function, so ts_std(x,252) is 0 for most stocks and jumps discontinuously, and dividing by (that + 0.01) is numerically identical to using the level cfo/assets \u2014 the formula was not measuring stability at all, just f_cash_roa divided by roughly a constant. Finally the 0.0062/-0.0367/0.004/0.0145/0.0039 fold pattern is a textbook sign-flip signature: mean IC near zero with ic_t = -0.44 means no signal, not a weak signal. Next: Change direction: abandon 'quality level x price path'. The price leg always wins the variance decomposition and drags you into momentum's regime risk, and the level-quality leg is already spanned by f_cash_roa/f_roa. Instead exploit the one dimension the production book and the known list clearly under-exploit \u2014 fundamentals relative to their OWN history (fundamental improvement/momentum), which is structurally different from both the level factors (f_cash_roa, f_roe) and the pure growth factors (f_asset_growth, f_sales_growth), and which is a quarterly step function only 4 distinct values deep in a 252-day window. Concretely, next round test: (a) sector_neutral(ts_zscore(cfo/assets, 252)) or sector_neutral(ts_zscore(net_income/assets, 252)) \u2014 is profitability improving versus its own norm? (b) a self-relative position that is immune to the step-function degeneracy: sector_neutral((cfo/assets - ts_min(cfo/assets, 252)) / (ts_max(cfo/assets, 252) - ts_min(cfo/assets, 252) + 0.01)) \u2014 this actually measures stability/dispersion where ts_std does not. (c) if you want an interaction, condition on something fast and orthogonal rather than cumulative return \u2014 e.g. multiply the fundamental-improvement term by sign(ts_sum(ret_intraday, 5)) or by a dispersion term like vol_ratio, keeping total nodes <= 10. Before submitting, screen manually: mean |rank corr| versus ret_120d, ret_60d and f_cash_roa should all be well under 0.5; anything at 0.6 is going to fail redundancy or, worse, pass it while adding nothing to the ridge. Also stop submitting variants that differ only in the conditioning window/rank wrap (four near-identical structures this round) \u2014 spend the budget on genuinely different mechanisms, e.g. an 8-K/filing-recency-weighted fundamental change (post-earnings-announcement drift via ts_zscore(net_income_q - net_income_q_lag4, 252) scaled by 1/(1+days_since_filing))."
+    },
+    {
+      "round": 6,
+      "mode": "mutate",
+      "hypothesis": "Within each GICS sector, stocks whose cash-flow profitability has improved year-over-year earn higher next-5-day returns when they have simultaneously suffered persistent overnight (non-intraday) selling pressure over the past week \u2014 the informed overnight sellers are overreacting to stale fundamentals, so improving quality plus overnight-driven weakness rebounds.",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(cfo / assets) * rank(ts_sum(min(returns - mkt_ret, 0), 120)))"
+      ],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "The hypothesis was directionally plausible but not strong enough: none of the four variants cleared the required increment. The two multiplicative versions were genuinely novel (max corr ~0.18-0.20), so redundancy was not the problem; their standalone IC was moderate and the ridge gain was only +0.0008 to +0.0009, well below +0.0019. r6_quality_x_overnight_selling is the most informative: 5/5 sign consistency and positive judge gain in all five folds, but still only +0.0008, meaning it adds a little residual signal without enough economic/timing sharpness. The subtraction version failed stability, and the ts_rank conditioning was too weak (|IC| 0.0041). The overnight-selling condition is noisy in 99 large caps and likely already spanned by ret_1d/ret_5d, vol, beta, and agent_7/agent_2 structures. Cash-flow improvement scaled by assets is a reasonable quality-change proxy, but delay 252 is stale and not event-timed; the 5-day overnight pressure is too generic to isolate overreaction to stale fundamentals. The failure is therefore not novelty or coverage but insufficient incremental predictive power and fold instability. Next: Keep the quality-improvement leg, but replace the generic 5-day overnight selling pressure with a sharper event anchor. Test filing/earnings-anchored interactions: e.g. sector_neutral(rank((net_income_q - net_income_q_lag4)/mcap) * rank(-ts_sum(ret_intraday, 10))) or a cash-flow-improvement version conditioned on post-filing/earnings-window price reaction and days_since_filing, using sign/min/max to avoid conditionals. Prefer fundamental changes measured versus the same fiscal quarter or versus 252d only when combined with an event window. Also try quality/accrual improvement within sector conditioned on weak recent intraday reaction rather than overnight reaction, since the overnight split appears too noisy. Do not chase low correlation alone: because judge gain was positive in all folds for r6_quality_x_overnight_selling, refine that family for stronger magnitude and event timing rather than abandoning quality-change entirely."
+    },
+    {
+      "round": 7,
+      "mode": "explore",
+      "hypothesis": "Within each GICS sector, stocks that expand their balance sheet slowly, shrink their split-adjusted share count, and repurchase stock relative to their asset base (payout measured against assets, not market cap) earn higher next-5-day returns than stocks that fund asset growth with newly issued equity, because the market under-reacts to persistent financing/discipline signals that carry no price information; concretely: sector_neutral(rank(buybacks/assets) - rank(assets/delay(assets,252)) - rank(shares/delay(shares,252))).",
+      "direction": {
+        "family": "investment and financing (asset growth, share issuance, buybacks, dividends)",
+        "idea": "Firms that expand assets slowly and shrink their share count through buybacks tend to outperform; build a composite investment score from low asset growth, low net share issuance and high buyback yield."
+      },
+      "parents": [],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "All four variants die for the same underlying reason: the financing/discipline information (buybacks, share issuance, asset growth) is nearly one common factor already spanned by f_net_share_issuance (corr 0.74) and f_asset_growth (corr 0.75), and the residual left after orthogonalization is both tiny and regime-dependent. The plain payout-minus-issuance and the issuance-vs-asset-growth gap were rejected outright at redundancy; the two composites that squeezed under the 0.7 bar (by rank-transforming and sector-neutralizing) then failed at increment, because once the ridge has the existing issuance/asset-growth factors the incremental rank IC is +0.0008 and +0.0000 with judge-gain folds that are flat or negative in 2022-2023. Note the fold ICs are negative in three years and flip to +0.023 in 2022 only - the classic value/quality-rally sign flip - so even the standalone signal (mean IC ~ -0.010) is a 2022 bet, not a stable one. The 'discipline among growing firms' interaction added nothing (0.0 gain), confirming that the conditioning variable (asset growth) is itself the already-used factor. Rank-compositing several related fundamentals does not create new information; it just re-weights an existing exposure. Next: Abandon pure fundamental-ratio composites - the 18 known fundamentals already form a tight block and any payout/issuance/growth combination will stay >0.7 correlated with f_net_share_issuance or f_asset_growth. Move to interactions that pair a fundamental with information that is NOT spanned by the existing 32 factors, i.e. text changes or the price/volume reaction around the filing. Concrete candidates: (1) PEAD: scale the standardized earnings change (net_income_q - net_income_q_lag4)/mcap by the abnormal return or volume accumulated since the filing, e.g. sector_neutral(sign(net_income_q - net_income_q_lag4) * ts_sum(returns, 10) / (ts_std(returns, 60) + 0.001)) or interact it with days_since_filing to time decay; (2) text x fundamental: lm_neg_change or lm_uncertainty multiplied by the earnings-change sign or by asset growth (different information source, low correlation to pure fundamentals); (3) accruals conditioned on recent price path: f_accruals-like term times sign(ret_20d) or times a volatility regime; (4) overnight-vs-intraday dissociation around the filing window (ret_overnight near days_since_filing small). Keep formulas short (<=8-10 nodes), test each singly, and check the correlation with the specific fundamental it embeds before submitting."
+    },
+    {
+      "round": 8,
+      "mode": "mutate",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (CFO/assets) predicts higher next-5-day returns when it is freshly disclosed in a recent 10-K/10-Q and accompanied by elevated 8-K material-event activity, because the market underreacts to cash-flow news that is buried in a recent filing cluster; the generic overnight-selling-pressure leg is replaced by this filing-event anchor.",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * (ts_sum(ret_overnight, 5) / (ts_sum(abs(ret_overnight), 5) + 0.001)))"
+      ],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "All four variants were rejected before the increment test: three at stability (IC sign consistent in only 3/5 folds, flipping in 2019 and 2022) and one at coverage (exactly 90%, i.e. no margin above the threshold). Redundancy was never the binding constraint (max |rank corr| 0.24-0.32, largest against f_accruals \u2014 as expected, since \u0394(CFO/assets) is close to the accrual change). Mean ICs were only ~0.007 and driven almost entirely by 2020 (fold ICs around +0.026), with 2019 negative. Two structural problems: (1) rank(n_8k_30d) and (1 \u2212 days_since_filing/252) are low-dispersion, slow-moving quantities (8-K counts are small integers; days_since_filing is a quarterly step function), so multiplying them into an already weak signal mostly rescales noise \u2014 rank(x*y) is not rank(x)*rank(y); (2) the 2022 sign flip is the cash-flow/quality regime flip of the value rally, and filing-recency gating does nothing to fix regime dependence. The coverage failure in variant 2 came from ts_mean(n_8k_30d, 120) needing 120 days of history on a sparse counter, cutting the early sample; the intraday-return conditioning leg was even weaker (mean IC ~0.002). Next: Do not refine this interaction \u2014 the 'cash-flow improvement \u00d7 filing cluster/freshness' idea is structurally weak in this universe. Change direction: (a) build purity-first factors with no gates and verify per-year IC sign before adding any conditioning; (b) exploit fresh-information decoupling in fundamentals, e.g. cash-conversion drift sector_neutral(cfo/net_income \u2212 ts_mean(cfo/net_income, 252)) or a DuPont decomposition change sector_neutral(delta(net_income/revenue,252) + delta(revenue/assets,252)) separating margin from turnover improvement (avoids revenue-coverage problems, only one ratio uses revenue); (c) standardize within firm with ts_zscore(ratio, 252) so a 'change' is cross-sectionally comparable without dollar scaling; (d) if conditioning is used at all, do it additively or through sign/min with a fast-moving, high-dispersion price variable (e.g. ret_overnight or intraday path over \u226420d), never with slow step functions like days_since_filing or small-integer 8-K counts, and keep all windows \u226460d to protect coverage."
+    },
+    {
+      "round": 9,
+      "mode": "explore",
+      "hypothesis": "Sector-neutral, within-firm standardized quarterly profitability\u2014measured as the 252-day time-series z-score of net income_q / assets\u2014positively predicts the next 5-day cross-sectional return, because stocks with unusually strong recent profitability relative to their own trailing-year norm continue to outperform as investors underreact to firm-specific fundamental momentum.",
+      "direction": {
+        "family": "fundamentals relative to their own history (changes and time-series z-scores)",
+        "idea": "A firm's profitability relative to its own trailing history is more informative than its level; use ts_zscore of net income or margins over 252 days to capture fundamental momentum and mean reversion."
+      },
+      "parents": [],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "The hypothesis was economically sound but the metric is a regime bet, not a stable alpha. sector_neutral(ts_zscore(net_income_q/assets,252)) earned IC of +0.007/+0.016/+0.019 in 2019-2021 and then flipped to -0.014/-0.009 in 2022-2023 - exactly the value/rate-shock rotation, when the market paid for current cheapness and cash generation rather than for improvement versus a firm's own trailing-year norm. Its correlation structure is fine (max 0.47 with f_earnings_change, so it is genuinely new information versus the 32 production factors), which confirms the failure is stability, not redundancy. The conditioning attempt (multiplying by sign of the 20-day return) did repair sign consistency to 4/5 and pushed IC_t up, but the judge gain went to -0.001 with 4 of 5 folds negative: the conditional version is essentially a repackaged price-momentum/earnings-change signal already spanned by the ridge, so it adds nothing. The intraday-conditioned version failed the same way as the base. Net message: within-firm profitability momentum carries real cross-sectional information in cheap-money regimes and anti-information in the 2022-2023 regime; any formula that only scales it by a price-path sign strips the alpha instead of hedging the regime. Next: Stop trying to stabilise this signal with price-path conditioning; hedge the regime instead of filtering it. Build a two-legged, sector-neutral composite in which the legs flip together with the value/growth rotation: e.g. rank(sector_neutral(ts_zscore(net_income_q/assets,252))) minus rank(sector_neutral(ts_zscore(equity/mcap,252))) (profitability improvement net of cheapening), or the same profit leg plus a cheapness leg so that 2022's negative contribution is offset. Because cheapness levels correlate with f_book_to_market (>0.7 risk), use only the ts_zscore (change) form of the valuation leg and verify the rank correlation against f_book_to_market and f_earnings_change before submitting. A second, independent direction worth one slot: a true PEAD construction, sector_neutral(delta(net_income_q,63)/mcap) damped by 1/(1+days_since_filing) and multiplied by the post-filing price reaction ts_sum(returns,10) - earnings news interacted with how the price actually reacted, which is structurally different from f_earnings_change. Give both at most one or two attempts each; if the judge gain stays near zero, move to accruals-quality interactions (cfo/net_income times fundamental momentum) rather than further window tweaks."
+    },
+    {
+      "round": 10,
+      "mode": "crossover",
+      "hypothesis": "Within each GICS sector, year-over-year improvement in cash-flow profitability (\u0394 cfo/assets) predicts higher next-5-day returns only among firms whose financing behavior signals discipline \u2014 buybacks relative to assets high, asset growth low, and share count shrinking rather than expanding \u2014 because sustainable quality improvement that is returned to shareholders instead of being recycled into empire-building or equity issuance is under-reacted to, while identical quality improvement at an issuing, fast-growing firm is already priced.",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(-ts_sum(ret_overnight, 5)))",
+        "sector_neutral(rank(buybacks / assets) - rank(assets / delay(assets, 252)) - rank(shares / delay(shares, 252)))"
+      ],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "The evidence is informative: the core signal exists but the packaging is wrong. (1) \u0394CFO/assets (quality improvement) is genuinely stable and strong \u2014 r10_cf_roa_improve_x_low_asset_growth had 5/5 sign folds, ic_t=2.47 and fold_ic all positive \u2014 yet its incremental gain to the ridge was only +0.0007, and the conditioning variable used there, rank(1/assets), is just a size proxy (max_corr 0.294 with f_size) whose information the production model already contains via log_dollar_vol/f_size, so the 'interaction' added nothing new. (2) The interaction arithmetic is the second problem: rank(x)*rank(y) is not centered at zero and is dominated by the level of the conditioning variable, which is why r10_cfroa_improve_x_buyback_per_asset collapsed to mean |IC| 0.0015 despite a real hypothesis \u2014 the product mostly measured 'high buyback firms', a level already spanned by f_shareholder_yield (max_corr 0.297). (3) r10_quality_improve_x_payout showed the collinearity trap in reverse: a decent standalone factor (4/5 sign folds) with positive-IC folds but a *negative* judge gain (-0.0014, consistently negative across folds and seeds, max_corr 0.393 with f_cash_roa), i.e. adding it perturbs the ridge and pulls weight away from better-quality existing factors rather than contributing orthogonal information. (4) The share-shrink version died on mechanics, not economics: delta(shares,252)/shares needs a full year of point-in-time share history and drops below the 90% coverage gate. Net: the hypothesis is half-right \u2014 quality improvement is real, but conditioning on 'discipline' through rank products mostly re-expresses known level factors (size, shareholder yield, cash ROA), so the increment gate rejects it. Next: Keep the \u0394CFO/assets core but rebuild the conditioning so it is orthogonal and centered. Concretely: (a) replace rank(x)*rank(y) with cs_zscore of each leg (or sector_neutral each leg first, then multiply) so the interaction is not dominated by the conditioning level; (b) stop using 1/assets as a low-investment proxy \u2014 use a signed, de-levelled condition such as -sign(delta(assets,252)) or demeaned asset growth, and do not lean on buybacks/assets (already in f_shareholder_yield); (c) for share shrink use a shorter, better-covered window (delta(shares,126) or shares/delay(shares,252)-1 computed on the ratio, which keeps coverage above the gate); (d) the highest-value variant left untested is quality improvement conditioned on *price path / underreaction* rather than financing: e.g. sector_neutral(z(\u0394cfo/assets)) interacting with -sign or -z of the stock's recent 20-day residual return (quality improving but price lagging = PEAD-style underreaction), or \u0394cfo/assets interacted with cheapness (low equity/mcap) since value\u00d7quality-improvement is not in the 32-factor set; (e) keep formulas short and check that the resulting factor's correlation with f_cash_roa and f_asset_growth sits well under 0.3, since anything near the existing quality block will fail increment even with stable raw IC."
+    },
+    {
+      "round": 11,
+      "mode": "explore",
+      "hypothesis": "Within each GICS sector, stocks trading at a discount to sector peers on book-to-market and simultaneously showing improving ROA over the past year earn higher next-5-day returns; cheapness is rewarded only when profitability confirms the discount is not a value trap.",
+      "direction": {
+        "family": "valuation relative to sector peers",
+        "idea": "Value premia are cleaner within sector because industries carry different sustainable multiples; compare earnings yield or book-to-market to sector peers via sector_neutral rather than to the whole market."
+      },
+      "parents": [],
+      "evaluated": 4,
+      "accepted": 0,
+      "reflection": "The economics were reasonable but two structural problems killed the batch. (1) Coverage: equity and TTM net_income are the binding fields \u2014 three variants were defined on only 87% of stock-days because ~13% of names (mostly financials/banks) lack a TTM net_income or book equity value on some dates. The only variant that used the quarterly field net_income_q (r11_cheap_roa_improve_centered) cleared coverage, so the fix is already visible in the results: switch to net_income_q and avoid equity/revenue. (2) Regime dependence, exactly as warned: the surviving candidate's year ICs are [-0.0341, -0.0006, -0.0131, +0.0278, -0.017]; magnitude is fine (mean -0.017, sign in 4/5 years, max_corr only 0.316), but 2022 is a strong sign flip \u2014 the value-rally year \u2014 and the judge gain by fold is [+0.0038, -0.0028, +0.001, -0.0004, +0.0001], i.e. it adds nothing once the production ridge already sees book-to-market, ROA, sales yield and asset growth. A cheapness\u00d7profitability-improvement product is largely a nonlinear re-packaging of factors already in the model, so the incremental Rank IC (+0.0003) is far below the +0.0019 bar and t = -1.0. The interaction idea itself is not disproven, but this particular conditioning variable (value level) imports the 2022 sign flip into the new factor and leaves no orthogonal information. Next: Change direction away from value-level conditioning. Two concrete routes: (a) Persist with the 'confirmed discount' idea only if the conditioning variable is not the value level itself and the formula uses net_income_q/assets (best coverage) instead of TTM net_income/equity \u2014 e.g. sector_neutral((net_income_q - net_income_q_lag4)/assets) interacted with a price-path variable such as -sign(ts_sum(returns,20)) or ts_rank(close/ts_max(close,250),120) (drawdown \u00d7 improving earnings), which is closer to PEAD than to a value factor. (b) Preferred: build a post-earnings-announcement-drift proxy that the text/price factors do not span \u2014 combine the quarterly earnings surprise with the price reaction and the freshness of the report, e.g. sector_neutral((net_income_q - net_income_q_lag4)/assets) * sign(ts_sum(ret_intraday,5)) / (1 + days_since_filing), or the surprise multiplied by the residual return over the last 20 days. Also worth one shot: change-of-fundamental factors orthogonal to levels, e.g. sector_neutral(delta(cash/assets,252)) or sector_neutral(delta(cfo/assets,252)). Keep formulas <= 6 nodes, verify coverage with fields that exist for banks, and pre-screen any candidate for a 2022 sign flip before submitting, since the judge requires gains in at least 3 of 5 folds and the value rally is the fold that breaks these."
+    },
+    {
+      "round": 12,
+      "mode": "mutate",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) * rank(1 / assets))"
+      ],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 13,
+      "mode": "explore",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": {
+        "family": "balance-sheet risk (leverage, cash cushion) combined with market risk",
+        "idea": "Financial fragility should be penalized more when market risk is high; interact leverage or low cash-to-assets with realized beta or volatility so fragile high-beta firms score low."
+      },
+      "parents": [],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 14,
+      "mode": "mutate",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(buybacks / assets - shares / delay(shares, 252)) * (1 - rank(assets / delay(assets, 252))))"
+      ],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 15,
+      "mode": "crossover",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": null,
+      "parents": [
+        "sector_neutral(ts_zscore(net_income_q / assets, 252)) * sign(ts_sum(returns, 20))",
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252) + buybacks / assets))"
+      ],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 16,
+      "mode": "mutate",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": null,
+      "parents": [
+        "sector_neutral(equity / mcap) * max(sector_neutral(net_income_q / assets - delay(net_income_q / assets, 252)), 0)"
+      ],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 17,
+      "mode": "explore",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": {
+        "family": "filings and news: text tone combined with fundamentals or prices",
+        "idea": "Negative or uncertain MD&A language should predict underperformance especially when earnings news or the post-filing price reaction is adverse; combine lm_neg_change or lm_net_tone with earnings change and filing-date return."
+      },
+      "parents": [],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 18,
+      "mode": "mutate",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(buybacks / assets) - rank(shares / delay(shares, 252)))"
+      ],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 19,
+      "mode": "explore",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": {
+        "family": "value combined with price trends (value among recent winners or losers)",
+        "idea": "a new mechanism related to value combined with price trends (value among recent winners or losers)"
+      },
+      "parents": [],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    },
+    {
+      "round": 20,
+      "mode": "crossover",
+      "hypothesis": "(no hypothesis returned)",
+      "direction": null,
+      "parents": [
+        "sector_neutral(rank(cfo / assets - delay(cfo / assets, 252)) - rank(ts_sum(ret_overnight, 5)))",
+        "sector_neutral((cfo / assets - delay(cfo / assets, 252)) * rank(n_8k_30d) * (1 - days_since_filing / 252))"
+      ],
+      "evaluated": 0,
+      "accepted": 0,
+      "reflection": ""
+    }
+  ],
+  "effective_rounds": 11,
+  "note": "The LLM provider refused every request from round 12 on (DeepSeek 402 Insufficient Balance), so rounds 12-20 produced no candidates; the run has 11 effective rounds. The loop now stops on such errors (stop_llm_unavailable)."
+}

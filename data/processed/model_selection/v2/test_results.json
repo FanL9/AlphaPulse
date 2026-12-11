@@ -1,0 +1,152 @@
+{
+ "created": "2026-11-24T16:04:51+00:00",
+ "second_look": true,
+ "chosen": "ridge|enhanced+stable_fundamental",
+ "note": "The test period was already used once for the version-1 model; version 2 was developed after that result was known, so this is a second look, not a clean out-of-sample test.",
+ "results": {
+  "ridge|enhanced+stable_fundamental": {
+   "per_year": {
+    "rank_IC": [
+     -0.0035919407908763085,
+     0.042510524335545787,
+     0.04213711629155027
+    ],
+    "R2_oos": [
+     0.009475063142709517,
+     0.011552748160403858,
+     0.011949386319641708
+    ],
+    "RMSE": [
+     0.037421330331221775,
+     0.042707894043814046,
+     0.04660416054006907
+    ],
+    "MAE": [
+     0.026631003153429696,
+     0.0299439423393162,
+     0.03351085665244249
+    ],
+    "hit_rate": [
+     0.5468173801507135,
+     0.5566464646464646,
+     0.5338639854768887
+    ],
+    "long_short_bp": [
+     7.043977099757999,
+     40.13857912876848,
+     64.06028003467857
+    ]
+   },
+   "pooled": {
+    "R2_oos": 0.011127129183095774,
+    "RMSE": 0.042196200853059106,
+    "MAE": 0.029859324440992145,
+    "rank_IC": 0.02623952189131019,
+    "hit_rate": 0.546325564406232,
+    "long_short_bp": 35.75912069381972
+   }
+  },
+  "ensemble|enhanced+stable_fundamental": {
+   "per_year": {
+    "rank_IC": [
+     -0.0008507059981693084,
+     0.04669991189085259,
+     0.019559575820273643
+    ],
+    "R2_oos": [
+     0.010589836257581697,
+     0.011615628186347982,
+     0.00983180850267329
+    ],
+    "RMSE": [
+     0.0374002667338834,
+     0.042706535591862806,
+     0.04665407453995361
+    ],
+    "MAE": [
+     0.02660819433703096,
+     0.02994127242335865,
+     0.03353560659444137
+    ],
+    "hit_rate": [
+     0.5476190476190477,
+     0.5569292929292929,
+     0.5338174370432435
+    ],
+    "long_short_bp": [
+     17.8042490990058,
+     77.30239237198596,
+     31.501283065170746
+    ]
+   },
+   "pooled": {
+    "R2_oos": 0.0106760638137402,
+    "RMSE": 0.0422058234625569,
+    "MAE": 0.029857871640841777,
+    "rank_IC": 0.02184287623668131,
+    "hit_rate": 0.5466908304182296,
+    "long_short_bp": 42.625935036283735
+   }
+  }
+ },
+ "version1_chosen": {
+  "ridge|enhanced": {
+   "per_year": {
+    "rank_IC": [
+     -0.00133698088660269,
+     0.04599559579115832,
+     0.04118841001000316
+    ],
+    "R2_oos": [
+     0.009547185914436485,
+     0.011611798057595268,
+     0.011925025709523696
+    ],
+    "RMSE": [
+     0.0374199679328128,
+     0.04270661833870507,
+     0.046604735054558186
+    ],
+    "MAE": [
+     0.026629856207677362,
+     0.02993935213187815,
+     0.03351196914465608
+    ],
+    "hit_rate": [
+     0.5466971300304634,
+     0.5566868686868687,
+     0.5341898245124052
+    ],
+    "long_short_bp": [
+     8.553171317096659,
+     41.873757787038315,
+     66.42560510665533
+    ]
+   },
+   "mean_over_years": {
+    "rank_IC": 0.028615674971519595,
+    "R2_oos": 0.011028003227185149,
+    "RMSE": 0.042243773775358685,
+    "MAE": 0.030027059161403868,
+    "hit_rate": 0.545857941076579,
+    "long_short_bp": 38.9508447369301
+   },
+   "pooled": {
+    "R2_oos": 0.011159042902665783,
+    "RMSE": 0.04219551995229531,
+    "MAE": 0.029857662172037,
+    "rank_IC": 0.0279553056140979,
+    "hit_rate": 0.5463958078700777,
+    "long_short_bp": 37.60527806232565
+   }
+  }
+ },
+ "environment": "project .venv (requirements.txt versions); an earlier run with another Python install gave identical numbers",
+ "paired_with_v1": {
+  "daily_rank_ic_difference": -0.0017,
+  "t_non_overlapping": -1.41,
+  "prediction_correlation_with_v1": 0.9928,
+  "benchmark_ridge_test_ic": 0.023
+ },
+ "served_model_decision": "Version 1 (ridge|enhanced) stays the served final model. Version 2 adds five fundamental factors but its predictions correlate 0.993 with version 1, and on this second look its test Rank IC is 0.0262 against 0.0280 (difference -0.0017, t -1.41), so the fundamentals add nothing out of sample. Both beat the 24-factor benchmark ridge (0.0230). Version 1's test result remains the clean one."
+}

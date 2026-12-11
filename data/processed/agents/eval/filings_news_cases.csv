@@ -1,0 +1,11 @@
+case,focus,seconds,searches,news_searches,passages,findings,positive,negative,evidence,news_tone,citations_valid,point_in_time,repaired,dropped,error
+BA 2026-11-20,,13.0,3,1,12,6,2,3,moderate,mixed,True,True,False,0,
+NVDA 2026-11-20,,11.2,3,2,12,6,3,3,strong,mixed,True,True,False,0,
+WMT 2026-11-20,,12.1,3,2,12,6,2,2,strong,mixed,True,True,False,0,
+AAPL 2025-06-30,,13.3,2,0,8,6,2,3,weak,no_news,True,True,False,0,
+JPM 2026-11-20,credit quality and net interest income,11.0,3,2,12,6,3,3,moderate,mixed,True,True,False,0,
+ECL 2026-11-20,,11.6,3,2,12,6,4,1,moderate,positive,True,True,False,0,
+XOM 2026-11-20,"oil price, production and capital spending",10.7,3,2,12,6,4,2,moderate,mixed,True,True,False,0,
+TSLA 2026-11-20,,11.1,3,2,12,6,1,2,moderate,mixed,True,True,False,0,
+BA 2025-12-15,,13.1,2,0,8,6,3,3,moderate,no_news,True,True,False,0,
+KO 2024-06-30,,12.5,2,0,8,6,2,3,weak,no_news,True,True,False,0,

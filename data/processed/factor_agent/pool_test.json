@@ -1,0 +1,484 @@
+{
+  "created": "2026-11-20T10:42:30+00:00",
+  "k_max": 8,
+  "draws": 30,
+  "seed": 119,
+  "agent_pool": 18,
+  "random_pool": 51,
+  "agent_set": [
+    {
+      "formula": "sector_neutral(ts_cov(returns, min(mkt_ret, 0), 120) / (ts_std(min(mkt_ret, 0), 120) * ts_std(mkt_ret, 120) + 0.001))",
+      "mean_ic": 0.0192
+    },
+    {
+      "formula": "lm_neg_change * ts_sum(ret_intraday, 5) * (-1) / (1 + days_since_filing)",
+      "mean_ic": 0.0134
+    },
+    {
+      "formula": "sector_neutral(lm_net_tone) - sector_neutral(ts_mean(ret_intraday, 10))",
+      "mean_ic": 0.0134
+    },
+    {
+      "formula": "sector_neutral(ts_corr(returns, mkt_ret * mkt_ret, 120) / (abs(ts_corr(returns, mkt_ret, 120)) + 0.1))",
+      "mean_ic": 0.0107
+    },
+    {
+      "formula": "sign(ts_sum(returns, 20)) * sector_neutral(ts_sum(returns, 20) / (ts_sum(abs(returns), 20) + 0.001))",
+      "mean_ic": 0.0095
+    },
+    {
+      "formula": "sector_neutral(ts_sum(sign(returns) * volume, 20) / (ts_sum(volume, 20) + 1))",
+      "mean_ic": -0.0094
+    },
+    {
+      "formula": "-1 * sector_neutral(ts_mean(ret_intraday, 3)) * sign(n_8k_30d - ts_mean(n_8k_30d, 120)) * sign(ts_cov(returns, min(mkt_ret, 0), 60))",
+      "mean_ic": -0.0093
+    },
+    {
+      "formula": "sector_neutral(ts_mean(sign(returns) * volume / (volume + 1), 60))",
+      "mean_ic": -0.0071
+    }
+  ],
+  "agent_gain": 0.00124,
+  "agent_gain_folds": [
+    0.0043,
+    0.0023,
+    -0.0014,
+    0.0015,
+    -0.0006
+  ],
+  "agent_gain_seeds": [
+    0.0013,
+    -0.0001,
+    0.0012,
+    0.0005,
+    0.0033
+  ],
+  "null_mean": -0.00338,
+  "null_quantile": -0.00036,
+  "share_of_random_sets_beaten": 1.0,
+  "accepted": true,
+  "null_sets": [
+    {
+      "size": 8,
+      "gain": -0.00489,
+      "formulas": [
+        "ts_rank(ts_max(rank(open), 3), 60)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "((lm_negative / ts_max(mkt_ret, 120)) + rank(sector_neutral(days_since_filing)))"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00174,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+        "((lm_negative / ts_max(mkt_ret, 120)) + rank(sector_neutral(days_since_filing)))"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00144,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00102,
+      "formulas": [
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00622,
+      "formulas": [
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "sector_neutral(decay_linear(ts_rank(days_since_filing, 5), 5))",
+        "(delta(low, 2) - lm_neg_change)",
+        "ts_mean(ts_std(ts_skew(close, 5), 20), 120)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00837,
+      "formulas": [
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+        "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)",
+        "sector_neutral(decay_linear(ts_rank(days_since_filing, 5), 5))"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00154,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+        "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.01126,
+      "formulas": [
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "((lm_negative / ts_max(mkt_ret, 120)) + rank(sector_neutral(days_since_filing)))",
+        "(delta(low, 2) - lm_neg_change)",
+        "ts_corr(decay_linear(max(high, low), 120), decay_linear(ts_min(high, 3), 10), 5)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00057,
+      "formulas": [
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00772,
+      "formulas": [
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)",
+        "sector_neutral(decay_linear(ts_rank(days_since_filing, 5), 5))"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.0053,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)",
+        "sector_neutral(decay_linear(ts_rank(days_since_filing, 5), 5))",
+        "ts_mean(ts_std(ts_skew(close, 5), 20), 120)",
+        "ts_corr(cs_zscore(min(dollar_volume, days_since_filing)), max(dollar_volume, ret_intraday), 60)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00239,
+      "formulas": [
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00533,
+      "formulas": [
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00221,
+      "formulas": [
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00299,
+      "formulas": [
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)",
+        "(delta(low, 2) - lm_neg_change)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": 5e-05,
+      "formulas": [
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)",
+        "(delta(low, 2) - lm_neg_change)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00476,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00276,
+      "formulas": [
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)",
+        "ts_mean(ts_std(ts_skew(close, 5), 20), 120)",
+        "ts_corr(cs_zscore(min(dollar_volume, days_since_filing)), max(dollar_volume, ret_intraday), 60)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00059,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.0014,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00232,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00019,
+      "formulas": [
+        "ts_rank(ts_max(rank(open), 3), 60)",
+        "delta(ts_mean((lm_negative * ret_overnight), 40), 5)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "((lm_negative / ts_max(mkt_ret, 120)) + rank(sector_neutral(days_since_filing)))",
+        "ts_skew(ts_zscore(ts_skew(volume, 60), 10), 10)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00288,
+      "formulas": [
+        "ts_rank(ts_max(rank(open), 3), 60)",
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00413,
+      "formulas": [
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00341,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "(ts_cov(sector_neutral(low), days_since_filing, 10) / dollar_volume)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00437,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "ts_cov(max(days_since_filing, ts_skew(ret_intraday, 40)), low, 10)",
+        "cs_zscore(sector_neutral(ts_std(lm_net_tone, 40)))",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "(n_8k_30d / cs_zscore(ts_mean(n_8k_30d, 60)))",
+        "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00079,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)",
+        "(delta(low, 2) - lm_neg_change)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00373,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "sector_neutral(cs_zscore(ts_sum(ret_overnight, 40)))",
+        "min(ts_skew(ret_overnight, 60), max(cs_zscore(vwap), rank(low)))",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.0038,
+      "formulas": [
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "ts_mean(delay(lm_neg_change, 5), 60)",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+        "ts_min(sector_neutral(ts_mean(n_8k_30d, 5)), 40)",
+        "rank(ts_skew(ts_mean(returns, 5), 10))",
+        "(ts_min(ts_cov(n_8k_30d, lm_net_tone, 120), 60) / lm_neg_change)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)"
+      ]
+    },
+    {
+      "size": 8,
+      "gain": -0.00338,
+      "formulas": [
+        "ts_zscore(ts_min(rank(vwap), 10), 60)",
+        "ts_max(ts_min(ts_cov(vwap, mkt_ret, 40), 40), 10)",
+        "ts_min((lm_net_tone - ts_max(n_8k_30d, 120)), 10)",
+        "ts_sum(ts_max(ts_std(lm_negative, 120), 60), 20)",
+        "ts_skew((n_8k_30d / rank(mkt_ret)), 40)",
+        "decay_linear(sector_neutral(ts_mean(n_8k_30d, 60)), 40)",
+        "ts_skew(ts_corr(delta(open, 10), dollar_volume, 3), 10)",
+        "ts_std(min(abs(lm_uncertainty), ts_std(lm_uncertainty, 120)), 120)"
+      ]
+    }
+  ],
+  "runtime_s": 706
+}
