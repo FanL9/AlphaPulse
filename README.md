@@ -20,11 +20,22 @@ A full-stack quantitative AI application that forecasts the 5-trading-day return
 | `agents/` | Online LangGraph multi-agent workflow (`supervisor.py`, `prediction.py`, `filings_news.py`, `debate.py`, `memo.py`, `evaluate.py`) with HTTP prediction API tool, FinRAG/XBRL/live-news tools, Bull vs. Bear debate, code-verified confidence caps, database/paper-order logging, and Markdown memo generation |
 | `backend/` | FastAPI application (`main.py`), SSE streaming endpoint, live forward-test tracker (`forward_test.py`), NYSE trading calendar (`market_calendar.py`), and `Dockerfile` |
 | `frontend/` | Responsive web dashboard (`index.html`, `style.css`, `app.js` with Apache ECharts) served via Nginx (`Dockerfile`, `nginx.conf`) |
+| `docs/figures/` | Framework diagrams: Figure 1 (offline pipeline) and Figure 2 (system architecture), shown under System Architecture |
 | `models/` | Served production model (`final_model.joblib`, `final_model.json`): version 1, `ridge\|enhanced`, a Ridge regression on 32 point-in-time inputs (24 benchmark + 8 agent factors). Version 3 (`ensemble\|barra_event_core`, 36 inputs) scored higher in cross-validation but lower on the 2024–2026 test period (Rank IC 0.0214 vs 0.0278), so it is archived in `data/processed/model_selection/final_model_v3.*` |
 
 ---
 
 ## System Architecture
+
+**Figure 1. Offline pipeline: data mining, predictive modelling and RAG build (Tasks 2a, 2b, 2c)**
+
+![Figure 1. Offline pipeline: data mining, predictive modelling and RAG build](docs/figures/figure1_data_mining_and_rag.png)
+
+**Figure 2. System architecture: online multi-agent app (Docker Compose, 5 services; Tasks 2d, 2e)**
+
+![Figure 2. System architecture: online multi-agent app](docs/figures/figure2_system_architecture.png)
+
+Text overview of the online services:
 
 ```
             daily: weekdays 18:30 ET                    hourly: weekdays 07:05-22:05 ET + 15m on-demand news
