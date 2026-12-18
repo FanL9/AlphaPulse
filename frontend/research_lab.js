@@ -23,10 +23,21 @@
     attribution: { mode: "live", live: null, replay: null, control: null, error: null },
     agents: null,
     crossVal: null,
-    activeAuditTab: "benchmarks8",
+    activeAuditTab: "attribution",
+    tabOf: { forward: "attribution", studies: "lowturnover" },      // last open tab of each section
+    section: null,
+    loaded: {},
     pollTimer: null,
   };
 
+  const SECTIONS = {
+    backtest: ["Backtest", "Run a strategy on past data and see where its result comes from."],
+    robust: ["Robust Settings", "Choose settings that hold up in several separate periods."],
+    runs: ["Run History", "Every recorded backtest. Tick runs to compare them."],
+    studies: ["Studies", "Saved results of earlier research."],
+    forward: ["Forward Strategies", "Three frozen strategies and their control group, with orders saved before each open."],
+  };
+  const DEFAULT_SPAN = { start: "2024-01-03", end: "2026-11-18" };
   const OWN_DATA_TABS = ["lowturnover", "modelcompare", "events", "earnings", "attribution", "agents"];
 
   const rlCharts = { nav: null, dd: null, cost: null, sector: null, ltDecomp: null, ltNav: null, mcBar: null, mcNav: null };
@@ -79,8 +90,9 @@
       deal_price: dealPrice,
       signal_shift_days: dealPrice === "close" ? 0 : 1,
       account: Number($("rl-capital").value) || 1000000,
-      start_time: dealPrice === "close" ? "2024-01-02" : "2024-01-03",
-      end_time: "2026-11-18",
+      // the first signal is from 2 January 2024, so a close-to-close run can start one day earlier
+      start_time: dealPrice === "close" && $("rl-start").value === DEFAULT_SPAN.start ? "2024-01-02" : $("rl-start").value || DEFAULT_SPAN.start,
+      end_time: $("rl-end").value || DEFAULT_SPAN.end,
     };
     if (strat === "topk_rank_buffer") {
       payload.hold_rank_buffer = Number($("rl-hold-buffer")?.value || 24);
@@ -90,6 +102,48 @@
       payload.base_weighting = "topk_inv_vol";
     }
     return payload;
+  }
+
+  // The form as a full experiment configuration; null while raw YAML is used
+  function formConfig() {
+    const p = formToPayload();
+    if (p.yaml_config !== undefined) return null;
+    const take = (keys) => Object.fromEntries(keys.filter((k) => p[k] !== undefined).map((k) => [k, p[k]]));
+    return {
+      universe: p.universe, data_snapshot_id: p.data_snapshot_id,
+      signal: take(["model_id", "signal_mode"]),
+      strategy: { name: p.strategy, ...take(["top_k", "rebalance_period", "rebalance_offset", "max_single_weight", "max_sector_weight", "hold_rank_buffer", "buy_rank_threshold", "max_drop_per_rebalance", "weight_drift_band", "base_weighting"]) },
+      backtest: take(["start_time", "end_time", "account", "deal_price", "open_cost_bps", "close_cost_bps", "slippage_bps", "signal_shift_days"]),
+    };
+  }
+
+  // Put a recorded configuration into the form. What the form cannot express (a custom signal file) goes into the YAML box.
+  function applyConfig(cfg, yaml) {
+    const sc = cfg.strategy || {}, bc = cfg.backtest || {}, sig = cfg.signal || {};
+    const custom = sig.predictions_file && !/[\\/]model_selection[\\/]test_predictions\.parquet$/.test(sig.predictions_file);
+    const plain = !custom && !sc.custom_class && bc.open_cost_bps === bc.close_cost_bps;
+    const set = (id, v) => {
+      const el = $(id);
+      if (!el || v == null) return;
+      if (el.tagName === "SELECT" && ![...el.options].some((o) => o.value !== "" && (o.value === String(v) || Number(o.value) === Number(v)))) el.add(new Option(String(v), String(v)));
+      el.value = el.tagName === "SELECT" ? ([...el.options].find((o) => o.value === String(v)) || [...el.options].find((o) => o.value !== "" && Number(o.value) === Number(v))).value : v;
+    };
+    $("rl-use-yaml").checked = !plain;
+    if (!plain) {
+      if (yaml) $("rl-yaml-editor").value = yaml;
+      document.querySelector(".rl-yaml-wrap").open = true;
+      Ops.toast("These settings do not fit the form, so they were put into the YAML box.", "info");
+      return;
+    }
+    set("rl-universe", cfg.universe); set("rl-model", sig.model_id); set("rl-signal-mode", sig.signal_mode);
+    $("rl-snapshot").value = "";
+    set("rl-strategy", sc.name); set("rl-topk", sc.top_k); set("rl-hold-buffer", sc.hold_rank_buffer); set("rl-buy-threshold", sc.buy_rank_threshold);
+    set("rl-max-drop", sc.max_drop_per_rebalance); set("rl-drift-band", sc.weight_drift_band); set("rl-reb-period", sc.rebalance_period); set("rl-reb-offset", sc.rebalance_offset);
+    set("rl-max-single", sc.max_single_weight); set("rl-max-sector", sc.max_sector_weight); set("rl-cost-bps", bc.open_cost_bps); set("rl-slippage-bps", bc.slippage_bps);
+    set("rl-deal-price", bc.deal_price); set("rl-capital", bc.account);
+    $("rl-start").value = bc.start_time < DEFAULT_SPAN.start ? DEFAULT_SPAN.start : bc.start_time; $("rl-end").value = bc.end_time;
+    syncYamlFromForm();
+    Ops.toast("Settings copied to the form.", "good");
   }
 
   function syncBufferControlVisibility() {
@@ -141,7 +195,7 @@
 
   // Actions that need the engine are disabled while it is off, instead of failing after a click
   function setEngineButtons(on) {
-    for (const id of ["rl-run-btn", "rl-sync-btn", "rl-cv-btn", "rl-select-8-btn"]) {
+    for (const id of ["rl-run-btn", "rl-sync-btn", "rl-select-8-btn"]) {
       const b = $(id);
       if (!b) continue;
       if (b.dataset.tip === undefined) b.dataset.tip = b.title || "";
@@ -184,7 +238,8 @@
       setEngineButtons(false);
       pill.textContent = "Qlib Engine Offline";
       pill.className = "pill down-bg";
-      disc.innerHTML = `<b>The Qlib engine is off.</b> New experiments, the run history and the benchmark tabs need it. The research trail and the tabs marked P4 to P8 use saved results and still work.
+      $("rl-about").open = true;
+      disc.innerHTML = `<b>The Qlib engine is off.</b> Backtests, the run history and the benchmark tabs need it. The overview, the forward strategies and most studies use saved results and still work.
         <div class="gap-top">The app tried to start it. Retry, or see <code>data/qlib/logs/engine.log</code> for the reason.</div>
         <div class="gap-top"><button type="button" class="btn-ghost" id="rl-retry">Retry</button> <span class="muted small">${esc(err.message)}</span></div>`;
       $("rl-retry").addEventListener("click", () => window.ResearchLab.onEnter());
@@ -209,9 +264,7 @@
         selectAcceptance8Runs(false);
       }
       renderHistoryTable();
-      if (rlState.selectedIds.size > 0) {
-        await refreshComparison();
-      }
+      if (rlState.section === "runs" && rlState.selectedIds.size > 0) await refreshComparison();
     } catch (err) {
       tbl.innerHTML = `<tr><td class="muted small">The run history needs the Qlib engine. ${esc(err.message)}</td></tr>`;
     }
@@ -238,7 +291,7 @@
   function renderHistoryTable() {
     const tbl = $("rl-history-table");
     if (!rlState.experiments.length) {
-      tbl.innerHTML = `<thead><tr><th>No recorded experiments yet. Click "Run Qlib Experiment" above.</th></tr></thead>`;
+      tbl.innerHTML = `<thead><tr><th>No recorded runs yet. Start one on the Backtest page.</th></tr></thead>`;
       return;
     }
     const rows = rlState.experiments.map((r) => {
@@ -247,7 +300,7 @@
       const activeCls = rlState.activeDetail && rlState.activeDetail.run_id === r.run_id ? "selected" : "";
       return `<tr class="${activeCls}" data-rid="${esc(r.run_id)}">
         <td><input type="checkbox" class="rl-cmp-chk" data-rid="${esc(r.run_id)}" ${checked}></td>
-        <td><button type="button" class="btn-link rl-inspect-btn" data-rid="${esc(r.run_id)}">${esc(r.run_name || r.run_id.slice(0, 8))}</button>
+        <td><a class="btn-link" href="#/research/backtest/${esc(r.run_id)}">${esc(r.run_name || r.run_id.slice(0, 8))}</a>
             <div class="muted small mono">${esc(r.universe || "sp500_leaders99")} · ${esc((r.data_snapshot_id || r.data_version || "").slice(0, 18))} ${r.dq_status ? `· DQ:${esc(r.dq_status)}` : ""}</div></td>
         <td>${esc(r.model_id)} <span class="muted small">(${esc(r.signal_mode)})</span></td>
         <td class="mono small">${esc(r.strategy)} · K=${r.top_k} · ${r.rebalance_period}d+${r.rebalance_offset}</td>
@@ -258,14 +311,15 @@
         <td class="num mono down">${pct(m.max_drawdown)}</td>
         <td class="num mono">${pctUnsigned(m.avg_rebalance_turnover)}</td>
         <td class="num mono">${money(m.total_friction_usd)}</td>
-        <td><button type="button" class="btn-ghost small rl-repro-btn" data-rid="${esc(r.run_id)}">Reproduce</button></td>
+        <td>${r.evidence ? `<span class="pill ${(BacktestReport.STATUS[r.evidence] || BacktestReport.STATUS.error)[0]}">${(BacktestReport.STATUS[r.evidence] || BacktestReport.STATUS.error)[1]}</span>` : `<span class="muted small">Not checked</span>`}</td>
+        <td><button type="button" class="btn-ghost small rl-repro-btn" data-rid="${esc(r.run_id)}">Repeat</button></td>
       </tr>`;
     }).join("");
 
     tbl.innerHTML = `<thead><tr>
       <th>Cmp</th><th>Run</th><th>Model &amp; Signal</th><th>Strategy</th><th>Fee/Slip · Fill</th>
       <th class="num">Total Ret</th><th class="num">CAGR</th><th class="num">Sharpe</th>
-      <th class="num">MaxDD</th><th class="num">Reb TO</th><th class="num">Friction</th><th>Action</th>
+      <th class="num">MaxDD</th><th class="num">Reb TO</th><th class="num">Friction</th><th>Checks</th><th></th>
     </tr></thead><tbody>${rows}</tbody>`;
 
     tbl.querySelectorAll(".rl-cmp-chk").forEach((el) => {
@@ -276,9 +330,6 @@
         refreshComparison();
       });
     });
-    tbl.querySelectorAll(".rl-inspect-btn").forEach((el) => {
-      el.addEventListener("click", () => loadExperimentDetail(el.dataset.rid));
-    });
     tbl.querySelectorAll(".rl-repro-btn").forEach((el) => {
       el.addEventListener("click", () => triggerReproduce(el.dataset.rid));
     });
@@ -287,7 +338,7 @@
   // ---------------------------------------------------------------- comparison & charts
   async function refreshComparison() {
     const ids = Array.from(rlState.selectedIds);
-    $("rl-compare-sub").textContent = ids.length ? `· Comparing ${ids.length} runs` : "· Select experiments below to overlay";
+    $("rl-compare-sub").textContent = ids.length ? `${ids.length} runs` : "Tick runs above to compare them";
     if (!ids.length) {
       rlState.compareData = null;
       $("rl-kpi-tiles").innerHTML = "";
@@ -302,9 +353,6 @@
       });
       rlState.compareData = data;
       renderComparison(data);
-      if (!rlState.activeDetail && data.runs && data.runs.length) {
-        loadExperimentDetail(data.runs[0].run_id);
-      }
     } catch (err) {
       showError($("rl-kpi-tiles"), err);
     }
@@ -417,17 +465,23 @@
   async function loadExperimentDetail(runId) {
     try {
       const detail = await api(`/research/experiments/${encodeURIComponent(runId)}`);
+      if (rlState.wantedRun && rlState.wantedRun !== runId) return;       // another run was opened in the meantime
       rlState.activeDetail = detail;
-      renderHistoryTable();
+      document.querySelector(".br-detail").hidden = false;
+      BacktestReport.render($("br-report"), detail, {
+        load: (d) => applyConfig(d.config, d.yaml_config),
+        repeat: (d) => triggerReproduce(d.run_id),
+        compare: (d) => { rlState.selectedIds.add(d.run_id); location.hash = "#/research/runs"; },
+      });
       renderDetailHoldings(detail);
       renderDetailTrades(detail);
     } catch (err) {
-      showError($("rl-holdings-table"), err);
+      document.querySelector(".br-detail").hidden = true;
+      $("br-report").innerHTML = `<div class="card"><p class="error small">${esc(err.message)}</p></div>`;
     }
   }
 
   function renderDetailHoldings(detail) {
-    $("rl-hold-run").textContent = `· ${detail.run_name} (${detail.model_id})`;
     const sel = $("rl-hold-date");
     const dates = detail.position_dates || [];
     sel.innerHTML = dates.slice().reverse().map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
@@ -447,7 +501,7 @@
       rlChart("sector", $("rl-sector-chart")).setOption({
         animation: false,
         tooltip: { ...tooltipBase(p), trigger: "axis", valueFormatter: (v) => v.toFixed(2) + "%" },
-        grid: { left: 120, right: 24, top: 14, bottom: 24 },
+        grid: { left: 160, right: 24, top: 14, bottom: 24 },
         xAxis: { type: "value", max: Math.max(35, Math.ceil(capSector * 100) + 5), axisLabel: axisLabel(p, { formatter: (v) => v + "%" }), splitLine: { lineStyle: { color: p.line } } },
         yAxis: { type: "category", data: secKeys, inverse: true, axisLabel: axisLabel(p), axisLine: { lineStyle: { color: p.lineStrong } } },
         series: [{
@@ -1547,45 +1601,40 @@
 
   // ---------------------------------------------------------------- job runner & actions
   async function pollJob(jobId) {
-    const box = $("rl-job-status");
+    clearTimeout(rlState.pollTimer);
+    const box = $("rl-job-status"), btn = $("rl-run-btn");
     try {
       const job = await api(`/research/jobs/${encodeURIComponent(jobId)}`);
-      const lastMsg = (job.logs && job.logs.length) ? job.logs[job.logs.length - 1].msg : job.status;
-      box.innerHTML = `<span>Job <code class="mono">${esc(jobId)}</code> · <b>${esc(job.status)}</b> (${job.progress || 0}%) — ${esc(lastMsg)}</span>
-        <div class="rl-progress"><div style="width:${job.progress || 0}%"></div></div>`;
       if (job.status === "completed") {
-        $("rl-run-btn").disabled = false;
-        if (job.run_id) {
-          rlState.selectedIds.add(job.run_id);
-          await loadHistory(false);
-          await loadExperimentDetail(job.run_id);
-        }
+        btn.disabled = false;
+        box.textContent = "";
+        Ops.refresh();
+        loadHistory(false);
+        const open = `#/research/backtest/${job.run_id}`;
+        if ($("br-report").offsetParent) location.hash = open;           // do not pull the user away from another page
         return;
       }
       if (job.status === "failed") {
-        $("rl-run-btn").disabled = false;
-        box.innerHTML = `<span class="error">Job ${esc(jobId)} failed: ${esc(job.error || "Unknown error")}</span>`;
+        btn.disabled = false;
+        box.innerHTML = `<span class="error">${esc(job.error || "Unknown error")}</span>`;
         return;
       }
+      btn.disabled = true;
+      box.innerHTML = `<span>${esc(job.message || job.logs?.at(-1)?.msg || "Waiting to start")}</span><div class="rl-progress"><div style="width:${Number(job.progress) || 0}%"></div></div>`;
       rlState.pollTimer = setTimeout(() => pollJob(jobId), 1200);
     } catch (err) {
-      $("rl-run-btn").disabled = false;
+      btn.disabled = false;
       showError(box, err);
     }
   }
 
-  async function triggerRun() {
-    const btn = $("rl-run-btn");
-    const box = $("rl-job-status");
+  async function submitRun(path, payload) {
+    const btn = $("rl-run-btn"), box = $("rl-job-status");
     btn.disabled = true;
-    box.innerHTML = loading("Submitting experiment to Qlib Research Engine…");
+    box.innerHTML = loading("Sending to the Qlib engine…");
     try {
-      const payload = formToPayload();
-      const res = await api("/research/experiments/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const res = await api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload || {}) });
+      Ops.refresh();
       pollJob(res.job_id);
     } catch (err) {
       btn.disabled = false;
@@ -1593,22 +1642,17 @@
     }
   }
 
-  async function triggerReproduce(runId) {
-    const box = $("rl-job-status");
-    box.innerHTML = loading(`Launching exact reproduction of ${runId}…`);
-    try {
-      const res = await api(`/research/experiments/${encodeURIComponent(runId)}/reproduce`, { method: "POST" });
-      pollJob(res.job_id);
-    } catch (err) {
-      showError(box, err);
-    }
+  const triggerRun = () => submitRun("/research/experiments/run", formToPayload());
+  function triggerReproduce(runId) {
+    if (rlState.section !== "backtest") location.hash = "#/research/backtest";
+    submitRun(`/research/experiments/${encodeURIComponent(runId)}/reproduce`);
   }
 
   async function triggerSync() {
     const btn = $("rl-sync-btn");
-    const box = $("rl-job-status");
+    const box = $("rl-note");
     btn.disabled = true;
-    box.innerHTML = loading("Running corporate-action-aware incremental sync to Qlib REG_US store…");
+    box.innerHTML = loading("Copying new prices into the Qlib store…");
     try {
       const res = await api("/research/data/sync", {
         method: "POST",
@@ -1626,7 +1670,7 @@
 
   async function triggerCrossValidate() {
     const btn = $("rl-cv-btn");
-    const box = $("rl-job-status");
+    const box = $("rl-note");
     btn.disabled = true;
     box.innerHTML = loading("Running matched-assumption cross-validation against legacy portfolio/backtest.py…");
     try {
@@ -1636,9 +1680,7 @@
       const fee = Number($("rl-cost-bps").value) || 10;
       const res = await api(`/research/cross-validate?model_id=${encodeURIComponent(effModel)}&top_k=${topK}&cost_bps=${fee}`);
       rlState.crossVal = res;
-      rlState.activeAuditTab = "crossval";
-      document.querySelectorAll("#rl-audit-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.atab === "crossval"));
-      renderAuditPanel();
+      showTab("crossval");
       box.innerHTML = `<span class="up">Cross-validation complete (5d return correlation: ${num(res.period_5d_return_correlation, 4)}).</span>`;
     } catch (err) {
       showError(box, err);
@@ -1651,7 +1693,6 @@
   function bindEvents() {
     $("rl-run-btn").addEventListener("click", triggerRun);
     $("rl-sync-btn").addEventListener("click", triggerSync);
-    $("rl-cv-btn").addEventListener("click", triggerCrossValidate);
     $("rl-yaml-refresh").addEventListener("click", syncYamlFromForm);
     $("rl-refresh-history").addEventListener("click", () => loadHistory(false));
     $("rl-select-8-btn").addEventListener("click", () => selectAcceptance8Runs(true));
@@ -1660,63 +1701,87 @@
       renderHistoryTable();
       refreshComparison();
     });
-    document.querySelectorAll("#rl-audit-tabs button").forEach((b) => {
-      b.addEventListener("click", () => {
-        rlState.activeAuditTab = b.dataset.atab;
-        document.querySelectorAll("#rl-audit-tabs button").forEach((x) => x.classList.toggle("active", x === b));
-        renderAuditPanel();
-      });
-    });
+    document.querySelectorAll("#rl-audit-tabs button").forEach((b) => b.addEventListener("click", () => { location.hash = `#/research/${b.dataset.atab}`; }));
+    $("rl-audit-panel").addEventListener("click", (e) => { if (e.target.id === "rl-cv-btn") triggerCrossValidate(); });
     // Keep YAML preview updated when form controls change (unless editing raw YAML)
     ["rl-universe", "rl-snapshot", "rl-model", "rl-signal-mode", "rl-strategy", "rl-topk",
      "rl-hold-buffer", "rl-buy-threshold", "rl-max-drop", "rl-drift-band",
      "rl-reb-period", "rl-reb-offset",
-     "rl-max-single", "rl-max-sector", "rl-cost-bps", "rl-slippage-bps", "rl-deal-price", "rl-capital"].forEach((id) => {
+     "rl-start", "rl-end", "rl-max-single", "rl-max-sector", "rl-cost-bps", "rl-slippage-bps", "rl-deal-price", "rl-capital"].forEach((id) => {
       const el = $(id);
       if (el) el.addEventListener("change", () => { if (!$("rl-use-yaml").checked) syncYamlFromForm(); });
     });
   }
 
-  window.ResearchLab = {
-    // "attribution/replay", "events", "earnings/AAPL", ...
-    open(path) {
-      const [tab, arg] = path.split("/");
-      const btn = document.querySelector(`#rl-audit-tabs [data-atab="${CSS.escape(tab)}"]`);
-      if (!btn) return;
-      if (tab === "attribution" && ["live", "replay", "control"].includes(arg)) rlState.attribution.mode = arg;
-      if (tab === "earnings" && arg) Object.assign(rlState.earnings, { ticker: arg.toUpperCase(), data: null, error: null });
-      btn.click();
-      // Charts and tables keep changing the page height while they load: hold the tabs in place for a few
-      // seconds, or until the user does anything
-      rlState.holdTabs?.();
-      const toTabs = () => $("rl-audit-tabs").scrollIntoView({ block: "start", behavior: "instant" });
-      const view = $("rl-audit-tabs").closest(".view");
-      const events = ["wheel", "touchstart", "mousedown", "keydown", "hashchange"];
-      const sizes = new ResizeObserver(() => { if (view.classList.contains("active")) toTabs(); });
-      const release = () => {
-        sizes.disconnect();
-        clearTimeout(timer);
-        events.forEach((ev) => window.removeEventListener(ev, release, true));
-      };
-      const timer = setTimeout(release, 15000);
-      events.forEach((ev) => window.addEventListener(ev, release, true));
-      rlState.holdTabs = release;
-      toTabs();
-      sizes.observe(view);
-    },
-    async onEnter() {
-      if (!rlState.initialized) {
-        rlState.initialized = true;
-        bindEvents();
-        syncYamlFromForm();
+  // ---------------------------------------------------------------- sections and tabs
+  function showTab(tab) {
+    const btn = document.querySelector(`#rl-audit-tabs [data-atab="${CSS.escape(tab)}"]`);
+    rlState.activeAuditTab = tab;
+    rlState.tabOf[btn.dataset.group] = tab;
+    document.querySelectorAll("#rl-audit-tabs button").forEach((x) => { x.classList.toggle("active", x === btn); x.hidden = x.dataset.group !== btn.dataset.group; });
+    renderAuditPanel();
+    if (tab === "crossval") $("rl-audit-panel").insertAdjacentHTML("afterbegin", `<p><button type="button" class="btn-ghost" id="rl-cv-btn">Run with the model and costs of the backtest form</button></p>`);
+  }
+
+  function showSection(sec) {
+    const changed = rlState.section !== sec;
+    rlState.section = sec;
+    markNav("research", sec);
+    document.querySelectorAll("#view-research .rsec").forEach((el) => { el.hidden = !el.dataset.rsec.split(" ").includes(sec); });
+    $("rs-title").textContent = SECTIONS[sec][0];
+    $("rs-sub").textContent = SECTIONS[sec][1];
+    $("rl-sync-btn").hidden = $("rl-status-pill").hidden = $("rl-about").hidden = sec === "forward";
+    if (changed) { $("rl-note").textContent = ""; window.scrollTo(0, 0); }
+  }
+
+  // Each section loads what it shows. Saved reports are read once per visit to the page.
+  async function loadSection(sec, arg) {
+    if (sec !== "forward") loadStatus();
+    if (sec === "backtest") {
+      let run = arg || rlState.activeDetail?.run_id;
+      if (!run) {
+        await loadHistory(false);
+        run = rlState.experiments[0]?.run_id;
+        if (!run) { document.querySelector(".br-detail").hidden = true; $("br-report").innerHTML = `<div class="card"><p class="small muted">No recorded run yet. Choose settings on the left and press Run backtest.</p></div>`; return; }
       }
-      ResearchTrail.render($("rl-trail"));
-      await Promise.all([loadStatus(), loadBenchmarks(), loadLowTurnover(), loadModelCompare(), loadEvents(), loadHistory(true)]);
-      resizeRlCharts();
+      rlState.wantedRun = run;
+      if (rlState.activeDetail?.run_id !== run) await loadExperimentDetail(run);
+      else { BacktestReport.redraw(); BacktestReport.resize(); }
+    } else if (sec === "robust") await RobustLab.enter(arg);
+    else if (sec === "runs") await loadHistory(true);
+    else if (sec === "studies") await Promise.all([loadBenchmarks(), loadLowTurnover(), loadEvents()]);
+    else await loadModelCompare();
+    resizeRlCharts();
+  }
+
+  window.ResearchLab = {
+    formConfig, applyConfig,
+    // "backtest/<run id>", "robust/<id>", "runs", "studies", "forward", or a tab: "attribution/replay", "events", "earnings/AAPL"
+    open(path) {
+      let [head, ...rest] = (path || "backtest").split("/");
+      if (["studies", "forward"].includes(head)) { head = rest[0] || rlState.tabOf[head]; rest = rest.slice(1); }
+      const btn = document.querySelector(`#rl-audit-tabs [data-atab="${CSS.escape(head)}"]`), arg = rest[0];
+      const sec = btn ? btn.dataset.group : SECTIONS[head] ? head : "backtest";
+      const same = rlState.section === sec;
+      showSection(sec);
+      if (btn) {
+        if (head === "attribution" && ["live", "replay", "control"].includes(arg)) rlState.attribution.mode = arg;
+        if (head === "earnings" && arg) Object.assign(rlState.earnings, { ticker: arg.toUpperCase(), data: null, error: null });
+        showTab(head);
+        if (same && rlState.loaded[sec]) return;
+      }
+      rlState.loaded[sec] = true;
+      loadSection(sec, arg);
+    },
+    onEnter() {
+      if (rlState.initialized) return;
+      rlState.initialized = true;
+      bindEvents();
+      syncYamlFromForm();
     },
     redrawCharts() {
       if (rlState.compareData) renderComparisonCharts(rlState.compareData);
-      if (rlState.activeDetail) renderDetailHoldings(rlState.activeDetail);
+      if (rlState.activeDetail) { renderDetailHoldings(rlState.activeDetail); BacktestReport.redraw(); }
       if (rlState.activeAuditTab === "lowturnover" && rlState.lowTurnover?.available) renderAuditPanel();
       if (rlState.activeAuditTab === "modelcompare" && rlState.modelCompare?.available) renderAuditPanel();
       if (rlState.activeAuditTab === "events" && rlState.events?.available) renderAuditPanel();

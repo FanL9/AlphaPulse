@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 import pandas as pd
@@ -27,11 +28,14 @@ from factor_platform.lifecycle import FactorLifecycleManager
 from factor_platform.pit_panel import PITWidePanel, build_pit_panel
 from factor_platform.qlib_bridge import export_single_factor_signal, submit_to_qlib_backtest
 from factor_platform.registry import FactorRegistry, utc_now_iso
+from ops.jobs import JobCancelled, NotEnoughMemory, queue, track
 
 router = APIRouter(prefix="/api/factors", tags=["Factor Lab (AI Factor Research Platform)"])
 
 _PANEL_CACHE: dict[str, PITWidePanel] = {}
 _PANEL_LOCK = threading.Lock()
+log = logging.getLogger("backend.factors")
+MINING_GB = 3.0
 _MINING_EXEC = ThreadPoolExecutor(max_workers=2, thread_name_prefix="factor-miner")
 _ACTIVE_RUNNERS: dict[str, FactorMiningRunner] = {}
 _RUNNER_LOCK = threading.Lock()
@@ -557,6 +561,21 @@ def get_mining_run_detail(run_id: str) -> dict[str, Any]:
     return _safe_json({"run": r, "candidates": cands, "failure_taxonomy": fail_counts})
 
 
+def _submit_mining(run_id: str, label: str, work: Callable[[], None]) -> None:
+    job_id = queue("factor_mining", label, need_gb=MINING_GB, link="#/factors")
+
+    def _job() -> None:
+        try:
+            with track("factor_mining", label, need_gb=MINING_GB, job_id=job_id):
+                work()
+        except (JobCancelled, NotEnoughMemory) as exc:
+            log.warning("mining run %s not started: %s", run_id, exc)
+        except Exception:
+            log.exception("mining run %s failed", run_id)
+
+    _MINING_EXEC.submit(_job)
+
+
 @router.post("/mining/start")
 def start_mining_run(req: StartMiningRequest) -> dict[str, Any]:
     if req.proposer_mode == "llm" and os.getenv("ALLOW_PAID_LLM_MINING", "0") != "1":
@@ -569,7 +588,6 @@ def start_mining_run(req: StartMiningRequest) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=f"Unknown objectives: {bad_objs}")
 
     reg = _registry()
-    panel = _get_panel(req.universe_id)
     run_id = f"mine_{req.ablation_tag}_{uuid.uuid4().hex[:8]}"
     mcfg = MiningConfig(
         universe_id=req.universe_id,
@@ -586,7 +604,8 @@ def start_mining_run(req: StartMiningRequest) -> dict[str, Any]:
         seed=req.seed,
     )
 
-    def _job() -> None:
+    def _mine() -> None:
+        panel = _get_panel(req.universe_id)
         try:
             base_mats = {fid: load_or_compute_factor(fid, panel, reg) for fid in FACTOR_SET_ENHANCED_32}
             ev = FactorEvaluationEngine(panel, registry=reg, base_pool_matrices=base_mats, top_k=req.top_k)
@@ -604,7 +623,7 @@ def start_mining_run(req: StartMiningRequest) -> dict[str, Any]:
             with _RUNNER_LOCK:
                 _ACTIVE_RUNNERS.pop(run_id, None)
 
-    _MINING_EXEC.submit(_job)
+    _submit_mining(run_id, f"Factor mining ({req.mode}, {req.max_candidates} candidates)", _mine)
     return {"run_id": run_id, "status": "queued", "mode": req.mode, "proposer_mode": req.proposer_mode, "objectives": req.objectives}
 
 
@@ -628,9 +647,9 @@ def resume_mining_run(run_id: str) -> dict[str, Any]:
     cfg_dict = ckpt.get("config", {})
     cfg_dict["objectives"] = tuple(cfg_dict.get("objectives", C.DEFAULT_PARETO_OBJECTIVES))
     mcfg = MiningConfig(**cfg_dict)
-    panel = _get_panel(mcfg.universe_id)
 
-    def _job() -> None:
+    def _mine() -> None:
+        panel = _get_panel(mcfg.universe_id)
         try:
             base_mats = {fid: load_or_compute_factor(fid, panel, reg) for fid in FACTOR_SET_ENHANCED_32}
             ev = FactorEvaluationEngine(panel, registry=reg, base_pool_matrices=base_mats, top_k=mcfg.top_k)
@@ -642,7 +661,7 @@ def resume_mining_run(run_id: str) -> dict[str, Any]:
             with _RUNNER_LOCK:
                 _ACTIVE_RUNNERS.pop(run_id, None)
 
-    _MINING_EXEC.submit(_job)
+    _submit_mining(run_id, f"Factor mining resumed ({run_id})", _mine)
     return {"run_id": run_id, "status": "resuming"}
 
 

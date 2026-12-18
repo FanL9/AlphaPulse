@@ -71,6 +71,7 @@ from sec_index import FORMS, COLS, sec_get
 
 sys.path.insert(0, str(RAW.parents[1]))
 from backend.market_calendar import TRADING_DAY, last_closed_session  # noqa: E402
+from ops.jobs import track  # noqa: E402
 
 WINDOW_DAYS = 550          # calendar days of prices kept (> 1 year needed by the 252-day factors)
 FEATURE_DAYS = 10          # most recent trading days written to the features collection
@@ -398,8 +399,11 @@ def update_predictions(store) -> dict:
 
 # -------------------------------------------------------------------------- run
 def run_update(location: str) -> dict:
-    with RUN_LOCK:
-        return _run_update(location)
+    with RUN_LOCK, track("daily_update", "Daily update after the close", link="#/datacenter") as job:
+        record = _run_update(location)
+        if record["status"] != "ok":
+            job.fail(str(record.get("error")))
+        return record
 
 
 def _run_update(location: str) -> dict:
@@ -456,7 +460,8 @@ def _run_update(location: str) -> dict:
         log.error("RAG update failed (prices and factors are unaffected):\n%s", traceback.format_exc())
     try:
         from pit_data.pipeline import run_pit_pipeline
-        pit_res = run_pit_pipeline(mode="incremental", use_cache=True, tiingo_max_calls=15, fetch_openfigi=False)
+        with track("lake_rebuild", "Rebuild of the point-in-time lake", need_gb=5.5, proceed=True, link="#/datacenter"):
+            pit_res = run_pit_pipeline(mode="incremental", use_cache=True, tiingo_max_calls=15, fetch_openfigi=False)
         record["pit_snapshot_id"] = (pit_res.get("snapshot") or {}).get("snapshot_id")
         record["pit_dq_status"] = (pit_res.get("dq_summary") or {}).get("overall_status")
         log.info("PIT Lakehouse incremental sync succeeded: %s (DQ=%s)", record["pit_snapshot_id"], record["pit_dq_status"])

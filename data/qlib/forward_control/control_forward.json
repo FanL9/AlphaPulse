@@ -1,6 +1,6 @@
 {
-  "checked_at_et": "2026-12-18 06:47:56 EST",
-  "checked_at_utc": "2026-12-18T11:47:56+00:00",
+  "checked_at_et": "2026-12-18 11:24:00 EST",
+  "checked_at_utc": "2026-12-18T16:24:00+00:00",
   "status": "PRETRADE_LOCKED_AWAITING_FIRST_ELIGIBLE_OPEN",
   "latest_closed_nyse_date": "2026-12-17",
   "first_eligible_live_open_et": "2026-12-18 09:30:00 EST",
@@ -27,7 +27,7 @@
     "slippage_bps": 5.0
   },
   "timestamp_audit": {
-    "audited_at_et": "2026-12-18 06:47:56 EST",
+    "audited_at_et": "2026-12-18 11:24:00 EST",
     "timezone": "America/New_York (ET)",
     "phase41_yaml_freeze_et": "2026-12-17 09:38:15 EST",
     "phase42_manifest_freeze_et": "2026-12-17 10:45:03 EST",
@@ -283,9 +283,9 @@
     "log_file": "D:\\DataMining\\data\\qlib\\forward_shadow\\daily_scheduler.log",
     "runs_jsonl": "D:\\DataMining\\data\\qlib\\forward_shadow\\scheduler_runs.jsonl",
     "last_run": {
-      "run_id": "fwd_20261218_110144_f43ce6",
-      "trigger": "windows_scheduler",
-      "started_at_et": "2026-12-18 06:01:44 EST",
+      "run_id": "fwd_20261218_162145_e467d9",
+      "trigger": "cli_check",
+      "started_at_et": "2026-12-18 11:21:45 EST",
       "status": "OK_DEDUP_NOOP",
       "skip_reason": null,
       "retrained": false,
@@ -314,80 +314,11 @@
         "llm_calls": 0
       },
       "attribution": "OK",
-      "finished_at_et": "2026-12-18 06:02:07 EST",
-      "runtime_s": 22.66
+      "control": "OK",
+      "finished_at_et": "2026-12-18 11:22:22 EST",
+      "runtime_s": 37.16
     },
     "recent_runs": [
-      {
-        "run_id": "fwd_20261218_074557_5f7c3c",
-        "trigger": "cli",
-        "started_at_et": "2026-12-18 02:45:57 EST",
-        "status": "OK_UPDATED",
-        "skip_reason": null,
-        "retrained": false,
-        "llm_calls": 0,
-        "expected_closed_session": "2026-12-17",
-        "bar_sync": {
-          "updated": true,
-          "new_dates": [
-            "2026-12-15",
-            "2026-12-16",
-            "2026-12-17"
-          ],
-          "new_rows": 1512
-        },
-        "data_completeness": {
-          "target_date": "2026-12-17",
-          "active_total": 503,
-          "active_present": 503,
-          "coverage_ratio": 1.0,
-          "spy_present": true,
-          "complete": true
-        },
-        "qlib_synced": true,
-        "inference": {
-          "status": "DEDUP_UP_TO_DATE",
-          "inferred_days": 0,
-          "retrained": false,
-          "llm_calls": 0
-        },
-        "finished_at_et": "2026-12-18 02:47:14 EST",
-        "runtime_s": 76.67
-      },
-      {
-        "run_id": "fwd_20261218_081651_8d0efa",
-        "trigger": "windows_scheduler",
-        "started_at_et": "2026-12-18 03:16:51 EST",
-        "status": "OK_DEDUP_NOOP",
-        "skip_reason": null,
-        "retrained": false,
-        "llm_calls": 0,
-        "expected_closed_session": "2026-12-17",
-        "bar_sync": {
-          "updated": false,
-          "new_dates": [],
-          "new_rows": 0,
-          "revised_bars": [],
-          "held_back": []
-        },
-        "data_completeness": {
-          "target_date": "2026-12-17",
-          "active_total": 503,
-          "active_present": 503,
-          "coverage_ratio": 1.0,
-          "spy_present": true,
-          "complete": true
-        },
-        "qlib_synced": true,
-        "inference": {
-          "status": "DEDUP_UP_TO_DATE",
-          "inferred_days": 0,
-          "retrained": false,
-          "llm_calls": 0
-        },
-        "finished_at_et": "2026-12-18 03:17:02 EST",
-        "runtime_s": 11.33
-      },
       {
         "run_id": "fwd_20261218_100758_7b1be3",
         "trigger": "cli",
@@ -492,6 +423,78 @@
         "attribution": "OK",
         "finished_at_et": "2026-12-18 06:02:07 EST",
         "runtime_s": 22.66
+      },
+      {
+        "run_id": "fwd_20261218_114728_7799c7",
+        "trigger": "windows_scheduler",
+        "started_at_et": "2026-12-18 06:47:28 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "control": "OK",
+        "finished_at_et": "2026-12-18 06:48:01 EST",
+        "runtime_s": 32.51
+      },
+      {
+        "run_id": "fwd_20261218_162145_e467d9",
+        "trigger": "cli_check",
+        "started_at_et": "2026-12-18 11:21:45 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "control": "OK",
+        "finished_at_et": "2026-12-18 11:22:22 EST",
+        "runtime_s": 37.16
       }
     ]
   },

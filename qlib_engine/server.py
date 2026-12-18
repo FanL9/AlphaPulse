@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import threading
 import time
 import traceback
@@ -14,6 +15,8 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from ops import store as ops_store
+from ops.jobs import queue, track
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
@@ -32,6 +35,7 @@ from qlib_engine.workflow.experiment import (
     reproduce_experiment,
     run_recorded_experiment,
 )
+from qlib_engine.workflow.robust import RobustRequest, get_robust, list_robust, plan, run_robust
 from qlib_engine.workflow.schema import BacktestConfig, ExperimentConfig, SignalConfig, StrategyConfig
 
 
@@ -95,6 +99,36 @@ def _load_job(job_id: str) -> dict[str, Any] | None:
     if p.exists():
         return json.loads(p.read_text(encoding="utf-8"))
     return None
+
+
+BACKTEST_GB = {"sp500_pit": 1.5}                     # measured: 1.0 GB for the S&P 500, 0.2 GB for the 99 stocks
+
+
+def _backtest_gb(universe: str) -> float:
+    return BACKTEST_GB.get(universe, 0.5)
+
+
+def _submit(kind: str, label: str, need_gb: float, work, *, cancellable: bool = False, link: str = "#/research/backtest", **fields: Any) -> str:
+    """Queue work on the single Qlib thread; it shows in this service's job list and in the shared task registry."""
+    job_id = queue(kind, label, need_gb=need_gb, link=link, cancellable=cancellable) or uuid.uuid4().hex[:12]
+    _update_job(job_id, status="queued", progress=0, log_msg="Waiting for the Qlib worker", **fields)
+
+    def _worker() -> None:
+        try:
+            with track(kind, label, need_gb=need_gb, link=link, cancellable=cancellable, job_id=job_id) as job:
+                def say(pct: float, msg: str) -> None:
+                    job.progress(pct, msg)
+                    _update_job(job_id, status="running", progress=round(pct), log_msg=msg)
+
+                say(5, "Started")
+                res = work(say, job)
+                job.result(run_id=res.get("run_id"), id=res.get("id"))
+            _update_job(job_id, status="completed", progress=100, run_id=res.get("run_id"), result_id=res.get("id"), metrics=res.get("metrics"), log_msg="Finished")
+        except Exception as exc:
+            _update_job(job_id, status="failed", error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc(), log_msg=f"Failed: {exc}")
+
+    _EXECUTOR.submit(_worker)
+    return job_id
 
 
 class SyncPayload(BaseModel):
@@ -274,42 +308,11 @@ def run_experiment_async(req: RunPayload) -> dict[str, Any]:
     except Exception as exc:
         raise HTTPException(status_code=422, detail=f"Invalid experiment config: {exc}") from exc
 
-    job_id = uuid.uuid4().hex[:12]
-    _update_job(
-        job_id,
-        status="queued",
-        progress=0,
-        run_name=cfg.run_name,
-        model_id=cfg.signal.model_id,
-        strategy=cfg.strategy.name,
-        log_msg="Queued Qlib backtest experiment",
+    job_id = _submit(
+        "backtest", f"Backtest {cfg.run_name}", _backtest_gb(cfg.universe),
+        lambda say, _job: run_recorded_experiment(cfg, progress_cb=say, evidence=True),
+        run_name=cfg.run_name, model_id=cfg.signal.model_id, strategy=cfg.strategy.name,
     )
-
-    def _worker() -> None:
-        _update_job(job_id, status="running", progress=5, log_msg="Starting Qlib Workflow worker")
-        try:
-            res = run_recorded_experiment(
-                cfg,
-                progress_cb=lambda pct, msg: _update_job(job_id, progress=pct, log_msg=msg),
-            )
-            _update_job(
-                job_id,
-                status="completed",
-                progress=100,
-                run_id=res["run_id"],
-                metrics=res["metrics"],
-                log_msg=f"Finished run_id={res['run_id']}",
-            )
-        except Exception as exc:
-            _update_job(
-                job_id,
-                status="failed",
-                error=f"{type(exc).__name__}: {exc}",
-                traceback=traceback.format_exc(),
-                log_msg=f"Failed: {exc}",
-            )
-
-    _EXECUTOR.submit(_worker)
     return {"job_id": job_id, "status": "queued", "run_name": cfg.run_name}
 
 
@@ -318,7 +321,22 @@ def job_status(job_id: str) -> dict[str, Any]:
     job = _load_job(job_id)
     if job is None:
         raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
+    if job["status"] in ("queued", "running"):            # why it waits, and whether it can be stopped
+        try:
+            shared = ops_store.get_job(job_id) or {}
+        except sqlite3.Error:
+            shared = {}
+        job.update({k: shared.get(k) for k in ("message", "can_cancel")})
+        if shared.get("status") == "interrupted":
+            job.update(status="failed", error=shared["error"])
     return job
+
+
+@app.post("/internal/jobs/{job_id}/cancel")
+def job_cancel(job_id: str) -> dict[str, Any]:
+    if not ops_store.request_cancel(job_id):
+        raise HTTPException(status_code=409, detail="This job has finished or cannot be stopped.")
+    return {"id": job_id, "status": "stopping"}
 
 
 @app.get("/internal/experiments")
@@ -351,29 +369,38 @@ def experiments_compare(req: ComparePayload) -> dict[str, Any]:
 
 @app.post("/internal/experiments/{run_id}/reproduce")
 def experiment_reproduce(run_id: str) -> dict[str, Any]:
-    job_id = uuid.uuid4().hex[:12]
-    _update_job(job_id, status="queued", progress=0, reproduced_from=run_id, log_msg=f"Queued reproduction of {run_id}")
-
-    def _worker() -> None:
-        _update_job(job_id, status="running", progress=5, log_msg=f"Reproducing {run_id}")
-        try:
-            res = reproduce_experiment(
-                run_id,
-                progress_cb=lambda pct, msg: _update_job(job_id, progress=pct, log_msg=msg),
-            )
-            _update_job(
-                job_id,
-                status="completed",
-                progress=100,
-                run_id=res["run_id"],
-                metrics=res["metrics"],
-                log_msg=f"Reproduced -> new run_id={res['run_id']}",
-            )
-        except Exception as exc:
-            _update_job(job_id, status="failed", error=f"{type(exc).__name__}: {exc}", log_msg=f"Failed: {exc}")
-
-    _EXECUTOR.submit(_worker)
+    job_id = _submit(
+        "backtest", f"Repeat of backtest {run_id[:8]}", BACKTEST_GB["sp500_pit"],
+        lambda say, _job: reproduce_experiment(run_id, progress_cb=say, evidence=True), reproduced_from=run_id,
+    )
     return {"job_id": job_id, "status": "queued", "reproduced_from": run_id}
+
+
+@app.post("/internal/robust/run")
+def robust_run(req: RobustRequest) -> dict[str, Any]:
+    """Choose strategy settings over several separate periods and check the winner on a holdout."""
+    try:
+        cfg, settings = plan(req)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    job_id = _submit(
+        "robust_selection", f"Robust selection, {len(settings)} settings on {cfg.universe}", _backtest_gb(cfg.universe) + 0.3,
+        lambda say, job: run_robust(req, progress=say, stop=job.check_cancelled), cancellable=True, link="#/research/robust",
+    )
+    return {"job_id": job_id, "status": "queued", "settings": len(settings), "runs": len(settings) * req.periods + 2}
+
+
+@app.get("/internal/robust")
+def robust_list(limit: int = Query(30, ge=1, le=200)) -> dict[str, Any]:
+    return {"runs": list_robust(limit)}
+
+
+@app.get("/internal/robust/{run_id}")
+def robust_detail(run_id: str) -> dict[str, Any]:
+    try:
+        return get_robust(run_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.get("/internal/benchmarks")

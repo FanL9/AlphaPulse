@@ -16,6 +16,7 @@ from pit_data.providers.base import ProviderRegistry
 from pit_data.quality import DataQualityMonitor
 from pit_data.store import PITDataStore
 from pit_data.universe import create_custom_universe_rows
+from ops.jobs import queue, track
 
 router = APIRouter(prefix="/api/data", tags=["Data Center (PIT Lakehouse)"])
 
@@ -407,11 +408,15 @@ def trigger_sync(req: SyncRequest, bg: BackgroundTasks) -> dict[str, Any]:
         _SYNC_STATE["running"] = True
         _SYNC_STATE["last_error"] = None
 
+    need = 0.0 if req.mode == "dq-only" else 5.5
+    job_id = queue("lake_rebuild", f"Lake sync from the Data Center ({req.mode})", need_gb=need, link="#/datacenter")
+
     def _run():
         from pit_data.pipeline import run_pit_pipeline
 
         try:
-            res = run_pit_pipeline(mode=req.mode, tiingo_max_calls=req.tiingo_max_calls)
+            with track("lake_rebuild", "", need_gb=need, job_id=job_id):
+                res = run_pit_pipeline(mode=req.mode, tiingo_max_calls=req.tiingo_max_calls)
             with _SYNC_LOCK:
                 _SYNC_STATE["last_result"] = _safe_json(res)
                 _SYNC_STATE["running"] = False
@@ -421,4 +426,4 @@ def trigger_sync(req: SyncRequest, bg: BackgroundTasks) -> dict[str, Any]:
                 _SYNC_STATE["running"] = False
 
     bg.add_task(_run)
-    return {"accepted": True, "mode": req.mode, "started_at": datetime.now(timezone.utc).isoformat()}
+    return {"accepted": True, "job_id": job_id, "mode": req.mode, "started_at": datetime.now(timezone.utc).isoformat()}

@@ -20,6 +20,7 @@ from qlib.workflow import R
 
 from qlib_engine import config as C
 from qlib_engine.backtest.analytics import build_backtest_report
+from qlib_engine.backtest.evidence import build_evidence, compare_fingerprints
 from qlib_engine.backtest.runner import ensure_qlib_initialized, run_qlib_backtest
 from qlib_engine.signals.loader import MODEL_CATALOG, get_factor_lists
 from qlib_engine.workflow.schema import ExperimentConfig
@@ -106,8 +107,12 @@ def run_recorded_experiment(
     cfg: ExperimentConfig,
     provider_uri: Path | str = C.QLIB_PROVIDER_URI,
     progress_cb=None,
+    evidence: bool = False,
 ) -> dict[str, Any]:
-    """Execute a Qlib backtest inside a native `qlib.workflow.R` Recorder context and persist all artifacts."""
+    """Execute a Qlib backtest inside a native `qlib.workflow.R` Recorder context and persist all artifacts.
+
+    `evidence` adds the input fingerprints and the future-data check (about 1.5 times the backtest's own time).
+    """
     _ensure_mlflow_ready()
     ensure_qlib_initialized(provider_uri=provider_uri)
 
@@ -215,6 +220,8 @@ def run_recorded_experiment(
             recorder.log_artifact(str(tp / "config_resolved.yaml"))
             recorder.log_artifact(str(tp / "summary.json"))
 
+        ev = _record_evidence(bt_out, art_dir, cfg, progress_cb) if evidence else None
+
         if progress_cb:
             progress_cb(100, f"Completed run {run_id}")
 
@@ -223,7 +230,27 @@ def run_recorded_experiment(
             "yaml_config": yaml_text,
             "nav": report["nav_df"].to_dict(orient="records"),
             "rebalance_audit": report["rebalance_audit"],
+            "evidence": ev,
         }
+
+
+def _record_evidence(bt_out, art_dir: Path, cfg: ExperimentConfig, progress_cb=None) -> dict[str, Any]:
+    """Save evidence.json next to the run. A check that breaks is reported as an error, it does not lose the backtest."""
+    try:
+        ev = build_evidence(bt_out, progress=(lambda i, n: progress_cb(88 + 11 * i // n, f"Checking for future data, day {i + 1} of {n}")) if progress_cb else None)
+        original = cfg.tags.get("reproduced_from")
+        if original:
+            before = _read_evidence(C.MLFLOW_ARTIFACT_DIR / "alphapulse_artifacts" / original)
+            ev["reproduction"] = {"of": original, **(compare_fingerprints(ev["fingerprints"], before["fingerprints"]) if before and before.get("fingerprints") else {"same": None})}
+    except Exception as exc:
+        ev = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
+    (art_dir / "evidence.json").write_text(json.dumps(ev, indent=1, ensure_ascii=False), encoding="utf-8")
+    return ev
+
+
+def _read_evidence(art_dir: Path) -> dict[str, Any] | None:
+    p = art_dir / "evidence.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def list_experiments(
@@ -255,6 +282,8 @@ def list_experiments(
         tags = r.data.tags or {}
         if tags.get("alphapulse.managed") != "true":
             continue
+        if experiment_name is None and str(tags.get("alphapulse.experiment_name", "")).startswith("alphapulse_test"):
+            continue                              # runs of the automated tests
         params = r.data.params or {}
         metrics = r.data.metrics or {}
         mid = params.get("model_id") or tags.get("alphapulse.model_id")
@@ -299,6 +328,7 @@ def list_experiments(
                 "deal_price": params.get("deal_price", "open"),
                 "max_single_weight": float(params.get("max_single_weight", 0.10) or 0.10),
                 "max_sector_weight": float(params.get("max_sector_weight", 0.30) or 0.30),
+                "evidence": (_read_evidence(art_sum.parent) or {}).get("status"),
                 "tags": summary.get("tags", {}),
                 "metrics": summary.get("metrics") or {k: round(float(v), 6) for k, v in metrics.items()},
             }
@@ -354,6 +384,7 @@ def get_experiment_detail(
         "trades_total": int(len(trd_df)),
         "trades": trades_records,
         "rebalance_audit": audit,
+        "evidence": _read_evidence(art_dir),
     }
 
 
@@ -419,7 +450,7 @@ def compare_experiments(run_ids: list[str]) -> dict[str, Any]:
     }
 
 
-def reproduce_experiment(run_id: str, provider_uri: Path | str = C.QLIB_PROVIDER_URI, progress_cb=None) -> dict[str, Any]:
+def reproduce_experiment(run_id: str, provider_uri: Path | str = C.QLIB_PROVIDER_URI, progress_cb=None, evidence: bool = False) -> dict[str, Any]:
     """Re-run a historical experiment verbatim from its persisted resolved YAML config."""
     art_dir = C.MLFLOW_ARTIFACT_DIR / "alphapulse_artifacts" / run_id
     yaml_file = art_dir / "config_resolved.yaml"
@@ -429,4 +460,4 @@ def reproduce_experiment(run_id: str, provider_uri: Path | str = C.QLIB_PROVIDER
     cfg = ExperimentConfig.model_validate(raw)
     cfg.tags["reproduced_from"] = run_id
     cfg.run_name = f"{cfg.run_name}_repro"
-    return run_recorded_experiment(cfg, provider_uri=provider_uri, progress_cb=progress_cb)
+    return run_recorded_experiment(cfg, provider_uri=provider_uri, progress_cb=progress_cb, evidence=evidence)

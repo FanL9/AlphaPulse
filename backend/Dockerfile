@@ -24,6 +24,7 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 
 COPY backend/ backend/
 COPY pit_data/ pit_data/
+COPY ops/ ops/
 COPY factor_platform/ factor_platform/
 COPY data_pipeline/ data_pipeline/
 COPY rag/ rag/

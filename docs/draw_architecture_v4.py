@@ -124,7 +124,7 @@ def figure1_research_pipeline():
         box(ax, fx + 2 + i * (vw + vg), vy + 2.4, vw, b2, t, s, k)
     arrow(ax, (mid, fy), (mid, vy + vh), color=TEAL)
 
-    bar(ax, 2.5, uy, W - 5, uh, "Research Workbench (web UI): Data Center → Factor Lab → Research Lab",
+    bar(ax, 2.5, uy, W - 5, uh, "Research Workbench (web UI): Data Center → Factor Lab → Checked backtests → Forward strategies",
         "The Research Trail links a data snapshot to its factors, experiments and conclusions. The live model is never replaced automatically.", BLUE)
     for x in (6.5, W - 6.5):
         arrow(ax, (x, gy), (x, uy + uh))
@@ -157,16 +157,16 @@ def figure2_system_architecture():
 
     box(ax, 3, ty, 56, b2, "Docker Compose (6 Services)",
         ["frontend · api · qlib-engine · mongo · rag-init · updater", "Can also run on the host with .venv and .venv-qlib"], "infra")
-    box(ax, 70, ty, 62, b2, "Browser · 9-Tab Terminal", ["http://localhost:8000", "API docs at /docs"], "infra")
+    box(ax, 70, ty, 62, b2, "Browser · Web App", ["http://localhost:8000", "API docs at /docs"], "infra")
     box(ax, 143, ty, 56, b2, "External APIs", ["Tiingo · yfinance · SEC EDGAR · ALFRED · OpenFIGI", "Finnhub · DeepSeek (budget-capped)"], "infra")
 
     group(ax, 3, fy, W - 6, ftop - fy, "Container 1: frontend", "Nginx :8000 · ECharts · proxies /api/* and SSE")
     tw, tg = 36.4, 2.5
     for i, (t, s, k) in enumerate([
-        ("Workspace", ["Forecasts · SEC XBRL · news", "Agent analysis and memos"], "agent"),
+        ("Overview · Workspace", ["Strategies · alerts · tasks", "Forecasts · agent analysis"], "agent"),
         ("Factor Lab", ["Library · tearsheets · mining", "Shows where a factor is used"], "mining"),
         ("Data Center", ["Coverage · data quality", "Snapshots and results built on them"], "pit"),
-        ("Research Lab", ["Research Trail · backtests · P4–P6", "Attribution (P7) · agent evaluation (P8)"], "qlib"),
+        ("Research Lab", ["Checked backtests · robust settings", "Studies · attribution · control group"], "qlib"),
         ("Portfolio · Fund · Map · Forward", ["HRP/MVO · $1M paper fund", "Market map · live forecast log"], "risk"),
     ]):
         box(ax, 6 + i * (tw + tg), fy + 2.4, tw, b2, t, s, k)
@@ -174,7 +174,7 @@ def figure2_system_architecture():
     path(ax, [31, 31], [ty, ftop], dashed=True)
     label(ax, 31, (ty + ftop) / 2, "orchestrates")
 
-    group(ax, 3, ay, 120, atop - ay, "Container 2: api", "FastAPI · Python 3.12 · .venv")
+    group(ax, 3, ay, 120, atop - ay, "Container 2: api", "FastAPI · Python 3.12 · .venv · ops/: tasks, memory admission, alerts")
     kw, kg = 26.8, 2.2
     kx = [6 + i * (kw + kg) for i in range(4)]
     kc = [x + kw / 2 for x in kx]
@@ -183,7 +183,7 @@ def figure2_system_architecture():
             ("Forecast, RAG & Fund API", ["/api/forecast* · /ask", "/analyze/* (SSE) · /fund/*"], "agent"),
             ("Factor Lab API", ["/api/factors/library · /custom", "/mining/* · /handoff-qlib"], "mining"),
             ("Data Center API", ["/api/data/overview · /quality", "/universes · /security"], "pit"),
-            ("Research API", ["/api/research/experiments*", "/status · /compare"], "qlib"),
+            ("Research API", ["/api/research/experiments*", "/robust · /compare · /jobs"], "qlib"),
         ]),
         (r2, b3, [
             ("Agents, RAG & Fund", ["LangGraph committee", "BM25 + embeddings · XBRL check", "Stage evaluation · paper fund"], "rag"),
@@ -209,12 +209,12 @@ def figure2_system_architecture():
     label(ax, 63, (fy + atop) / 2, "HTTP + SSE")
 
     qx, qw = 130, 69
-    group(ax, qx, ay, qw, atop - ay, "Container 3: qlib-engine", "pyqlib 0.9.7 · Python 3.11 · :8001 · .venv-qlib", accent=BLUE)
+    group(ax, qx, ay, qw, atop - ay, "Container 3: qlib-engine", "pyqlib 0.9.7 · :8001 in Docker, :8002 local", accent=BLUE)
     box(ax, qx + 3, r1, qw - 6, b2, "Internal API (qlib_engine/server.py)",
-        ["/internal/experiments/run · /compare · /jobs", "/internal/data/sync · /status · /benchmarks"], "qlib")
+        ["/internal/experiments/run · /robust/run · /jobs", "/internal/data/sync · /status · /benchmarks"], "qlib")
     hw = 29.0
     xl, xr = qx + 3, qx + 37
-    box(ax, xl, r2, hw, b3, "Workflow & Recorder", ["YAML config + snapshot id", "qlib.workflow + MLflow", "Reproducible runs"], "qlib")
+    box(ax, xl, r2, hw, b3, "Workflow & Recorder", ["Robust settings over periods", "qlib.workflow + MLflow", "Input hashes, future-data check"], "qlib")
     box(ax, xr, r2, hw, b3, "Data & Signals", ["Lakehouse → Qlib binaries", "Reads data/lake (read-only)", "Dynamic PIT universes"], "pit")
     box(ax, xl, r3, hw, b3, "Phase 4–7 Studies (CLI)", ["Turnover · models · events", "Forward shadow engine", "Attribution · reconciliation"], "action")
     box(ax, xr, r3, hw, b3, "Backtest & Strategies", ["Next-open fill · 10 + 5 bp costs", "TopK · HRP · MVO · rank buffer", "10% stock / 30% sector caps"], "qlib")

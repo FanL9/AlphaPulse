@@ -40,6 +40,7 @@ import pandas as pd
 from filelock import FileLock
 from filelock import Timeout as LockTimeout
 
+from ops.jobs import track
 from factor_platform.phase4_frozen_inference import infer_latest_closed_days
 from pit_data.calendar import last_closed_session
 from pit_data.catalog import LakehouseCatalog
@@ -175,6 +176,17 @@ def run_daily_forward_shadow(trigger_source: str = "cli") -> dict[str, Any]:
     price table between the bar sync, the Qlib sync, the frozen inference and the ledger update.
     """
     _configure_logging()
+    # Orders must be on disk before the next open, so a lack of memory delays this job by ten minutes at most
+    with track("forward_task", "Daily forward simulation", need_gb=2.0, wait_s=600, proceed=True, link="#/research/attribution/live") as job:
+        rec = _locked_cycle(trigger_source)
+        if not str(rec["status"]).startswith(("OK", "SKIPPED_LOCKED")):
+            job.fail(f"{rec['status']}: {rec.get('skip_reason')}")
+        elif rec.get("control", "OK") != "OK":
+            job.fail(f"The frozen strategies are up to date, the control group is not. {rec['control']}")
+        return rec
+
+
+def _locked_cycle(trigger_source: str) -> dict[str, Any]:
     try:
         with price_write_lock(LAKE_ROOT):
             return _run_cycle(trigger_source)

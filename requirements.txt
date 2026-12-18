@@ -52,3 +52,5 @@ duckdb==2.0.1
 exchange-calendars==4.13.4
 edgartools==6.6.0
 pytest==9.2.0
+filelock>=3.16
+psutil>=7.0

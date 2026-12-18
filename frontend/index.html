@@ -17,32 +17,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=18">
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
   <!-- ============================================================ top bar -->
   <header class="topbar">
+    <button type="button" id="nav-toggle" class="icon-btn" title="Show or hide the menu" aria-label="Menu"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="brand" title="AlphaPulse AI · Five-day multi-factor forecaster, FinRAG/XBRL and multi-agent risk lab">
       <span class="brand-mark">AP</span>
       <span class="brand-name">AlphaPulse AI</span>
     </div>
-    <nav class="tabs" aria-label="Views">
-      <button class="tab active" data-view="stock">Workspace</button>
-      <button class="tab" data-view="portfolio">Portfolio Lab</button>
-      <button class="tab" data-view="research">Research Lab</button>
-      <button class="tab" data-view="factors">Factor Lab</button>
-      <button class="tab" data-view="datacenter">Data Center</button>
-      <button class="tab" data-view="fund">AI Paper Fund</button>
-      <button class="tab" data-view="ranking">Market Map</button>
-      <button class="tab" data-view="forward">Forward Test</button>
-      <button class="tab" data-view="about">Methodology</button>
-    </nav>
     <div class="top-right">
       <span id="regime-pill" class="pill regime-pill" title="Market regime">Regime –</span>
       <button type="button" id="search-trigger" class="kbd-btn" title="Search a ticker (Ctrl+K)">
         <span class="kbd-icon" aria-hidden="true">&#9906;</span><span class="kbd-text">Search</span><kbd>Ctrl K</kbd>
       </button>
+      <button type="button" id="tasks-btn" class="icon-btn" title="Background tasks">Tasks <span class="badge" id="tasks-count" hidden></span></button>
+      <button type="button" id="alerts-btn" class="icon-btn" title="Alerts">Alerts <span class="badge badge-alert" id="alerts-count" hidden></span></button>
       <button type="button" id="theme-toggle" class="theme-toggle" title="Switch between dark and light theme" aria-label="Toggle theme">
         <span data-t="dark">Dark</span><span data-t="light">Light</span>
       </button>
@@ -50,9 +42,50 @@
     </div>
   </header>
 
-  <main>
+  <div class="shell">
+    <nav class="sidenav" id="sidenav" aria-label="Views">
+      <div class="nav-group">Monitor</div>
+      <a class="nav-item" href="#/overview" data-view="overview" title="Overview"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5"/></svg><span>Overview</span></a>
+      <a class="nav-item" href="#/stock" data-view="stock" title="Workspace"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg><span>Workspace</span></a>
+      <a class="nav-item" href="#/ranking" data-view="ranking" title="Market Map"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9v9H4zM15 4h5v5h-5zM15 11h5v9h-5zM4 15h9v5H4z"/></svg><span>Market Map</span></a>
+      <div class="nav-group">Research</div>
+      <a class="nav-item" href="#/research/backtest" data-view="research" data-sec="backtest" title="Backtest"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg><span>Backtest</span></a>
+      <a class="nav-item" href="#/research/robust" data-view="research" data-sec="robust" title="Robust Settings"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M12 8a4 4 0 100 8 4 4 0 000-8"/></svg><span>Robust Settings</span></a>
+      <a class="nav-item" href="#/research/runs" data-view="research" data-sec="runs" title="Run History"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Run History</span></a>
+      <a class="nav-item" href="#/research/studies" data-view="research" data-sec="studies" title="Studies"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6"/></svg><span>Studies</span></a>
+      <a class="nav-item" href="#/factors" data-view="factors" title="Factor Lab"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 10h14L14 9V3"/></svg><span>Factor Lab</span></a>
+      <a class="nav-item" href="#/datacenter" data-view="datacenter" title="Data Center"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/></svg><span>Data Center</span></a>
+      <div class="nav-group">Simulation</div>
+      <a class="nav-item" href="#/research/forward" data-view="research" data-sec="forward" title="Forward Strategies"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg><span>Forward Strategies</span></a>
+      <a class="nav-item" href="#/forward" data-view="forward" title="Forecast Test"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Forecast Test</span></a>
+      <a class="nav-item" href="#/fund" data-view="fund" title="AI Paper Fund"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM8 8V5h8v3"/></svg><span>AI Paper Fund</span></a>
+      <a class="nav-item" href="#/portfolio" data-view="portfolio" title="Portfolio Lab"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1112 3M15 3.5A9 9 0 0120.5 9H15z"/></svg><span>Portfolio Lab</span></a>
+      <div class="nav-group">About</div>
+      <a class="nav-item" href="#/about" data-view="about" title="Methodology"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M12 11v6M12 7.5v.5"/></svg><span>Methodology</span></a>
+    </nav>
+    <div class="nav-shade" id="nav-shade"></div>
+    <main>
+    <!-- ============================================================ Overview -->
+    <section class="view active" id="view-overview">
+      <div class="page-head"><h1>Overview</h1><div class="inline-controls"><span class="muted small" id="ov-checked"></span><button type="button" class="btn-ghost" id="ov-check">Check now</button></div></div>
+      <div class="tiles ov-tiles" id="ov-tiles"></div>
+      <div class="card gap-top">
+        <div class="card-title"><span>Forward strategies and their control group</span><a class="btn-link" href="#/research/forward/attribution/control">Open attribution</a></div>
+        <div id="ov-strategies"><p class="muted small">Loading…</p></div>
+      </div>
+      <div class="grid2 gap-top">
+        <div class="card"><div class="card-title"><span>Alerts</span></div><div id="ov-alerts"></div></div>
+        <div class="card"><div class="card-title"><span>Tasks</span></div><div id="ov-tasks"></div></div>
+      </div>
+      <div class="card gap-top"><div class="card-title"><span>System checks</span></div><div id="ov-health"></div></div>
+      <div class="card gap-top">
+        <div class="card-title"><span>Research trail <span class="muted">from data to conclusion</span></span></div>
+        <div id="rl-trail" class="trail"><p class="muted small">Loading…</p></div>
+      </div>
+    </section>
+
     <!-- ============================================================ Workspace: 3-pane terminal -->
-    <section class="view active" id="view-stock">
+    <section class="view" id="view-stock">
       <!-- Left pane: watchlist -->
       <aside class="pane pane-left" aria-label="Watchlist">
         <div class="wl-head">
@@ -336,24 +369,22 @@
 
     <!-- ============================================================ Qlib Research Lab & Experiment Center -->
     <section class="view" id="view-research">
-      <div class="card">
-        <div class="card-title"><span>Research Trail <span class="muted">· from data to conclusion</span></span></div>
-        <div id="rl-trail" class="trail"><p class="muted small">Loading…</p></div>
-      </div>
-      <div class="card">
-        <div class="card-title">
-          <span>Qlib Research Lab &amp; Experiment Center <span class="muted" id="rl-engine-meta">· Microsoft Qlib REG_US Engine</span></span>
-          <div class="inline-controls">
-            <span id="rl-status-pill" class="pill neutral">Engine –</span>
-            <button type="button" id="rl-sync-btn" class="btn-ghost" title="Sync Tiingo prices to Qlib REG_US binary store">Sync Qlib Data</button>
-            <button type="button" id="rl-cv-btn" class="btn-ghost" title="Cross-validate Qlib vs Legacy portfolio/backtest.py">Cross-Validate vs Legacy</button>
-            <button type="button" id="rl-run-btn" class="btn-primary">Run Qlib Experiment</button>
-          </div>
+      <div class="page-head">
+        <div><h1 id="rs-title">Backtest</h1><p class="muted small" id="rs-sub"></p></div>
+        <div class="inline-controls">
+          <span id="rl-status-pill" class="pill neutral">Engine –</span>
+          <button type="button" id="rl-sync-btn" class="btn-ghost" title="Copy new prices into the Qlib store">Sync Qlib Data</button>
         </div>
-        <div id="rl-disclosure" class="rl-banner small"></div>
+      </div>
+      <details class="rl-banner small" id="rl-about"><summary>Data <span class="muted" id="rl-engine-meta"></span></summary><div id="rl-disclosure"></div></details>
+      <div id="rl-note" class="small"></div>
 
-        <div class="opt-controls gap-top">
-          <label>PIT Universe
+      <div class="rsec" data-rsec="backtest">
+        <div class="br-layout">
+          <div class="card br-form">
+            <h4 class="subhead">Signal</h4>
+            <div class="br-fields">
+            <label>Stock universe
             <select id="rl-universe">
               <option value="sp500_leaders99" selected>Fixed 99 Leaders (Phase 1 Control)</option>
               <option value="sector_top9_pit">Dynamic Sector Top-9 PIT</option>
@@ -361,12 +392,7 @@
               <option value="fixed_99">Fixed 99 (Lakehouse ID)</option>
             </select>
           </label>
-          <label>Data Snapshot
-            <select id="rl-snapshot">
-              <option value="">Latest Snapshot</option>
-            </select>
-          </label>
-          <label>Model / Signal
+            <label>Model / Signal
             <select id="rl-model">
               <option value="ridge|enhanced" selected>Ridge Enhanced (32 factors)</option>
               <option value="ridge|benchmark">Ridge Benchmark (24 factors)</option>
@@ -378,14 +404,22 @@
               <option value="spy">SPY Benchmark</option>
             </select>
           </label>
-          <label>Signal Alignment (CAPM)
+            <label>Signal form
             <select id="rl-signal-mode">
               <option value="pure_alpha" selected>Pure Alpha (Demeaned)</option>
               <option value="raw_pred">Raw Offline Pred</option>
               <option value="dynamic_capm">Dynamic CAPM (Alpha + β·SPY)</option>
             </select>
           </label>
-          <label>Strategy
+            <label>Data Snapshot
+            <select id="rl-snapshot">
+              <option value="">Latest Snapshot</option>
+            </select>
+          </label>
+            </div>
+            <h4 class="subhead">Portfolio rule</h4>
+            <div class="br-fields">
+            <label>Strategy
             <select id="rl-strategy">
               <option value="topk_inv_vol" selected>Top-K Inverse Volatility</option>
               <option value="topk_rank_buffer">Top-K Low-Turnover Rank Buffer (Phase 4)</option>
@@ -397,22 +431,22 @@
               <option value="spy_buy_hold">SPY Buy &amp; Hold</option>
             </select>
           </label>
-          <label class="rl-buf-ctl" style="display:none">Hold Buffer Rank
-            <input id="rl-hold-buffer" type="number" value="24" min="1" max="200" step="1">
-          </label>
-          <label class="rl-buf-ctl" style="display:none">Buy Rank Cap
-            <input id="rl-buy-threshold" type="number" value="12" min="1" max="200" step="1">
-          </label>
-          <label class="rl-buf-ctl" style="display:none">Max Drop / Reb
-            <input id="rl-max-drop" type="number" value="3" min="1" max="50" step="1">
-          </label>
-          <label class="rl-buf-ctl" style="display:none">Drift Band
-            <input id="rl-drift-band" type="number" value="0.025" min="0" max="0.20" step="0.005">
-          </label>
-          <label>Top-K
+            <label>Top-K
             <input id="rl-topk" type="number" value="12" min="1" max="99" step="1">
           </label>
-          <label>Rebalance (Days)
+            <label class="rl-buf-ctl" style="display:none">Hold Buffer Rank
+            <input id="rl-hold-buffer" type="number" value="24" min="1" max="200" step="1">
+          </label>
+            <label class="rl-buf-ctl" style="display:none">Buy Rank Cap
+            <input id="rl-buy-threshold" type="number" value="12" min="1" max="200" step="1">
+          </label>
+            <label class="rl-buf-ctl" style="display:none">Max Drop / Reb
+            <input id="rl-max-drop" type="number" value="3" min="1" max="50" step="1">
+          </label>
+            <label class="rl-buf-ctl" style="display:none">Drift Band
+            <input id="rl-drift-band" type="number" value="0.025" min="0" max="0.20" step="0.005">
+          </label>
+            <label>Rebalance (Days)
             <select id="rl-reb-period">
               <option value="1">1d (Daily)</option>
               <option value="5" selected>5d (Weekly)</option>
@@ -420,7 +454,7 @@
               <option value="20">20d (Monthly)</option>
             </select>
           </label>
-          <label>Start Offset
+            <label>Start Offset
             <select id="rl-reb-offset">
               <option value="0" selected>Offset 0</option>
               <option value="1">Offset 1</option>
@@ -429,7 +463,7 @@
               <option value="4">Offset 4</option>
             </select>
           </label>
-          <label>Max Stock
+            <label>Max Stock
             <select id="rl-max-single">
               <option value="0.08">8%</option>
               <option value="0.10" selected>10%</option>
@@ -437,7 +471,7 @@
               <option value="0.20">20%</option>
             </select>
           </label>
-          <label>Max Sector
+            <label>Max Sector
             <select id="rl-max-sector">
               <option value="0.20">20%</option>
               <option value="0.25">25%</option>
@@ -445,7 +479,12 @@
               <option value="0.40">40%</option>
             </select>
           </label>
-          <label>Fee (bps/side)
+            </div>
+            <h4 class="subhead">Period and costs</h4>
+            <div class="br-fields">
+            <label>From <input id="rl-start" type="date" value="2024-01-03" min="2024-01-03"></label>
+            <label>To <input id="rl-end" type="date" value="2026-11-18"></label>
+            <label>Fee (bps/side)
             <select id="rl-cost-bps">
               <option value="0">0 bps</option>
               <option value="5">5 bps</option>
@@ -454,7 +493,7 @@
               <option value="50">50 bps</option>
             </select>
           </label>
-          <label>Slippage (bps/side)
+            <label>Slippage (bps/side)
             <select id="rl-slippage-bps">
               <option value="0">0 bps</option>
               <option value="5" selected>5 bps</option>
@@ -462,29 +501,62 @@
               <option value="15">15 bps</option>
             </select>
           </label>
-          <label>Execution
+            <label>Execution
             <select id="rl-deal-price">
               <option value="open" selected>T+1 Open (Default)</option>
               <option value="close">Close (Cross-Val)</option>
             </select>
           </label>
-          <label>Capital (USD)
+            <label>Capital (USD)
             <input id="rl-capital" type="number" value="1000000" min="10000" step="100000">
           </label>
-        </div>
-
-        <details class="rl-yaml-wrap">
-          <summary class="small muted">YAML Experiment Configuration (editable · overrides form when checked)</summary>
-          <div class="rl-yaml-controls">
-            <label class="chk small"><input type="checkbox" id="rl-use-yaml"> Run raw YAML directly</label>
-            <button type="button" id="rl-yaml-refresh" class="btn-ghost small">Sync YAML from Form</button>
+            </div>
+            <button type="button" id="rl-run-btn" class="btn-primary br-run">Run backtest</button>
+            <div id="rl-job-status" class="rl-job-status small muted"></div>
+            <details class="rl-yaml-wrap">
+              <summary class="small muted">Settings as YAML</summary>
+              <div class="rl-yaml-controls">
+                <label class="chk small"><input type="checkbox" id="rl-use-yaml"> Run this YAML instead of the form</label>
+                <button type="button" id="rl-yaml-refresh" class="btn-ghost small">Fill from form</button>
+              </div>
+              <textarea id="rl-yaml-editor" rows="14" class="mono small rl-yaml-editor" spellcheck="false"></textarea>
+            </details>
           </div>
-          <textarea id="rl-yaml-editor" rows="10" class="mono small rl-yaml-editor" spellcheck="false"></textarea>
-        </details>
-
-        <div id="rl-job-status" class="rl-job-status small muted"></div>
+          <div class="br-main">
+            <div id="br-report"><div class="card"><p class="muted small">Loading the latest run…</p></div></div>
+      <div class="grid2 gap-top br-detail">
+        <div class="card">
+          <div class="card-title">
+            <span>Holdings &amp; Weight Cap Audit <span class="muted" id="rl-hold-run"></span></span>
+            <label class="ctl">Date <select id="rl-hold-date"></select></label>
+          </div>
+          <div id="rl-sector-chart" class="chart chart-mid"></div>
+          <div class="table-wrap gap-top"><table id="rl-holdings-table" class="table"></table></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>Trade Execution Blotter <span class="muted small">(signal_date → trade_date → settlement_date)</span></span>
+          </div>
+          <div class="table-wrap" style="max-height:520px;overflow-y:auto"><table id="rl-trades-table" class="table"></table></div>
+        </div>
+      </div>
+          </div>
+        </div>
       </div>
 
+      <div class="rsec" data-rsec="robust"><div id="rb-root"></div></div>
+
+      <div class="rsec" data-rsec="runs">
+      <!-- Recorder history + single-experiment holdings & trades drilldown -->
+      <div class="card">
+        <div class="card-title">
+          <span>Recorded runs <span class="muted" id="rl-history-count"></span></span>
+          <div class="inline-controls">
+            <button type="button" id="rl-refresh-history" class="btn-ghost">Refresh History</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="rl-history-table" class="table"></table></div>
+      </div>
       <!-- KPI summary + multi-experiment equity & drawdown comparison -->
       <div class="card gap-top">
         <div class="card-title">
@@ -516,53 +588,24 @@
           </div>
         </div>
       </div>
-
-      <!-- Benchmark suites, cost sensitivity, start-date robustness, CAPM audit & cross-validation -->
-      <div class="card gap-top">
-        <div class="card-title">
-          <span>Institutional Validation Suites</span>
-          <div class="seg" id="rl-audit-tabs" role="tablist">
-            <button type="button" data-atab="benchmarks8" class="active">8-Group Benchmarks</button>
-            <button type="button" data-atab="lowturnover">Low-Turnover Buffer (P4.1)</button>
-            <button type="button" data-atab="modelcompare">Model Compare &amp; Forward (P4.2)</button>
-            <button type="button" data-atab="events">Earnings &amp; News Events (P5)</button>
-            <button type="button" data-atab="earnings">Earnings Compare (P6)</button>
-            <button type="button" data-atab="attribution">Return Attribution (P7)</button>
-            <button type="button" data-atab="agents">Agent Evaluation (P8)</button>
-            <button type="button" data-atab="cost">Cost Sensitivity</button>
-            <button type="button" data-atab="offsets">5 Start-Date Offsets</button>
-            <button type="button" data-atab="capm">Dynamic CAPM Audit</button>
-            <button type="button" data-atab="crossval">Legacy Cross-Validation</button>
-          </div>
-        </div>
-        <div id="rl-audit-panel" class="gap-top"></div>
       </div>
 
-      <!-- Recorder history + single-experiment holdings & trades drilldown -->
-      <div class="card gap-top">
-        <div class="card-title">
-          <span>Qlib MLflow Recorder History <span class="muted" id="rl-history-count"></span></span>
-          <div class="inline-controls">
-            <button type="button" id="rl-refresh-history" class="btn-ghost">Refresh History</button>
-          </div>
-        </div>
-        <div class="table-wrap"><table id="rl-history-table" class="table"></table></div>
-      </div>
-
-      <div class="grid2 gap-top">
+      <div class="rsec" data-rsec="studies forward">
         <div class="card">
-          <div class="card-title">
-            <span>Holdings &amp; Weight Cap Audit <span class="muted" id="rl-hold-run"></span></span>
-            <label class="ctl">Date <select id="rl-hold-date"></select></label>
-          </div>
-          <div id="rl-sector-chart" class="chart chart-mid"></div>
-          <div class="table-wrap gap-top"><table id="rl-holdings-table" class="table"></table></div>
-        </div>
-        <div class="card">
-          <div class="card-title">
-            <span>Trade Execution Blotter <span class="muted small">(signal_date → trade_date → settlement_date)</span></span>
-          </div>
-          <div class="table-wrap" style="max-height:520px;overflow-y:auto"><table id="rl-trades-table" class="table"></table></div>
+          <div class="seg-wrap"><div class="seg" id="rl-audit-tabs" role="tablist">
+            <button type="button" data-atab="attribution" data-group="forward">Attribution and control group</button>
+            <button type="button" data-atab="modelcompare" data-group="forward">Models, orders and ledger</button>
+            <button type="button" data-atab="lowturnover" data-group="studies">Low-turnover rule</button>
+            <button type="button" data-atab="events" data-group="studies">Earnings and news events</button>
+            <button type="button" data-atab="earnings" data-group="studies">Compare quarters</button>
+            <button type="button" data-atab="agents" data-group="studies">Research agents</button>
+            <button type="button" data-atab="benchmarks8" data-group="studies">8 benchmarks</button>
+            <button type="button" data-atab="cost" data-group="studies">Cost sensitivity</button>
+            <button type="button" data-atab="offsets" data-group="studies">Start dates</button>
+            <button type="button" data-atab="capm" data-group="studies">Dynamic CAPM</button>
+            <button type="button" data-atab="crossval" data-group="studies">Legacy cross-check</button>
+          </div></div>
+          <div id="rl-audit-panel" class="gap-top"></div>
         </div>
       </div>
     </section>
@@ -1027,15 +1070,30 @@
       <div class="card prose" id="about"></div>
     </section>
   </main>
+  </div>
 
   <footer class="footer">
     <span>For educational &amp; academic research purposes only (SWE402 Data Mining). Not investment advice.</span>
     <span class="muted">Forecasts carry calibrated uncertainty bands; position sizes and orders are paper-trading calculations only.</span>
   </footer>
 
-  <script src="app.js?v=15"></script>
-  <script src="trail.js?v=1"></script>
-  <script src="research_lab.js?v=11"></script>
+  <!-- Alerts and tasks, opened from the top bar -->
+  <aside class="side-panel" id="ops-panel" aria-label="Alerts and tasks" hidden>
+    <div class="side-head">
+      <div class="seg" id="ops-tabs"><button type="button" data-otab="alerts">Alerts</button><button type="button" data-otab="tasks">Tasks</button></div>
+      <button type="button" class="icon-btn" id="ops-close" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="side-body" id="ops-body"></div>
+    <div class="side-foot small" id="ops-foot"></div>
+  </aside>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=17"></script>
+  <script src="trail.js?v=2"></script>
+  <script src="ops.js?v=2"></script>
+  <script src="backtest_report.js?v=2"></script>
+  <script src="robust.js?v=2"></script>
+  <script src="research_lab.js?v=13"></script>
   <script src="data_center.js?v=2"></script>
   <script src="factor_lab.js?v=4"></script>
 </body>

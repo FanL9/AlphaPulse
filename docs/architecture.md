@@ -530,7 +530,7 @@ The next automatic rebuild will also change `sector_top9_pit`: 249 of 6,891 entr
 
 ### 6.13 Phase 10: Research Workbench
 
-- **Research Trail** at the top of the Research Lab: data snapshot → factors → experiments → forward simulation → attribution and conclusion, each with its status and links (`GET /api/research/trail`). A missing report marks only its own step.
+- **Research Trail** on the Overview page: data snapshot → factors → experiments → forward simulation → attribution and conclusion, each with its status and links (`GET /api/research/trail`). A missing report marks only its own step.
 - **Cross-links:** the Data Center lists which saved results were computed on each snapshot; the Factor Lab shows which frozen strategies use a factor, its evaluation snapshot and the market cap effect.
 - **Deep links:** `#/research/attribution/replay`, `#/factors/fv_book_to_market`, `#/datacenter/<snapshot>`, `#AAPL`. Back and forward work.
 - **Engine off:** actions that need the Qlib engine are disabled with the start command and a retry button. Saved results keep working.
@@ -553,7 +553,7 @@ The next automatic rebuild will also change `sector_top9_pit`: 249 of 6,891 entr
 
 On this first day the controls also use the four dividends that were still missing when the frozen signals of 2026-12-17 were computed. None of those four names is in any portfolio.
 
-**Reading the result.** Research Lab → Return Attribution (P7) → Control group, or `#/research/attribution/control`. The difference of each pair is split into cash, sector, selection and cost. One five-day window will not settle the question.
+**Reading the result.** Forward Strategies → Attribution and control group, or `#/research/attribution/control`. The difference of each pair is split into cash, sector, selection and cost. One five-day window will not settle the question.
 
 ```powershell
 D:\DataMining\.venv\Scripts\python.exe -m factor_platform.control_inference              # signals; does nothing when up to date
@@ -561,6 +561,44 @@ D:\DataMining\.venv-qlib\Scripts\python.exe -m qlib_engine.benchmarks.forward_co
 ```
 
 **Model files.** The two language models of the RAG module are now in `data/hf_cache` (`HF_HOME` in `rag/config.py`), not in the user profile on drive C.
+
+### 6.15 Operations Layer, Checked Backtests and Robust Settings
+
+The ideas of this section come from a review of [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) (MIT). The code was written for this project; none was copied.
+
+**Task registry and memory admission (`ops/`).** Every long job registers in `data/ops/ops.db` (SQLite, shared by the web app, the updater, the Qlib engine and the Windows task): backtests, robust selection, factor mining, lake rebuilds, the daily update, the daily forward run and agent analyses. A job with a memory estimate starts only when that much is free on top of a 1 GB reserve. Memory promised to jobs that have started but not used it yet is counted, so two jobs cannot both take the last free memory. The estimate rises when recent runs of that kind used more.
+
+| Job | Estimate | When memory stays short |
+|---|---:|---|
+| Lake rebuild | 5.5 GB | waits up to 30 minutes, then runs anyway |
+| Daily forward run | 2.0 GB | waits up to 10 minutes, then runs anyway: orders must be on disk before the open |
+| Factor mining | 3.0 GB | waits up to 30 minutes, then stops with a message |
+| Backtest | 0.5 GB, S&P 500 1.5 GB | waits up to 30 minutes, then stops with a message |
+
+A job whose process dies is shown as interrupted. If the registry cannot be opened, jobs run untracked. `ALPHAPULSE_KEEP_FREE_GB` changes the reserve. In Docker each container keeps its own registry, so the overview there lists the jobs of the web app only; backtests still report on their own pages.
+
+**Alerts (`data_pipeline/monitor.py`).** The web app runs the health check every five minutes. A problem becomes an alert when two rounds in a row see it, so a restart raises none. Two more sources: a rebalance without orders on disk before the open (the file time decides), and the latest failed job of each kind. Alerts close by themselves when the cause is gone. By hand: `python -m data_pipeline.monitor`.
+
+**The Windows task runs without a window.** `run_forward_shadow_task.cmd` used to keep a console window open for the whole run; on 2026-12-19 three test runs ended with code 0xC000013A when that window was closed. It now starts `data_pipeline/run_hidden.py`, which runs the job on a hidden console and writes its output to `data/qlib/logs/run_daily_forward_shadow.out.log`. The task itself therefore reports success at once; the result of the run is in the task list, `scheduler_runs.jsonl` and the alerts.
+
+**Checked backtests (`qlib_engine/backtest/evidence.py`).** Every backtest started from the web app saves `evidence.json`:
+- *Future data:* the run is repeated up to three rebalance days with every later price and signal replaced by noise. Targets and orders up to that day must stay the same. If they differ, the unchanged input is run once more to tell future data from a result that is not repeatable. A test with a strategy that reads prices ten days ahead is caught.
+- *Trades:* the signal is older than the trade, a bought stock was in the universe on the signal day, the fill equals the open plus or minus slippage.
+- *From signal to position:* scored stocks, portfolio slots, targets and positions held, with the reason for each gap.
+- *Fingerprints:* SHA-256 of prices, signals, universe, settings and code. A repeated run says which of them changed.
+
+Not covered: how the predictions were trained, vendor errors, and days that were not sampled. The check adds about one and a half times the backtest's own time.
+
+**Robust settings (`qlib_engine/workflow/robust.py`).** A grid of at most 60 settings is run in 3 to 8 periods that do not overlap. Score = 0.6 × median + 0.4 × worst period. The last 20% of the range is kept for one final run of the winner and the starting settings. A change is suggested only when the winner has the better score, is no worse in its worst period, its neighbours on the grid also beat the start, and it wins the final run. Results are saved in `data/qlib/robust/`. Nothing is written to a configuration, and the frozen strategies are not touched. The range was used in earlier research, so the final run is not a fully unseen test.
+
+**Web app.** A grouped side menu replaces the tabs. The start page is the Overview: forward strategies and control group, orders of the session, alerts, tasks, system checks and the research trail. The Research Lab is split into Backtest, Robust Settings, Run History, Studies and Forward Strategies. Earlier links such as `#/research/attribution/control` still work.
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/ops/overview` | Forward strategies, orders of the session, health checks |
+| GET | `/api/ops/summary` | Alerts, tasks and memory |
+| POST | `/api/ops/check`, `/api/ops/alerts/{id}/ack`, `/api/ops/jobs/{id}/cancel` | Check now, mark an alert read, stop a task |
+| POST, GET | `/api/research/robust/run`, `/api/research/robust`, `/api/research/robust/{id}` | Start, list and read robust selections |
 
 ## 7. Next-Stage Optional Extensions
 

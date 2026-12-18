@@ -53,9 +53,10 @@ from pydantic import BaseModel, Field
 from backend import config as C
 from alpha_factors import INST_FACTOR_LABELS  # noqa: E402 (backend.config puts data_pipeline on sys.path)
 from backend import forward_test as FT
-from backend import research_client
+from backend import ops_routes, research_client
 from backend.market_calendar import last_closed_session, next_trading_days
 from live_store import open_store
+from ops.jobs import track
 
 log = logging.getLogger("backend")
 _UPDATER: dict = {"process": None}
@@ -71,6 +72,7 @@ async def lifespan(_app):
             [sys.executable, str(C.ROOT / "data_pipeline" / "live_update.py"), "--schedule", "--store", C.LIVE_STORE],
             cwd=C.ROOT, stdout=out, stderr=subprocess.STDOUT if out else None)
         log.info("updater started (pid %s)", _UPDATER["process"].pid)
+    ops_routes.start_monitor(C.LIVE_STORE)
     research_client.autostart = True          # the Qlib engine starts when the Research Lab first needs it
     threading.Thread(target=warm_caches, daemon=True, name="warm-caches").start()
     yield
@@ -896,6 +898,13 @@ class AnalyzeRequest(BaseModel):
 
 
 def _run_job(job: dict):
+    with track("agent_analysis", f"Agent analysis of {job['ticker']}", link=f"#{job['ticker']}") as tracked:
+        _analyse(job)
+        if job["status"] == "failed":
+            tracked.fail(str(job["error"]))
+
+
+def _analyse(job: dict):
     try:
         from agents import analyze as run_agents
     except ImportError:
@@ -1238,6 +1247,7 @@ from backend.factor_routes import router as factor_router
 app.include_router(research_router)
 app.include_router(data_router)
 app.include_router(factor_router)
+app.include_router(ops_routes.router)
 
 if C.FRONTEND_DIR.exists():
     app.mount("/", StaticFiles(directory=C.FRONTEND_DIR, html=True), name="frontend")

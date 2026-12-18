@@ -14,6 +14,7 @@ data/qlib/mlruns/
 data/qlib/mlflow.db
 data/qlib/jobs/
 data/lake/
+data/ops/
 data/hf_cache/
 mlruns/
 .pytest_cache/

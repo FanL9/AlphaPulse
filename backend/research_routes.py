@@ -150,6 +150,22 @@ def research_reproduce_experiment(run_id: str) -> Any:
     return call_qlib("POST", f"/internal/experiments/{run_id}/reproduce", timeout=30.0)
 
 
+@router.post("/robust/run")
+def research_run_robust(req: dict[str, Any] = Body(..., description="config, grid, objective, periods, holdout, min_trades")) -> Any:
+    """Choose strategy settings over several separate periods; the winner is checked once on a holdout."""
+    return call_qlib("POST", "/internal/robust/run", payload=req, timeout=30.0)
+
+
+@router.get("/robust")
+def research_list_robust(limit: int = Query(30, ge=1, le=200)) -> Any:
+    return call_qlib("GET", "/internal/robust", params={"limit": limit}, timeout=15.0)
+
+
+@router.get("/robust/{run_id}")
+def research_robust_detail(run_id: str) -> Any:
+    return call_qlib("GET", f"/internal/robust/{run_id}", timeout=15.0)
+
+
 @router.get("/benchmarks")
 def research_benchmarks() -> Any:
     """Return latest persisted 8-group acceptance benchmarks, sensitivity, start-date & CAPM audit reports."""

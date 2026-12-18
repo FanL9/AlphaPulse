@@ -31,6 +31,7 @@ RUN pip install --upgrade pip setuptools wheel \
 # Copy engine package, PIT Lakehouse bridge, and legacy backtest module
 COPY qlib_engine/ qlib_engine/
 COPY pit_data/ pit_data/
+COPY ops/ ops/
 COPY portfolio/ portfolio/
 COPY models/ models/
 

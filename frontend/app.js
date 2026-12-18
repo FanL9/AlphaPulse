@@ -147,8 +147,10 @@ $("theme-toggle").addEventListener("click", () => setTheme(currentTheme() === "d
 // ------------------------------------------------------------------ views
 function setView(view, keepHash = false) {
   if (!keepHash) history.replaceState(null, "", view === "stock" ? "#" + (state.ticker || "") : "#/" + view);
-  document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+  if (!$("view-" + view).classList.contains("active")) window.scrollTo(0, 0);
+  markNav(view);
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
+  if (view === "overview" && window.Ops) window.Ops.onEnter();
   if (view === "forward") loadForwardTest();
   if (view === "ranking") { renderRanking(); renderTreemap(); }
   if (view === "portfolio") loadPortfolioLab();
@@ -159,15 +161,36 @@ function setView(view, keepHash = false) {
   if (view === "stock" && state.drawerTab === "xbrl" && state.xbrlDirty && state.xbrlData) renderXbrlChart(state.xbrlData);
   resizeCharts();
 }
-document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+// The research page has several menu entries: it reports which section is open
+function markNav(view, sec) {
+  document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view && (!b.dataset.sec || b.dataset.sec === sec)));
+  document.body.classList.remove("nav-open");
+}
 
-// Deep links: #/research/attribution/replay, #/factors/fv_size, #/datacenter/<snapshot id>; #TICKER opens the Workspace
+// Menu: full or icons only (remembered); a drawer on narrow screens
+const NAV_KEY = "alphapulse-nav";
+const narrowScreen = () => window.matchMedia("(max-width: 900px)").matches;
+(function initNav() {
+  let saved = null;
+  try { saved = localStorage.getItem(NAV_KEY); } catch { /* storage blocked */ }
+  document.body.classList.toggle("nav-small", saved ? saved === "small" : window.innerWidth < 1440);
+  $("nav-toggle").addEventListener("click", () => {
+    if (narrowScreen()) { document.body.classList.toggle("nav-open"); return; }
+    const small = document.body.classList.toggle("nav-small");
+    try { localStorage.setItem(NAV_KEY, small ? "small" : "full"); } catch { /* storage blocked */ }
+    window.dispatchEvent(new Event("resize"));
+  });
+  $("nav-shade").addEventListener("click", () => document.body.classList.remove("nav-open"));
+})();
+
+// Deep links: #/research/backtest/<run id>, #/research/attribution/replay, #/factors/fv_size, #/datacenter/<snapshot id>;
+// #TICKER opens the Workspace, no hash opens the Overview
 const LABS = { research: () => window.ResearchLab, factors: () => window.FactorLab, datacenter: () => window.DataCenter };
 function openHash() {
   const m = location.hash.match(/^#\/([a-z]+)(?:\/(.+))?$/);
   if (!m || !$("view-" + m[1])) return false;
-  setView(m[1], true);
-  if (m[2] && LABS[m[1]]) LABS[m[1]]()?.open?.(decodeURIComponent(m[2]));
+  setView(m[1], m[1] !== "stock");
+  if (m[2] || m[1] === "research") LABS[m[1]]?.()?.open?.(decodeURIComponent(m[2] || ""));
   return true;
 }
 window.addEventListener("hashchange", () => {
@@ -175,7 +198,11 @@ window.addEventListener("hashchange", () => {
   const t = location.hash.slice(1).toUpperCase();
   if (state.universe?.some((u) => u.ticker === t)) openInWorkspace(t);
 });
-document.addEventListener("DOMContentLoaded", openHash);          // every lab script is loaded by then
+document.addEventListener("DOMContentLoaded", () => {              // every lab script is loaded by then
+  if (openHash()) return;
+  if (/^#[A-Za-z.\-]{1,8}$/.test(location.hash)) setView("stock", true);
+  else setView("overview");
+});
 
 function openInWorkspace(ticker) {
   setView("stock");

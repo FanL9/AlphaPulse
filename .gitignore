@@ -14,6 +14,8 @@ data/lake/raw/
 data/lake/features/
 # Vendor prices (rebuild with pit_data.pipeline), run logs, downloaded language models
 data/lake/cleaned/
+data/ops/
+data/qlib/robust/
 data/lake/snapshots/
 data/qlib/logs/
 data/qlib/forward_shadow/daily_scheduler.log

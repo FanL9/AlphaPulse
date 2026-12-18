@@ -31,8 +31,9 @@ A full-stack quantitative research and AI investment terminal combining a **Poin
 | `rag/` | Point-in-time Hybrid FinRAG (BM25 + `BAAI/bge-small-en-v1.5` + RRF), 15-minute live news pulse, deterministic SEC XBRL fact-checker, and 19-question evaluation suite |
 | `agents/` | Online LangGraph multi-agent workflow (Supervisor, Prediction API tool, FinRAG/XBRL/Live News, Bull vs Bear debate, code-verified confidence caps, paper-order & `.md` memo actions) |
 | `backend/` | Main FastAPI gateway (`main.py`, Python 3.12), `exchange_calendars` XNYS wrapper (`market_calendar.py`), SSE streaming, forward-test tracker, `/api/factors/*` **Factor Lab** API (`factor_routes.py`), `/api/data/*` **Data Center** API (`data_routes.py`), and `/api/research/*` Research BFF (`research_routes.py`) |
-| `frontend/` | Zero-build 9-tab Dark/Light institutional terminal (Apache ECharts 5.5) including **Factor Lab** (`factor_lab.js`), **Research Lab** (`research_lab.js`), and **Data Center** (`data_center.js`) served via Nginx or FastAPI |
-| `tests/` | Automated `pytest` suites (**148 tests total**): `tests/factor_platform/` (49 tests, including 21 for Phase 5 and 7 for Phase 6; Phase 3 covers AST security, Core-Gene dedup, 2D PIT sectors, future perturbation invariance, memory temporal isolation, Core99 coverage bias, NW-HAC/BH-FDR/Barra, Pareto NSGA-II/HV, pause/resume checkpointing, lifecycle state machine, `/api/factors/*` + paid-LLM guard), `tests/pit_data/` (42 tests, including 9 for safe rebuilds, 8 for real splits and dividends, 11 for market cap and 2 for the job lock), `tests/agents/` (5), `tests/backend/` (8: research trail, Qlib engine start), and `tests/qlib_engine/` (44 tests, including 12 for Phase 7 attribution and 3 for the forward control group, run with `.venv-qlib`) |
+| `frontend/` | Zero-build dark and light web app (Apache ECharts 5.5) with an **Overview** of strategies, alerts and tasks (`ops.js`), checked backtests (`backtest_report.js`), **Robust Settings** (`robust.js`), **Factor Lab** (`factor_lab.js`), **Research Lab** (`research_lab.js`), and **Data Center** (`data_center.js`) served via Nginx or FastAPI |
+| `ops/` | Task registry, memory admission and alerts shared by all processes (SQLite in `data/ops/`), see section 6.15 of `docs/architecture.md` |
+| `tests/` | Automated `pytest` suites (**171 tests total**): `tests/factor_platform/` (49 tests, including 21 for Phase 5 and 7 for Phase 6; Phase 3 covers AST security, Core-Gene dedup, 2D PIT sectors, future perturbation invariance, memory temporal isolation, Core99 coverage bias, NW-HAC/BH-FDR/Barra, Pareto NSGA-II/HV, pause/resume checkpointing, lifecycle state machine, `/api/factors/*` + paid-LLM guard), `tests/pit_data/` (42 tests, including 9 for safe rebuilds, 8 for real splits and dividends, 11 for market cap and 2 for the job lock), `tests/agents/` (5), `tests/ops/` (15: tasks, memory, alerts, hidden start), `tests/backend/` (8: research trail, Qlib engine start), and `tests/qlib_engine/` (52 tests, including 12 for Phase 7 attribution, 3 for the forward control group and 8 for checked backtests and robust settings, run with `.venv-qlib`) |
 | `docs/` | Upgraded system architecture specification (`architecture.md`), diagram generators (`draw_architecture_v4.py` draws the current figures; earlier versions are kept), and publication-quality PNG/PDF figures |
 
 ---
@@ -43,11 +44,12 @@ A full-stack quantitative research and AI investment terminal combining a **Poin
 Browser (:8000)
    │
    ▼
-frontend (Nginx :8000 · 9-Tab Terminal: Workspace | Portfolio Lab | Research Lab | Factor Lab | Data Center | AI Fund | Map | Forward | Methodology)
+frontend (Nginx :8000 · Overview | Workspace | Market Map | Backtest | Robust Settings | Run History | Studies | Factor Lab | Data Center | Forward | AI Fund | Portfolio)
    │  /api/* + SSE
    ▼
 api (Python 3.12 · pandas 3.1 · torch 2.15 · FastAPI :8000)
    ├── Existing routes: /api/forecast*, /api/predict, /api/risk, /api/portfolio/*, /api/ask, /api/analyze*, /api/fund/*
+   ├── Operations:      /api/ops/*      ──► ops/ (tasks, memory admission, alerts)
    ├── Factor Lab:      /api/factors/*  ──► factor_platform/ (Phase 3 library, evaluation, mining)
    ├── Data Center:     /api/data/*     ──► pit_data/ (Phase 2 PIT lakehouse in data/lake)
    ├── Earnings compare: /api/research/earnings-compare ──► factor_platform/earnings_compare.py (SEC facts in data/lake)
@@ -159,9 +161,10 @@ Run these in the project folder. None of them trains a model or calls an LLM.
 | Purpose | Command |
 |---|---|
 | Is everything healthy? | `.venv\Scripts\python.exe -m data_pipeline.health_check` |
+| Open alerts and the order status of the session | `.venv\Scripts\python.exe -m data_pipeline.monitor` |
 | Daily forward update (also the Windows task; safe to repeat) | `.venv\Scripts\python.exe -m data_pipeline.run_daily_forward_shadow` |
 | Compare lake, Qlib and forward ledgers | `.venv-qlib\Scripts\python.exe -m qlib_engine.benchmarks.reconcile_forward_prices` |
-| All tests, main environment | `.venv\Scripts\python.exe -m pytest tests/pit_data tests/factor_platform tests/agents tests/backend` |
+| All tests, main environment | `.venv\Scripts\python.exe -m pytest tests/ops tests/pit_data tests/factor_platform tests/agents tests/backend` |
 | All tests, Qlib environment | `.venv-qlib\Scripts\python.exe -m pytest tests/qlib_engine` |
 
 ### Rerun the research
@@ -223,6 +226,7 @@ Paired native-Qlib test of Base32 vs Base32 + 4 point-in-time SEC earnings event
 | GET | `/api/research/experiments/{run_id}` | Full experiment artifacts: daily NAV, drawdown, holdings by date, trade blotter, costs & resolved YAML |
 | POST | `/api/research/experiments/compare` | Align and compare multiple experiments side-by-side (curves, metrics, return correlation matrix) |
 | POST | `/api/research/experiments/{run_id}/reproduce` | Reproduce any recorded experiment verbatim from its stored resolved YAML |
+| POST, GET | `/api/research/robust/run`, `/api/research/robust`, `/api/research/robust/{id}` | Choose settings over several separate periods with a final holdout run |
 | GET | `/api/research/event-study` | Phase 5 earnings/news event study: timing & revision audits, signal IC, paired 5-offset Qlib backtests, news coverage |
 | GET | `/api/research/earnings-compare?ticker=&as_of=&compare=qoq` | Phase 6 quarter comparison as known on `as_of`: first and latest values, revisions, SEC filing links |
 | GET | `/api/research/trail` | Phase 10 research trail: snapshot, factors, experiments, forward simulation and conclusion, with links |
