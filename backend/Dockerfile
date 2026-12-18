@@ -16,13 +16,15 @@ WORKDIR /app
 # CPU build of PyTorch first, then pinned runtime requirements (excluding notebook-only plotting packages)
 COPY requirements.txt .
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 \
- && grep -vE "^(torch|matplotlib|seaborn|statsmodels|ipykernel|nbformat)==" requirements.txt > /tmp/requirements.txt \
+ && grep -vE "^(torch|matplotlib|seaborn|ipykernel|nbformat)==" requirements.txt > /tmp/requirements.txt \
  && pip install -r /tmp/requirements.txt
 
 # Bake the RAG embedding model into the image so containers start offline without runtime downloads
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en-v1.5', device='cpu')"
 
 COPY backend/ backend/
+COPY pit_data/ pit_data/
+COPY factor_platform/ factor_platform/
 COPY data_pipeline/ data_pipeline/
 COPY rag/ rag/
 COPY research/ research/

@@ -1,0 +1,237 @@
+{
+  "artifact_type": "PRE_TRADE_SNAPSHOT_NEW_MODEL",
+  "arm_key": "ridge__base32",
+  "model_label": "Ridge Regression · Base32 (32f)",
+  "frozen_at_utc": "2026-12-17T15:45:34+00:00",
+  "scoring_start_after_date": "2026-12-16",
+  "config_sha256": "6c45f051283d5ed3698b663197f713bf53f008ad2afc89f4eb3d29c76a0a9390",
+  "factor_set_sha256": "c34b6c67d34e6703a7846a4f325f529b4e92341f78902f0fb27492fb982dfd34",
+  "signal_date": "2026-12-16",
+  "target_execution_date": "NEXT_CLOSED_SESSION_OPEN_AFTER_2026-12-16",
+  "target_holdings_count": 10,
+  "target_cash_weight": 0.3,
+  "target_weights": {
+    "INTC": 0.055546,
+    "COIN": 0.1,
+    "AMAT": 0.061141,
+    "DELL": 0.045635,
+    "LRCX": 0.051214,
+    "HOOD": 0.1,
+    "FCX": 0.1,
+    "NOW": 0.04945,
+    "NVDA": 0.037014,
+    "NEM": 0.1
+  },
+  "top_30_predictions": [
+    {
+      "rank": 1,
+      "ticker": "INTC",
+      "sector": "Information Technology",
+      "score": 3.525548,
+      "target_weight": 0.055546
+    },
+    {
+      "rank": 2,
+      "ticker": "COIN",
+      "sector": "Financials",
+      "score": 3.446153,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 3,
+      "ticker": "AMAT",
+      "sector": "Information Technology",
+      "score": 3.286078,
+      "target_weight": 0.061141
+    },
+    {
+      "rank": 4,
+      "ticker": "DELL",
+      "sector": "Information Technology",
+      "score": 3.256413,
+      "target_weight": 0.045635
+    },
+    {
+      "rank": 5,
+      "ticker": "LRCX",
+      "sector": "Information Technology",
+      "score": 3.053431,
+      "target_weight": 0.051214
+    },
+    {
+      "rank": 6,
+      "ticker": "HOOD",
+      "sector": "Financials",
+      "score": 2.918821,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 7,
+      "ticker": "FCX",
+      "sector": "Materials",
+      "score": 2.785499,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 8,
+      "ticker": "NOW",
+      "sector": "Information Technology",
+      "score": 2.688176,
+      "target_weight": 0.04945
+    },
+    {
+      "rank": 9,
+      "ticker": "NVDA",
+      "sector": "Information Technology",
+      "score": 2.675799,
+      "target_weight": 0.037014
+    },
+    {
+      "rank": 10,
+      "ticker": "NEM",
+      "sector": "Materials",
+      "score": 2.565616,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 11,
+      "ticker": "MRVL",
+      "sector": "Information Technology",
+      "score": 2.539338,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 12,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "score": 2.536076,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 13,
+      "ticker": "TWLO",
+      "sector": "Information Technology",
+      "score": 2.400791,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 14,
+      "ticker": "BE",
+      "sector": "Industrials",
+      "score": 2.375329,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 15,
+      "ticker": "GE",
+      "sector": "Industrials",
+      "score": 2.301641,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 16,
+      "ticker": "GLW",
+      "sector": "Information Technology",
+      "score": 2.22312,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 17,
+      "ticker": "HPE",
+      "sector": "Information Technology",
+      "score": 2.197923,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 18,
+      "ticker": "DE",
+      "sector": "Industrials",
+      "score": 2.167899,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 19,
+      "ticker": "LITE",
+      "sector": "Information Technology",
+      "score": 2.140389,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 20,
+      "ticker": "FIX",
+      "sector": "Industrials",
+      "score": 2.041819,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 21,
+      "ticker": "VRT",
+      "sector": "Industrials",
+      "score": 1.99507,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 22,
+      "ticker": "CAT",
+      "sector": "Industrials",
+      "score": 1.949863,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 23,
+      "ticker": "ETN",
+      "sector": "Industrials",
+      "score": 1.885433,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 24,
+      "ticker": "ECHO",
+      "sector": "Communication Services",
+      "score": 1.832462,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 25,
+      "ticker": "BKNG",
+      "sector": "Consumer Discretionary",
+      "score": 1.81108,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 26,
+      "ticker": "GOOGL",
+      "sector": "Communication Services",
+      "score": 1.800217,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 27,
+      "ticker": "PM",
+      "sector": "Consumer Staples",
+      "score": 1.710329,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 28,
+      "ticker": "CRM",
+      "sector": "Information Technology",
+      "score": 1.630016,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 29,
+      "ticker": "KLAC",
+      "sector": "Information Technology",
+      "score": 1.59095,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 30,
+      "ticker": "DASH",
+      "sector": "Consumer Discretionary",
+      "score": 1.562364,
+      "target_weight": 0.0
+    }
+  ]
+}

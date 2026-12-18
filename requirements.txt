@@ -46,3 +46,9 @@ finnhub-python==2.4.30
 # notebook
 ipykernel==7.4.0
 nbformat==5.11.1
+
+# Phase 2: Point-in-Time Financial Data Infrastructure (DuckDB + NYSE Calendar + EdgarTools)
+duckdb==2.0.1
+exchange-calendars==4.13.4
+edgartools==6.6.0
+pytest==9.2.0

@@ -1,0 +1,2146 @@
+{
+  "run_id": "dq_20261217_233523",
+  "run_at": "2026-12-17T23:35:27Z",
+  "overall_status": "WARN",
+  "counts": {
+    "critical": 0,
+    "warning": 27,
+    "info": 3
+  },
+  "checks": {
+    "missing_values": {
+      "status": "PASS",
+      "critical_count": 0
+    },
+    "duplicates": {
+      "status": "PASS",
+      "duplicate_tables": 0
+    },
+    "price_volume_anomalies": {
+      "status": "WARN",
+      "critical": 0,
+      "warnings": 25
+    },
+    "missing_trading_days": {
+      "status": "PASS",
+      "missing_spy_sessions": 0
+    },
+    "adj_factor_anomalies": {
+      "status": "WARN",
+      "flagged_events": 1
+    },
+    "financial_anomalies": {
+      "status": "PASS",
+      "total_facts": 883451,
+      "restatements": 93967,
+      "large_revisions_gt_10pct": 21179,
+      "negative_assets": 172
+    },
+    "multi_source_conflicts": {
+      "status": "PASS",
+      "overlapping_bars": 419979,
+      "conflicts_gt_50bps": 68
+    },
+    "freshness": {
+      "status": "PASS",
+      "reference_nyse_session": "2026-12-17",
+      "prices_daily": {
+        "latest": "2026-12-14",
+        "lag_calendar_days": 3
+      },
+      "filings_pit": {
+        "latest": "2026-12-15",
+        "lag_calendar_days": 2
+      },
+      "macro_pit": {
+        "latest": "2026-12-14",
+        "lag_calendar_days": 3
+      },
+      "news_pit": {
+        "latest": "2026-12-17",
+        "lag_calendar_days": 0
+      }
+    },
+    "historical_coverage": {
+      "status": "PASS",
+      "oos_2020_2026_avg_pct": 97.48,
+      "early_2010_2015_avg_pct": 82.65,
+      "missing_stocks_total": 138
+    },
+    "future_leakage_sentinels": {
+      "status": "PASS",
+      "critical_violations": 0
+    }
+  },
+  "coverage_audit": {
+    "coverage_by_year": [
+      {
+        "year": 2010,
+        "sp500_unique_members": 512,
+        "price_covered": 398,
+        "price_coverage_pct": 77.73,
+        "missing_price_count": 114,
+        "xbrl_covered": 371,
+        "xbrl_coverage_pct": 72.46,
+        "pit_mcap_covered": 340,
+        "pit_mcap_coverage_pct": 66.41,
+        "sector_top9_pit_mcap_ranked_pct": 98.14,
+        "missing_by_lifecycle": {
+          "unknown_delist": 20,
+          "merger_cash": 71,
+          "active": 8,
+          "bankruptcy": 6,
+          "index_removal": 9
+        }
+      },
+      {
+        "year": 2011,
+        "sp500_unique_members": 514,
+        "price_covered": 409,
+        "price_coverage_pct": 79.57,
+        "missing_price_count": 105,
+        "xbrl_covered": 384,
+        "xbrl_coverage_pct": 74.71,
+        "pit_mcap_covered": 354,
+        "pit_mcap_coverage_pct": 68.87,
+        "sector_top9_pit_mcap_ranked_pct": 98.94,
+        "missing_by_lifecycle": {
+          "unknown_delist": 18,
+          "merger_cash": 65,
+          "active": 8,
+          "bankruptcy": 6,
+          "index_removal": 8
+        }
+      },
+      {
+        "year": 2012,
+        "sp500_unique_members": 514,
+        "price_covered": 422,
+        "price_coverage_pct": 82.1,
+        "missing_price_count": 92,
+        "xbrl_covered": 396,
+        "xbrl_coverage_pct": 77.04,
+        "pit_mcap_covered": 367,
+        "pit_mcap_coverage_pct": 71.4,
+        "sector_top9_pit_mcap_ranked_pct": 98.94,
+        "missing_by_lifecycle": {
+          "unknown_delist": 13,
+          "bankruptcy": 6,
+          "merger_cash": 58,
+          "active": 8,
+          "index_removal": 7
+        }
+      },
+      {
+        "year": 2013,
+        "sp500_unique_members": 515,
+        "price_covered": 435,
+        "price_coverage_pct": 84.47,
+        "missing_price_count": 80,
+        "xbrl_covered": 409,
+        "xbrl_coverage_pct": 79.42,
+        "pit_mcap_covered": 385,
+        "pit_mcap_coverage_pct": 74.76,
+        "sector_top9_pit_mcap_ranked_pct": 98.93,
+        "missing_by_lifecycle": {
+          "unknown_delist": 11,
+          "bankruptcy": 6,
+          "merger_cash": 49,
+          "active": 7,
+          "index_removal": 7
+        }
+      },
+      {
+        "year": 2014,
+        "sp500_unique_members": 511,
+        "price_covered": 439,
+        "price_coverage_pct": 85.91,
+        "missing_price_count": 72,
+        "xbrl_covered": 410,
+        "xbrl_coverage_pct": 80.23,
+        "pit_mcap_covered": 390,
+        "pit_mcap_coverage_pct": 76.32,
+        "sector_top9_pit_mcap_ranked_pct": 98.92,
+        "missing_by_lifecycle": {
+          "merger_cash": 47,
+          "unknown_delist": 8,
+          "bankruptcy": 4,
+          "index_removal": 7,
+          "active": 6
+        }
+      },
+      {
+        "year": 2015,
+        "sp500_unique_members": 526,
+        "price_covered": 453,
+        "price_coverage_pct": 86.12,
+        "missing_price_count": 73,
+        "xbrl_covered": 428,
+        "xbrl_coverage_pct": 81.37,
+        "pit_mcap_covered": 408,
+        "pit_mcap_coverage_pct": 77.57,
+        "sector_top9_pit_mcap_ranked_pct": 98.92,
+        "missing_by_lifecycle": {
+          "merger_cash": 49,
+          "unknown_delist": 6,
+          "bankruptcy": 4,
+          "index_removal": 8,
+          "active": 6
+        }
+      },
+      {
+        "year": 2016,
+        "sp500_unique_members": 529,
+        "price_covered": 475,
+        "price_coverage_pct": 89.79,
+        "missing_price_count": 54,
+        "xbrl_covered": 445,
+        "xbrl_coverage_pct": 84.12,
+        "pit_mcap_covered": 431,
+        "pit_mcap_coverage_pct": 81.47,
+        "sector_top9_pit_mcap_ranked_pct": 98.95,
+        "missing_by_lifecycle": {
+          "merger_cash": 33,
+          "unknown_delist": 6,
+          "bankruptcy": 2,
+          "index_removal": 8,
+          "active": 5
+        }
+      },
+      {
+        "year": 2017,
+        "sp500_unique_members": 529,
+        "price_covered": 491,
+        "price_coverage_pct": 92.82,
+        "missing_price_count": 38,
+        "xbrl_covered": 464,
+        "xbrl_coverage_pct": 87.71,
+        "pit_mcap_covered": 452,
+        "pit_mcap_coverage_pct": 85.44,
+        "sector_top9_pit_mcap_ranked_pct": 99.02,
+        "missing_by_lifecycle": {
+          "unknown_delist": 5,
+          "merger_cash": 20,
+          "index_removal": 9,
+          "active": 3,
+          "bankruptcy": 1
+        }
+      },
+      {
+        "year": 2018,
+        "sp500_unique_members": 525,
+        "price_covered": 499,
+        "price_coverage_pct": 95.05,
+        "missing_price_count": 26,
+        "xbrl_covered": 469,
+        "xbrl_coverage_pct": 89.33,
+        "pit_mcap_covered": 460,
+        "pit_mcap_coverage_pct": 87.62,
+        "sector_top9_pit_mcap_ranked_pct": 99.28,
+        "missing_by_lifecycle": {
+          "unknown_delist": 5,
+          "merger_cash": 10,
+          "index_removal": 9,
+          "active": 2
+        }
+      },
+      {
+        "year": 2019,
+        "sp500_unique_members": 524,
+        "price_covered": 508,
+        "price_coverage_pct": 96.95,
+        "missing_price_count": 16,
+        "xbrl_covered": 482,
+        "xbrl_coverage_pct": 91.98,
+        "pit_mcap_covered": 477,
+        "pit_mcap_coverage_pct": 91.03,
+        "sector_top9_pit_mcap_ranked_pct": 100.0,
+        "missing_by_lifecycle": {
+          "index_removal": 8,
+          "merger_cash": 4,
+          "unknown_delist": 4
+        }
+      },
+      {
+        "year": 2020,
+        "sp500_unique_members": 521,
+        "price_covered": 506,
+        "price_coverage_pct": 97.12,
+        "missing_price_count": 15,
+        "xbrl_covered": 485,
+        "xbrl_coverage_pct": 93.09,
+        "pit_mcap_covered": 480,
+        "pit_mcap_coverage_pct": 92.13,
+        "sector_top9_pit_mcap_ranked_pct": 100.0,
+        "missing_by_lifecycle": {
+          "index_removal": 8,
+          "merger_cash": 3,
+          "unknown_delist": 4
+        }
+      },
+      {
+        "year": 2021,
+        "sp500_unique_members": 525,
+        "price_covered": 509,
+        "price_coverage_pct": 96.95,
+        "missing_price_count": 16,
+        "xbrl_covered": 493,
+        "xbrl_coverage_pct": 93.9,
+        "pit_mcap_covered": 488,
+        "pit_mcap_coverage_pct": 92.95,
+        "sector_top9_pit_mcap_ranked_pct": 100.0,
+        "missing_by_lifecycle": {
+          "index_removal": 9,
+          "merger_cash": 3,
+          "unknown_delist": 4
+        }
+      },
+      {
+        "year": 2022,
+        "sp500_unique_members": 520,
+        "price_covered": 507,
+        "price_coverage_pct": 97.5,
+        "missing_price_count": 13,
+        "xbrl_covered": 493,
+        "xbrl_coverage_pct": 94.81,
+        "pit_mcap_covered": 489,
+        "pit_mcap_coverage_pct": 94.04,
+        "sector_top9_pit_mcap_ranked_pct": 100.0,
+        "missing_by_lifecycle": {
+          "index_removal": 8,
+          "merger_cash": 2,
+          "unknown_delist": 3
+        }
+      },
+      {
+        "year": 2023,
+        "sp500_unique_members": 519,
+        "price_covered": 505,
+        "price_coverage_pct": 97.3,
+        "missing_price_count": 14,
+        "xbrl_covered": 492,
+        "xbrl_coverage_pct": 94.8,
+        "pit_mcap_covered": 488,
+        "pit_mcap_coverage_pct": 94.03,
+        "sector_top9_pit_mcap_ranked_pct": 100.0,
+        "missing_by_lifecycle": {
+          "index_removal": 9,
+          "unknown_delist": 3,
+          "merger_cash": 2
+        }
+      },
+      {
+        "year": 2024,
+        "sp500_unique_members": 520,
+        "price_covered": 506,
+        "price_coverage_pct": 97.31,
+        "missing_price_count": 14,
+        "xbrl_covered": 500,
+        "xbrl_coverage_pct": 96.15,
+        "pit_mcap_covered": 495,
+        "pit_mcap_coverage_pct": 95.19,
+        "sector_top9_pit_mcap_ranked_pct": 100.0,
+        "missing_by_lifecycle": {
+          "index_removal": 9,
+          "unknown_delist": 3,
+          "merger_cash": 2
+        }
+      },
+      {
+        "year": 2025,
+        "sp500_unique_members": 524,
+        "price_covered": 510,
+        "price_coverage_pct": 97.33,
+        "missing_price_count": 14,
+        "xbrl_covered": 507,
+        "xbrl_coverage_pct": 96.76,
+        "pit_mcap_covered": 502,
+        "pit_mcap_coverage_pct": 95.8,
+        "sector_top9_pit_mcap_ranked_pct": 100.0,
+        "missing_by_lifecycle": {
+          "index_removal": 8,
+          "unknown_delist": 4,
+          "merger_cash": 2
+        }
+      },
+      {
+        "year": 2026,
+        "sp500_unique_members": 529,
+        "price_covered": 523,
+        "price_coverage_pct": 98.87,
+        "missing_price_count": 6,
+        "xbrl_covered": 517,
+        "xbrl_coverage_pct": 97.73,
+        "pit_mcap_covered": 513,
+        "pit_mcap_coverage_pct": 96.98,
+        "sector_top9_pit_mcap_ranked_pct": 99.76,
+        "missing_by_lifecycle": {
+          "unknown_delist": 5,
+          "merger_cash": 1
+        }
+      }
+    ],
+    "missing_stocks": [
+      {
+        "security_id": "FIGI_BBG0247L7YG6",
+        "ticker": "CSRA",
+        "company_name": "COHEN & STERS RL AST ACT ETF",
+        "effective_from": "2015-11-30",
+        "effective_to": "2018-04-04",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "FIGI_BBG026RJN622",
+        "ticker": "ANSS",
+        "company_name": "LEVERAGE SHARE 1X SH ANT ETF",
+        "effective_from": "2017-06-19",
+        "effective_to": "2025-07-18",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000009892",
+        "ticker": "BCR",
+        "company_name": "BCR",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-12-29",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000012355",
+        "ticker": "BDK",
+        "company_name": "BDK",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-03-15",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0000042542",
+        "ticker": "GR",
+        "company_name": "GR",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-07-27",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.7441
+      },
+      {
+        "security_id": "SEC_US_0000046640",
+        "ticker": "HNZ",
+        "company_name": "HNZ",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-06-07",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000079958",
+        "ticker": "PCP",
+        "company_name": "PCP",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-02-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.0126
+      },
+      {
+        "security_id": "SEC_US_0000086144",
+        "ticker": "SWY",
+        "company_name": "SWY",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-01-27",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000203077",
+        "ticker": "STJ",
+        "company_name": "STJ",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-01-05",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000356028",
+        "ticker": "CA",
+        "company_name": "CA",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-11-06",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000732485",
+        "ticker": "GENZ",
+        "company_name": "GENZ",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-04-04",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000768251",
+        "ticker": "ALTR",
+        "company_name": "ALTR",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-12-28",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000790070",
+        "ticker": "EMC",
+        "company_name": "EMC",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-09-07",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000835729",
+        "ticker": "BMC",
+        "company_name": "BMC",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-09-11",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0000865436",
+        "ticker": "WFM",
+        "company_name": "WFM",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-08-28",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000873364",
+        "ticker": "CEPH",
+        "company_name": "CEPH",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-10-14",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0000875159",
+        "ticker": "XL",
+        "company_name": "XL",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-09-12",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000887396",
+        "ticker": "EP",
+        "company_name": "EMPIRE PETROLEUM CORP",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-05-25",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0000912093",
+        "ticker": "VIAV",
+        "company_name": "VIAVI SOLUTIONS INC.",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-12-23",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0000934612",
+        "ticker": "BNI",
+        "company_name": "BNI",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-02-16",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0000941548",
+        "ticker": "CAM",
+        "company_name": "AB CALIFORNIA INTER MUNI ETF",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-04-04",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0000942100",
+        "ticker": "LXK",
+        "company_name": "LXK",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-10-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001094093",
+        "ticker": "PGN",
+        "company_name": "PGN",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-07-02",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001105705",
+        "ticker": "TWX",
+        "company_name": "TWX",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-06-15",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0001110783",
+        "ticker": "MON",
+        "company_name": "MON",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-06-07",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0001141982",
+        "ticker": "CBE",
+        "company_name": "CBE",
+        "effective_from": "2011-11-23",
+        "effective_to": "2012-12-03",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001275283",
+        "ticker": "RAI",
+        "company_name": "RAI",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-07-25",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0001424847",
+        "ticker": "LO",
+        "company_name": "LO",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-06-12",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0001465112",
+        "ticker": "DTV",
+        "company_name": "DTV",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-07-27",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001552275",
+        "ticker": "SUN",
+        "company_name": "Sunoco LP",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-10-05",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0149
+      },
+      {
+        "security_id": "SEC_US_0001571996",
+        "ticker": "DELL",
+        "company_name": "Dell Technologies",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-10-29",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.4697
+      },
+      {
+        "security_id": "SEC_US_0001578732",
+        "ticker": "MMI",
+        "company_name": "Marcus & Millichap, Inc.",
+        "effective_from": "2011-01-04",
+        "effective_to": "2012-05-22",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001598014",
+        "ticker": "INFO",
+        "company_name": "INFO",
+        "effective_from": "2017-06-02",
+        "effective_to": "2022-03-02",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9988
+      },
+      {
+        "security_id": "SEC_US_0001637459",
+        "ticker": "KRFT",
+        "company_name": "Kraft Heinz",
+        "effective_from": "2012-10-02",
+        "effective_to": "2015-07-06",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.8053
+      },
+      {
+        "security_id": "SEC_US_0001703056",
+        "ticker": "ADT",
+        "company_name": "ADT Inc.",
+        "effective_from": "2012-10-02",
+        "effective_to": "2016-05-02",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0001703399",
+        "ticker": "SE",
+        "company_name": "Sea Ltd",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-02-27",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0001751788",
+        "ticker": "DOW",
+        "company_name": "Dow Inc.",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-09-01",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.4553
+      },
+      {
+        "security_id": "SEC_US_0001754301",
+        "ticker": "FOXA",
+        "company_name": "Fox Corporation (Class A)",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-09-23",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.4566
+      },
+      {
+        "security_id": "SEC_US_0001754301_FOX",
+        "ticker": "FOX",
+        "company_name": "Fox Corporation (Class B)",
+        "effective_from": "2015-09-21",
+        "effective_to": "2018-09-23",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.6897
+      },
+      {
+        "security_id": "SEC_US_0001788451",
+        "ticker": "LIFE",
+        "company_name": "Ethos Technologies Inc.",
+        "effective_from": "2010-01-01",
+        "effective_to": "2014-01-24",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001826011",
+        "ticker": "PARA",
+        "company_name": "Parabolic Technologies, Inc.",
+        "effective_from": "2022-02-17",
+        "effective_to": "2025-08-08",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.9998
+      },
+      {
+        "security_id": "SEC_US_0001868275",
+        "ticker": "CEG",
+        "company_name": "Constellation Energy",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-03-13",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.2854
+      },
+      {
+        "security_id": "SEC_US_0001877971",
+        "ticker": "POM",
+        "company_name": "POMDOCTOR Ltd",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-03-24",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SEC_US_0001895262",
+        "ticker": "NE",
+        "company_name": "Noble Corp plc",
+        "effective_from": "2011-01-18",
+        "effective_to": "2015-07-20",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001920406",
+        "ticker": "SATS",
+        "company_name": "Strive, Inc.",
+        "effective_from": "2026-03-23",
+        "effective_to": "2026-06-24",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001958713",
+        "ticker": "MI",
+        "company_name": "NFT Ltd",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-07-06",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001992243",
+        "ticker": "TE",
+        "company_name": "T1 Energy Inc.",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-07-01",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0001995807",
+        "ticker": "LB",
+        "company_name": "LandBridge Corp",
+        "effective_from": "2010-01-01",
+        "effective_to": "2021-08-03",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0002023554",
+        "ticker": "SNDK",
+        "company_name": "Sandisk",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-05-12",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.3773
+      },
+      {
+        "security_id": "SEC_US_0002055116",
+        "ticker": "KG",
+        "company_name": "Kestrel Group Ltd",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-12-20",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SEC_US_0002058873",
+        "ticker": "Q",
+        "company_name": "Qnity Electronics",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-04-01",
+        "lifecycle_status": "active",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.2671
+      },
+      {
+        "security_id": "SID_US_ACS_2004_DF5C92",
+        "ticker": "ACS",
+        "company_name": "ACS",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-02-08",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.0789
+      },
+      {
+        "security_id": "SID_US_AES_1998_6581BE",
+        "ticker": "AES",
+        "company_name": "AES",
+        "effective_from": "2010-01-01",
+        "effective_to": "2026-08-19",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_ANDV_2007_134DFA",
+        "ticker": "ANDV",
+        "company_name": "ANDV",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-10-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9991
+      },
+      {
+        "security_id": "SID_US_ANRZQ_2011_99F63B",
+        "ticker": "ANRZQ",
+        "company_name": "ANRZQ",
+        "effective_from": "2011-06-02",
+        "effective_to": "2012-10-02",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_APOL_2002_4B3C56",
+        "ticker": "APOL",
+        "company_name": "APOL",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-07-01",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_ARG_2009_1AA934",
+        "ticker": "ARG",
+        "company_name": "ARG",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-05-23",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_ATGE_2009_135584",
+        "ticker": "ATGE",
+        "company_name": "ATGE",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-10-01",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_AVB_2007_6D23CB",
+        "ticker": "AVB",
+        "company_name": "AVB",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-09-18",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.9998
+      },
+      {
+        "security_id": "SID_US_AYE_2000_4AD32D",
+        "ticker": "AYE",
+        "company_name": "AYE",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-02-28",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_BIG_1998_C9FBB9",
+        "ticker": "BIG",
+        "company_name": "BIG",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-02-14",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_BJS_2002_D7EA16",
+        "ticker": "BJS",
+        "company_name": "BJS",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-04-29",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_BK_1996_ED657A",
+        "ticker": "BK",
+        "company_name": "BK",
+        "effective_from": "2010-01-01",
+        "effective_to": "2026-05-21",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_BRCM_2000_18CDBF",
+        "ticker": "BRCM",
+        "company_name": "BRCM",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-02-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.0113
+      },
+      {
+        "security_id": "SID_US_BTUUQ_2006_C278B8",
+        "ticker": "BTUUQ",
+        "company_name": "BTUUQ",
+        "effective_from": "2010-01-01",
+        "effective_to": "2014-09-22",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_BXLT_2015_9C8412",
+        "ticker": "BXLT",
+        "company_name": "BXLT",
+        "effective_from": "2015-07-01",
+        "effective_to": "2016-06-03",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_CFN_2009_EF0E20",
+        "ticker": "CFN",
+        "company_name": "CFN",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-03-17",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_CMCSK_2015_C84162",
+        "ticker": "CMCSK",
+        "company_name": "CMCSK",
+        "effective_from": "2015-09-21",
+        "effective_to": "2015-12-14",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_COL_2001_4B8072",
+        "ticker": "COL",
+        "company_name": "COL",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-11-27",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_COV_2011_7DEF24",
+        "ticker": "COV",
+        "company_name": "COV",
+        "effective_from": "2011-03-01",
+        "effective_to": "2015-01-27",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_CPGX_2015_C0D1BB",
+        "ticker": "CPGX",
+        "company_name": "CPGX",
+        "effective_from": "2015-07-02",
+        "effective_to": "2016-07-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_CTRA_2008_10A1B1",
+        "ticker": "COG",
+        "company_name": "CTRA",
+        "effective_from": "2010-01-01",
+        "effective_to": "2021-10-04",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.9998
+      },
+      {
+        "security_id": "SID_US_CVC_2010_2805E0",
+        "ticker": "CVC",
+        "company_name": "CVC",
+        "effective_from": "2010-12-20",
+        "effective_to": "2016-06-21",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.0841
+      },
+      {
+        "security_id": "SID_US_CVH_2005_A73915",
+        "ticker": "CVH",
+        "company_name": "CVH",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-05-07",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_DF_2006_B0A107",
+        "ticker": "DF",
+        "company_name": "DF",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-05-24",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_DNB_2008_4B1521",
+        "ticker": "DNB",
+        "company_name": "DNB",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-04-05",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_EA_2002_A3BA50",
+        "ticker": "EA",
+        "company_name": "EA",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-09-23",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.9998
+      },
+      {
+        "security_id": "SID_US_EKDKQ_1996_CD1666",
+        "ticker": "EKDKQ",
+        "company_name": "EKDKQ",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-12-20",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_EQR_2001_FC7D47",
+        "ticker": "EQR",
+        "company_name": "EQR",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-09-18",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_ESV_2012_BA004B",
+        "ticker": "ESV",
+        "company_name": "ESV",
+        "effective_from": "2012-07-31",
+        "effective_to": "2016-03-30",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_FDO_2001_10D6C7",
+        "ticker": "FDO",
+        "company_name": "FDO",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-07-07",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_FRX_2000_5C74C4",
+        "ticker": "FRX",
+        "company_name": "FRX",
+        "effective_from": "2010-01-01",
+        "effective_to": "2014-07-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_GAS_1996_D314A6",
+        "ticker": "GAS",
+        "company_name": "GAS",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-12-12",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_GGP_2013_824AC1",
+        "ticker": "GGP",
+        "company_name": "GGP",
+        "effective_from": "2013-12-10",
+        "effective_to": "2016-09-18",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_GMCR_2014_62E249",
+        "ticker": "GMCR",
+        "company_name": "GMCR",
+        "effective_from": "2014-03-24",
+        "effective_to": "2016-03-03",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_HAR_2006_C2670D",
+        "ticker": "HAR",
+        "company_name": "HAR",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-03-13",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.164
+      },
+      {
+        "security_id": "SID_US_HCBK_2007_F06AA3",
+        "ticker": "HCBK",
+        "company_name": "HCBK",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-11-02",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9986
+      },
+      {
+        "security_id": "SID_US_HOT_2000_50C2B0",
+        "ticker": "HOT",
+        "company_name": "HOT",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-09-23",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.107
+      },
+      {
+        "security_id": "SID_US_HSH_1996_E69E01",
+        "ticker": "HSH",
+        "company_name": "HSH",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-06-29",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_HSP_2004_B57B07",
+        "ticker": "HSP",
+        "company_name": "HSP",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-09-03",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9995
+      },
+      {
+        "security_id": "SID_US_IGT_2001_EAA021",
+        "ticker": "IGT",
+        "company_name": "IGT",
+        "effective_from": "2010-01-01",
+        "effective_to": "2014-06-20",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_JAVA_1996_7AEA8E",
+        "ticker": "JAVA",
+        "company_name": "JAVA",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-01-27",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_JCP_1996_1CE994",
+        "ticker": "JCP",
+        "company_name": "JCP",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-12-02",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_JNS_2000_032393",
+        "ticker": "JNS",
+        "company_name": "JNS",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-11-23",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_JOY_2011_2AADAF",
+        "ticker": "JOY",
+        "company_name": "JOY",
+        "effective_from": "2011-02-28",
+        "effective_to": "2015-10-08",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_KVUE_2023_90FD39",
+        "ticker": "KVUE",
+        "company_name": "KVUE",
+        "effective_from": "2023-08-25",
+        "effective_to": "2026-08-19",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_K_1996_45D986",
+        "ticker": "K",
+        "company_name": "K",
+        "effective_from": "2010-01-01",
+        "effective_to": "2025-12-11",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_LEG_1999_C868CB",
+        "ticker": "LEG",
+        "company_name": "LEG",
+        "effective_from": "2010-01-01",
+        "effective_to": "2021-12-20",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_LLTC_2000_B3287A",
+        "ticker": "LLTC",
+        "company_name": "LLTC",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-03-13",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.1651
+      },
+      {
+        "security_id": "SID_US_LVLT_2014_72A5EA",
+        "ticker": "LVLT",
+        "company_name": "LVLT",
+        "effective_from": "2014-11-05",
+        "effective_to": "2017-10-13",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_MDP_1996_20A627",
+        "ticker": "MDP",
+        "company_name": "MDP",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-01-04",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_MEE_2008_986ACC",
+        "ticker": "MEE",
+        "company_name": "MEE",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-06-02",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_MFE_2008_7D9996",
+        "ticker": "MFE",
+        "company_name": "MFE",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-03-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_MHS_2003_97CCD0",
+        "ticker": "MHS",
+        "company_name": "MHS",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-04-02",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_MIL_1996_7DA116",
+        "ticker": "MIL",
+        "company_name": "MIL",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-07-15",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_MJN_2009_7B0F11",
+        "ticker": "MJN",
+        "company_name": "MJN",
+        "effective_from": "2010-01-01",
+        "effective_to": "2017-06-15",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_MMC_1996_8C98D8",
+        "ticker": "MMC",
+        "company_name": "MMC",
+        "effective_from": "2010-01-01",
+        "effective_to": "2026-01-14",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_MNK_2014_D396F0",
+        "ticker": "MNK",
+        "company_name": "MNK",
+        "effective_from": "2014-08-19",
+        "effective_to": "2017-07-26",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_MOLX_1999_013E84",
+        "ticker": "MOLX",
+        "company_name": "MOLX",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-12-09",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_MWV_1996_A834F2",
+        "ticker": "MWV",
+        "company_name": "MWV",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-07-02",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9995
+      },
+      {
+        "security_id": "SID_US_MWW_2001_0A3E92",
+        "ticker": "MWW",
+        "company_name": "MWW",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-12-19",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_NOVL_1996_B763BB",
+        "ticker": "NOVL",
+        "company_name": "NOVL",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-04-28",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_NSM_1996_6C581D",
+        "ticker": "NSM",
+        "company_name": "NSM",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-09-26",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_NVLS_2000_329443",
+        "ticker": "NVLS",
+        "company_name": "NVLS",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-06-05",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_NYX_2007_D24FB2",
+        "ticker": "NYX",
+        "company_name": "NYX",
+        "effective_from": "2010-01-01",
+        "effective_to": "2013-11-13",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9993
+      },
+      {
+        "security_id": "SID_US_ODP_1999_3D0465",
+        "ticker": "ODP",
+        "company_name": "ODP",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-12-20",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_PBG_2001_5DDEF9",
+        "ticker": "PBG",
+        "company_name": "PBG",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-03-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_PETM_2012_D488F1",
+        "ticker": "PETM",
+        "company_name": "PETM",
+        "effective_from": "2012-10-05",
+        "effective_to": "2015-03-12",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9989
+      },
+      {
+        "security_id": "SID_US_PLL_1996_6D7E9B",
+        "ticker": "PLL",
+        "company_name": "PLL",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-08-31",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_PSKY_2025_41414D",
+        "ticker": "PSKY",
+        "company_name": "PSKY",
+        "effective_from": "2025-08-08",
+        "effective_to": "2026-08-19",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_PTV_1999_8DFE32",
+        "ticker": "PTV",
+        "company_name": "PTV",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-11-17",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_QLGC_2000_D9FB3E",
+        "ticker": "QLGC",
+        "company_name": "QLGC",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-01-18",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_QRVO_2015_7E72F1",
+        "ticker": "QRVO",
+        "company_name": "QRVO",
+        "effective_from": "2015-06-12",
+        "effective_to": "2024-12-23",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_RSHCQ_1996_394534",
+        "ticker": "RSHCQ",
+        "company_name": "RSHCQ",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-07-01",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_RX_1996_FDD2ED",
+        "ticker": "RX",
+        "company_name": "RX",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-02-26",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_SIAL_1996_830FE3",
+        "ticker": "SIAL",
+        "company_name": "SIAL",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-11-18",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_SNI_2008_ACE07E",
+        "ticker": "SNI",
+        "company_name": "SNI",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-03-07",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_STR_2006_5500AF",
+        "ticker": "STR",
+        "company_name": "STR",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-07-01",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_SUNEQ_2007_7FE031",
+        "ticker": "SUNEQ",
+        "company_name": "SUNEQ",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-12-19",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_TECH_2021_4DB68D",
+        "ticker": "TECH",
+        "company_name": "TECH",
+        "effective_from": "2021-08-30",
+        "effective_to": "2026-08-19",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_TEG_2007_5F0EB0",
+        "ticker": "TEG",
+        "company_name": "TEG",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-06-30",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9995
+      },
+      {
+        "security_id": "SID_US_TIE_2007_A02E13",
+        "ticker": "TIE",
+        "company_name": "TIE",
+        "effective_from": "2010-01-01",
+        "effective_to": "2012-12-24",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_TLAB_1996_822ECC",
+        "ticker": "TLAB",
+        "company_name": "TLAB",
+        "effective_from": "2010-01-01",
+        "effective_to": "2011-12-21",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_TWC_2009_835C76",
+        "ticker": "TWC",
+        "company_name": "TWC",
+        "effective_from": "2010-01-01",
+        "effective_to": "2016-05-18",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 0.9996
+      },
+      {
+        "security_id": "SID_US_WBD_2010_F6AFBE",
+        "ticker": "DISCA",
+        "company_name": "WBD",
+        "effective_from": "2010-03-01",
+        "effective_to": "2018-09-23",
+        "lifecycle_status": "index_removal",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 1.0
+      },
+      {
+        "security_id": "SID_US_WIN_2006_19D2A9",
+        "ticker": "WIN",
+        "company_name": "WIN",
+        "effective_from": "2010-01-01",
+        "effective_to": "2015-04-07",
+        "lifecycle_status": "bankruptcy",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_WYND_2006_0D5A82",
+        "ticker": "WYND",
+        "company_name": "WYND",
+        "effective_from": "2010-01-01",
+        "effective_to": "2018-05-31",
+        "lifecycle_status": "unknown_delist",
+        "coverage_status": "missing_delisted",
+        "tiingo_catalog_overlap": 0.0
+      },
+      {
+        "security_id": "SID_US_XTO_2004_9E44D6",
+        "ticker": "XTO",
+        "company_name": "XTO",
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-06-28",
+        "lifecycle_status": "merger_cash",
+        "coverage_status": "rate_limited",
+        "tiingo_catalog_overlap": 1.0
+      }
+    ],
+    "survivorship_bias_analysis": {
+      "total_unique_sp500_since_2010": 821,
+      "total_missing_price_stocks": 138,
+      "missing_due_to_rate_limit_resumable": 66,
+      "missing_by_lifecycle": {
+        "merger_cash": 85,
+        "index_removal": 13,
+        "unknown_delist": 23,
+        "active": 8,
+        "bankruptcy": 9
+      },
+      "avg_price_coverage_2010_2015_pct": 82.65,
+      "avg_price_coverage_2016_2026_pct": 96.09,
+      "avg_price_coverage_oos_2020_2026_pct": 97.48,
+      "estimated_ew_overstatement_severe_bps_per_yr": 17.65,
+      "estimated_ew_net_bias_mixed_bps_per_yr": 1.47,
+      "honest_conclusion": "Missing stocks are concentrated in earlier years (2010-2015 avg price coverage 82.65% vs 2020-2026 OOS avg coverage 97.48%). Of 138 missing entities, 9 are bankruptcies/distressed delistings, 85 are M&A buyouts (which historically exit at takeover premiums rather than losses), and 23 are unverified delistings (66 resumable once free Tiingo hourly/monthly quota resets). Under a severe stress assumption (-90% bankruptcy, -30% unknown), residual survivorship bias in an equal-weight S&P 500 backtest is bounded at ~17.6 bps/yr (mixed M&A+bankruptcy net ~1.5 bps/yr). Survivorship bias is SUBSTANTIALLY reduced relative to fixed_99, NOT claimed to be 100% eliminated under free data constraints."
+    }
+  },
+  "issues": [
+    {
+      "issue_id": "fdd770b3125e03d4",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2022-08-04",
+      "metric_value": 25999900.000000004,
+      "message": "Extreme 1-day adjusted return +25999900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "4530bf26e5a5d4a6",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2022-05-11",
+      "metric_value": 699900.0000000001,
+      "message": "Extreme 1-day adjusted return +699900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "4fa40af8b17b9f0c",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2025-01-22",
+      "metric_value": 300200.0,
+      "message": "Extreme 1-day adjusted return +300200.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "ec724ed6b84d71bd",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2023-07-10",
+      "metric_value": 99900.00000000001,
+      "message": "Extreme 1-day adjusted return +99900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "43226b4a0f945e14",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2023-10-12",
+      "metric_value": 12900.0,
+      "message": "Extreme 1-day adjusted return +12900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "c2f2f58955db8cea",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2023-11-15",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "1e2e00eb4de8758f",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2025-03-17",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "df5f80bce665f4bb",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2025-08-29",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "643a5700d21a41af",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2025-11-17",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "2959cc187739f549",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2025-12-24",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "82bdd195a5d38907",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "SIVB (SEC_US_0000719739)",
+      "sample_date": "2024-03-12",
+      "metric_value": 8361.538461538461,
+      "message": "Extreme 1-day adjusted return +8361.5% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "9ad638d099cc63eb",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "SIVB (SEC_US_0000719739)",
+      "sample_date": "2024-03-06",
+      "metric_value": 5284.615384615386,
+      "message": "Extreme 1-day adjusted return +5284.6% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "5a93e31ac1726d80",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "CHK (SID_US_CHK_2006_78892D)",
+      "sample_date": "2024-10-04",
+      "metric_value": 2570.8196721311474,
+      "message": "Extreme 1-day adjusted return +2570.8% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "fcea9a2fcc2dff3f",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "CPWR (SEC_US_0000827099)",
+      "sample_date": "2025-09-25",
+      "metric_value": 2100.0000436557466,
+      "message": "Extreme 1-day adjusted return +2100.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "a81a4e89c332a898",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "CPWR (SEC_US_0000827099)",
+      "sample_date": "2023-09-18",
+      "metric_value": 1566.6665502513504,
+      "message": "Extreme 1-day adjusted return +1566.7% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "30664a1eef93e9b2",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2023-04-04",
+      "metric_value": 900.0000000000002,
+      "message": "Extreme 1-day adjusted return +900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "b97ac13e4e440c4d",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2021-12-30",
+      "metric_value": 900.0,
+      "message": "Extreme 1-day adjusted return +900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "f44b54b21ce3fce5",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "FRC (SID_US_FRC_2019_99128E)",
+      "sample_date": "2026-10-02",
+      "metric_value": 700.0,
+      "message": "Extreme 1-day adjusted return +700.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "a7bb339d77ef8a57",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "FRC (SID_US_FRC_2019_99128E)",
+      "sample_date": "2026-03-13",
+      "metric_value": 650.0,
+      "message": "Extreme 1-day adjusted return +650.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "4e7c7e6d56a74843",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "CPWR (SEC_US_0000827099)",
+      "sample_date": "2025-10-31",
+      "metric_value": 614.2857237890062,
+      "message": "Extreme 1-day adjusted return +614.3% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "1db9cb2a88a7bd7a",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "CPWR (SEC_US_0000827099)",
+      "sample_date": "2025-10-29",
+      "metric_value": 599.9999927240422,
+      "message": "Extreme 1-day adjusted return +600.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "381ad8c779312da5",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "CPWR (SEC_US_0000827099)",
+      "sample_date": "2025-12-19",
+      "metric_value": 592.3076606206818,
+      "message": "Extreme 1-day adjusted return +592.3% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "5f3e7bb3f320dc9c",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "FRC (SID_US_FRC_2019_99128E)",
+      "sample_date": "2025-05-21",
+      "metric_value": 540.0,
+      "message": "Extreme 1-day adjusted return +540.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "b68b65192d5dd7d4",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "CPWR (SEC_US_0000827099)",
+      "sample_date": "2025-06-10",
+      "metric_value": 500.00004365574677,
+      "message": "Extreme 1-day adjusted return +500.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "4c536f803feb52ea",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:26Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "ENDP (SEC_US_0001593034)",
+      "sample_date": "2024-04-15",
+      "metric_value": 500.0,
+      "message": "Extreme 1-day adjusted return +500.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "a4c529ef29eb7b2d",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:27Z",
+      "category": "adj_factor_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "PARA (SEC_US_0001826011)",
+      "sample_date": "2013-05-02",
+      "metric_value": 15.00002875000719,
+      "message": "adj_factor shifted 15.0% without recorded dividend/split (possible spin-off/special dist)"
+    },
+    {
+      "issue_id": "066785298f8af33a",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:27Z",
+      "category": "financial_anomalies",
+      "severity": "WARNING",
+      "table_name": "fundamentals_pit",
+      "entity": "assets/shares",
+      "sample_date": null,
+      "metric_value": 172.0,
+      "message": "172 rows with non-positive assets or shares_outstanding"
+    },
+    {
+      "issue_id": "687a80860e6dc840",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:27Z",
+      "category": "financial_anomalies",
+      "severity": "INFO",
+      "table_name": "fundamentals_pit",
+      "entity": "restatements",
+      "sample_date": null,
+      "metric_value": 21179.0,
+      "message": "Tracked 93,967 bi-temporal SEC restatements (21,179 with |delta| > 10%)"
+    },
+    {
+      "issue_id": "b77b5b085a5c29fb",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:27Z",
+      "category": "multi_source_conflicts",
+      "severity": "INFO",
+      "table_name": "prices_daily",
+      "entity": "tiingo_vs_yfinance",
+      "sample_date": null,
+      "metric_value": 0.016191285754763928,
+      "message": "68 of 419,979 overlapping bars (0.016%) differ in raw close by > 0.5% (Tiingo prioritized)"
+    },
+    {
+      "issue_id": "319245bad465eaf9",
+      "run_id": "dq_20261217_233523",
+      "detected_at": "2026-12-17T23:35:27Z",
+      "category": "historical_coverage",
+      "severity": "INFO",
+      "table_name": "universe_membership",
+      "entity": "sp500_pit",
+      "sample_date": null,
+      "metric_value": 97.48,
+      "message": "Missing stocks are concentrated in earlier years (2010-2015 avg price coverage 82.65% vs 2020-2026 OOS avg coverage 97.48%). Of 138 missing entities, 9 are bankruptcies/distressed delistings, 85 are M&A buyouts (which historically exit at takeover premiums rather than losses), and 23 are unverified delistings (66 resumable once free Tiingo hourly/monthly quota resets). Under a severe stress assump"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "artifact_type": "PRE_TRADE_SNAPSHOT",
+  "version_id": "frozen_base32_v1",
+  "description": "Frozen Base32 (32 factors, 5-seed consensus Ensemble) + Phase 4.1 buf_h30_b10_d2_w025",
+  "frozen_as_of_cutoff": "2026-12-14",
+  "frozen_at_utc": "2026-12-17T15:45:34+00:00",
+  "config_sha256": "4bcd4c31e87ef4c71b9649998d96c75d5e1a38a95a4a9ccd49b997d88feb2acf",
+  "factor_set_sha256": "c34b6c67d34e6703a7846a4f325f529b4e92341f78902f0fb27492fb982dfd34",
+  "signal_date": "2026-12-14",
+  "target_execution_date": "2026-12-15",
+  "target_holdings_count": 10,
+  "target_cash_weight": 0.6,
+  "target_weights": {
+    "SMCI": 0.045547,
+    "INTC": 0.035596,
+    "AMAT": 0.042792,
+    "NVDA": 0.037249,
+    "COIN": 0.1,
+    "KLAC": 0.036478,
+    "AMD": 0.027507,
+    "LRCX": 0.029144,
+    "MU": 0.023008,
+    "TER": 0.022679
+  },
+  "top_30_predictions": [
+    {
+      "rank": 1,
+      "ticker": "SMCI",
+      "sector": "Information Technology",
+      "score": 5.083798,
+      "target_weight": 0.045547
+    },
+    {
+      "rank": 2,
+      "ticker": "INTC",
+      "sector": "Information Technology",
+      "score": 4.653297,
+      "target_weight": 0.035596
+    },
+    {
+      "rank": 3,
+      "ticker": "AMAT",
+      "sector": "Information Technology",
+      "score": 3.84706,
+      "target_weight": 0.042792
+    },
+    {
+      "rank": 4,
+      "ticker": "NVDA",
+      "sector": "Information Technology",
+      "score": 3.562059,
+      "target_weight": 0.037249
+    },
+    {
+      "rank": 5,
+      "ticker": "COIN",
+      "sector": "Financials",
+      "score": 3.482845,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 6,
+      "ticker": "KLAC",
+      "sector": "Information Technology",
+      "score": 3.477486,
+      "target_weight": 0.036478
+    },
+    {
+      "rank": 7,
+      "ticker": "AMD",
+      "sector": "Information Technology",
+      "score": 3.472322,
+      "target_weight": 0.027507
+    },
+    {
+      "rank": 8,
+      "ticker": "LRCX",
+      "sector": "Information Technology",
+      "score": 3.428444,
+      "target_weight": 0.029144
+    },
+    {
+      "rank": 9,
+      "ticker": "MU",
+      "sector": "Information Technology",
+      "score": 3.384407,
+      "target_weight": 0.023008
+    },
+    {
+      "rank": 10,
+      "ticker": "TER",
+      "sector": "Information Technology",
+      "score": 3.223071,
+      "target_weight": 0.022679
+    },
+    {
+      "rank": 11,
+      "ticker": "HPE",
+      "sector": "Information Technology",
+      "score": 2.992937,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 12,
+      "ticker": "QCOM",
+      "sector": "Information Technology",
+      "score": 2.521737,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 13,
+      "ticker": "VRT",
+      "sector": "Industrials",
+      "score": 2.518348,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 14,
+      "ticker": "MRVL",
+      "sector": "Information Technology",
+      "score": 2.467195,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 15,
+      "ticker": "ON",
+      "sector": "Information Technology",
+      "score": 2.457326,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 16,
+      "ticker": "FIX",
+      "sector": "Industrials",
+      "score": 2.413481,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 17,
+      "ticker": "FCX",
+      "sector": "Materials",
+      "score": 2.407514,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 18,
+      "ticker": "GLW",
+      "sector": "Information Technology",
+      "score": 2.36323,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 19,
+      "ticker": "MCHP",
+      "sector": "Information Technology",
+      "score": 2.309619,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 20,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "score": 2.284787,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 21,
+      "ticker": "RDDT",
+      "sector": "Communication Services",
+      "score": 2.097242,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 22,
+      "ticker": "TXN",
+      "sector": "Information Technology",
+      "score": 2.033681,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 23,
+      "ticker": "ADI",
+      "sector": "Information Technology",
+      "score": 1.936878,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 24,
+      "ticker": "DELL",
+      "sector": "Information Technology",
+      "score": 1.834482,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 25,
+      "ticker": "NXPI",
+      "sector": "Information Technology",
+      "score": 1.787244,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 26,
+      "ticker": "HOOD",
+      "sector": "Financials",
+      "score": 1.752685,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 27,
+      "ticker": "MPWR",
+      "sector": "Information Technology",
+      "score": 1.747069,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 28,
+      "ticker": "META",
+      "sector": "Communication Services",
+      "score": 1.741613,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 29,
+      "ticker": "Q",
+      "sector": "Information Technology",
+      "score": 1.689344,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 30,
+      "ticker": "IVZ",
+      "sector": "Financials",
+      "score": 1.663526,
+      "target_weight": 0.0
+    }
+  ]
+}

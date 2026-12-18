@@ -1,0 +1,201 @@
+{
+  "mode": "control",
+  "generated_at_et": "2026-12-18 06:48:00 EST",
+  "llm_calls": 0,
+  "label": "Forward control group",
+  "evidence": "Orders of all six were on disk before the opening bell.",
+  "only_difference": "market cap: version 2 share counts, available for the signal day",
+  "common_window": {
+    "start": null,
+    "end": null,
+    "days": 0,
+    "stopped_at": null,
+    "reason": null
+  },
+  "benchmark": {
+    "comparison": "SPY total return, as in the forward ledger: entry at the first open with 5 bps slippage and 10 bps fee.",
+    "proxy": "S&P 500 members on each date, weighted by SPY's own share counts from the latest SEC N-PORT filing public before that date; weights drift with prices. Sector returns come from the same constituents.",
+    "sector_labels": "PIT sector map of the lake (SEC SIC codes plus documented GICS changes), an approximation of licensed GICS.",
+    "filings": [],
+    "max_filled_weight": null,
+    "filled_from_market_cap": [],
+    "excluded": [],
+    "min_members_used": null
+  },
+  "method": {
+    "day": "Previous close to open on the old holdings, then fills at the open, then open to close on the new holdings.",
+    "selection": "Stock selection uses the portfolio's sector weight, so it includes the interaction term.",
+    "costs": "Commission and slippage are each counted once, against the opening price.",
+    "linking": "Carino logarithmic linking, no residual.",
+    "sharpe": "Zero risk-free rate, 252 days a year, shown from 60 days.",
+    "turnover": "Bought plus sold value divided by net asset value, summed over days."
+  },
+  "reconciliation": {
+    "tolerance": 5e-06,
+    "max_abs_error": null,
+    "ok": null
+  },
+  "strategies": [
+    {
+      "strategy_id": "orig_base32",
+      "label": "Original Base32",
+      "recorded_days": 0,
+      "result": null,
+      "daily": [],
+      "valuation": []
+    },
+    {
+      "strategy_id": "orig_deepseek_pareto",
+      "label": "Original DeepSeek-enhanced",
+      "recorded_days": 0,
+      "result": null,
+      "daily": [],
+      "valuation": []
+    },
+    {
+      "strategy_id": "challenger_ensemble_deepseek",
+      "label": "Ensemble + DeepSeek",
+      "recorded_days": 0,
+      "result": null,
+      "daily": [],
+      "valuation": []
+    },
+    {
+      "strategy_id": "ctl_orig_base32",
+      "label": "Original Base32 (control)",
+      "recorded_days": 0,
+      "result": null,
+      "daily": [],
+      "valuation": []
+    },
+    {
+      "strategy_id": "ctl_orig_deepseek_pareto",
+      "label": "Original DeepSeek-enhanced (control)",
+      "recorded_days": 0,
+      "result": null,
+      "daily": [],
+      "valuation": []
+    },
+    {
+      "strategy_id": "ctl_challenger_ensemble_deepseek",
+      "label": "Ensemble + DeepSeek (control)",
+      "recorded_days": 0,
+      "result": null,
+      "daily": [],
+      "valuation": []
+    }
+  ],
+  "pairs": [
+    {
+      "frozen": "orig_base32",
+      "control": "ctl_orig_base32",
+      "label": "Original Base32",
+      "orders": {
+        "frozen_entry": "2026-12-18",
+        "control_entry": "2026-12-18",
+        "both_before_open": true,
+        "control_saved_et": "2026-12-18 06:43:21 EST",
+        "only_frozen": [
+          "AAPL",
+          "FICO",
+          "FIX",
+          "PLTR"
+        ],
+        "only_control": [
+          "LEN",
+          "MOS",
+          "RDDT",
+          "SMCI"
+        ],
+        "shared": [
+          "CRWD",
+          "NEM",
+          "SNDK",
+          "SWKS",
+          "TWLO",
+          "VRT"
+        ],
+        "weight_moved": 0.3262125,
+        "frozen_cash": 0.4,
+        "control_cash": 0.2
+      },
+      "difference": null
+    },
+    {
+      "frozen": "orig_deepseek_pareto",
+      "control": "ctl_orig_deepseek_pareto",
+      "label": "Original DeepSeek-enhanced",
+      "orders": {
+        "frozen_entry": "2026-12-18",
+        "control_entry": "2026-12-18",
+        "both_before_open": true,
+        "control_saved_et": "2026-12-18 06:43:21 EST",
+        "only_frozen": [
+          "FDS",
+          "NEM",
+          "RDDT",
+          "WSM"
+        ],
+        "only_control": [
+          "ARE",
+          "GPN",
+          "IVZ",
+          "LEN"
+        ],
+        "shared": [
+          "FICO",
+          "FOXA",
+          "MOS",
+          "SNDK",
+          "SWKS",
+          "TWLO"
+        ],
+        "weight_moved": 0.40981850000000003,
+        "frozen_cash": 0.1,
+        "control_cash": 0.1
+      },
+      "difference": null
+    },
+    {
+      "frozen": "challenger_ensemble_deepseek",
+      "control": "ctl_challenger_ensemble_deepseek",
+      "label": "Ensemble + DeepSeek",
+      "orders": {
+        "frozen_entry": "2026-12-18",
+        "control_entry": "2026-12-18",
+        "both_before_open": true,
+        "control_saved_et": "2026-12-18 06:43:21 EST",
+        "only_frozen": [
+          "CRWD",
+          "PTC",
+          "RDDT"
+        ],
+        "only_control": [
+          "ARE",
+          "GPN",
+          "IVZ"
+        ],
+        "shared": [
+          "FICO",
+          "MOS",
+          "NEM",
+          "SNDK",
+          "SWKS",
+          "TWLO",
+          "WSM"
+        ],
+        "weight_moved": 0.281173,
+        "frozen_cash": 0.3,
+        "control_cash": 0.1
+      },
+      "difference": null
+    }
+  ],
+  "first_window": {
+    "target_days": 5,
+    "completed_days": 0,
+    "complete": false,
+    "entry_date": "2026-12-18",
+    "expected_complete_date": "2026-12-24"
+  }
+}

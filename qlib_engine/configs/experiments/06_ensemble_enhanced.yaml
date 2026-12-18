@@ -1,0 +1,30 @@
+experiment_name: alphapulse_acceptance_8groups
+run_name: 06_ensemble_enhanced
+description: "Acceptance Group 6: Ensemble Enhanced (32 factors), T-1 close signal -> T open execution, 10bps fee + 5bps slippage/side."
+universe: sp500_leaders99
+signal:
+  model_id: ensemble|enhanced
+  signal_mode: pure_alpha
+  model_version: v1_enhanced
+strategy:
+  name: topk_inv_vol
+  top_k: 12
+  rebalance_period: 5
+  rebalance_offset: 0
+  max_single_weight: 0.10
+  max_sector_weight: 0.30
+  target_exposure: 1.0
+backtest:
+  start_time: "2024-01-03"
+  end_time: "2026-11-18"
+  account: 1000000.0
+  benchmark: SPY
+  deal_price: open
+  open_cost_bps: 10.0
+  close_cost_bps: 10.0
+  slippage_bps: 5.0
+  signal_shift_days: 1
+tags:
+  suite: acceptance_8groups
+  group: "06"
+  feature_set: enhanced_32

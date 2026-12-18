@@ -119,12 +119,12 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   height: var(--topbar-h);
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 0 14px;
+  gap: 10px;
+  padding: 0 12px;
   background: var(--card);
   border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 8px; flex: none; }
+.brand { display: flex; align-items: center; gap: 7px; flex: none; }
 .brand-mark {
   display: inline-grid;
   place-items: center;
@@ -136,17 +136,19 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   font: 700 11px var(--mono);
   letter-spacing: 0.02em;
 }
-.brand-name { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; }
-.tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.brand-name { font-weight: 700; font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; }
+.tabs { display: flex; gap: 1px; min-width: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
   background: transparent;
   border: 0;
   color: var(--muted);
-  padding: 6px 11px;
+  padding: 5px 7px;
   border-radius: 6px;
+  font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
+  flex: none;
 }
 .tab:hover { color: var(--text); background: var(--hover); }
 .tab.active { color: var(--text); background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
@@ -373,6 +375,7 @@ main { flex: 1; padding: 10px 12px; min-width: 0; }
 .seg button + button { border-left: 1px solid var(--line-strong); }
 .seg button:hover { color: var(--text); }
 .seg button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#rl-audit-tabs { flex-wrap: wrap; max-width: 100%; }
 .seg-full { display: flex; width: 100%; }
 .seg-full button { flex: 1; }
 .seg-sm button { font-size: 10.5px; padding: 3px 4px; }
@@ -679,6 +682,23 @@ details pre { white-space: pre-wrap; font-size: 11.5px; max-height: 320px; overf
 .side-stop { background: color-mix(in srgb, var(--down) 18%, transparent); color: var(--down); }
 .thesis-cell { max-width: 290px; white-space: normal; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 
+/* ------------------------------------------------------------------ Qlib Research Lab */
+.rl-banner {
+  background: color-mix(in srgb, var(--warn) 10%, var(--card-2));
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--line));
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: var(--text);
+  line-height: 1.45;
+}
+.rl-yaml-wrap { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+.rl-yaml-wrap summary { cursor: pointer; user-select: none; }
+.rl-yaml-controls { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.rl-yaml-editor { width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px; }
+.rl-job-status { margin-top: 8px; min-height: 18px; }
+.rl-progress { height: 5px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+.rl-progress > div { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
 /* ------------------------------------------------------------------ responsive */
 @media (max-width: 1180px) {
   .brand-name { display: none; }
@@ -702,3 +722,13 @@ details pre { white-space: pre-wrap; font-size: 11.5px; max-height: 320px; overf
   .news-item { grid-template-columns: 70px minmax(0, 1fr); }
   .news-item .stance { display: none; }
 }
+.ec-note { white-space: normal; max-width: 240px; margin-left: auto; }
+
+.trail { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.trail-step { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--card-2); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.trail-step p { margin: 0; }
+.trail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.trail-main { font: 600 12.5px var(--mono); overflow-wrap: anywhere; }
+.trail-links { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+tr.row-selected > td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+#fl-report-title, #rl-audit-tabs, #rl-trail { scroll-margin-top: 76px; }

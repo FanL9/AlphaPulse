@@ -1,8 +1,27 @@
-# Secrets & local virtual environment (never commit)
+# Secrets & local virtual environments (never commit)
 .env
 .venv/
+.venv-qlib/
 **/__pycache__/
 *.pyc
+
+# Qlib binary dataset & MLflow runtime store (reproducible via qlib_engine)
+data/qlib/us_data/
+data/qlib/mlruns/
+data/qlib/mlflow.db
+data/qlib/jobs/
+data/lake/raw/
+data/lake/features/
+# Vendor prices (rebuild with pit_data.pipeline), run logs, downloaded language models
+data/lake/cleaned/
+data/lake/snapshots/
+data/qlib/logs/
+data/qlib/forward_shadow/daily_scheduler.log
+data/hf_cache/
+mlruns/
+data/lake/catalog.duckdb*
+.pytest_cache/
+.pytest_tmp/
 
 # Large intermediate offline-research caches (>50 MB, reproducible via scripts; excluded for GitHub 100 MB limit)
 data/live_store_local/

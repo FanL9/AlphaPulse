@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data_pipeline"))      # reuse the snapshot pipeline (filing_text, config)
 load_dotenv(ROOT / ".env")
+os.environ.setdefault("HF_HOME", str(ROOT / "data" / "hf_cache"))      # model files stay with the project, not in the user profile
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 

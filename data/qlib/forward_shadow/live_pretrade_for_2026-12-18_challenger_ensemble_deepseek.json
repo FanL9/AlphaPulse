@@ -1,0 +1,292 @@
+{
+  "artifact_type": "VERIFIED_LIVE_PRETRADE_SNAPSHOT",
+  "strategy_id": "challenger_ensemble_deepseek",
+  "strategy_label": "新挑战者 Ensemble + DeepSeek (Phase 4.2 · 32+8 Pareto 5组 · Ridge+LGBM Reg)",
+  "signal_date": "2026-12-17",
+  "target_execution_date": "2026-12-18",
+  "target_exec_open_et": "2026-12-18 09:30:00 EST",
+  "freeze_ts_et": "2026-12-17 10:45:03 EST",
+  "prediction_ts_et": "2026-12-17 10:45:03 EST",
+  "persisted_ts_et": "2026-12-17 17:17:28 EST",
+  "config_sha256": "b056946a8b424aa40ca76bb9348ec8886e42e4652e11632802c5bcb15f1096ca",
+  "factor_set_sha256": "d382526fe2ec8c4815c12be8926089f812850bfa687105dbdf95390d820dd517",
+  "model_params": {
+    "id": "ensemble_ridge50_lgbm50",
+    "components": [
+      "ridge",
+      "lgbm_reg"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "normalization": "daily_cross_sectional_zscore"
+  },
+  "strategy_params": {
+    "name": "topk_rank_buffer",
+    "top_k": 12,
+    "n_drop": 4,
+    "hold_rank_buffer": 30,
+    "buy_rank_threshold": 10,
+    "max_drop_per_rebalance": 2,
+    "weight_drift_band": 0.025,
+    "base_weighting": "topk_inv_vol",
+    "rebalance_period": 5,
+    "rebalance_offset": 0,
+    "max_single_weight": 0.1,
+    "max_sector_weight": 0.3,
+    "target_exposure": 1.0,
+    "fill_from_next_rank": false,
+    "vol_lookback": 60,
+    "cov_lookback": 120,
+    "risk_aversion": 12.0,
+    "rank_tilt": true,
+    "custom_class": null,
+    "custom_kwargs": {}
+  },
+  "target_holdings_count": 10,
+  "target_invested_weight": 0.7,
+  "target_cash_weight": 0.3,
+  "sector_weights": {
+    "Information Technology": 0.3,
+    "Materials": 0.2,
+    "Consumer Discretionary": 0.1,
+    "Communication Services": 0.1
+  },
+  "target_weights": {
+    "TWLO": 0.065917,
+    "SWKS": 0.075504,
+    "SNDK": 0.034676,
+    "NEM": 0.1,
+    "FICO": 0.04273,
+    "MOS": 0.1,
+    "CRWD": 0.044569,
+    "WSM": 0.1,
+    "PTC": 0.036604,
+    "RDDT": 0.1
+  },
+  "top_30_predictions": [
+    {
+      "rank": 1,
+      "ticker": "TWLO",
+      "sector": "Information Technology",
+      "score": 3.968062,
+      "target_weight": 0.065917
+    },
+    {
+      "rank": 2,
+      "ticker": "SWKS",
+      "sector": "Information Technology",
+      "score": 3.300052,
+      "target_weight": 0.075504
+    },
+    {
+      "rank": 3,
+      "ticker": "SNDK",
+      "sector": "Information Technology",
+      "score": 2.386081,
+      "target_weight": 0.034676
+    },
+    {
+      "rank": 4,
+      "ticker": "NEM",
+      "sector": "Materials",
+      "score": 2.376529,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 5,
+      "ticker": "FICO",
+      "sector": "Information Technology",
+      "score": 2.315144,
+      "target_weight": 0.04273
+    },
+    {
+      "rank": 6,
+      "ticker": "MOS",
+      "sector": "Materials",
+      "score": 2.282769,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 7,
+      "ticker": "CRWD",
+      "sector": "Information Technology",
+      "score": 2.033937,
+      "target_weight": 0.044569
+    },
+    {
+      "rank": 8,
+      "ticker": "WSM",
+      "sector": "Consumer Discretionary",
+      "score": 2.013734,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 9,
+      "ticker": "PTC",
+      "sector": "Information Technology",
+      "score": 1.773538,
+      "target_weight": 0.036604
+    },
+    {
+      "rank": 10,
+      "ticker": "RDDT",
+      "sector": "Communication Services",
+      "score": 1.768642,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 11,
+      "ticker": "AAPL",
+      "sector": "Information Technology",
+      "score": 1.650557,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 12,
+      "ticker": "FOXA",
+      "sector": "Communication Services",
+      "score": 1.640555,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 13,
+      "ticker": "IT",
+      "sector": "Information Technology",
+      "score": 1.626051,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 14,
+      "ticker": "XYZ",
+      "sector": "Financials",
+      "score": 1.568275,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 15,
+      "ticker": "FDS",
+      "sector": "Financials",
+      "score": 1.559904,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 16,
+      "ticker": "LYV",
+      "sector": "Communication Services",
+      "score": 1.542039,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 17,
+      "ticker": "VEEV",
+      "sector": "Health Care",
+      "score": 1.5243,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 18,
+      "ticker": "VRSN",
+      "sector": "Information Technology",
+      "score": 1.506635,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 19,
+      "ticker": "UAL",
+      "sector": "Industrials",
+      "score": 1.465226,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 20,
+      "ticker": "MCK",
+      "sector": "Health Care",
+      "score": 1.46102,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 21,
+      "ticker": "PYPL",
+      "sector": "Financials",
+      "score": 1.441764,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 22,
+      "ticker": "MSCI",
+      "sector": "Financials",
+      "score": 1.387083,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 23,
+      "ticker": "DXCM",
+      "sector": "Health Care",
+      "score": 1.380563,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 24,
+      "ticker": "HPQ",
+      "sector": "Information Technology",
+      "score": 1.359867,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 25,
+      "ticker": "OKTA",
+      "sector": "Information Technology",
+      "score": 1.350296,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 26,
+      "ticker": "DE",
+      "sector": "Industrials",
+      "score": 1.32651,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 27,
+      "ticker": "DELL",
+      "sector": "Information Technology",
+      "score": 1.31962,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 28,
+      "ticker": "VRT",
+      "sector": "Industrials",
+      "score": 1.303665,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 29,
+      "ticker": "STLD",
+      "sector": "Materials",
+      "score": 1.301147,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 30,
+      "ticker": "GS",
+      "sector": "Financials",
+      "score": 1.269458,
+      "target_weight": 0.0
+    }
+  ],
+  "provenance": {
+    "freeze_ts_et": "2026-12-17 10:45:03 EST",
+    "prediction_ts_et": "2026-12-17 10:45:03 EST",
+    "persisted_ts_et": "2026-12-17 17:17:28 EST",
+    "effective_proof_ts_et": "2026-12-17 17:17:28 EST",
+    "target_exec_open_et": "2026-12-18 09:30:00 EST",
+    "lead_minutes_before_open": 972.53,
+    "pretrade_valid": true,
+    "classification": "LIVE_FORWARD_VERIFIED",
+    "first_eligible_exec_open_et": "2026-12-18 09:30:00 EST",
+    "first_eligible_exec_date": "2026-12-18"
+  }
+}

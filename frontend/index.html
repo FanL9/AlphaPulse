@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=15">
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -30,8 +30,11 @@
     <nav class="tabs" aria-label="Views">
       <button class="tab active" data-view="stock">Workspace</button>
       <button class="tab" data-view="portfolio">Portfolio Lab</button>
+      <button class="tab" data-view="research">Research Lab</button>
+      <button class="tab" data-view="factors">Factor Lab</button>
+      <button class="tab" data-view="datacenter">Data Center</button>
       <button class="tab" data-view="fund">AI Paper Fund</button>
-      <button class="tab" data-view="ranking">Market Map &amp; Ranking</button>
+      <button class="tab" data-view="ranking">Market Map</button>
       <button class="tab" data-view="forward">Forward Test</button>
       <button class="tab" data-view="about">Methodology</button>
     </nav>
@@ -331,6 +334,332 @@
       </div>
     </section>
 
+    <!-- ============================================================ Qlib Research Lab & Experiment Center -->
+    <section class="view" id="view-research">
+      <div class="card">
+        <div class="card-title"><span>Research Trail <span class="muted">· from data to conclusion</span></span></div>
+        <div id="rl-trail" class="trail"><p class="muted small">Loading…</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>Qlib Research Lab &amp; Experiment Center <span class="muted" id="rl-engine-meta">· Microsoft Qlib REG_US Engine</span></span>
+          <div class="inline-controls">
+            <span id="rl-status-pill" class="pill neutral">Engine –</span>
+            <button type="button" id="rl-sync-btn" class="btn-ghost" title="Sync Tiingo prices to Qlib REG_US binary store">Sync Qlib Data</button>
+            <button type="button" id="rl-cv-btn" class="btn-ghost" title="Cross-validate Qlib vs Legacy portfolio/backtest.py">Cross-Validate vs Legacy</button>
+            <button type="button" id="rl-run-btn" class="btn-primary">Run Qlib Experiment</button>
+          </div>
+        </div>
+        <div id="rl-disclosure" class="rl-banner small"></div>
+
+        <div class="opt-controls gap-top">
+          <label>PIT Universe
+            <select id="rl-universe">
+              <option value="sp500_leaders99" selected>Fixed 99 Leaders (Phase 1 Control)</option>
+              <option value="sector_top9_pit">Dynamic Sector Top-9 PIT</option>
+              <option value="sp500_pit">Dynamic S&amp;P 500 PIT</option>
+              <option value="fixed_99">Fixed 99 (Lakehouse ID)</option>
+            </select>
+          </label>
+          <label>Data Snapshot
+            <select id="rl-snapshot">
+              <option value="">Latest Snapshot</option>
+            </select>
+          </label>
+          <label>Model / Signal
+            <select id="rl-model">
+              <option value="ridge|enhanced" selected>Ridge Enhanced (32 factors)</option>
+              <option value="ridge|benchmark">Ridge Benchmark (24 factors)</option>
+              <option value="lgbm|enhanced">LightGBM Enhanced (32 factors)</option>
+              <option value="lgbm|benchmark">LightGBM Benchmark (24 factors)</option>
+              <option value="ensemble|enhanced">Ensemble Enhanced (32 factors)</option>
+              <option value="ensemble|benchmark">Ensemble Benchmark (24 factors)</option>
+              <option value="equal_weight">Equal Weight (99 Leaders)</option>
+              <option value="spy">SPY Benchmark</option>
+            </select>
+          </label>
+          <label>Signal Alignment (CAPM)
+            <select id="rl-signal-mode">
+              <option value="pure_alpha" selected>Pure Alpha (Demeaned)</option>
+              <option value="raw_pred">Raw Offline Pred</option>
+              <option value="dynamic_capm">Dynamic CAPM (Alpha + β·SPY)</option>
+            </select>
+          </label>
+          <label>Strategy
+            <select id="rl-strategy">
+              <option value="topk_inv_vol" selected>Top-K Inverse Volatility</option>
+              <option value="topk_rank_buffer">Top-K Low-Turnover Rank Buffer (Phase 4)</option>
+              <option value="topk_equal">Top-K Equal Weight</option>
+              <option value="topk_hrp">Top-K HRP (Alpha Tilted)</option>
+              <option value="topk_mvo">Top-K Mean-Variance (Ledoit-Wolf)</option>
+              <option value="topk_dropout">Qlib Native TopkDropout</option>
+              <option value="equal_weight_universe">Equal Weight 99 Universe</option>
+              <option value="spy_buy_hold">SPY Buy &amp; Hold</option>
+            </select>
+          </label>
+          <label class="rl-buf-ctl" style="display:none">Hold Buffer Rank
+            <input id="rl-hold-buffer" type="number" value="24" min="1" max="200" step="1">
+          </label>
+          <label class="rl-buf-ctl" style="display:none">Buy Rank Cap
+            <input id="rl-buy-threshold" type="number" value="12" min="1" max="200" step="1">
+          </label>
+          <label class="rl-buf-ctl" style="display:none">Max Drop / Reb
+            <input id="rl-max-drop" type="number" value="3" min="1" max="50" step="1">
+          </label>
+          <label class="rl-buf-ctl" style="display:none">Drift Band
+            <input id="rl-drift-band" type="number" value="0.025" min="0" max="0.20" step="0.005">
+          </label>
+          <label>Top-K
+            <input id="rl-topk" type="number" value="12" min="1" max="99" step="1">
+          </label>
+          <label>Rebalance (Days)
+            <select id="rl-reb-period">
+              <option value="1">1d (Daily)</option>
+              <option value="5" selected>5d (Weekly)</option>
+              <option value="10">10d (Biweekly)</option>
+              <option value="20">20d (Monthly)</option>
+            </select>
+          </label>
+          <label>Start Offset
+            <select id="rl-reb-offset">
+              <option value="0" selected>Offset 0</option>
+              <option value="1">Offset 1</option>
+              <option value="2">Offset 2</option>
+              <option value="3">Offset 3</option>
+              <option value="4">Offset 4</option>
+            </select>
+          </label>
+          <label>Max Stock
+            <select id="rl-max-single">
+              <option value="0.08">8%</option>
+              <option value="0.10" selected>10%</option>
+              <option value="0.15">15%</option>
+              <option value="0.20">20%</option>
+            </select>
+          </label>
+          <label>Max Sector
+            <select id="rl-max-sector">
+              <option value="0.20">20%</option>
+              <option value="0.25">25%</option>
+              <option value="0.30" selected>30%</option>
+              <option value="0.40">40%</option>
+            </select>
+          </label>
+          <label>Fee (bps/side)
+            <select id="rl-cost-bps">
+              <option value="0">0 bps</option>
+              <option value="5">5 bps</option>
+              <option value="10" selected>10 bps</option>
+              <option value="25">25 bps</option>
+              <option value="50">50 bps</option>
+            </select>
+          </label>
+          <label>Slippage (bps/side)
+            <select id="rl-slippage-bps">
+              <option value="0">0 bps</option>
+              <option value="5" selected>5 bps</option>
+              <option value="10">10 bps</option>
+              <option value="15">15 bps</option>
+            </select>
+          </label>
+          <label>Execution
+            <select id="rl-deal-price">
+              <option value="open" selected>T+1 Open (Default)</option>
+              <option value="close">Close (Cross-Val)</option>
+            </select>
+          </label>
+          <label>Capital (USD)
+            <input id="rl-capital" type="number" value="1000000" min="10000" step="100000">
+          </label>
+        </div>
+
+        <details class="rl-yaml-wrap">
+          <summary class="small muted">YAML Experiment Configuration (editable · overrides form when checked)</summary>
+          <div class="rl-yaml-controls">
+            <label class="chk small"><input type="checkbox" id="rl-use-yaml"> Run raw YAML directly</label>
+            <button type="button" id="rl-yaml-refresh" class="btn-ghost small">Sync YAML from Form</button>
+          </div>
+          <textarea id="rl-yaml-editor" rows="10" class="mono small rl-yaml-editor" spellcheck="false"></textarea>
+        </details>
+
+        <div id="rl-job-status" class="rl-job-status small muted"></div>
+      </div>
+
+      <!-- KPI summary + multi-experiment equity & drawdown comparison -->
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Performance Comparison <span class="muted" id="rl-compare-sub">· Select experiments below to overlay</span></span>
+          <div class="inline-controls">
+            <button type="button" id="rl-select-8-btn" class="btn-ghost">Overlay 8 Acceptance Benchmarks</button>
+            <button type="button" id="rl-clear-cmp-btn" class="btn-ghost">Clear Selection</button>
+          </div>
+        </div>
+        <div id="rl-kpi-tiles" class="tiles"></div>
+        <div class="grid2 gap-top">
+          <div class="sub-card">
+            <h4 class="subhead">Cumulative Net Asset Value (Normalized = 1.00)</h4>
+            <div id="rl-nav-chart" class="chart"></div>
+          </div>
+          <div class="sub-card">
+            <h4 class="subhead">Underwater Drawdown Curve</h4>
+            <div id="rl-dd-chart" class="chart"></div>
+          </div>
+        </div>
+        <div class="grid2 gap-top">
+          <div class="sub-card">
+            <h4 class="subhead">Daily Turnover &amp; Cumulative Cost Drag (Fee + Slippage)</h4>
+            <div id="rl-cost-chart" class="chart chart-mid"></div>
+          </div>
+          <div class="sub-card">
+            <h4 class="subhead">Selected Experiments Metrics Comparison</h4>
+            <div class="table-wrap"><table id="rl-compare-table" class="table"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benchmark suites, cost sensitivity, start-date robustness, CAPM audit & cross-validation -->
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Institutional Validation Suites</span>
+          <div class="seg" id="rl-audit-tabs" role="tablist">
+            <button type="button" data-atab="benchmarks8" class="active">8-Group Benchmarks</button>
+            <button type="button" data-atab="lowturnover">Low-Turnover Buffer (P4.1)</button>
+            <button type="button" data-atab="modelcompare">Model Compare &amp; Forward (P4.2)</button>
+            <button type="button" data-atab="events">Earnings &amp; News Events (P5)</button>
+            <button type="button" data-atab="earnings">Earnings Compare (P6)</button>
+            <button type="button" data-atab="attribution">Return Attribution (P7)</button>
+            <button type="button" data-atab="agents">Agent Evaluation (P8)</button>
+            <button type="button" data-atab="cost">Cost Sensitivity</button>
+            <button type="button" data-atab="offsets">5 Start-Date Offsets</button>
+            <button type="button" data-atab="capm">Dynamic CAPM Audit</button>
+            <button type="button" data-atab="crossval">Legacy Cross-Validation</button>
+          </div>
+        </div>
+        <div id="rl-audit-panel" class="gap-top"></div>
+      </div>
+
+      <!-- Recorder history + single-experiment holdings & trades drilldown -->
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Qlib MLflow Recorder History <span class="muted" id="rl-history-count"></span></span>
+          <div class="inline-controls">
+            <button type="button" id="rl-refresh-history" class="btn-ghost">Refresh History</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="rl-history-table" class="table"></table></div>
+      </div>
+
+      <div class="grid2 gap-top">
+        <div class="card">
+          <div class="card-title">
+            <span>Holdings &amp; Weight Cap Audit <span class="muted" id="rl-hold-run"></span></span>
+            <label class="ctl">Date <select id="rl-hold-date"></select></label>
+          </div>
+          <div id="rl-sector-chart" class="chart chart-mid"></div>
+          <div class="table-wrap gap-top"><table id="rl-holdings-table" class="table"></table></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>Trade Execution Blotter <span class="muted small">(signal_date → trade_date → settlement_date)</span></span>
+          </div>
+          <div class="table-wrap" style="max-height:520px;overflow-y:auto"><table id="rl-trades-table" class="table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ PIT Financial Data Center -->
+    <section class="view" id="view-datacenter">
+      <div class="card">
+        <div class="card-title">
+          <span>Point-in-Time Financial Data Center <span class="muted" id="dc-meta">· DuckDB + Parquet Lakehouse</span></span>
+          <div class="inline-controls">
+            <span id="dc-dq-pill" class="pill neutral">DQ –</span>
+            <button type="button" id="dc-dq-run-btn" class="btn-ghost" title="Run 10-category Data Quality & leakage sentinel scan">Run DQ Scan</button>
+            <button type="button" id="dc-sync-btn" class="btn-primary" title="Resume incremental free-tier PIT sync">Sync PIT Lakehouse</button>
+          </div>
+        </div>
+        <div id="dc-bias-banner" class="rl-banner small"></div>
+        <div id="dc-kpi-tiles" class="tiles gap-top"></div>
+      </div>
+
+      <div class="grid2 gap-top">
+        <div class="card">
+          <div class="card-title">
+            <span>Year-by-Year Historical S&amp;P 500 Coverage (2010–2026)</span>
+            <label class="ctl">Universe <select id="dc-universe-select"></select></label>
+          </div>
+          <div id="dc-coverage-chart" class="chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Corporate Lifecycle Breakdown (Active · Removed · M&amp;A · Bankruptcy)</span></div>
+          <div id="dc-lifecycle-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title"><span>PIT Universes &amp; Year-by-Year Coverage Audit</span></div>
+        <div class="table-wrap"><table id="dc-universes-table" class="table"></table></div>
+        <div class="table-wrap gap-top"><table id="dc-coverage-table" class="table"></table></div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Fixed-99 vs Dynamic PIT Universes (Independently Retrained &amp; Backtested)</span>
+          <span class="muted small">Ridge / LightGBM / Ensemble · 10 bps Fee + 5 bps Slippage</span>
+        </div>
+        <div id="dc-comparison-panel"><p class="muted small">Loading comparison report…</p></div>
+      </div>
+
+      <div class="grid2 gap-top">
+        <div class="card">
+          <div class="card-title">
+            <span>Universe Changes &amp; Missing Delisted Stocks Ledger</span>
+            <select id="dc-changes-mode" aria-label="View mode">
+              <option value="removals" selected>Recent Removals / Exits</option>
+              <option value="missing">Missing Price Stocks (Disclosed)</option>
+            </select>
+          </div>
+          <div class="table-wrap" style="max-height:420px;overflow-y:auto"><table id="dc-changes-table" class="table"></table></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Security Point-in-Time Time-Travel Inspector</span></div>
+          <div class="fund-bar">
+            <input id="dc-sec-query" type="text" placeholder="Ticker, CIK, or FIGI (e.g. META, FB, CELG, SIVB, MON, AAPL)…" value="META">
+            <input id="dc-sec-asof" type="text" placeholder="as_of YYYY-MM-DD (optional)" style="max-width:200px">
+            <button type="button" id="dc-sec-go" class="btn-primary">Inspect PIT</button>
+          </div>
+          <div id="dc-sec-result" class="gap-top"><p class="muted small">Enter any ticker (including renamed or delisted S&amp;P 500 stocks) to inspect its permanent security ID, LEAN symbol_map, and bi-temporal SEC restatements.</p></div>
+        </div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Data Quality Monitor (10 Categories &amp; Leakage Sentinels)</span>
+          <label class="ctl">Severity
+            <select id="dc-dq-sev">
+              <option value="">All Severities</option>
+              <option value="CRITICAL">CRITICAL</option>
+              <option value="WARNING">WARNING</option>
+              <option value="INFO">INFO</option>
+            </select>
+          </label>
+        </div>
+        <div id="dc-dq-checks" class="tiles"></div>
+        <div class="table-wrap gap-top" style="max-height:360px;overflow-y:auto"><table id="dc-dq-issues-table" class="table"></table></div>
+      </div>
+
+      <div class="grid2 gap-top">
+        <div class="card">
+          <div class="card-title"><span>OpenBB-Style Data Providers (Free Active &amp; Paid Extension Slots)</span></div>
+          <div class="table-wrap"><table id="dc-sources-table" class="table"></table></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Content-Hashed Data Snapshots &amp; Version Lineage</span></div>
+          <div class="table-wrap"><table id="dc-snapshots-table" class="table"></table></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================================================ $1,000,000 AI Paper-Trading Fund -->
     <section class="view" id="view-fund">
       <div class="card">
@@ -451,6 +780,248 @@
       </div>
     </section>
 
+    <!-- ============================================================ Factor Lab (Phase 3 AI Factor Research Platform) -->
+    <section class="view" id="view-factors">
+      <div class="card">
+        <div class="card-title">
+          <span>AI Factor Research Platform <span id="fl-status-pill" class="pill neutral">Loading…</span></span>
+          <div class="inline-controls">
+            <select id="fl-univ-select" aria-label="Universe">
+              <option value="sp500_pit" selected>sp500_pit (Primary)</option>
+              <option value="sector_top9_pit">sector_top9_pit (Secondary)</option>
+            </select>
+            <select id="fl-split-select" aria-label="Validation Split">
+              <option value="inner_mining_cv" selected>Inner Mining CV (2011–2021)</option>
+              <option value="outer_selection_2022_2023">Outer Selection (2022–2023)</option>
+              <option value="retrospective_validation_2024_2026">Retrospective Validation (2024–2026)</option>
+            </select>
+            <button type="button" id="fl-a360-btn" class="btn-sm" title="Materialize Alpha360 sample subset on demand">Materialize Alpha360</button>
+          </div>
+        </div>
+        <p class="muted small card-note">
+          Strict Temporal Governance: Factor mining sees ONLY <b>2011–2021</b>. <b>2022–2023</b> is untouched outer selection; <b>2024–2026-12-14</b> is explicitly tagged retrospective validation (already observed in Phases 1–2); post-freeze data enters independent forward shadow tracking without touching the live serving model.
+        </p>
+        <div id="fl-kpi-tiles" class="tiles"></div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Unified Factor Library &amp; Leaderboard <span id="fl-lib-count" class="muted"></span></span>
+          <div class="inline-controls">
+            <input id="fl-search-input" type="search" placeholder="Search ID, formula, logic…" style="width:180px">
+            <select id="fl-cat-select" aria-label="Category">
+              <option value="">All Categories</option>
+              <option value="price_volume">Price / Volume</option>
+              <option value="momentum_reversal">Momentum / Reversal</option>
+              <option value="volatility_liquidity">Volatility / Liquidity</option>
+              <option value="fundamental_valuation">Fundamental / Valuation</option>
+              <option value="quality_growth">Quality / Growth</option>
+              <option value="filing_sentiment">Filing / Sentiment</option>
+              <option value="sector_regime">Sector / Regime</option>
+              <option value="qlib_alpha158">Qlib Alpha158</option>
+              <option value="qlib_alpha360">Qlib Alpha360 (Lazy)</option>
+              <option value="ai_mined">AI Mined</option>
+              <option value="custom">Custom DSL</option>
+            </select>
+            <select id="fl-state-select" aria-label="Lifecycle State">
+              <option value="">All States</option>
+              <option value="Validated">Validated</option>
+              <option value="Monitoring">Monitoring</option>
+              <option value="Candidate">Candidate</option>
+              <option value="Degraded">Degraded</option>
+              <option value="Retired">Retired</option>
+            </select>
+            <select id="fl-sort-select" aria-label="Sort Objective">
+              <option value="j2_topk_excess" selected>Sort: J2 Top-K Alpha</option>
+              <option value="j4_net_efficiency">Sort: J4 Net Sharpe</option>
+              <option value="j3_downside_avoid">Sort: J3 Tail Avoid</option>
+              <option value="j5_marginal_synergy">Sort: J5 Pool Synergy</option>
+              <option value="rank_icir">Sort: Rank ICIR</option>
+              <option value="fdr_qvalue">Sort: BH-FDR q (asc)</option>
+            </select>
+            <label class="small muted"><input type="checkbox" id="fl-lazy-chk"> Show Alpha360</label>
+            <button type="button" id="fl-compare-btn" class="btn-sm">Compare Selected (0)</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:320px;overflow-y:auto"><table id="fl-lib-table" class="table"></table></div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title">
+          <span id="fl-report-title">Single-Factor Institutional Tearsheet (Alphalens+)</span>
+          <div class="inline-controls">
+            <select id="fl-handoff-k" aria-label="Backtest Top-K">
+              <option value="12" selected>Top-12 (Control)</option>
+              <option value="15">Top-15 (Expansion)</option>
+              <option value="20">Top-20 (Expansion)</option>
+            </select>
+            <button type="button" id="fl-handoff-btn" class="btn-primary btn-sm">One-Click Qlib Backtest</button>
+          </div>
+        </div>
+        <div id="fl-handoff-msg" class="small muted" style="margin-bottom:6px"></div>
+        <div id="fl-report-trail"></div>
+        <div id="fl-report-meta"></div>
+        <div class="grid2 gap-top">
+          <div><div class="small muted" style="margin-bottom:4px">Rolling IC (60D / 252D) &amp; Cumulative IC</div><div id="fl-chart-ic" class="chart chart-small"></div></div>
+          <div><div class="small muted" style="margin-bottom:4px">Multi-Horizon IC Decay (1 / 5 / 10 / 20 / 60D)</div><div id="fl-chart-decay" class="chart chart-small"></div></div>
+        </div>
+        <div class="grid2 gap-top">
+          <div><div class="small muted" style="margin-bottom:4px">10-Decile Annualized Return &amp; Monotonicity</div><div id="fl-chart-deciles" class="chart chart-small"></div></div>
+          <div><div class="small muted" style="margin-bottom:4px">Barra Style Exposures &amp; Regime IC Breakdown</div><div id="fl-chart-styles" class="chart chart-small"></div></div>
+        </div>
+      </div>
+
+      <div class="grid2 gap-top">
+        <div class="card">
+          <div class="card-title"><span>Factor Correlation Heatmap (Cross-Sectional Rank Corr)</span></div>
+          <div id="fl-chart-heatmap" class="chart" style="height:360px"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Multi-Factor Side-by-Side Comparison</span></div>
+          <div id="fl-compare-out"><p class="muted small">Check 2–8 factors above and click Compare Selected.</p></div>
+          <div id="fl-chart-radar" class="chart chart-small gap-top"></div>
+        </div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title"><span>Custom Safe AST Formula Editor (Zero-Leakage PIT DSL)</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <input id="fl-custom-name" type="text" placeholder="Factor Name" value="Quality Low-Vol Hybrid" style="width:200px">
+          <input id="fl-custom-formula" type="text" placeholder="e.g. sector_neutral(rank(cfo / assets) - rank(ts_std(returns, 60)))" value="sector_neutral(rank(cfo / assets) - rank(ts_std(returns, 60)))" class="mono" style="flex:1;min-width:300px">
+          <button type="button" id="fl-custom-eval-btn" class="btn-sm">Evaluate Formula</button>
+          <button type="button" id="fl-custom-save-btn" class="btn-primary btn-sm">Evaluate &amp; Register</button>
+        </div>
+        <input id="fl-custom-logic" type="text" placeholder="Economic hypothesis / mechanism" value="Combines PIT cash profitability with low realized volatility within dynamic 2D GICS sectors." style="width:100%;margin-bottom:8px">
+        <div id="fl-custom-result" class="small muted">Whitelist AST parser strictly blocks future shifts, arbitrary code, and biased core99 text fields.</div>
+      </div>
+
+      <div class="card gap-top">
+        <div class="card-title">
+          <span>Multi-Objective Pareto Factor Mining Console (Zero-LLM Deterministic Mode Active)</span>
+          <div class="inline-controls">
+            <select id="fl-mine-mode" aria-label="Mining Mode">
+              <option value="pareto" selected>Pareto Multi-Objective</option>
+              <option value="single_ic">Single-Objective Rank IC</option>
+              <option value="random">Random Grammar Control</option>
+            </select>
+            <input id="fl-mine-budget" type="number" min="10" max="120" value="25" style="width:68px" title="Candidate Budget">
+            <label class="small muted"><input type="checkbox" id="fl-mine-mem" checked> Memory</label>
+            <label class="small muted"><input type="checkbox" id="fl-mine-ucb" checked> UCB</label>
+            <button type="button" id="fl-mine-start-btn" class="btn-primary btn-sm">Start Mining Run</button>
+          </div>
+        </div>
+        <div class="small muted" style="margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap">
+          <span>Objectives:</span>
+          <label><input type="checkbox" class="fl-obj-chk" value="J1_cross_ic"> J1 Cross IC</label>
+          <label><input type="checkbox" class="fl-obj-chk" value="J2_topk_excess" checked> J2 Top-K Alpha</label>
+          <label><input type="checkbox" class="fl-obj-chk" value="J3_downside_avoid" checked> J3 Tail Avoid</label>
+          <label><input type="checkbox" class="fl-obj-chk" value="J4_net_efficiency" checked> J4 Net Sharpe</label>
+          <label><input type="checkbox" class="fl-obj-chk" value="J5_marginal_synergy" checked> J5 Pool Synergy</label>
+          <label><input type="checkbox" class="fl-obj-chk" value="J6_regime_complement"> J6 Regime Comp</label>
+          <span id="fl-mine-msg" class="up"></span>
+        </div>
+        <div class="grid2">
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Mining Runs &amp; Ablation History (Click row to inspect)</div>
+            <div class="table-wrap" style="max-height:240px;overflow-y:auto"><table id="fl-runs-table" class="table"></table></div>
+          </div>
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Pareto Frontier (J2 Top-K Alpha vs J4 Net Sharpe)</div>
+            <div id="fl-chart-pareto" class="chart chart-small"></div>
+          </div>
+        </div>
+        <div id="fl-run-detail-meta" class="gap-top"></div>
+        <div class="table-wrap gap-top" style="max-height:260px;overflow-y:auto"><table id="fl-cands-table" class="table"></table></div>
+      </div>
+
+      <div class="grid2 gap-top">
+        <div class="card">
+          <div class="card-title"><span>Phase 3 Controlled A–G Benchmarks &amp; Ablation Results</span></div>
+          <div class="table-wrap"><table id="fl-exp-table" class="table"></table></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Factor Lifecycle Health Monitor (Rolling IC, Turnover &amp; Corr Drift)</span></div>
+          <div class="table-wrap" style="max-height:320px;overflow-y:auto"><table id="fl-health-table" class="table"></table></div>
+        </div>
+      </div>
+
+      <!-- Phase 3C: Robustness Analysis & Incremental Value Attribution -->
+      <div class="card gap-top" id="fl-robustness-card">
+        <div class="card-title">
+          <span>Phase 3C: Robustness Analysis &amp; Incremental Value Attribution <span id="fl-rob-pill" class="pill neutral">Loading…</span></span>
+          <div class="inline-controls">
+            <select id="fl-rob-split" aria-label="Robustness Split">
+              <option value="retrospective_validation_2024_2026">Retrospective Validation (2024–2026)</option>
+              <option value="outer_selection_2022_2023">Outer Selection (2022–2023 Bear/Hike)</option>
+            </select>
+            <select id="fl-rob-metric" aria-label="Boxplot Metric">
+              <option value="top_12_net_sharpe">Top-12 Net Sharpe (5-Offset)</option>
+              <option value="top_12_net_ann">Top-12 Net Ann Return (5-Offset)</option>
+            </select>
+            <select id="fl-rob-stab-arm" aria-label="Stability Arm">
+              <option value="LLM_pareto_Part2">DeepSeek V4.1-Flash Pareto (Part 2 独立5种子)</option>
+              <option value="LLM_single_ic_Part2">DeepSeek V4.1-Flash Single-IC (Part 2 独立5种子)</option>
+              <option value="LLM_pareto_TypeB">DeepSeek Pareto (Type-B 筛选重采样)</option>
+              <option value="LLM_single_ic_TypeB">DeepSeek Single-IC (Type-B 筛选重采样)</option>
+              <option value="Random_Filtered_IC_H">Random Filtered IC (Track-H 30 Seeds)</option>
+              <option value="Random_Filtered_IC_L">Random Filtered IC (Track-L Legacy)</option>
+              <option value="Det_pareto_ucb_H">Det Pareto + UCB (Track-H 30 Seeds)</option>
+            </select>
+          </div>
+        </div>
+        <div id="fl-rob-kpis" class="tiles"></div>
+
+        <div class="small muted gap-top" style="margin-bottom:4px">
+          <b>Paired Incremental Value vs Base32 (Dual Uncertainty: 30-Seed Spread vs Circular Block-Bootstrap Market CI, L=20d)</b>
+        </div>
+        <div class="table-wrap"><table id="fl-rob-inc-table" class="table"></table></div>
+
+        <div class="grid2 gap-top">
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Multi-Seed Distribution Boxplot (Track-H Primary vs Track-L Legacy vs DeepSeek Type-B/C · Red Dot = Phase 3B seed=42)</div>
+            <div id="fl-chart-rob-box" class="chart"></div>
+          </div>
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Algorithm Win-Rate &amp; Dual-Significance Leaderboard</div>
+            <div class="table-wrap" style="max-height:340px;overflow-y:auto"><table id="fl-rob-rank-table" class="table"></table></div>
+          </div>
+        </div>
+
+        <div class="grid2 gap-top">
+          <div>
+            <div class="small muted" style="margin-bottom:4px">DeepSeek 16-Factor Leave-One-Out (LOO) Marginal Net Sharpe Contribution (Base32+8 minus Base32+7)</div>
+            <div id="fl-chart-rob-loo" class="chart"></div>
+          </div>
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Annual Net Return Heatmap (2022–2026 Mean Across 30 Seeds)</div>
+            <div id="fl-chart-rob-yearly" class="chart"></div>
+          </div>
+        </div>
+
+        <div class="grid2 gap-top">
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Barra 7-Style Portfolio Exposures (Size, Beta, Vol, Mom, Reversal, Value, Quality)</div>
+            <div id="fl-chart-rob-styles" class="chart"></div>
+          </div>
+          <div>
+            <div class="small muted" style="margin-bottom:4px">GICS Sector Allocation &amp; Concentration (HHI / Mag-7 Share)</div>
+            <div id="fl-chart-rob-sectors" class="chart"></div>
+          </div>
+        </div>
+
+        <div class="grid2 gap-top">
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Factor Selection Frequency &amp; Stability Across 30 Seeds / Resamples</div>
+            <div id="fl-chart-rob-stab" class="chart chart-small"></div>
+          </div>
+          <div>
+            <div class="small muted" style="margin-bottom:4px">Random-Search Decomposition &amp; DeepSeek Token Cost Efficiency</div>
+            <div class="table-wrap" style="max-height:260px;overflow-y:auto"><table id="fl-rob-cost-table" class="table"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================================================ Methodology -->
     <section class="view" id="view-about">
       <div class="card prose" id="about"></div>
@@ -462,6 +1033,10 @@
     <span class="muted">Forecasts carry calibrated uncertainty bands; position sizes and orders are paper-trading calculations only.</span>
   </footer>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=15"></script>
+  <script src="trail.js?v=1"></script>
+  <script src="research_lab.js?v=11"></script>
+  <script src="data_center.js?v=2"></script>
+  <script src="factor_lab.js?v=4"></script>
 </body>
 </html>

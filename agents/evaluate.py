@@ -179,7 +179,8 @@ def supervisor_cases(store) -> list[tuple[str, str]]:
 
 
 def sentences(text: str) -> list[str]:
-    parts = re.split(r"(?<=[.!?\]])\s+(?=[A-Z])", text or "")
+    # An abbreviation such as "U.S." or "Nov." does not end a sentence
+    parts = re.split(r"(?<=[.!?\]])(?<!\b[A-Z]\.)(?<!\bvs\.)(?<!\b(?:Jan|Feb|Mar|Apr|Aug|Sep|Oct|Nov|Dec|Inc)\.)(?<!\bSept\.)(?<!\bCorp\.)\s+(?=[A-Z])", text or "")
     return [p.strip() for p in parts if len(p.strip()) > 3]
 
 

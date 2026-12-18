@@ -1,0 +1,237 @@
+{
+  "artifact_type": "PRE_TRADE_SNAPSHOT_NEW_MODEL",
+  "arm_key": "lgbm_ranker__base32_deepseek_pareto",
+  "model_label": "LightGBM Ranker (LambdaRank) · Base32 + DeepSeek Pareto (5-Group)",
+  "frozen_at_utc": "2026-12-17T15:45:34+00:00",
+  "scoring_start_after_date": "2026-12-16",
+  "config_sha256": "544561607d3a37110f9744ab7cd2f3718ebe12abda3b02dfae245c85ba9b5121",
+  "factor_set_sha256": "d382526fe2ec8c4815c12be8926089f812850bfa687105dbdf95390d820dd517",
+  "signal_date": "2026-12-16",
+  "target_execution_date": "NEXT_CLOSED_SESSION_OPEN_AFTER_2026-12-16",
+  "target_holdings_count": 10,
+  "target_cash_weight": 0.4,
+  "target_weights": {
+    "XOM": 0.0585,
+    "EOG": 0.050143,
+    "OXY": 0.045024,
+    "CVX": 0.052305,
+    "COP": 0.04142,
+    "APA": 0.027264,
+    "MPC": 0.025344,
+    "LYB": 0.1,
+    "MSFT": 0.1,
+    "CF": 0.1
+  },
+  "top_30_predictions": [
+    {
+      "rank": 1,
+      "ticker": "XOM",
+      "sector": "Energy",
+      "score": 5.030117,
+      "target_weight": 0.0585
+    },
+    {
+      "rank": 2,
+      "ticker": "EOG",
+      "sector": "Energy",
+      "score": 4.963459,
+      "target_weight": 0.050143
+    },
+    {
+      "rank": 3,
+      "ticker": "OXY",
+      "sector": "Energy",
+      "score": 4.887457,
+      "target_weight": 0.045024
+    },
+    {
+      "rank": 4,
+      "ticker": "CVX",
+      "sector": "Energy",
+      "score": 4.737486,
+      "target_weight": 0.052305
+    },
+    {
+      "rank": 5,
+      "ticker": "COP",
+      "sector": "Energy",
+      "score": 4.677091,
+      "target_weight": 0.04142
+    },
+    {
+      "rank": 6,
+      "ticker": "APA",
+      "sector": "Energy",
+      "score": 4.509003,
+      "target_weight": 0.027264
+    },
+    {
+      "rank": 7,
+      "ticker": "MPC",
+      "sector": "Energy",
+      "score": 4.326756,
+      "target_weight": 0.025344
+    },
+    {
+      "rank": 8,
+      "ticker": "LYB",
+      "sector": "Materials",
+      "score": 4.183817,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 9,
+      "ticker": "MSFT",
+      "sector": "Information Technology",
+      "score": 3.142892,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 10,
+      "ticker": "CF",
+      "sector": "Materials",
+      "score": 3.016104,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 11,
+      "ticker": "GILD",
+      "sector": "Health Care",
+      "score": 2.88051,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 12,
+      "ticker": "MRNA",
+      "sector": "Health Care",
+      "score": 2.727704,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 13,
+      "ticker": "INTC",
+      "sector": "Information Technology",
+      "score": 2.611732,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 14,
+      "ticker": "SLB",
+      "sector": "Energy",
+      "score": 2.575087,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 15,
+      "ticker": "NOW",
+      "sector": "Information Technology",
+      "score": 2.211475,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 16,
+      "ticker": "AAPL",
+      "sector": "Information Technology",
+      "score": 2.11114,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 17,
+      "ticker": "BMY",
+      "sector": "Health Care",
+      "score": 2.095918,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 18,
+      "ticker": "PFE",
+      "sector": "Health Care",
+      "score": 2.081657,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 19,
+      "ticker": "DOW",
+      "sector": "Materials",
+      "score": 2.032672,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 20,
+      "ticker": "CRM",
+      "sector": "Information Technology",
+      "score": 2.02497,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 21,
+      "ticker": "VLO",
+      "sector": "Energy",
+      "score": 2.004825,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 22,
+      "ticker": "AMD",
+      "sector": "Information Technology",
+      "score": 1.97084,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 23,
+      "ticker": "SNDK",
+      "sector": "Information Technology",
+      "score": 1.925976,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 24,
+      "ticker": "EBAY",
+      "sector": "Consumer Discretionary",
+      "score": 1.803335,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 25,
+      "ticker": "HST",
+      "sector": "Real Estate",
+      "score": 1.726495,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 26,
+      "ticker": "PFG",
+      "sector": "Financials",
+      "score": 1.692408,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 27,
+      "ticker": "DVN",
+      "sector": "Energy",
+      "score": 1.692375,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 28,
+      "ticker": "SWK",
+      "sector": "Industrials",
+      "score": 1.643745,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 29,
+      "ticker": "DVA",
+      "sector": "Health Care",
+      "score": 1.626115,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 30,
+      "ticker": "CNC",
+      "sector": "Health Care",
+      "score": 1.586739,
+      "target_weight": 0.0
+    }
+  ]
+}

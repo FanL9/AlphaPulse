@@ -1,0 +1,27 @@
+{
+  "recorded": "2026-12-18, before Phase 7",
+  "rule": "These files never change. New pre-open snapshots and rebalance orders are added next to them.",
+  "files": {
+    "data/qlib/forward_shadow/live_pretrade_for_2026-12-18_challenger_ensemble_deepseek.json": "8430ccffc27091575fb8a47901cbb93cd14103847ebcc3bd17dcadd8f14a061b",
+    "data/qlib/forward_shadow/live_pretrade_for_2026-12-18_orig_base32.json": "b6bc08da775ba53c353f9b091885d729ec4bd36796cc810fe80e0ae8371770c8",
+    "data/qlib/forward_shadow/live_pretrade_for_2026-12-18_orig_deepseek_pareto.json": "490579a15791e24533b87e39ce26c6df30ec22817c606ce4b673c1496a8f5393",
+    "data/qlib/forward_shadow/pretrade_2026-12-14_for_2026-12-15_frozen_base32_deepseek_pareto_v1.json": "50f605936ba3b0a9c3fd3425c92adbaff27751c897142164067581514c93cd4c",
+    "data/qlib/forward_shadow/pretrade_2026-12-14_for_2026-12-15_frozen_base32_v1.json": "b3b73f26d387e5383ee5a3e933cb0f92a7860d01de8ff165d72255906bd66045",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_ensemble__base32.json": "9677e7e70789d1902c5a3f6044d3cf49efcdb3d9df6e3a3a6ef85d1e77d1c387",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_ensemble__base32_deepseek_pareto.json": "e52badcd48528997f31ccc2888004bfe9d181f4f5b466b3e3ff3b02d9f68e49f",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_lgbm_ranker__base32.json": "4bdffb50fe751eb74ae4ec49181e6ac9c24dbafe2e02894ef44f9377e504b743",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_lgbm_ranker__base32_deepseek_pareto.json": "311d161cc7299900e719e733ebccc8068566c89a963f1eaefd33090dde4c31f6",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_lgbm_reg__base32.json": "9c51c4fb42cda3893ec40434a1a3e9716ec7dad7c54b55f735ec906a6ef15631",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_lgbm_reg__base32_deepseek_pareto.json": "d0ba328a90e7c02a2719fde6964c559667e5feb2de298129db863ab3651743b9",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_ridge__base32.json": "2064db34337f003c335f9441f2a4108b052cb354cca1da9414ff2653a984ea10",
+    "data/qlib/forward_shadow/pretrade_2026-12-16_next_open_ridge__base32_deepseek_pareto.json": "f015e79f2b991d327f80e5ca6ff4a74d1c76431caa07d5818fc9912f44e0bf83",
+    "data/qlib/forward_shadow/frozen_models/challenger_ensemble_deepseek_bundle.joblib": "6a99a2b44044e4a3611d482c2ac970f2dd88f07e2ca4de5ce54c23e131261d35",
+    "data/qlib/forward_shadow/frozen_models/frozen_models_registry.json": "5f093934fbd8378e80317a843c4c3bb6952ce1f875d3b0d0c682624336d2da63",
+    "data/qlib/forward_shadow/frozen_models/orig_base32_bundle.joblib": "4db7b2b53d2b4cc09e6699b198c1204dccff6ae892eeb92318b9fe622f75d4a3",
+    "data/qlib/forward_shadow/frozen_models/orig_deepseek_pareto_bundle.joblib": "d129a5772fc6b0d5fafa8e3211fe9838cf757164ac18f6a76219bc63b5d43564",
+    "models/final_model.joblib": "f34b670ab1576d719bc5f26abeb4a0a76ad68a64c4c063a1f2dc9dd18a6048ae",
+    "qlib_engine/configs/phase4_low_turnover_frozen.yaml": "73f5fec03eeb13f9dc875e1d1fcd6909ee10063c4fe600a191fc59fbdd7fc5ad",
+    "data/qlib/benchmarks/phase4_model_training_manifest.json": "01b68755d74c8dc02ceff16c28d2b7f4f2fead1840b72b5556f785badb0643f9",
+    "data/qlib/benchmarks/phase4_orig_p41_signals_meta.json": "38a6c23f93245a73aeba10417a0989d13130dfc22866b5fef68b4c01a97bc058"
+  }
+}

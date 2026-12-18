@@ -1,0 +1,60 @@
+# AlphaPulse Phase 5 representative run (offset 0, retrospective 2024-01-03..2026-12-14)
+# Reproduce: D:\DataMining\.venv-qlib\Scripts\python.exe -m qlib_engine.benchmarks.run_low_turnover_study --run-yaml D:\DataMining\qlib_engine\configs\experiments\phase5_base32_earnings_retro_o0.yaml
+
+experiment_name: alphapulse_phase5_events
+run_name: p5_retro_base32_earnings_o0
+description: 'Phase 5 earnings-event comparison: Ridge · Base32 + Earnings events
+  (offset 0, retrospective)'
+universe: sp500_pit
+data_snapshot_id: snap_20261217_044e7bb013
+universe_version: null
+dq_status: null
+pit_mode: latest_as_of
+signal:
+  model_id: p5_ridge|base32_earnings
+  predictions_file: D:\DataMining\data\lake\features\factor_platform\factor_signals\signals_sp500_pit_p5_ridge_base32_earnings.parquet
+  signal_mode: pure_alpha
+  model_version: phase5_ridge
+strategy:
+  name: topk_rank_buffer
+  top_k: 12
+  n_drop: 4
+  hold_rank_buffer: 30
+  buy_rank_threshold: 10
+  max_drop_per_rebalance: 2
+  weight_drift_band: 0.025
+  base_weighting: topk_inv_vol
+  rebalance_period: 5
+  rebalance_offset: 0
+  max_single_weight: 0.1
+  max_sector_weight: 0.3
+  target_exposure: 1.0
+  fill_from_next_rank: false
+  vol_lookback: 60
+  cov_lookback: 120
+  risk_aversion: 12.0
+  rank_tilt: true
+  custom_class: null
+  custom_kwargs: {}
+backtest:
+  start_time: '2024-01-03'
+  end_time: '2026-12-14'
+  account: 1000000.0
+  benchmark: SPY
+  deal_price: open
+  open_cost_bps: 10.0
+  close_cost_bps: 10.0
+  slippage_bps: 5.0
+  min_cost: 0.0
+  trade_unit: 1
+  limit_threshold: null
+  signal_shift_days: 1
+tags:
+  phase: phase5_earnings_events
+  arm: base32_earnings
+  offset: '0'
+  validation: retrospective
+future_extensions:
+  qlib_model_task: null
+  external_feature_sources: []
+  factor_agent_pool: null

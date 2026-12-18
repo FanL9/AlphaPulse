@@ -446,7 +446,10 @@ class Supervisor:
             "on_event": on_event,
             "timings": {},
         }
-        result = self.graph.invoke(state, {"recursion_limit": 40})["result"]
+        from langchain_core.callbacks import get_usage_metadata_callback
+        with get_usage_metadata_callback() as usage:
+            result = self.graph.invoke(state, {"recursion_limit": 40})["result"]
+        result["usage"] = {model: dict(u) for model, u in usage.usage_metadata.items()}       # tokens per model
         result["timings"]["total"] = round(time.time() - t0, 1)
         return result
 

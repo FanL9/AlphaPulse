@@ -454,6 +454,41 @@ def _run_update(location: str) -> dict:
     except Exception as e:
         record["rag_error"] = f"{type(e).__name__}: {e}"
         log.error("RAG update failed (prices and factors are unaffected):\n%s", traceback.format_exc())
+    try:
+        from pit_data.pipeline import run_pit_pipeline
+        pit_res = run_pit_pipeline(mode="incremental", use_cache=True, tiingo_max_calls=15, fetch_openfigi=False)
+        record["pit_snapshot_id"] = (pit_res.get("snapshot") or {}).get("snapshot_id")
+        record["pit_dq_status"] = (pit_res.get("dq_summary") or {}).get("overall_status")
+        log.info("PIT Lakehouse incremental sync succeeded: %s (DQ=%s)", record["pit_snapshot_id"], record["pit_dq_status"])
+    except Exception as e:
+        record["pit_sync_error"] = f"{type(e).__name__}: {e}"
+        log.error("PIT Lakehouse incremental sync failed (core update unaffected):\n%s", traceback.format_exc())
+    qlib_url = os.getenv("QLIB_ENGINE_URL", "").strip().rstrip("/")
+    if qlib_url:
+        try:
+            r = requests.post(f"{qlib_url}/internal/data/sync", json={"force_full": False}, timeout=180)
+            if r.ok:
+                payload = r.json()
+                record["qlib_data_version"] = payload.get("qlib_data_version") or payload.get("data_version")
+                log.info("Qlib incremental sync succeeded: %s", record["qlib_data_version"])
+            else:
+                record["qlib_sync_error"] = f"HTTP {r.status_code}: {r.text[:200]}"
+                log.warning("Qlib incremental sync returned %s", r.status_code)
+        except Exception as e:
+            record["qlib_sync_error"] = f"{type(e).__name__}: {e}"
+            log.warning("Qlib incremental sync skipped/failed (core update unaffected): %s", e)
+    # Phase 4 Forward Shadow Daily Update (zero-retrain, zero-LLM, idempotent)
+    if os.getenv("FORWARD_SHADOW_ENABLED", "1").lower() not in ("0", "false", "no"):
+        try:
+            from data_pipeline.run_daily_forward_shadow import run_daily_forward_shadow
+
+            fwd_res = run_daily_forward_shadow(trigger_source="live_update_post_close")
+            record["forward_shadow_status"] = fwd_res.get("status")
+            record["forward_shadow_run_id"] = fwd_res.get("run_id")
+            log.info("Forward shadow post-close update finished: %s (%s)", fwd_res.get("status"), fwd_res.get("run_id"))
+        except Exception as e:
+            record["forward_shadow_error"] = f"{type(e).__name__}: {e}"
+            log.error("Forward shadow post-close update failed (core update unaffected):\n%s", traceback.format_exc())
     record["finished_at"] = utcnow()
     store.log({k: (str(v) if isinstance(v, (dict, list)) else v) for k, v in record.items()})
     return record

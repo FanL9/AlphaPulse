@@ -1,0 +1,305 @@
+{
+  "artifact_type": "VERIFIED_LIVE_PRETRADE_SNAPSHOT",
+  "strategy_id": "ctl_orig_base32",
+  "strategy_label": "Original Base32 (control)",
+  "signal_date": "2026-12-17",
+  "target_execution_date": "2026-12-18",
+  "target_exec_open_et": "2026-12-18 09:30:00 EST",
+  "freeze_ts_et": "2026-12-18 06:39:38 EST",
+  "prediction_ts_et": "2026-12-18 06:42:50 EST",
+  "persisted_ts_et": "2026-12-18 06:43:21 EST",
+  "config_sha256": "e99d839a2b41287ae410b2008bdfce8d7c51e162e9c4334379b3d662a53238b7",
+  "factor_set_sha256": "c34b6c67d34e6703a7846a4f325f529b4e92341f78902f0fb27492fb982dfd34",
+  "model_params": {
+    "id": "orig_p3c_ensemble_ridge50_lgbm_shallow50",
+    "ridge": {
+      "id": "ridge_a5000",
+      "alpha_base": 5000.0
+    },
+    "lgbm_reg": {
+      "id": "lgbm_reg_l2_shallow",
+      "objective": "regression",
+      "n_estimators": 120,
+      "learning_rate": 0.04,
+      "num_leaves": 15,
+      "min_child_samples": 400,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "reg_lambda": 10.0
+    },
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "market_cap": "market cap: version 2 share counts, available for the signal day",
+    "bundle_sha256": "4db7b2b53d2b4cc09e6699b198c1204dccff6ae892eeb92318b9fe622f75d4a3"
+  },
+  "strategy_params": {
+    "name": "topk_rank_buffer",
+    "top_k": 12,
+    "n_drop": 4,
+    "hold_rank_buffer": 30,
+    "buy_rank_threshold": 10,
+    "max_drop_per_rebalance": 2,
+    "weight_drift_band": 0.025,
+    "base_weighting": "topk_inv_vol",
+    "rebalance_period": 5,
+    "rebalance_offset": 0,
+    "max_single_weight": 0.1,
+    "max_sector_weight": 0.3,
+    "target_exposure": 1.0,
+    "fill_from_next_rank": false,
+    "vol_lookback": 60,
+    "cov_lookback": 120,
+    "risk_aversion": 12.0,
+    "rank_tilt": true,
+    "custom_class": null,
+    "custom_kwargs": {}
+  },
+  "target_holdings_count": 10,
+  "target_invested_weight": 0.8,
+  "target_cash_weight": 0.2,
+  "sector_weights": {
+    "Information Technology": 0.3,
+    "Materials": 0.2,
+    "Industrials": 0.1,
+    "Consumer Discretionary": 0.1,
+    "Communication Services": 0.1
+  },
+  "target_weights": {
+    "TWLO": 0.077249,
+    "SMCI": 0.057714,
+    "MOS": 0.1,
+    "SWKS": 0.077249,
+    "SNDK": 0.037458,
+    "VRT": 0.1,
+    "LEN": 0.1,
+    "CRWD": 0.05033,
+    "RDDT": 0.1,
+    "NEM": 0.1
+  },
+  "top_30_predictions": [
+    {
+      "rank": 1,
+      "ticker": "TWLO",
+      "sector": "Information Technology",
+      "score": 4.184018,
+      "target_weight": 0.077249
+    },
+    {
+      "rank": 2,
+      "ticker": "SMCI",
+      "sector": "Information Technology",
+      "score": 3.71337,
+      "target_weight": 0.057714
+    },
+    {
+      "rank": 3,
+      "ticker": "MOS",
+      "sector": "Materials",
+      "score": 3.353606,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 4,
+      "ticker": "SWKS",
+      "sector": "Information Technology",
+      "score": 3.09664,
+      "target_weight": 0.077249
+    },
+    {
+      "rank": 5,
+      "ticker": "SNDK",
+      "sector": "Information Technology",
+      "score": 2.523155,
+      "target_weight": 0.037458
+    },
+    {
+      "rank": 6,
+      "ticker": "VRT",
+      "sector": "Industrials",
+      "score": 2.396334,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 7,
+      "ticker": "LEN",
+      "sector": "Consumer Discretionary",
+      "score": 2.190364,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 8,
+      "ticker": "CRWD",
+      "sector": "Information Technology",
+      "score": 2.104343,
+      "target_weight": 0.05033
+    },
+    {
+      "rank": 9,
+      "ticker": "RDDT",
+      "sector": "Communication Services",
+      "score": 2.084032,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 10,
+      "ticker": "NEM",
+      "sector": "Materials",
+      "score": 1.952238,
+      "target_weight": 0.1
+    },
+    {
+      "rank": 11,
+      "ticker": "IVZ",
+      "sector": "Financials",
+      "score": 1.859908,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 12,
+      "ticker": "AAPL",
+      "sector": "Information Technology",
+      "score": 1.786582,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 13,
+      "ticker": "PTC",
+      "sector": "Information Technology",
+      "score": 1.764596,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 14,
+      "ticker": "FIX",
+      "sector": "Industrials",
+      "score": 1.747612,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 15,
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "score": 1.736172,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 16,
+      "ticker": "PLTR",
+      "sector": "Information Technology",
+      "score": 1.699439,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 17,
+      "ticker": "GPN",
+      "sector": "Financials",
+      "score": 1.691024,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 18,
+      "ticker": "UAL",
+      "sector": "Industrials",
+      "score": 1.655515,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 19,
+      "ticker": "HPE",
+      "sector": "Information Technology",
+      "score": 1.620095,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 20,
+      "ticker": "FOXA",
+      "sector": "Communication Services",
+      "score": 1.530611,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 21,
+      "ticker": "META",
+      "sector": "Communication Services",
+      "score": 1.503551,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 22,
+      "ticker": "FICO",
+      "sector": "Information Technology",
+      "score": 1.472668,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 23,
+      "ticker": "C",
+      "sector": "Financials",
+      "score": 1.472388,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 24,
+      "ticker": "DELL",
+      "sector": "Information Technology",
+      "score": 1.377501,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 25,
+      "ticker": "WSM",
+      "sector": "Consumer Discretionary",
+      "score": 1.368258,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 26,
+      "ticker": "GOOGL",
+      "sector": "Communication Services",
+      "score": 1.366847,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 27,
+      "ticker": "GLW",
+      "sector": "Information Technology",
+      "score": 1.349442,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 28,
+      "ticker": "VEEV",
+      "sector": "Health Care",
+      "score": 1.336854,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 29,
+      "ticker": "XYZ",
+      "sector": "Financials",
+      "score": 1.311674,
+      "target_weight": 0.0
+    },
+    {
+      "rank": 30,
+      "ticker": "DE",
+      "sector": "Industrials",
+      "score": 1.305982,
+      "target_weight": 0.0
+    }
+  ],
+  "provenance": {
+    "freeze_ts_et": "2026-12-18 06:39:38 EST",
+    "prediction_ts_et": "2026-12-18 06:42:50 EST",
+    "persisted_ts_et": "2026-12-18 06:43:21 EST",
+    "effective_proof_ts_et": "2026-12-18 06:43:21 EST",
+    "target_exec_open_et": "2026-12-18 09:30:00 EST",
+    "lead_minutes_before_open": 166.65,
+    "pretrade_valid": true,
+    "classification": "LIVE_FORWARD_VERIFIED",
+    "first_eligible_exec_open_et": "2026-12-18 09:30:00 EST",
+    "first_eligible_exec_date": "2026-12-18"
+  }
+}

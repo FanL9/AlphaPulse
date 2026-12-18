@@ -53,6 +53,7 @@ from pydantic import BaseModel, Field
 from backend import config as C
 from alpha_factors import INST_FACTOR_LABELS  # noqa: E402 (backend.config puts data_pipeline on sys.path)
 from backend import forward_test as FT
+from backend import research_client
 from backend.market_calendar import last_closed_session, next_trading_days
 from live_store import open_store
 
@@ -62,7 +63,7 @@ _UPDATER: dict = {"process": None}
 
 @asynccontextmanager
 async def lifespan(_app):
-    """Start the updater's schedule in a child process when RUN_UPDATER=1."""
+    """Start the updater's schedule in a child process when RUN_UPDATER=1, and warm the caches in the background."""
     if C.RUN_UPDATER:
         folder = None if C.LIVE_STORE.startswith("mongodb") else store().folder
         out = open(folder / "updater.log", "a") if folder else None
@@ -70,6 +71,8 @@ async def lifespan(_app):
             [sys.executable, str(C.ROOT / "data_pipeline" / "live_update.py"), "--schedule", "--store", C.LIVE_STORE],
             cwd=C.ROOT, stdout=out, stderr=subprocess.STDOUT if out else None)
         log.info("updater started (pid %s)", _UPDATER["process"].pid)
+    research_client.autostart = True          # the Qlib engine starts when the Research Lab first needs it
+    threading.Thread(target=warm_caches, daemon=True, name="warm-caches").start()
     yield
     p = _UPDATER["process"]
     if p is not None and p.poll() is None:
@@ -141,15 +144,63 @@ def store():
 
 
 _CACHE: dict = {}
+_CACHE_LOCKS: dict = {}
+_CACHE_GUARD = threading.Lock()
+_REFRESHING: set = set()
+
+
+def _key_lock(key: str) -> threading.Lock:
+    with _CACHE_GUARD:
+        return _CACHE_LOCKS.setdefault(key, threading.Lock())
+
+
+def _refresh(key: str, fn) -> None:
+    try:
+        with _key_lock(key):
+            _CACHE[key] = (time.time(), fn())
+    except Exception:
+        log.exception("background refresh of %s failed; the previous value is kept", key)
+    finally:
+        with _CACHE_GUARD:
+            _REFRESHING.discard(key)
 
 
 def cached(key: str, fn, ttl: float = C.CACHE_SECONDS):
+    """Value of fn(), rebuilt after `ttl` seconds without making a request wait for it (stale-while-revalidate).
+
+    When the value is older than `ttl`, the old value is returned at once and one background thread rebuilds it.
+    Only the first call for a key (after a server start) waits for fn(), and calls arriving during that first build
+    wait for the same build instead of each starting their own."""
     hit = _CACHE.get(key)
-    if hit and time.time() - hit[0] < ttl:
+    if hit:
+        if time.time() - hit[0] >= ttl:
+            with _CACHE_GUARD:
+                start = key not in _REFRESHING
+                _REFRESHING.add(key)
+            if start:
+                threading.Thread(target=_refresh, args=(key, fn), daemon=True, name=f"refresh:{key}").start()
         return hit[1]
-    value = fn()
-    _CACHE[key] = (time.time(), value)
-    return value
+    with _key_lock(key):
+        hit = _CACHE.get(key)
+        if hit:
+            return hit[1]
+        value = fn()
+        _CACHE[key] = (time.time(), value)
+        return value
+
+
+def warm_caches() -> None:
+    """Build the slow shared values right after the server starts, so the first visitor does not wait for them."""
+    t0 = time.time()
+    steps = [("forecasts", lambda: latest_forecasts()), ("regime", lambda: current_regime()),
+             ("freshness", lambda: freshness()), ("status", lambda: status()),
+             ("xbrl tables", lambda: __import__("rag.xbrl_facts", fromlist=["_pit_tables"])._pit_tables())]
+    for name, step in steps:
+        try:
+            step()
+        except Exception:
+            log.exception("warm-up step %s failed", name)
+    log.info("caches warmed in %.1f s", time.time() - t0)
 
 
 def clean(value):
@@ -1179,6 +1230,14 @@ def reset_paper_fund(req: FundResetRequest):
     dash["manager"] = manager_config()
     return ok(dash)
 
+
+from backend.research_routes import router as research_router
+from backend.data_routes import router as data_router
+from backend.factor_routes import router as factor_router
+
+app.include_router(research_router)
+app.include_router(data_router)
+app.include_router(factor_router)
 
 if C.FRONTEND_DIR.exists():
     app.mount("/", StaticFiles(directory=C.FRONTEND_DIR, html=True), name="frontend")

@@ -1,0 +1,843 @@
+{
+  "generated_at": "2026-12-18T04:05:33+00:00",
+  "runtime_s": 51.6,
+  "llm_budget_spent_cny": 0.0,
+  "label": "retrospective validation (2022-2026 data were already seen in Phases 1-4)",
+  "protocol": {
+    "universe": "sp500_pit",
+    "lakehouse_snapshot_id": "snap_20261217_044e7bb013",
+    "panel_date_range": [
+      "2010-01-04",
+      "2026-12-14"
+    ],
+    "model": "Ridge (Phase 4 Dev-selected alpha; alpha scales with n_features/32 as in Phase 4)",
+    "ridge_params": {
+      "id": "ridge_a5000",
+      "alpha_base": 5000.0
+    },
+    "walk_forward": "expanding annual refit from 2011-01-03, 5-trading-day purge before each eval year 2022..2026",
+    "target": "5-day execution return T+1 open -> T+6 open, daily demeaned and 1/99% winsorized",
+    "same_sample_rule": "both arms predict exactly the same (date, security) cells",
+    "dev_window": [
+      "2022-01-03",
+      "2023-12-29"
+    ],
+    "retro_window": [
+      "2024-01-02",
+      "2026-12-14"
+    ]
+  },
+  "earnings": {
+    "feature_spec": {
+      "version": "phase5_earnings_v1",
+      "features": {
+        "ev_earn_sue": "(NI_q - NI_{q-4}) / std(NI_k - NI_{k-4}, previous 4..8 quarters), clipped to +-10",
+        "ev_rev_accel": "(Rev_q/Rev_{q-4} - 1) - (Rev_{q-1}/Rev_{q-5} - 1), lagged revenue > 0, clipped to +-1",
+        "ev_cfo_yoy": "(CFO_q - CFO_{q-4}) / Assets_latest, clipped to +-0.5",
+        "ev_earn_sue_fresh": "ev_earn_sue * exp(-age/21), age = NYSE trading days since first disclosure of quarter q"
+      },
+      "quarter_derivation": "direct 75-108 day facts, else fiscal-YTD differencing within the same period_start",
+      "lag4_window_days": [
+        345,
+        385
+      ],
+      "prev_quarter_window_days": [
+        75,
+        108
+      ],
+      "max_event_age_trading_days": 126,
+      "pit_rule": "latest version with available_trade_date <= knowledge date; restatements create new versions",
+      "consensus_surprise": "not built: no point-in-time consensus estimates in the Lakehouse"
+    },
+    "feature_spec_sha256": "22180d3c7a41021efa370546f8a0249ae7141e34d9f437c083136b4f0dce7881",
+    "versions_path": "D:\\DataMining\\data\\lake\\features\\earnings_events\\snap_20261217_044e7bb013\\earnings_feature_versions.parquet",
+    "n_fact_rows_used": 246616,
+    "timing_audit": {
+      "n_accessions": 40121,
+      "n_with_sec_acceptance_timestamp": 28047,
+      "n_checked": 28047,
+      "n_match_recomputed_nyse_session": 26235,
+      "n_mismatch": 1812,
+      "n_stored_earlier_than_recomputed": 2,
+      "disclosure_sessions": {
+        "after_hours": 16051,
+        "intraday": 8675,
+        "pre_market": 3297,
+        "non_trading_day": 24
+      },
+      "n_without_acceptance_timestamp": 12074,
+      "fallback_rule_without_timestamp": "filing date at 21:00 UTC (after the NYSE close) -> next session",
+      "first_avail_without_timestamp": "2009-04-16",
+      "last_avail_without_timestamp": "2025-11-07",
+      "effective_rule": "avail = max(stored available_trade_date, NYSE session re-derived from SEC acceptance time)",
+      "fact_rows_delayed_by_rule": 18
+    },
+    "revisions": {
+      "event_concept_facts": 252723,
+      "event_concept_restated_facts": 30920,
+      "restated_by_concept": {
+        "revenue": 12111,
+        "net_income": 11446,
+        "cfo": 4331,
+        "assets": 3032
+      },
+      "median_abs_revision_pct": 0.8658008658008658,
+      "restated_facts_note": "Most restated comparatives arrive inside the next periodic filing, so they enter the NEW quarter's event from that filing's session; revision_versions counts stand-alone amendments that changed an already-disclosed quarter's features.",
+      "feature_versions": 38122,
+      "original_disclosure_versions": 38035,
+      "revision_versions": 87,
+      "securities_with_events": 647,
+      "quarters_covered": 38050
+    },
+    "revision_chain_example": [
+      {
+        "security_id": "SEC_US_0000027419",
+        "knowledge_date": "2010-03-19T00:00:00.000",
+        "quarter_end": "2010-01-30T00:00:00.000",
+        "event_date": "2010-03-15T00:00:00.000",
+        "first_accession": "0001047469-10-002121",
+        "first_form": "10-K",
+        "is_revision": true,
+        "ev_earn_sue": null,
+        "ev_rev_accel": 0.0210299272,
+        "ev_cfo_yoy": 0.0045808726
+      }
+    ],
+    "active_coverage_by_year": {
+      "ev_earn_sue": {
+        "2011": 0.7356,
+        "2012": 0.8376,
+        "2013": 0.8445,
+        "2014": 0.8558,
+        "2015": 0.8729,
+        "2016": 0.877,
+        "2017": 0.8804,
+        "2018": 0.8973,
+        "2019": 0.9083,
+        "2020": 0.9335,
+        "2021": 0.9478,
+        "2022": 0.9524,
+        "2023": 0.9616,
+        "2024": 0.9661,
+        "2025": 0.9786,
+        "2026": 0.9827
+      },
+      "ev_rev_accel": {
+        "2011": 0.7886,
+        "2012": 0.7986,
+        "2013": 0.813,
+        "2014": 0.8356,
+        "2015": 0.8503,
+        "2016": 0.8484,
+        "2017": 0.8501,
+        "2018": 0.8702,
+        "2019": 0.919,
+        "2020": 0.941,
+        "2021": 0.9492,
+        "2022": 0.9521,
+        "2023": 0.9571,
+        "2024": 0.9635,
+        "2025": 0.9743,
+        "2026": 0.9729
+      },
+      "ev_cfo_yoy": {
+        "2011": 0.7866,
+        "2012": 0.7344,
+        "2013": 0.7103,
+        "2014": 0.6507,
+        "2015": 0.6148,
+        "2016": 0.6075,
+        "2017": 0.6367,
+        "2018": 0.7595,
+        "2019": 0.864,
+        "2020": 0.9287,
+        "2021": 0.9377,
+        "2022": 0.9378,
+        "2023": 0.9447,
+        "2024": 0.9565,
+        "2025": 0.9626,
+        "2026": 0.9655
+      },
+      "ev_earn_sue_fresh": {
+        "2011": 0.7356,
+        "2012": 0.8376,
+        "2013": 0.8445,
+        "2014": 0.8558,
+        "2015": 0.8729,
+        "2016": 0.877,
+        "2017": 0.8804,
+        "2018": 0.8973,
+        "2019": 0.9083,
+        "2020": 0.9335,
+        "2021": 0.9478,
+        "2022": 0.9524,
+        "2023": 0.9616,
+        "2024": 0.9661,
+        "2025": 0.9786,
+        "2026": 0.9827
+      }
+    },
+    "consensus_available": false,
+    "consensus_note": "No point-in-time analyst consensus is stored in the Lakehouse (free sources only), so earnings surprise vs consensus is not computed. ev_earn_sue is a seasonal-random-walk surprise built only from the company's own reported history.",
+    "runtime_s": 16.6
+  },
+  "earnings_feature_ic": {
+    "ev_earn_sue": {
+      "ic_2012_2021_mean": 0.00933,
+      "ic_2012_2021_nw_t": 2.76,
+      "ic_by_year": {
+        "2012": 0.00989,
+        "2013": 0.00115,
+        "2014": 0.01155,
+        "2015": 0.03324,
+        "2016": -0.01895,
+        "2017": 0.02016,
+        "2018": 0.00244,
+        "2019": 0.00933,
+        "2020": 0.00649,
+        "2021": 0.01329,
+        "2022": -0.00035,
+        "2023": 0.00283,
+        "2024": 0.02483,
+        "2025": 0.00705,
+        "2026": -0.00206
+      }
+    },
+    "ev_rev_accel": {
+      "ic_2012_2021_mean": 0.00714,
+      "ic_2012_2021_nw_t": 2.41,
+      "ic_by_year": {
+        "2012": 0.00251,
+        "2013": 0.00431,
+        "2014": -0.00881,
+        "2015": 0.03902,
+        "2016": 0.00713,
+        "2017": -0.0042,
+        "2018": 0.01508,
+        "2019": -0.00345,
+        "2020": 0.01223,
+        "2021": 0.01278,
+        "2022": 0.02607,
+        "2023": 0.00519,
+        "2024": -0.00959,
+        "2025": -0.00507,
+        "2026": 0.00792
+      }
+    },
+    "ev_cfo_yoy": {
+      "ic_2012_2021_mean": 0.00861,
+      "ic_2012_2021_nw_t": 2.55,
+      "ic_by_year": {
+        "2012": 0.01399,
+        "2013": -0.00134,
+        "2014": 0.00073,
+        "2015": 0.02535,
+        "2016": -0.01156,
+        "2017": 0.01856,
+        "2018": 0.01339,
+        "2019": -0.0038,
+        "2020": 0.01137,
+        "2021": 0.01208,
+        "2022": 0.00207,
+        "2023": 0.01521,
+        "2024": 0.02228,
+        "2025": 0.00855,
+        "2026": 0.00757
+      }
+    },
+    "ev_earn_sue_fresh": {
+      "ic_2012_2021_mean": 0.00943,
+      "ic_2012_2021_nw_t": 3.01,
+      "ic_by_year": {
+        "2012": 0.01068,
+        "2013": 0.0032,
+        "2014": 0.01055,
+        "2015": 0.0332,
+        "2016": -0.01911,
+        "2017": 0.02016,
+        "2018": 0.00236,
+        "2019": 0.00988,
+        "2020": 0.00873,
+        "2021": 0.01113,
+        "2022": 0.0007,
+        "2023": 0.00418,
+        "2024": 0.02162,
+        "2025": 0.00746,
+        "2026": 0.00081
+      }
+    }
+  },
+  "arms": {
+    "base32": {
+      "label": "Ridge · Base32",
+      "candidate_id": "p5_ridge|base32",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p5_ridge_base32.parquet",
+      "n_rows": 610940,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-14",
+      "features": [
+        "pv_ret_1d",
+        "mom_ret_5d",
+        "mom_ret_20d",
+        "mom_ret_60d",
+        "mom_ret_120d",
+        "mom_12_1",
+        "vl_vol_20d",
+        "vl_vol_60d",
+        "vl_vol_ratio",
+        "vl_beta_60d",
+        "pv_hl_range_20d",
+        "pv_rsi_14",
+        "pv_dist_52w_high",
+        "pv_volume_ratio",
+        "pv_log_dollar_vol",
+        "pv_resid_ret_20d",
+        "fs_days_since_filing",
+        "fs_n_8k_30d",
+        "fs_has_amendment_180d",
+        "fv_book_to_market",
+        "fv_earnings_yield",
+        "qg_roe",
+        "fv_debt_to_assets",
+        "fv_cash_to_assets",
+        "vl_sharpe_60d",
+        "vl_idio_vol_20d",
+        "mom_rev_5d_vol_adj",
+        "mom_60_5",
+        "vl_amihud_20d",
+        "pv_dollar_vol_trend",
+        "qg_gross_margin",
+        "qg_asset_growth"
+      ]
+    },
+    "base32_earnings": {
+      "label": "Ridge · Base32 + Earnings events",
+      "candidate_id": "p5_ridge|base32_earnings",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p5_ridge_base32_earnings.parquet",
+      "n_rows": 610940,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-14",
+      "features": [
+        "pv_ret_1d",
+        "mom_ret_5d",
+        "mom_ret_20d",
+        "mom_ret_60d",
+        "mom_ret_120d",
+        "mom_12_1",
+        "vl_vol_20d",
+        "vl_vol_60d",
+        "vl_vol_ratio",
+        "vl_beta_60d",
+        "pv_hl_range_20d",
+        "pv_rsi_14",
+        "pv_dist_52w_high",
+        "pv_volume_ratio",
+        "pv_log_dollar_vol",
+        "pv_resid_ret_20d",
+        "fs_days_since_filing",
+        "fs_n_8k_30d",
+        "fs_has_amendment_180d",
+        "fv_book_to_market",
+        "fv_earnings_yield",
+        "qg_roe",
+        "fv_debt_to_assets",
+        "fv_cash_to_assets",
+        "vl_sharpe_60d",
+        "vl_idio_vol_20d",
+        "mom_rev_5d_vol_adj",
+        "mom_60_5",
+        "vl_amihud_20d",
+        "pv_dollar_vol_trend",
+        "qg_gross_margin",
+        "qg_asset_growth",
+        "ev_earn_sue",
+        "ev_rev_accel",
+        "ev_cfo_yoy",
+        "ev_earn_sue_fresh"
+      ]
+    }
+  },
+  "signal_diagnostics": {
+    "by_arm": {
+      "base32": {
+        "ic_by_year": {
+          "2022": -9e-05,
+          "2023": 0.01952,
+          "2024": 0.0126,
+          "2025": 0.01941,
+          "2026": 0.01061
+        },
+        "dev_2022_2023": {
+          "rank_ic_mean": 0.0097,
+          "rank_ic_ir": 0.0595,
+          "quick_top12_net_sharpe_mean5": -0.3846,
+          "quick_top12_net_ann_mean5": -0.1103
+        },
+        "retro_2024_2026": {
+          "rank_ic_mean": 0.01429,
+          "rank_ic_ir": 0.0946,
+          "quick_top12_net_sharpe_mean5": 0.3531,
+          "quick_top12_net_ann_mean5": 0.08951
+        }
+      },
+      "base32_earnings": {
+        "ic_by_year": {
+          "2022": 0.00323,
+          "2023": 0.02145,
+          "2024": 0.01327,
+          "2025": 0.01605,
+          "2026": 0.01219
+        },
+        "dev_2022_2023": {
+          "rank_ic_mean": 0.01232,
+          "rank_ic_ir": 0.0781,
+          "quick_top12_net_sharpe_mean5": -0.424,
+          "quick_top12_net_ann_mean5": -0.12147
+        },
+        "retro_2024_2026": {
+          "rank_ic_mean": 0.01387,
+          "rank_ic_ir": 0.0935,
+          "quick_top12_net_sharpe_mean5": 0.2796,
+          "quick_top12_net_ann_mean5": 0.06945
+        }
+      }
+    },
+    "paired_ic": {
+      "dev_2022_2023": {
+        "mean_ic_diff": 0.00262,
+        "nw_t": 1.86,
+        "nw_p": 0.0625,
+        "share_days_positive": 0.561,
+        "n_days": 501
+      },
+      "retro_2024_2026": {
+        "mean_ic_diff": -0.00041,
+        "nw_t": -0.34,
+        "nw_p": 0.7346,
+        "share_days_positive": 0.503,
+        "n_days": 735
+      }
+    },
+    "pred_corr_mean": 0.972
+  },
+  "phase4_reproduction": {
+    "available": true,
+    "phase4_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_ridge_base32.parquet",
+    "mean_daily_corr": 0.99959,
+    "min_daily_corr": 0.98814,
+    "note": "Phase 4 used an older Lakehouse snapshot; small differences come from data revisions only."
+  },
+  "news": {
+    "dedup": {
+      "raw_rows": 54565,
+      "company_rows": 54430,
+      "after_story_cluster_canonical": 53773,
+      "after_url_dedup": 53773,
+      "after_headline_day_dedup": 53773,
+      "removed_total_company_rows": 657
+    },
+    "mapping": {
+      "pit_match": 53704,
+      "unknown_security": 69
+    },
+    "availability": {
+      "checked": 53704,
+      "available_before_published": 0,
+      "ingested_before_published": 0,
+      "event_after_published": 0,
+      "dropped_inconsistent": 0,
+      "retrospective_backfill_rows": 49087,
+      "sessions": {
+        "pre_market": 21387,
+        "intraday": 19581,
+        "after_hours": 8196,
+        "non_trading_day": 4540
+      }
+    },
+    "coverage": {
+      "first_published": "2026-08-08 00:23:28+00:00",
+      "last_published": "2026-12-17 19:48:27+00:00",
+      "n_items_clean": 53704,
+      "n_securities": 99,
+      "sp500_pit_active_on": "2026-12-14",
+      "sp500_pit_active_count": 503,
+      "sp500_pit_active_covered": 99,
+      "sp500_pit_active_coverage_pct": 19.68,
+      "items_per_security_median": 272.0,
+      "items_by_month": {
+        "2026-08": 1517,
+        "2026-09": 14647,
+        "2026-10": 19146,
+        "2026-11": 13777,
+        "2026-12": 4617
+      },
+      "publishers": {
+        "Finnhub": 51095,
+        "yfinance": 2407,
+        "GoogleNewsRSS": 171,
+        "YahooFinanceRSS": 31
+      },
+      "overlap_with_backtest_windows": {
+        "dev_2022_2023_trading_days": 0,
+        "retro_2024_2026_trading_days_with_news": 79
+      }
+    },
+    "event_class": {
+      "definition": "Earnings-results headline (regex, previews excluded) with an SEC 8-K/10-Q/10-K available within [-3,+1] NYSE sessions of the news session",
+      "candidate_headlines": 2487,
+      "sec_verified_headlines": 1897,
+      "verification_rate": 0.763,
+      "verified_by_form": {
+        "8-K": 1063,
+        "10-Q": 770,
+        "10-K": 62,
+        "8-K/A": 2
+      },
+      "distinct_events": 132,
+      "distinct_securities": 98,
+      "timing": "signal at close of news session T, entry open T+1, exit open T+1+h; abnormal vs SPY and vs equal-weight news-covered peers",
+      "returns": {
+        "all_1d_vs_spy": {
+          "n": 130,
+          "mean_bp": 48.9,
+          "median_bp": 73.8,
+          "t_stat": 1.86,
+          "hit_rate": 0.638,
+          "n_sessions": 46,
+          "t_stat_session_clustered": 0.85
+        },
+        "after_positive_day0_1d_vs_spy": {
+          "n": 67,
+          "mean_bp": 25.1,
+          "median_bp": 39.0,
+          "t_stat": 0.78,
+          "hit_rate": 0.612,
+          "n_sessions": 31,
+          "t_stat_session_clustered": 0.88
+        },
+        "after_negative_day0_1d_vs_spy": {
+          "n": 63,
+          "mean_bp": 74.2,
+          "median_bp": 161.3,
+          "t_stat": 1.76,
+          "hit_rate": 0.667,
+          "n_sessions": 32,
+          "t_stat_session_clustered": 0.37
+        },
+        "all_1d_vs_peer_ew": {
+          "n": 130,
+          "mean_bp": 15.6,
+          "median_bp": 53.0,
+          "t_stat": 0.6,
+          "hit_rate": 0.592,
+          "n_sessions": 46,
+          "t_stat_session_clustered": 0.47
+        },
+        "after_positive_day0_1d_vs_peer_ew": {
+          "n": 67,
+          "mean_bp": -4.2,
+          "median_bp": 17.8,
+          "t_stat": -0.13,
+          "hit_rate": 0.537,
+          "n_sessions": 31,
+          "t_stat_session_clustered": 0.25
+        },
+        "after_negative_day0_1d_vs_peer_ew": {
+          "n": 63,
+          "mean_bp": 36.6,
+          "median_bp": 114.2,
+          "t_stat": 0.89,
+          "hit_rate": 0.651,
+          "n_sessions": 32,
+          "t_stat_session_clustered": 0.14
+        },
+        "all_5d_vs_spy": {
+          "n": 129,
+          "mean_bp": 162.3,
+          "median_bp": 162.0,
+          "t_stat": 3.45,
+          "hit_rate": 0.674,
+          "n_sessions": 45,
+          "t_stat_session_clustered": 2.55
+        },
+        "after_positive_day0_5d_vs_spy": {
+          "n": 66,
+          "mean_bp": 133.6,
+          "median_bp": 149.5,
+          "t_stat": 2.24,
+          "hit_rate": 0.697,
+          "n_sessions": 30,
+          "t_stat_session_clustered": 2.22
+        },
+        "after_negative_day0_5d_vs_spy": {
+          "n": 63,
+          "mean_bp": 192.4,
+          "median_bp": 199.5,
+          "t_stat": 2.61,
+          "hit_rate": 0.651,
+          "n_sessions": 32,
+          "t_stat_session_clustered": 1.41
+        },
+        "all_5d_vs_peer_ew": {
+          "n": 129,
+          "mean_bp": 58.3,
+          "median_bp": 78.9,
+          "t_stat": 1.28,
+          "hit_rate": 0.605,
+          "n_sessions": 45,
+          "t_stat_session_clustered": 1.39
+        },
+        "after_positive_day0_5d_vs_peer_ew": {
+          "n": 66,
+          "mean_bp": 37.9,
+          "median_bp": 76.3,
+          "t_stat": 0.64,
+          "hit_rate": 0.621,
+          "n_sessions": 30,
+          "t_stat_session_clustered": 1.03
+        },
+        "after_negative_day0_5d_vs_peer_ew": {
+          "n": 63,
+          "mean_bp": 79.7,
+          "median_bp": 109.3,
+          "t_stat": 1.14,
+          "hit_rate": 0.587,
+          "n_sessions": 32,
+          "t_stat_session_clustered": 0.39
+        },
+        "day0_reaction_vs_spy": {
+          "n": 131,
+          "mean_bp": 5.1,
+          "median_bp": 6.9,
+          "t_stat": 0.21,
+          "hit_rate": 0.519,
+          "n_sessions": 47,
+          "t_stat_session_clustered": -0.06
+        },
+        "placebo_5d_vs_peer_ew": {
+          "n": 592,
+          "mean_bp": -26.1,
+          "median_bp": -9.1,
+          "t_stat": -1.54,
+          "hit_rate": 0.497,
+          "n_sessions": 73,
+          "t_stat_session_clustered": -0.8
+        }
+      },
+      "sample_events": [
+        {
+          "news_id": "ecedc109ead62ca72b08",
+          "security_id": "SEC_US_0000001800",
+          "event_session": "2026-10-21",
+          "reaction_ar_day0": -0.0241893013,
+          "car_open_1d": 0.0161297109,
+          "car_peer_1d": 0.0054477187,
+          "car_open_5d": 0.0194038484,
+          "car_peer_5d": 0.0124762369,
+          "headline": "Abbott Laboratories Q3 Adj. EPS $1.42, Inline, Sales $13.013B Beat $12.998B Estimate",
+          "sec_form": "8-K",
+          "sec_session_offset": 0.0,
+          "n_headlines": 15
+        },
+        {
+          "news_id": "429dd3acaf0bbc99c48e",
+          "security_id": "SEC_US_0000002488",
+          "event_session": "2026-11-03",
+          "reaction_ar_day0": 0.0335519436,
+          "car_open_1d": -0.0707413415,
+          "car_peer_1d": -0.0788329138,
+          "car_open_5d": 0.1272885212,
+          "car_peer_5d": 0.1257356336,
+          "headline": "Why AMD Stock Is In Focus Before Q3 Earnings And AI Partnership Updates",
+          "sec_form": "10-Q",
+          "sec_session_offset": 1.0,
+          "n_headlines": 35
+        },
+        {
+          "news_id": "5398ece63cfe9e4fe1e0",
+          "security_id": "SEC_US_0000002969",
+          "event_session": "2026-11-05",
+          "reaction_ar_day0": 0.0146753708,
+          "car_open_1d": 0.007561131,
+          "car_peer_1d": 0.0009633684,
+          "car_open_5d": 0.0189518175,
+          "car_peer_5d": 0.0144246881,
+          "headline": "Air Products & Chemicals Q4 Adj. EPS $3.61, Inline, Sales $3.556B Beat $3.334B Estimate",
+          "sec_form": "8-K",
+          "sec_session_offset": 0.0,
+          "n_headlines": 11
+        },
+        {
+          "news_id": "6e5e8a864bb6a9b8007f",
+          "security_id": "SEC_US_0000004904",
+          "event_session": "2026-10-28",
+          "reaction_ar_day0": -0.0195597581,
+          "car_open_1d": 0.0244876844,
+          "car_peer_1d": 0.0098943517,
+          "car_open_5d": 0.0170794717,
+          "car_peer_5d": -0.0111090879,
+          "headline": "American Electric Power Q3 Adj. EPS $2.23 Beats $2.05 Estimate, Sales $6.832B Beat $6.546B Estimate",
+          "sec_form": "10-Q",
+          "sec_session_offset": 0.0,
+          "n_headlines": 10
+        },
+        {
+          "news_id": "d737b447b3923350cd79",
+          "security_id": "SEC_US_0000004962",
+          "event_session": "2026-10-16",
+          "reaction_ar_day0": 0.0101730849,
+          "car_open_1d": 0.0176328283,
+          "car_peer_1d": 0.0172272352,
+          "car_open_5d": 0.0087593484,
+          "car_peer_5d": 0.0012849607,
+          "headline": "Will Rising Expenses Affect American Express' Q3 Earnings?",
+          "sec_form": "8-K",
+          "sec_session_offset": -1.0,
+          "n_headlines": 18
+        },
+        {
+          "news_id": "74d882421bec4b259562",
+          "security_id": "SEC_US_0000004962",
+          "event_session": "2026-11-18",
+          "reaction_ar_day0": 0.0018548871,
+          "car_open_1d": 0.0169398102,
+          "car_peer_1d": 0.0021871686,
+          "car_open_5d": 0.0161409676,
+          "car_peer_5d": -0.0007301349,
+          "headline": "American Express vs. PayPal: Comparing Total Quarterly Revenue Scale",
+          "sec_form": "8-K",
+          "sec_session_offset": -2.0,
+          "n_headlines": 1
+        },
+        {
+          "news_id": "f07365f6eb1d976201a4",
+          "security_id": "SEC_US_0000008670",
+          "event_session": "2026-10-27",
+          "reaction_ar_day0": -0.0322058378,
+          "car_open_1d": 0.004182328,
+          "car_peer_1d": -0.0080759268,
+          "car_open_5d": 0.0485983696,
+          "car_peer_5d": 0.0168174657,
+          "headline": "Earnings to watch: ADP (ADP) reports Q3 results tomorrow",
+          "sec_form": "8-K",
+          "sec_session_offset": 1.0,
+          "n_headlines": 12
+        },
+        {
+          "news_id": "4b563f29477bd55435ee",
+          "security_id": "SEC_US_0000012927",
+          "event_session": "2026-10-26",
+          "reaction_ar_day0": -0.0073179531,
+          "car_open_1d": -0.0898532248,
+          "car_peer_1d": -0.0852303305,
+          "car_open_5d": -0.0245569005,
+          "car_peer_5d": -0.0539134857,
+          "headline": "Is Boeing Cleared for Departure? Latest FAA Win Sets the Stage for Q3 Earnings Showdown on Oct. 27",
+          "sec_form": "10-Q",
+          "sec_session_offset": 1.0,
+          "n_headlines": 22
+        },
+        {
+          "news_id": "de29a568be5ea0b91d63",
+          "security_id": "SEC_US_0000018230",
+          "event_session": "2026-09-03",
+          "reaction_ar_day0": -0.0005477005,
+          "car_open_1d": 0.0299305677,
+          "car_peer_1d": 0.0267775394,
+          "car_open_5d": -0.0072417979,
+          "car_peer_5d": -0.0131424219,
+          "headline": "Jim Cramer Explains the Reason Behind Caterpillar’s (CAT) Post-Earnings Pullbacks",
+          "sec_form": "8-K",
+          "sec_session_offset": -2.0,
+          "n_headlines": 2
+        },
+        {
+          "news_id": "bd1a4d53067f598c65c1",
+          "security_id": "SEC_US_0000018230",
+          "event_session": "2026-10-15",
+          "reaction_ar_day0": -0.0206565256,
+          "car_open_1d": 0.0147717896,
+          "car_peer_1d": 0.0094806166,
+          "car_open_5d": -0.0372009315,
+          "car_peer_5d": -0.0557938179,
+          "headline": "Caterpillar Inc. to Announce Third-Quarter 2026 Financial Results on October 29",
+          "sec_form": "8-K",
+          "sec_session_offset": 0.0,
+          "n_headlines": 27
+        },
+        {
+          "news_id": "85cd2de87ff94db68b83",
+          "security_id": "SEC_US_0000019617",
+          "event_session": "2026-10-12",
+          "reaction_ar_day0": 0.0045377397,
+          "car_open_1d": -0.0345371538,
+          "car_peer_1d": -0.0337050185,
+          "car_open_5d": -0.0028802771,
+          "car_peer_5d": -0.0239211561,
+          "headline": "Visible Alpha Breakdown Of U.S. Banks' Q3 2026 Earnings Expectations",
+          "sec_form": "8-K",
+          "sec_session_offset": 1.0,
+          "n_headlines": 31
+        },
+        {
+          "news_id": "fc30fd545ccc27764337",
+          "security_id": "SEC_US_0000021344",
+          "event_session": "2026-10-27",
+          "reaction_ar_day0": -0.0220020629,
+          "car_open_1d": 0.0249986711,
+          "car_peer_1d": 0.012952828,
+          "car_open_5d": 0.071046441,
+          "car_peer_5d": 0.0394945991,
+          "headline": "Coca-Cola Q3 Adj. EPS $0.91 Beats $0.88 Estimate, Sales $13.400B Beat $12.920B Estimate",
+          "sec_form": "8-K",
+          "sec_session_offset": 0.0,
+          "n_headlines": 26
+        },
+        {
+          "news_id": "3106834eb15dffa8e5d1",
+          "security_id": "SEC_US_0000031462",
+          "event_session": "2026-10-27",
+          "reaction_ar_day0": 0.0026332675,
+          "car_open_1d": 0.0185565317,
+          "car_peer_1d": 0.0064449524,
+          "car_open_5d": 0.0806617489,
+          "car_peer_5d": 0.0492080225,
+          "headline": "Ecolab Q3 Adj. EPS $2.18 Beats $2.17 Estimate, Sales $4.695B Miss $4.703B Estimate",
+          "sec_form": "8-K",
+          "sec_session_offset": 0.0,
+          "n_headlines": 12
+        },
+        {
+          "news_id": "7cf3be41077bce9c9a8c",
+          "security_id": "SEC_US_0000040545",
+          "event_session": "2026-10-20",
+          "reaction_ar_day0": -0.0400081026,
+          "car_open_1d": -0.0244473996,
+          "car_peer_1d": -0.029103919,
+          "car_open_5d": -0.0096849872,
+          "car_peer_5d": -0.0089193437,
+          "headline": "GE Aero Q3 Adj. EPS $2.25 Beats $2.00 Estimate, Sales $14.118B Beat $12.849B Estimate",
+          "sec_form": "10-Q",
+          "sec_session_offset": 0.0,
+          "n_headlines": 18
+        },
+        {
+          "news_id": "57cc78805d3631ff2d24",
+          "security_id": "SEC_US_0000050863",
+          "event_session": "2026-10-29",
+          "reaction_ar_day0": -0.0323992666,
+          "car_open_1d": -0.0407653026,
+          "car_peer_1d": -0.0419948208,
+          "car_open_5d": -0.1606981785,
+          "car_peer_5d": -0.1695314343,
+          "headline": "INTC, AMD, AVGO, MU Decline On Samsung’s Profit Miss, Lighter Capex From Microsoft, Alphabet",
+          "sec_form": "10-Q",
+          "sec_session_offset": 1.0,
+          "n_headlines": 27
+        }
+      ]
+    },
+    "decision": "News history covers only 2026-08..2026-12 (no overlap with Dev 2022-2023 and ~4 months of the 2024-2026 retrospective window), so no news arm is trained or backtested. Re-run once >= 2 years of PIT news exist.",
+    "label": "retrospective (snapshot backfilled from vendor APIs; published_at taken as availability)"
+  }
+}

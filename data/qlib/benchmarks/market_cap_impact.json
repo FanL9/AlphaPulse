@@ -1,0 +1,645 @@
+{
+  "window": [
+    "2022-01-03",
+    "2026-12-17"
+  ],
+  "panels": {
+    "v1": "snap_20261218_c9f05d21e5_mcv1",
+    "v2": "snap_20261218_c9f05d21e5"
+  },
+  "retrained": false,
+  "llm_calls": 0,
+  "market_cap_rows_on_last_day": {
+    "v1": 0,
+    "v2": 497
+  },
+  "factors": {
+    "ds_p3c2_s3001_f04": {
+      "formula": "sector_neutral(rank(ts_mean(min(returns, 0) / (dollar_volume / mcap), 60)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9768993010030222,
+      "coverage_v2": 0.9717217270335979,
+      "cells_changed_over_0.1_sd": 0.07996236116478753,
+      "median_daily_rank_corr": 0.9885054217774036,
+      "min_daily_rank_corr": 0.9660537842309003,
+      "rank_ic_v1": -0.002075029227954492,
+      "rank_ic_v2": -0.001916628544039399
+    },
+    "ds_p3c2_s3001_f07": {
+      "formula": "sector_neutral(rank(ts_corr(returns, dollar_volume / mcap, 60)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9769123633151495,
+      "coverage_v2": 0.9717217270335979,
+      "cells_changed_over_0.1_sd": 0.015173155445028817,
+      "median_daily_rank_corr": 0.9982933468295013,
+      "min_daily_rank_corr": 0.9819099136346932,
+      "rank_ic_v1": -0.002635399561902345,
+      "rank_ic_v2": -0.002522956257837132
+    },
+    "ds_p3c2_s3001_f08": {
+      "formula": "sector_neutral(rank((dividends + buybacks) / mcap))",
+      "set": "deepseek",
+      "coverage_v1": 0.965788171749811,
+      "coverage_v2": 0.9633732767952924,
+      "cells_changed_over_0.1_sd": 0.027002504511178547,
+      "median_daily_rank_corr": 0.9954571353473065,
+      "min_daily_rank_corr": 0.9776062658390041,
+      "rank_ic_v1": 0.008795138706994218,
+      "rank_ic_v2": 0.008621428077387689
+    },
+    "ds_p3c2_s3002_f05": {
+      "formula": "sector_neutral(rank(decay_linear((revenue_q - revenue_q_lag4) / mcap, 120)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9677132299995591,
+      "coverage_v2": 0.964658281750807,
+      "cells_changed_over_0.1_sd": 0.036403804973071295,
+      "median_daily_rank_corr": 0.9918539244299769,
+      "min_daily_rank_corr": 0.9681010578232546,
+      "rank_ic_v1": 0.009837298801841582,
+      "rank_ic_v2": 0.009444446802340294
+    },
+    "ds_p3c2_s3002_f06": {
+      "formula": "sector_neutral(rank(decay_linear((dividends + buybacks) / mcap, 120)))",
+      "set": "deepseek",
+      "coverage_v1": 0.963412463731674,
+      "coverage_v2": 0.9603460859598105,
+      "cells_changed_over_0.1_sd": 0.054539597370345305,
+      "median_daily_rank_corr": 0.9909544478309437,
+      "min_daily_rank_corr": 0.9655583372670112,
+      "rank_ic_v1": 0.009796118232466632,
+      "rank_ic_v2": 0.009168838324318472
+    },
+    "ds_p3c2_s3002_f08": {
+      "formula": "sector_neutral(rank(ts_std(dollar_volume / mcap, 60) / (ts_mean(dollar_volume / mcap, 60) + 0.001)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9769123633151495,
+      "coverage_v2": 0.9717217270335979,
+      "cells_changed_over_0.1_sd": 0.057753768084284104,
+      "median_daily_rank_corr": 0.9877252711565571,
+      "min_daily_rank_corr": 0.9556787709709839,
+      "rank_ic_v1": 0.0011191409825104838,
+      "rank_ic_v2": 0.0013247733415583701
+    },
+    "ds_p3c2_s3003_f05": {
+      "formula": "sector_neutral(rank(ts_mean(abs(returns) / (dollar_volume / mcap), 20)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9773450524043634,
+      "coverage_v2": 0.9721397210216688,
+      "cells_changed_over_0.1_sd": 0.07308368016715207,
+      "median_daily_rank_corr": 0.989641115303508,
+      "min_daily_rank_corr": 0.9721952432585198,
+      "rank_ic_v1": 0.001502188803664108,
+      "rank_ic_v2": 0.0015092262872808064
+    },
+    "ds_p3c2_s3003_f06": {
+      "formula": "sector_neutral(rank(rd / revenue) * rank((cfo - capex) / mcap))",
+      "set": "deepseek",
+      "coverage_v1": 0.9617764091377404,
+      "coverage_v2": 0.9593468190820786,
+      "cells_changed_over_0.1_sd": 0.02858137356440492,
+      "median_daily_rank_corr": 0.9961003091342,
+      "min_daily_rank_corr": 0.9755071334383362,
+      "rank_ic_v1": -0.0026966357985471943,
+      "rank_ic_v2": -0.002626511525567659
+    },
+    "ds_p3c2_s3004_f08": {
+      "formula": "-sector_neutral(rank(ts_mean(dollar_volume / mcap, 60)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9769123633151495,
+      "coverage_v2": 0.9717217270335979,
+      "cells_changed_over_0.1_sd": 0.0813704568749685,
+      "median_daily_rank_corr": 0.9845026944768223,
+      "min_daily_rank_corr": 0.9627747045514564,
+      "rank_ic_v1": -0.0011370634726699629,
+      "rank_ic_v2": -0.0014692417798154252
+    },
+    "ds_p3c2_s3005_f01": {
+      "formula": "sector_neutral(rank(ts_mean((dividends + buybacks) / mcap, 60)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9676413872828594,
+      "coverage_v2": 0.9628262924749653,
+      "cells_changed_over_0.1_sd": 0.04011992904650303,
+      "median_daily_rank_corr": 0.9934465144744321,
+      "min_daily_rank_corr": 0.9679703105076866,
+      "rank_ic_v1": 0.008996639825443596,
+      "rank_ic_v2": 0.008843889001686103
+    },
+    "ds_p3c2_s3005_f02": {
+      "formula": "sector_neutral(rank(-ret_intraday) * rank(ts_mean(dollar_volume, 20) / mcap))",
+      "set": "deepseek",
+      "coverage_v1": 0.9751195609756894,
+      "coverage_v2": 0.9723487180157042,
+      "cells_changed_over_0.1_sd": 0.03527136154660678,
+      "median_daily_rank_corr": 0.9944917391203887,
+      "min_daily_rank_corr": 0.9695502298370069,
+      "rank_ic_v1": 0.005954908053601907,
+      "rank_ic_v2": 0.0061109755771803454
+    },
+    "ds_p3c2_s3005_f06": {
+      "formula": "sector_neutral(rank(ts_mean(abs(returns), 20) / (ts_mean(dollar_volume, 20) / mcap + 0.001)))",
+      "set": "deepseek",
+      "coverage_v1": 0.9751195609756894,
+      "coverage_v2": 0.9723487180157042,
+      "cells_changed_over_0.1_sd": 0.07025148857872507,
+      "median_daily_rank_corr": 0.9912144710207079,
+      "min_daily_rank_corr": 0.9696710581582885,
+      "rank_ic_v1": 0.00107392881191461,
+      "rank_ic_v2": 0.0010188147200196626
+    },
+    "fv_book_to_market": {
+      "formula": "equity / mcap",
+      "set": "base32",
+      "coverage_v1": 0.9749579148631151,
+      "coverage_v2": 0.9721870719031299,
+      "cells_changed_over_0.1_sd": 0.18165960627959132,
+      "median_daily_rank_corr": 0.9987297955400964,
+      "min_daily_rank_corr": 0.9841878058675214,
+      "rank_ic_v1": 0.004930420971674073,
+      "rank_ic_v2": 0.004815503070821261
+    },
+    "fv_earnings_yield": {
+      "formula": "net_income / mcap",
+      "set": "base32",
+      "coverage_v1": 0.9723225933914498,
+      "coverage_v2": 0.9699174951710264,
+      "cells_changed_over_0.1_sd": 0.1261467580247747,
+      "median_daily_rank_corr": 0.9940049947476459,
+      "min_daily_rank_corr": 0.9727216538637092,
+      "rank_ic_v1": 0.009242060773808335,
+      "rank_ic_v2": 0.009464326161495368
+    },
+    "fv_size": {
+      "formula": "log(mcap)",
+      "set": "not in a frozen strategy",
+      "coverage_v1": 0.9751211937647053,
+      "coverage_v2": 0.9723503508047201,
+      "cells_changed_over_0.1_sd": 0.043903950008753856,
+      "median_daily_rank_corr": 0.9891130203844654,
+      "min_daily_rank_corr": 0.9815199931941329,
+      "rank_ic_v1": 0.006926154024566118,
+      "rank_ic_v2": 0.0066444257698570815
+    },
+    "fv_sales_yield": {
+      "formula": "revenue / mcap",
+      "set": "not in a frozen strategy",
+      "coverage_v1": 0.9683108307793792,
+      "coverage_v2": 0.9658910374578128,
+      "cells_changed_over_0.1_sd": 0.28506498238383415,
+      "median_daily_rank_corr": 0.990797678327221,
+      "min_daily_rank_corr": 0.9731058065548925,
+      "rank_ic_v1": 0.00976562011176083,
+      "rank_ic_v2": 0.0099009779771973
+    },
+    "fv_cfo_yield": {
+      "formula": "cfo / mcap",
+      "set": "not in a frozen strategy",
+      "coverage_v1": 0.965788171749811,
+      "coverage_v2": 0.9633732767952924,
+      "cells_changed_over_0.1_sd": 0.24159017769455837,
+      "median_daily_rank_corr": 0.9933079105102791,
+      "min_daily_rank_corr": 0.9724920553126958,
+      "rank_ic_v1": 0.008462492502137646,
+      "rank_ic_v2": 0.008402013632831969
+    },
+    "fv_fcf_yield": {
+      "formula": "(cfo - capex) / mcap",
+      "set": "not in a frozen strategy",
+      "coverage_v1": 0.965788171749811,
+      "coverage_v2": 0.9633732767952924,
+      "cells_changed_over_0.1_sd": 0.25314932935511386,
+      "median_daily_rank_corr": 0.9934140659293957,
+      "min_daily_rank_corr": 0.9785126866862562,
+      "rank_ic_v1": 0.004051680884017839,
+      "rank_ic_v2": 0.003908537267221222
+    },
+    "fv_shareholder_yield": {
+      "formula": "(dividends + buybacks) / mcap",
+      "set": "not in a frozen strategy",
+      "coverage_v1": 0.965788171749811,
+      "coverage_v2": 0.9633732767952924,
+      "cells_changed_over_0.1_sd": 0.19971862479568014,
+      "median_daily_rank_corr": 0.9963618876910694,
+      "min_daily_rank_corr": 0.9776984675129731,
+      "rank_ic_v1": 0.0112688641657794,
+      "rank_ic_v2": 0.01114599467605888
+    },
+    "qg_earnings_surprise": {
+      "formula": "(net_income_q - net_income_q_lag4) / mcap",
+      "set": "not in a frozen strategy",
+      "coverage_v1": 0.9738917036357313,
+      "coverage_v2": 0.9714866054153081,
+      "cells_changed_over_0.1_sd": 0.1604411787006256,
+      "median_daily_rank_corr": 0.9973826198105147,
+      "min_daily_rank_corr": 0.9912657074528541,
+      "rank_ic_v1": 0.007958397661609098,
+      "rank_ic_v2": 0.007899353107248038
+    }
+  },
+  "signals": {
+    "orig_base32": {
+      "market_cap_factors_used": [
+        "fv_book_to_market",
+        "fv_earnings_yield"
+      ],
+      "correction_v2_vs_v1_filled": {
+        "days": 242,
+        "max_abs_diff": 1.328168007890162,
+        "median_rank_corr": 0.9975590038109879,
+        "min_rank_corr": 0.9901695258586473,
+        "mean_top10_overlap": 9.772727272727273,
+        "days_top10_differs": 53
+      },
+      "timeliness_v1_filled_vs_as_run": {
+        "sessions_without_cap": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "days": 3,
+        "max_abs_diff": 3.2778083068492796,
+        "median_rank_corr": 0.8904362668609856,
+        "min_rank_corr": 0.8456532668907822,
+        "mean_top10_overlap": 7.666666666666667,
+        "days_top10_differs": 3
+      },
+      "v1_rerun_vs_stored": {
+        "days": 242,
+        "max_abs_diff": 2.491447214929577,
+        "median_rank_corr": 0.996219580568892,
+        "min_rank_corr": 0.9815212659440163,
+        "mean_top10_overlap": 9.867768595041323,
+        "days_top10_differs": 30,
+        "median_abs_diff": 0.0020584062401686753,
+        "share_over_0.05_sd": 0.034687298517085755,
+        "names_with_largest_gap": {
+          "COST": 2.491,
+          "SMCI": 1.363,
+          "COIN": 1.268,
+          "PEP": 1.222,
+          "TMUS": 1.216,
+          "PLTR": 1.176,
+          "QCOM": 1.16,
+          "D": 1.114,
+          "CEG": 1.097,
+          "AXON": 1.085,
+          "EXC": 1.079,
+          "VLO": 1.078
+        },
+        "share_over_0.05_by_month": {
+          "2026-01": 0.0347,
+          "2026-02": 0.0346,
+          "2026-03": 0.0412,
+          "2026-04": 0.0394,
+          "2026-05": 0.0384,
+          "2026-06": 0.0348,
+          "2026-07": 0.0333,
+          "2026-08": 0.0374,
+          "2026-09": 0.0411,
+          "2026-10": 0.036,
+          "2026-11": 0.0263,
+          "2026-12": 0.0084
+        },
+        "latest_day_largest": {
+          "ARES": 0.769,
+          "LUV": 0.128,
+          "RDDT": 0.122,
+          "PSX": 0.112,
+          "HPE": 0.099,
+          "CPAY": 0.063,
+          "DDOG": 0.061,
+          "LDOS": 0.055
+        }
+      },
+      "latest_signal_day": {
+        "date": "2026-12-17",
+        "stored_top10": [
+          "TWLO",
+          "SWKS",
+          "SNDK",
+          "VRT",
+          "CRWD",
+          "AAPL",
+          "NEM",
+          "FIX",
+          "FICO",
+          "PLTR"
+        ],
+        "v1_as_run_top10": [
+          "TWLO",
+          "SWKS",
+          "SNDK",
+          "VRT",
+          "CRWD",
+          "AAPL",
+          "NEM",
+          "RDDT",
+          "FIX",
+          "FICO"
+        ],
+        "v1_filled_top10": [
+          "TWLO",
+          "SMCI",
+          "MOS",
+          "SWKS",
+          "SNDK",
+          "VRT",
+          "LEN",
+          "CRWD",
+          "RDDT",
+          "NEM"
+        ],
+        "v2_top10": [
+          "TWLO",
+          "SMCI",
+          "MOS",
+          "SWKS",
+          "SNDK",
+          "VRT",
+          "LEN",
+          "CRWD",
+          "RDDT",
+          "NEM"
+        ]
+      },
+      "v2_signals_file": "D:\\DataMining\\data\\qlib\\benchmarks\\market_cap_v2_signals\\orig_base32.parquet"
+    },
+    "orig_deepseek_pareto": {
+      "market_cap_factors_used": [
+        "ds_p3c2_s3001_f04",
+        "ds_p3c2_s3001_f07",
+        "ds_p3c2_s3001_f08",
+        "ds_p3c2_s3002_f05",
+        "ds_p3c2_s3002_f06",
+        "ds_p3c2_s3002_f08",
+        "ds_p3c2_s3003_f05",
+        "ds_p3c2_s3003_f06",
+        "ds_p3c2_s3004_f08",
+        "ds_p3c2_s3005_f01",
+        "ds_p3c2_s3005_f02",
+        "ds_p3c2_s3005_f06",
+        "fv_book_to_market",
+        "fv_earnings_yield"
+      ],
+      "correction_v2_vs_v1_filled": {
+        "days": 242,
+        "max_abs_diff": 1.7372763664057058,
+        "median_rank_corr": 0.9965063370649143,
+        "min_rank_corr": 0.9882486750324927,
+        "mean_top10_overlap": 9.665289256198347,
+        "days_top10_differs": 80
+      },
+      "timeliness_v1_filled_vs_as_run": {
+        "sessions_without_cap": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "days": 3,
+        "max_abs_diff": 2.066450846655927,
+        "median_rank_corr": 0.9161023236411545,
+        "min_rank_corr": 0.8843900173234923,
+        "mean_top10_overlap": 7.0,
+        "days_top10_differs": 3
+      },
+      "v1_rerun_vs_stored": {
+        "days": 242,
+        "max_abs_diff": 2.628574850093486,
+        "median_rank_corr": 0.9962062764587803,
+        "min_rank_corr": 0.9794061484638734,
+        "mean_top10_overlap": 9.896694214876034,
+        "days_top10_differs": 25,
+        "median_abs_diff": 0.002449965966315748,
+        "share_over_0.05_sd": 0.03529687591583143,
+        "names_with_largest_gap": {
+          "COST": 2.629,
+          "D": 1.362,
+          "PEP": 1.315,
+          "PLTR": 1.287,
+          "EXC": 1.243,
+          "COIN": 1.238,
+          "SPG": 1.167,
+          "TMUS": 1.149,
+          "RTX": 1.127,
+          "SRE": 1.06,
+          "AXON": 1.042,
+          "QCOM": 1.014
+        },
+        "share_over_0.05_by_month": {
+          "2026-01": 0.036,
+          "2026-02": 0.0346,
+          "2026-03": 0.0415,
+          "2026-04": 0.0395,
+          "2026-05": 0.0379,
+          "2026-06": 0.0346,
+          "2026-07": 0.0358,
+          "2026-08": 0.0371,
+          "2026-09": 0.0419,
+          "2026-10": 0.0366,
+          "2026-11": 0.0282,
+          "2026-12": 0.0093
+        },
+        "latest_day_largest": {
+          "ARES": 0.949,
+          "LUV": 0.282,
+          "BAX": 0.18,
+          "CTSH": 0.089,
+          "RDDT": 0.074,
+          "PSX": 0.068,
+          "CPAY": 0.066,
+          "CSX": 0.06
+        }
+      },
+      "latest_signal_day": {
+        "date": "2026-12-17",
+        "stored_top10": [
+          "TWLO",
+          "SNDK",
+          "SWKS",
+          "FICO",
+          "MOS",
+          "NEM",
+          "FDS",
+          "FOXA",
+          "WSM",
+          "RDDT"
+        ],
+        "v1_as_run_top10": [
+          "TWLO",
+          "SNDK",
+          "SWKS",
+          "FICO",
+          "MOS",
+          "NEM",
+          "FDS",
+          "FOXA",
+          "RDDT",
+          "WSM"
+        ],
+        "v1_filled_top10": [
+          "TWLO",
+          "MOS",
+          "SWKS",
+          "SNDK",
+          "ARE",
+          "FICO",
+          "LEN",
+          "GPN",
+          "FOXA",
+          "IVZ"
+        ],
+        "v2_top10": [
+          "TWLO",
+          "MOS",
+          "SWKS",
+          "SNDK",
+          "ARE",
+          "FICO",
+          "LEN",
+          "GPN",
+          "IVZ",
+          "FOXA"
+        ]
+      },
+      "v2_signals_file": "D:\\DataMining\\data\\qlib\\benchmarks\\market_cap_v2_signals\\orig_deepseek_pareto.parquet"
+    },
+    "challenger_ensemble_deepseek": {
+      "market_cap_factors_used": [
+        "ds_p3c2_s3001_f04",
+        "ds_p3c2_s3001_f07",
+        "ds_p3c2_s3001_f08",
+        "ds_p3c2_s3002_f05",
+        "ds_p3c2_s3002_f06",
+        "ds_p3c2_s3002_f08",
+        "ds_p3c2_s3003_f05",
+        "ds_p3c2_s3003_f06",
+        "ds_p3c2_s3004_f08",
+        "ds_p3c2_s3005_f01",
+        "ds_p3c2_s3005_f02",
+        "ds_p3c2_s3005_f06",
+        "fv_book_to_market",
+        "fv_earnings_yield"
+      ],
+      "correction_v2_vs_v1_filled": {
+        "days": 242,
+        "max_abs_diff": 1.7225687893123922,
+        "median_rank_corr": 0.9965928189894643,
+        "min_rank_corr": 0.9884622495123291,
+        "mean_top10_overlap": 9.669421487603305,
+        "days_top10_differs": 75
+      },
+      "timeliness_v1_filled_vs_as_run": {
+        "sessions_without_cap": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "days": 3,
+        "max_abs_diff": 1.9661239188677095,
+        "median_rank_corr": 0.9127052332184094,
+        "min_rank_corr": 0.8819132256357511,
+        "mean_top10_overlap": 7.666666666666667,
+        "days_top10_differs": 3
+      },
+      "v1_rerun_vs_stored": {
+        "days": 242,
+        "max_abs_diff": 2.498833326384317,
+        "median_rank_corr": 0.9963313153875767,
+        "min_rank_corr": 0.9764516326910215,
+        "mean_top10_overlap": 9.892561983471074,
+        "days_top10_differs": 26,
+        "median_abs_diff": 0.0026676248045104933,
+        "share_over_0.05_sd": 0.03391946544751187,
+        "names_with_largest_gap": {
+          "COST": 2.499,
+          "D": 1.392,
+          "SPG": 1.326,
+          "PEP": 1.276,
+          "EXC": 1.265,
+          "TMUS": 1.264,
+          "SMCI": 1.168,
+          "SRE": 1.146,
+          "PLTR": 1.115,
+          "COIN": 1.112,
+          "WMB": 1.092,
+          "ARES": 1.086
+        },
+        "share_over_0.05_by_month": {
+          "2026-01": 0.0355,
+          "2026-02": 0.0331,
+          "2026-03": 0.0396,
+          "2026-04": 0.0396,
+          "2026-05": 0.034,
+          "2026-06": 0.0334,
+          "2026-07": 0.0342,
+          "2026-08": 0.0359,
+          "2026-09": 0.04,
+          "2026-10": 0.0353,
+          "2026-11": 0.0276,
+          "2026-12": 0.0086
+        },
+        "latest_day_largest": {
+          "ARES": 1.086,
+          "PSX": 0.132,
+          "LUV": 0.116,
+          "RDDT": 0.107,
+          "CPAY": 0.092,
+          "NWS": 0.086,
+          "ACN": 0.06,
+          "CSX": 0.06
+        }
+      },
+      "latest_signal_day": {
+        "date": "2026-12-17",
+        "stored_top10": [
+          "TWLO",
+          "SWKS",
+          "SNDK",
+          "NEM",
+          "FICO",
+          "MOS",
+          "CRWD",
+          "WSM",
+          "PTC",
+          "RDDT"
+        ],
+        "v1_as_run_top10": [
+          "TWLO",
+          "SWKS",
+          "NEM",
+          "SNDK",
+          "FICO",
+          "MOS",
+          "CRWD",
+          "WSM",
+          "RDDT",
+          "PTC"
+        ],
+        "v1_filled_top10": [
+          "MOS",
+          "SWKS",
+          "TWLO",
+          "ARE",
+          "SNDK",
+          "IVZ",
+          "GPN",
+          "FICO",
+          "WSM",
+          "NEM"
+        ],
+        "v2_top10": [
+          "MOS",
+          "SWKS",
+          "TWLO",
+          "ARE",
+          "IVZ",
+          "SNDK",
+          "GPN",
+          "FICO",
+          "WSM",
+          "NEM"
+        ]
+      },
+      "v2_signals_file": "D:\\DataMining\\data\\qlib\\benchmarks\\market_cap_v2_signals\\challenger_ensemble_deepseek.parquet"
+    }
+  }
+}

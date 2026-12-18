@@ -1,0 +1,22 @@
+{
+  "created_at_utc": "2026-12-18T11:39:38+00:00",
+  "only_difference": "market cap: version 2 share counts, available for the signal day",
+  "first_signal_day": "2026-12-17",
+  "pairs": {
+    "ctl_orig_base32": {
+      "frozen": "orig_base32",
+      "bundle_sha256": "4db7b2b53d2b4cc09e6699b198c1204dccff6ae892eeb92318b9fe622f75d4a3",
+      "feature_set": "base32"
+    },
+    "ctl_orig_deepseek_pareto": {
+      "frozen": "orig_deepseek_pareto",
+      "bundle_sha256": "d129a5772fc6b0d5fafa8e3211fe9838cf757164ac18f6a76219bc63b5d43564",
+      "feature_set": "base32_deepseek_pareto"
+    },
+    "ctl_challenger_ensemble_deepseek": {
+      "frozen": "challenger_ensemble_deepseek",
+      "bundle_sha256": "6a99a2b44044e4a3611d482c2ac970f2dd88f07e2ca4de5ce54c23e131261d35",
+      "feature_set": "base32_deepseek_pareto"
+    }
+  }
+}

@@ -49,7 +49,16 @@ services:
       LIVE_STORE: ${LIVE_STORE:-mongodb://mongo:27017/swe402?directConnection=true}
       MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/?directConnection=true}
       INTERNAL_API_URL: http://127.0.0.1:8000
+      QLIB_ENGINE_URL: ${QLIB_ENGINE_URL:-http://qlib-engine:8001}
+      PIT_LAKE_ROOT: /app/data/lake
       RUN_UPDATER: "0"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      qlib-engine:
+        condition: service_healthy
+    volumes:
+      - ./data/lake:/app/data/lake
     expose:
       - "8000"
     healthcheck:
@@ -58,6 +67,34 @@ services:
       timeout: 10s
       retries: 10
       start_period: 60s
+
+  qlib-engine:
+    image: ${DOCKERHUB_USER:-swe402}/alphapulse-qlib-engine:latest
+    build:
+      context: .
+      dockerfile: qlib_engine/Dockerfile
+    env_file: .env
+    environment:
+      ALPHAPULSE_ROOT: /app
+      ALPHAPULSE_DATA_DIR: /app/data
+      PIT_LAKE_ROOT: /app/data/lake
+      QLIB_DATA_ROOT: /data/qlib
+      LIVE_STORE: ${LIVE_STORE:-mongodb://mongo:27017/swe402?directConnection=true}
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/processed:/app/data/processed:ro
+      - ./data/lake:/app/data/lake:ro
+      - ./data/qlib/benchmarks:/data/qlib/benchmarks
+      - qlib-data:/data/qlib
+    expose:
+      - "8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
 
   frontend:
     image: ${DOCKERHUB_USER:-swe402}/swe402-frontend:latest
@@ -71,6 +108,14 @@ services:
 
   updater:
     <<: *app
+    volumes:
+      - ./data/lake:/app/data/lake
+    environment:
+      LIVE_STORE: ${LIVE_STORE:-mongodb://mongo:27017/swe402?directConnection=true}
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/?directConnection=true}
+      INTERNAL_API_URL: http://api:8000
+      QLIB_ENGINE_URL: ${QLIB_ENGINE_URL:-http://qlib-engine:8001}
+      PIT_LAKE_ROOT: /app/data/lake
     command: ["python", "data_pipeline/live_update.py", "--schedule"]
 
   rag-init:
@@ -82,12 +127,20 @@ services:
       - python
       - -c
       - |
-        import os, subprocess, sys
+        import os, subprocess, sys, time
         from pathlib import Path
         import pandas as pd
         from pymongo import MongoClient
         from rag.store import create_atlas_indexes
-        create_atlas_indexes()
+        for _attempt in range(15):
+            try:
+                create_atlas_indexes()
+                break
+            except Exception as _exc:
+                if _attempt == 14:
+                    raise
+                print(f"Waiting for Atlas Search service (attempt {_attempt + 1}/15): {_exc}", flush=True)
+                time.sleep(3)
         coll = MongoClient(os.environ["MONGO_URI"])[os.getenv("MONGO_DB", "swe402")]["rag_chunks"]
         have = coll.count_documents({"meta.doc_type": "filing"})
         chunks_path = Path("/mnt/host_data/processed/rag/chunks.parquet")
@@ -113,3 +166,4 @@ services:
 volumes:
   mongo-data:
   mongo-config:
+  qlib-data:

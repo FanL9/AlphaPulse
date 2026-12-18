@@ -1,0 +1,380 @@
+{
+ "generated_at": "2026-12-18T10:41:58+00:00",
+ "llm_calls": 0,
+ "cases": 12,
+ "stages": {
+  "quant": {
+   "claims": 0,
+   "note": "numbers come straight from the model; see forecast_arithmetic"
+  },
+  "+ filings": {
+   "claims": 29,
+   "figures": 43,
+   "figures_supported": 1.0,
+   "figures_unsupported": 0,
+   "of_these_in_a_source_not_cited": 0,
+   "claims_with_citation": 1.0,
+   "bad_citations": 0,
+   "mean_word_overlap": 0.8211889292223824,
+   "low_overlap_claims": 0,
+   "advice_wording": 0
+  },
+  "+ news": {
+   "claims": 91,
+   "figures": 140,
+   "figures_supported": 1.0,
+   "figures_unsupported": 0,
+   "of_these_in_a_source_not_cited": 0,
+   "claims_with_citation": 1.0,
+   "bad_citations": 0,
+   "mean_word_overlap": 0.8507116715254021,
+   "low_overlap_claims": 0,
+   "advice_wording": 3
+  },
+  "+ debate": {
+   "claims": 150,
+   "figures": 620,
+   "figures_supported": 0.9935483870967742,
+   "figures_unsupported": 4,
+   "of_these_in_a_source_not_cited": 0,
+   "claims_with_citation": 0.4666666666666667,
+   "bad_citations": 0,
+   "mean_word_overlap": 0.354803900519498,
+   "low_overlap_claims": 27,
+   "advice_wording": 0
+  },
+  "+ supervisor": {
+   "claims": 69,
+   "figures": 174,
+   "figures_supported": 1.0,
+   "figures_unsupported": 0,
+   "of_these_in_a_source_not_cited": 0,
+   "claims_with_citation": 0.4927536231884058,
+   "bad_citations": 0,
+   "mean_word_overlap": 0.48965418339119704,
+   "low_overlap_claims": 8,
+   "advice_wording": 0
+  }
+ },
+ "forecast_arithmetic": {
+  "max_gap_parts_vs_forecast": 0.0,
+  "max_gap_contributions_vs_stock_part": 1.0477378964424133e-08
+ },
+ "leakage": {
+  "supervisor_runs": {
+   "sources": 151,
+   "time_known": 151,
+   "available_after_as_of": 0,
+   "filings_matched_to_sec_acceptance": 41,
+   "filings_accepted_after_as_of": 0,
+   "model_trained_past_forecast_day": 0,
+   "latest_training_day": "2026-11-11"
+  },
+  "filings_news_reports": {
+   "sources": 76,
+   "time_known": 76,
+   "available_after_as_of": 0,
+   "filings_matched_to_sec_acceptance": 34,
+   "filings_accepted_after_as_of": 0,
+   "model_trained_past_forecast_day": 0,
+   "latest_training_day": null
+  }
+ },
+ "sec_facts": {
+  "amounts": 38,
+  "equal_to_an_xbrl_fact": 20,
+  "not_in_tracked_facts": [
+   "DUK: $103 billion",
+   "DUK: $103 billion",
+   "DUK: $43.7 million",
+   "SO: $1.75 billion",
+   "SO: $100 million",
+   "SO: $1.75 billion",
+   "NVDA: $115.8B",
+   "NVDA: $279 billion",
+   "NVDA: $279 billion",
+   "JPM: $500 million",
+   "JPM: $750 million",
+   "JPM: $2.85 billion",
+   "JPM: $27.5 billion",
+   "JPM: $106.2 billion",
+   "JPM: $108.6 billion",
+   "WMT: $7.8 million",
+   "NVDA: $279 billion",
+   "WMT: $7.8 million"
+  ]
+ },
+ "judge": {
+  "final_sentences": 69,
+  "judge_yes_both": 0.7971014492753623,
+  "judge_no_either": 4,
+  "judges_disagree": 12,
+  "compared": 34,
+  "mean_overlap_when_supported": 0.5036252605875423,
+  "mean_overlap_when_not": 0.4561235981199684,
+  "separate_findings_set": {
+   "findings": 60,
+   "judge_yes_both": 0.9333333333333333,
+   "note": "10 other cases, not the 12 compared here"
+  }
+ },
+ "debate_effect": {
+  "caps_lowered": 3,
+  "lowered_again_by_supervisor": 4,
+  "reasons_accepted": {
+   "evidence_against": 4,
+   "event_in_window": 3
+  },
+  "reasons_dropped_by_code": {
+   "evidence_against": 7
+  }
+ },
+ "outcome": {
+  "forecast_side_hits": 3,
+  "band80_hits": 9,
+  "filings_only_side": {
+   "cases_with_a_side": 6,
+   "hits": 4
+  },
+  "filings_and_news_side": {
+   "cases_with_a_side": 7,
+   "hits": 6
+  },
+  "by_confidence_level": {
+   "ceiling": {
+    "high": {
+     "cases": 5,
+     "side_hits": 0
+    },
+    "medium": {
+     "cases": 3,
+     "side_hits": 1
+    },
+    "low": {
+     "cases": 4,
+     "side_hits": 2
+    }
+   },
+   "risk_cap": {
+    "high": {
+     "cases": 4,
+     "side_hits": 0
+    },
+    "medium": {
+     "cases": 2,
+     "side_hits": 0
+    },
+    "low": {
+     "cases": 6,
+     "side_hits": 3
+    }
+   },
+   "confidence": {
+    "high": {
+     "cases": 0,
+     "side_hits": 0
+    },
+    "medium": {
+     "cases": 6,
+     "side_hits": 0
+    },
+    "low": {
+     "cases": 6,
+     "side_hits": 3
+    }
+   }
+  },
+  "by_evidence_view": {
+   "contradicts": {
+    "cases": 2,
+    "side_hits": 0
+   },
+   "mixed": {
+    "cases": 10,
+    "side_hits": 3
+   }
+  },
+  "cases": [
+   {
+    "case": "MU 2026-11-18",
+    "forecast_side": 1,
+    "relative_return": -0.14757221078661464,
+    "band80_hit": false,
+    "filings_stance": 0,
+    "all_stance": 0,
+    "evidence_view": "mixed",
+    "ceiling": "high",
+    "risk_cap": "high",
+    "confidence": "medium",
+    "side_hit": false
+   },
+   {
+    "case": "AMD 2026-11-18",
+    "forecast_side": 1,
+    "relative_return": -0.234190570661721,
+    "band80_hit": false,
+    "filings_stance": 0,
+    "all_stance": -1,
+    "evidence_view": "mixed",
+    "ceiling": "high",
+    "risk_cap": "high",
+    "confidence": "medium",
+    "side_hit": false
+   },
+   {
+    "case": "DUK 2026-11-18",
+    "forecast_side": -1,
+    "relative_return": 0.01414265415036886,
+    "band80_hit": true,
+    "filings_stance": 1,
+    "all_stance": 7,
+    "evidence_view": "contradicts",
+    "ceiling": "high",
+    "risk_cap": "medium",
+    "confidence": "medium",
+    "side_hit": false
+   },
+   {
+    "case": "SO 2026-11-18",
+    "forecast_side": -1,
+    "relative_return": 0.006166741113972751,
+    "band80_hit": true,
+    "filings_stance": -1,
+    "all_stance": 0,
+    "evidence_view": "mixed",
+    "ceiling": "high",
+    "risk_cap": "high",
+    "confidence": "medium",
+    "side_hit": false
+   },
+   {
+    "case": "MA 2026-11-18",
+    "forecast_side": 1,
+    "relative_return": 0.02571899583212467,
+    "band80_hit": true,
+    "filings_stance": 0,
+    "all_stance": 1,
+    "evidence_view": "mixed",
+    "ceiling": "low",
+    "risk_cap": "low",
+    "confidence": "low",
+    "side_hit": true
+   },
+   {
+    "case": "UNP 2026-11-18",
+    "forecast_side": 1,
+    "relative_return": -0.013120692066978745,
+    "band80_hit": true,
+    "filings_stance": -1,
+    "all_stance": -2,
+    "evidence_view": "mixed",
+    "ceiling": "low",
+    "risk_cap": "low",
+    "confidence": "low",
+    "side_hit": false
+   },
+   {
+    "case": "NVDA 2026-11-18",
+    "forecast_side": 1,
+    "relative_return": -0.012657104568437605,
+    "band80_hit": true,
+    "filings_stance": 0,
+    "all_stance": 0,
+    "evidence_view": "mixed",
+    "ceiling": "high",
+    "risk_cap": "high",
+    "confidence": "medium",
+    "side_hit": false
+   },
+   {
+    "case": "BA 2026-11-18",
+    "forecast_side": 1,
+    "relative_return": 0.009861536563716244,
+    "band80_hit": true,
+    "filings_stance": -3,
+    "all_stance": -1,
+    "evidence_view": "mixed",
+    "ceiling": "medium",
+    "risk_cap": "low",
+    "confidence": "low",
+    "side_hit": true
+   },
+   {
+    "case": "JPM 2026-11-18",
+    "forecast_side": 1,
+    "relative_return": -0.022821820494166145,
+    "band80_hit": true,
+    "filings_stance": -2,
+    "all_stance": -4,
+    "evidence_view": "mixed",
+    "ceiling": "medium",
+    "risk_cap": "medium",
+    "confidence": "medium",
+    "side_hit": false
+   },
+   {
+    "case": "WMT 2026-11-18",
+    "forecast_side": -1,
+    "relative_return": 0.03381693561075538,
+    "band80_hit": true,
+    "filings_stance": 1,
+    "all_stance": 0,
+    "evidence_view": "mixed",
+    "ceiling": "low",
+    "risk_cap": "low",
+    "confidence": "low",
+    "side_hit": false
+   },
+   {
+    "case": "NVDA 2026-11-13",
+    "forecast_side": 1,
+    "relative_return": -0.17811859218315163,
+    "band80_hit": false,
+    "filings_stance": 0,
+    "all_stance": -7,
+    "evidence_view": "contradicts",
+    "ceiling": "medium",
+    "risk_cap": "low",
+    "confidence": "low",
+    "side_hit": false
+   },
+   {
+    "case": "WMT 2026-11-13",
+    "forecast_side": 1,
+    "relative_return": 0.04919853436208532,
+    "band80_hit": true,
+    "filings_stance": 0,
+    "all_stance": 0,
+    "evidence_view": "mixed",
+    "ceiling": "low",
+    "risk_cap": "low",
+    "confidence": "low",
+    "side_hit": true
+   }
+  ],
+  "note": "12 cases on 2 dates; far too few to judge skill"
+ },
+ "time_and_cost": {
+  "measured_mean_seconds": {
+   "quant": 2.1,
+   "+ filings and news": 18.9,
+   "+ debate": 11.6,
+   "+ supervisor": 33.9,
+   "total": 66.6
+  },
+  "token_usage": "not recorded in the stored runs, so their cost is unknown; runs from now on store `usage`",
+  "estimated_minimum_tokens_per_case": {
+   "debate": 6532,
+   "supervisor_final": 11132,
+   "evidence": 2488,
+   "total": 20154,
+   "basis": "visible text / 4; hidden reasoning tokens and instructions are missing, so the real number is higher"
+  }
+ },
+ "not_measured": [
+  "independent runs without a stage (needs paid LLM calls)",
+  "LLM-judged support for findings and debate points of these 12 cases",
+  "actual token cost of the stored runs",
+  "answer quality as rated by people"
+ ]
+}

@@ -3,11 +3,22 @@
 # and secrets (.env) are excluded.
 .env
 .venv/
+.venv-qlib/
 **/__pycache__/
 notebooks/
 .git/
 .gitignore
 frontend/
+data/qlib/us_data/
+data/qlib/mlruns/
+data/qlib/mlflow.db
+data/qlib/jobs/
+data/lake/
+data/hf_cache/
+mlruns/
+.pytest_cache/
+.pytest_tmp/
+tests/
 data/raw/sec_10k_text/
 data/raw/sec_10q_text/
 data/raw/prices_yfinance.parquet

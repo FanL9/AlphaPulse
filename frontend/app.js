@@ -128,6 +128,9 @@ function redrawCharts() {
   if (state.fundData) renderFundCharts(state.fundData);
   if (state.ftData) renderFtChart(state.ftData);
   if (state.forecasts) renderTreemap();
+  if (window.ResearchLab && window.ResearchLab.redrawCharts) window.ResearchLab.redrawCharts();
+  if (window.DataCenter && window.DataCenter.redrawCharts) window.DataCenter.redrawCharts();
+  if (window.FactorLab && window.FactorLab.redrawCharts) window.FactorLab.redrawCharts();
   resizeCharts();
 }
 
@@ -142,17 +145,37 @@ function setTheme(theme) {
 $("theme-toggle").addEventListener("click", () => setTheme(currentTheme() === "dark" ? "light" : "dark"));
 
 // ------------------------------------------------------------------ views
-function setView(view) {
+function setView(view, keepHash = false) {
+  if (!keepHash) history.replaceState(null, "", view === "stock" ? "#" + (state.ticker || "") : "#/" + view);
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
   if (view === "forward") loadForwardTest();
   if (view === "ranking") { renderRanking(); renderTreemap(); }
   if (view === "portfolio") loadPortfolioLab();
+  if (view === "research" && window.ResearchLab) window.ResearchLab.onEnter();
+  if (view === "factors" && window.FactorLab) window.FactorLab.onEnter();
+  if (view === "datacenter" && window.DataCenter) window.DataCenter.onEnter();
   if (view === "fund") loadPaperFund();
   if (view === "stock" && state.drawerTab === "xbrl" && state.xbrlDirty && state.xbrlData) renderXbrlChart(state.xbrlData);
   resizeCharts();
 }
 document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+
+// Deep links: #/research/attribution/replay, #/factors/fv_size, #/datacenter/<snapshot id>; #TICKER opens the Workspace
+const LABS = { research: () => window.ResearchLab, factors: () => window.FactorLab, datacenter: () => window.DataCenter };
+function openHash() {
+  const m = location.hash.match(/^#\/([a-z]+)(?:\/(.+))?$/);
+  if (!m || !$("view-" + m[1])) return false;
+  setView(m[1], true);
+  if (m[2] && LABS[m[1]]) LABS[m[1]]()?.open?.(decodeURIComponent(m[2]));
+  return true;
+}
+window.addEventListener("hashchange", () => {
+  if (openHash()) return;
+  const t = location.hash.slice(1).toUpperCase();
+  if (state.universe?.some((u) => u.ticker === t)) openInWorkspace(t);
+});
+document.addEventListener("DOMContentLoaded", openHash);          // every lab script is loaded by then
 
 function openInWorkspace(ticker) {
   setView("stock");
@@ -329,7 +352,7 @@ async function selectStock(ticker) {
   state.fc = null;
   state.risk = null;
   state.catalysts = null;
-  history.replaceState(null, "", "#" + ticker);
+  if ($("view-stock").classList.contains("active")) history.replaceState(null, "", "#" + ticker);
   renderStockList();
   scrollActiveRowIntoView();
   $("ask-ticker").textContent = ticker;

@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-12-18T10:26:35+00:00",
+  "data_version": "mcap2_20261218_102635",
+  "published": true,
+  "summary": {
+    "rows_old": 2388215,
+    "rows_new": 2366540,
+    "within_5_percent": 0.9489211428600423,
+    "withdrawn": {
+      "rows": 23166,
+      "securities": 64,
+      "sp500_member_rows": 12334
+    },
+    "added": {
+      "rows": 0,
+      "securities": 0,
+      "sp500_member_rows": 0
+    },
+    "old_too_small_100x": {
+      "rows": 18881,
+      "securities": 96,
+      "sp500_member_rows": 14231
+    },
+    "old_too_large_100x": {
+      "rows": 1576,
+      "securities": 15,
+      "sp500_member_rows": 1026
+    },
+    "raised": {
+      "rows": 7668,
+      "securities": 85,
+      "sp500_member_rows": 4429
+    },
+    "lowered": {
+      "rows": 10474,
+      "securities": 84,
+      "sp500_member_rows": 7180
+    },
+    "quality_flags": {
+      "OK": 2360004,
+      "EXPIRED_COUNT": 14430,
+      "UNVERIFIED_COUNT": 6287,
+      "CHANGE_CONFIRMED": 5449,
+      "IMPLAUSIBLE_COUNT": 2023,
+      "UNIT_CORRECTED": 1087,
+      "UNVERIFIED_SPLIT": 435
+    },
+    "basis": {
+      "cover_page": 2171036,
+      "weighted_average": 158722,
+      "balance_sheet": 36782
+    }
+  },
+  "spy_share_check": {
+    "old": [
+      {
+        "report_date": "2025-09-30",
+        "compared": 483,
+        "no_count": 6,
+        "out_of_line": {
+          "BRK-B": 1119.660674,
+          "MCD": 1001939.925747,
+          "SKYD": 312948.437844
+        }
+      },
+      {
+        "report_date": "2025-12-31",
+        "compared": 485,
+        "no_count": 5,
+        "out_of_line": {
+          "BRK-B": 1121.433889,
+          "MCD": 1003902.834499,
+          "AMCR": 231.877977
+        }
+      },
+      {
+        "report_date": "2026-03-31",
+        "compared": 486,
+        "no_count": 4,
+        "out_of_line": {
+          "BRK-B": 1124.276572,
+          "MCD": 1005380.203846,
+          "AMCR": 1457.725493
+        }
+      },
+      {
+        "report_date": "2026-06-30",
+        "compared": 486,
+        "no_count": 5,
+        "out_of_line": {
+          "BRK-B": 1121.693475,
+          "MCD": 1005261.060539,
+          "BKNG": 0.039451,
+          "WAT": 0.0012,
+          "AMCR": 307.749172
+        }
+      },
+      {
+        "report_date": "2026-09-30",
+        "compared": 490,
+        "no_count": 3,
+        "out_of_line": {
+          "BRK-B": 1138.268024,
+          "MCD": 1001577.280098,
+          "WAT": 0.001006
+        }
+      }
+    ],
+    "new": [
+      {
+        "report_date": "2025-09-30",
+        "compared": 480,
+        "no_count": 9,
+        "out_of_line": {}
+      },
+      {
+        "report_date": "2025-12-31",
+        "compared": 483,
+        "no_count": 7,
+        "out_of_line": {}
+      },
+      {
+        "report_date": "2026-03-31",
+        "compared": 484,
+        "no_count": 6,
+        "out_of_line": {}
+      },
+      {
+        "report_date": "2026-06-30",
+        "compared": 482,
+        "no_count": 9,
+        "out_of_line": {}
+      },
+      {
+        "report_date": "2026-09-30",
+        "compared": 487,
+        "no_count": 6,
+        "out_of_line": {}
+      }
+    ]
+  },
+  "snapshot_before": "snap_20261218_2861c40888",
+  "snapshot_after": "snap_20261218_c9f05d21e5",
+  "files": [
+    "D:\\DataMining\\data\\lake\\snapshots\\pit_market_cap\\v1_before_fix.parquet",
+    "D:\\DataMining\\data\\lake\\snapshots\\pit_market_cap\\mcap2_20261218_102635.parquet"
+  ]
+}

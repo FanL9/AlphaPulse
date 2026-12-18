@@ -1,0 +1,177 @@
+{
+  "snapshot_id": "snap_20261215_dc9c4987d5",
+  "trained_at_utc": "2026-12-15T14:29:14+00:00",
+  "universes": {
+    "fixed_99": {
+      "dataset_path": "D:\\DataMining\\data\\lake\\features\\fixed_99\\snap_20261215_dc9c4987d5\\model_dataset.parquet",
+      "predictions_path": "D:\\DataMining\\data\\lake\\features\\fixed_99\\snap_20261215_dc9c4987d5\\oos_predictions.parquet",
+      "dataset_rows": 419618,
+      "unique_securities": 99,
+      "oos_prediction_rows": 440154,
+      "model_metrics": {
+        "ensemble|benchmark": {
+          "n_rows": 73359,
+          "n_dates": 741,
+          "n_securities": 99,
+          "mean_rank_ic": 0.0184,
+          "icir": 0.0897,
+          "hit_rate": 0.4867
+        },
+        "ensemble|enhanced": {
+          "n_rows": 73359,
+          "n_dates": 741,
+          "n_securities": 99,
+          "mean_rank_ic": 0.01729,
+          "icir": 0.0849,
+          "hit_rate": 0.4896
+        },
+        "lgb|benchmark": {
+          "n_rows": 73359,
+          "n_dates": 741,
+          "n_securities": 99,
+          "mean_rank_ic": 0.00011,
+          "icir": 0.0006,
+          "hit_rate": 0.5349
+        },
+        "lgb|enhanced": {
+          "n_rows": 73359,
+          "n_dates": 741,
+          "n_securities": 99,
+          "mean_rank_ic": 0.00077,
+          "icir": 0.0044,
+          "hit_rate": 0.5358
+        },
+        "ridge|benchmark": {
+          "n_rows": 73359,
+          "n_dates": 741,
+          "n_securities": 99,
+          "mean_rank_ic": 0.03188,
+          "icir": 0.152,
+          "hit_rate": 0.5447
+        },
+        "ridge|enhanced": {
+          "n_rows": 73359,
+          "n_dates": 741,
+          "n_securities": 99,
+          "mean_rank_ic": 0.0286,
+          "icir": 0.1362,
+          "hit_rate": 0.5447
+        }
+      }
+    },
+    "sector_top9_pit": {
+      "dataset_path": "D:\\DataMining\\data\\lake\\features\\sector_top9_pit\\snap_20261215_dc9c4987d5\\model_dataset.parquet",
+      "predictions_path": "D:\\DataMining\\data\\lake\\features\\sector_top9_pit\\snap_20261215_dc9c4987d5\\oos_predictions.parquet",
+      "dataset_rows": 431185,
+      "unique_securities": 242,
+      "oos_prediction_rows": 473310,
+      "model_metrics": {
+        "ensemble|benchmark": {
+          "n_rows": 78885,
+          "n_dates": 741,
+          "n_securities": 159,
+          "mean_rank_ic": 0.00938,
+          "icir": 0.0505,
+          "hit_rate": 0.4963
+        },
+        "ensemble|enhanced": {
+          "n_rows": 78885,
+          "n_dates": 741,
+          "n_securities": 159,
+          "mean_rank_ic": 0.00483,
+          "icir": 0.0268,
+          "hit_rate": 0.4957
+        },
+        "lgb|benchmark": {
+          "n_rows": 78885,
+          "n_dates": 741,
+          "n_securities": 159,
+          "mean_rank_ic": -0.00867,
+          "icir": -0.0616,
+          "hit_rate": 0.521
+        },
+        "lgb|enhanced": {
+          "n_rows": 78885,
+          "n_dates": 741,
+          "n_securities": 159,
+          "mean_rank_ic": -0.01412,
+          "icir": -0.0996,
+          "hit_rate": 0.5182
+        },
+        "ridge|benchmark": {
+          "n_rows": 78885,
+          "n_dates": 741,
+          "n_securities": 159,
+          "mean_rank_ic": 0.02221,
+          "icir": 0.1047,
+          "hit_rate": 0.5328
+        },
+        "ridge|enhanced": {
+          "n_rows": 78885,
+          "n_dates": 741,
+          "n_securities": 159,
+          "mean_rank_ic": 0.02335,
+          "icir": 0.1155,
+          "hit_rate": 0.5327
+        }
+      }
+    },
+    "sp500_pit": {
+      "dataset_path": "D:\\DataMining\\data\\lake\\features\\sp500_pit\\snap_20261215_dc9c4987d5\\model_dataset.parquet",
+      "predictions_path": "D:\\DataMining\\data\\lake\\features\\sp500_pit\\snap_20261215_dc9c4987d5\\oos_predictions.parquet",
+      "dataset_rows": 1939736,
+      "unique_securities": 679,
+      "oos_prediction_rows": 2189310,
+      "model_metrics": {
+        "ensemble|benchmark": {
+          "n_rows": 364885,
+          "n_dates": 741,
+          "n_securities": 547,
+          "mean_rank_ic": 0.02281,
+          "icir": 0.1443,
+          "hit_rate": 0.5012
+        },
+        "ensemble|enhanced": {
+          "n_rows": 364885,
+          "n_dates": 741,
+          "n_securities": 547,
+          "mean_rank_ic": 0.02086,
+          "icir": 0.1343,
+          "hit_rate": 0.5006
+        },
+        "lgb|benchmark": {
+          "n_rows": 364885,
+          "n_dates": 741,
+          "n_securities": 547,
+          "mean_rank_ic": 0.01279,
+          "icir": 0.1103,
+          "hit_rate": 0.5226
+        },
+        "lgb|enhanced": {
+          "n_rows": 364885,
+          "n_dates": 741,
+          "n_securities": 547,
+          "mean_rank_ic": 0.01151,
+          "icir": 0.0992,
+          "hit_rate": 0.5219
+        },
+        "ridge|benchmark": {
+          "n_rows": 364885,
+          "n_dates": 741,
+          "n_securities": 547,
+          "mean_rank_ic": 0.02381,
+          "icir": 0.1299,
+          "hit_rate": 0.5303
+        },
+        "ridge|enhanced": {
+          "n_rows": 364885,
+          "n_dates": 741,
+          "n_securities": 547,
+          "mean_rank_ic": 0.02135,
+          "icir": 0.1181,
+          "hit_rate": 0.5303
+        }
+      }
+    }
+  }
+}

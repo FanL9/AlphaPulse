@@ -91,14 +91,18 @@ def keep_latest_versions(docs: list) -> list:
 
 
 def as_of_timestamp(as_of=None) -> pd.Timestamp:
-    """UTC timestamp (naive) for the as_of argument."""
+    """UTC timestamp (naive) for the as_of argument using DST- and half-day-accurate NYSE close."""
     if as_of is None:
         return pd.Timestamp(datetime.now(timezone.utc).replace(tzinfo=None)).floor("s")
     plain_date = (isinstance(as_of, str) and len(as_of.strip()) == 10) or (
         isinstance(as_of, date) and not isinstance(as_of, datetime))
-    ts = pd.Timestamp(as_of)
     if plain_date:
-        return ts.normalize() + _CLOSE_UTC          # a plain date means that day's close
+        try:
+            from pit_data.calendar import as_of_close_utc
+            return as_of_close_utc(as_of).tz_localize(None)
+        except Exception:
+            return pd.Timestamp(as_of).normalize() + _CLOSE_UTC
+    ts = pd.Timestamp(as_of)
     if ts.tzinfo is not None:
         return ts.tz_convert("UTC").tz_localize(None)
     return ts

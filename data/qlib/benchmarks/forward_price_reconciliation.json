@@ -1,0 +1,334 @@
+{
+  "checked_at_et": "2026-12-18 06:02:13 EST",
+  "first_forward_bar": "2026-12-15",
+  "last_bar": "2026-12-17",
+  "lake_vs_qlib": {
+    "bars": 5230,
+    "missing_on_one_side": 0,
+    "max_relative_gap": {
+      "adj_open": 5.412517545266837e-08,
+      "adj_close": 5.5739706406043865e-08,
+      "adj_factor": 5.834239158453158e-08
+    },
+    "ok": true
+  },
+  "corporate_actions": {
+    "events": 31,
+    "splits": 0,
+    "dividends": 31,
+    "max_error": 5.0922953853671515e-08,
+    "unexplained": [],
+    "ok": true,
+    "rows": [
+      {
+        "ticker": "AIG",
+        "date": "2026-12-16",
+        "dividend": 0.5,
+        "split": 1.0,
+        "traded_return": 0.006316,
+        "total_return": 0.013272,
+        "error": 0.0
+      },
+      {
+        "ticker": "ALLE",
+        "date": "2026-12-15",
+        "dividend": 0.55,
+        "split": 1.0,
+        "traded_return": -0.020382,
+        "total_return": -0.017421,
+        "error": 1.647940195415032e-08
+      },
+      {
+        "ticker": "ARES",
+        "date": "2026-12-17",
+        "dividend": 1.35,
+        "split": 1.0,
+        "traded_return": 0.026632,
+        "total_return": 0.03808,
+        "error": 1.3084294536724883e-08
+      },
+      {
+        "ticker": "BBY",
+        "date": "2026-12-15",
+        "dividend": 0.96,
+        "split": 1.0,
+        "traded_return": -0.03449,
+        "total_return": -0.024552,
+        "error": 9.574878445661739e-09
+      },
+      {
+        "ticker": "CCI",
+        "date": "2026-12-15",
+        "dividend": 1.063,
+        "split": 1.0,
+        "traded_return": 0.002919,
+        "total_return": 0.015524,
+        "error": 4.2505597486197644e-08
+      },
+      {
+        "ticker": "CPT",
+        "date": "2026-12-16",
+        "dividend": 1.06,
+        "split": 1.0,
+        "traded_return": -0.007283,
+        "total_return": 0.00363,
+        "error": 2.540980559295747e-08
+      },
+      {
+        "ticker": "CRM",
+        "date": "2026-12-17",
+        "dividend": 0.44,
+        "split": 1.0,
+        "traded_return": 0.015756,
+        "total_return": 0.018614,
+        "error": 1.5907706263362797e-08
+      },
+      {
+        "ticker": "DIS",
+        "date": "2026-12-16",
+        "dividend": 1.0,
+        "split": 1.0,
+        "traded_return": -0.026827,
+        "total_return": -0.019267,
+        "error": 1.1102230246251565e-16
+      },
+      {
+        "ticker": "DLR",
+        "date": "2026-12-15",
+        "dividend": 1.22,
+        "split": 1.0,
+        "traded_return": 0.024304,
+        "total_return": 0.032131,
+        "error": 7.891301168072573e-09
+      },
+      {
+        "ticker": "DPZ",
+        "date": "2026-12-15",
+        "dividend": 1.99,
+        "split": 1.0,
+        "traded_return": -0.016471,
+        "total_return": -0.011096,
+        "error": 2.6522945506535223e-08
+      },
+      {
+        "ticker": "DVN",
+        "date": "2026-12-15",
+        "dividend": 0.32,
+        "split": 1.0,
+        "traded_return": -0.024691,
+        "total_return": -0.016924,
+        "error": 7.466675722156424e-09
+      },
+      {
+        "ticker": "ECL",
+        "date": "2026-12-15",
+        "dividend": 0.83,
+        "split": 1.0,
+        "traded_return": -0.025769,
+        "total_return": -0.023084,
+        "error": 4.356906391222992e-08
+      },
+      {
+        "ticker": "EXR",
+        "date": "2026-12-15",
+        "dividend": 1.62,
+        "split": 1.0,
+        "traded_return": -0.018835,
+        "total_return": -0.00851,
+        "error": 3.144901161711289e-08
+      },
+      {
+        "ticker": "GILD",
+        "date": "2026-12-15",
+        "dividend": 0.82,
+        "split": 1.0,
+        "traded_return": -0.032515,
+        "total_return": -0.027519,
+        "error": 4.4853053049465075e-08
+      },
+      {
+        "ticker": "HCA",
+        "date": "2026-12-15",
+        "dividend": 0.78,
+        "split": 1.0,
+        "traded_return": -0.01931,
+        "total_return": -0.017712,
+        "error": 2.5045563400993842e-09
+      },
+      {
+        "ticker": "ICE",
+        "date": "2026-12-16",
+        "dividend": 0.52,
+        "split": 1.0,
+        "traded_return": -0.010714,
+        "total_return": -0.007774,
+        "error": 2.4231199158286643e-08
+      },
+      {
+        "ticker": "IRM",
+        "date": "2026-12-15",
+        "dividend": 0.993,
+        "split": 1.0,
+        "traded_return": 0.036012,
+        "total_return": 0.046206,
+        "error": 3.92305778973423e-08
+      },
+      {
+        "ticker": "LDOS",
+        "date": "2026-12-15",
+        "dividend": 0.45,
+        "split": 1.0,
+        "traded_return": -0.037196,
+        "total_return": -0.034093,
+        "error": 2.111241415025944e-08
+      },
+      {
+        "ticker": "LUV",
+        "date": "2026-12-17",
+        "dividend": 0.18,
+        "split": 1.0,
+        "traded_return": -0.002668,
+        "total_return": 0.001705,
+        "error": 7.446922634102293e-09
+      },
+      {
+        "ticker": "MRK",
+        "date": "2026-12-15",
+        "dividend": 0.88,
+        "split": 1.0,
+        "traded_return": -0.021944,
+        "total_return": -0.015712,
+        "error": 3.4799022996523377e-08
+      },
+      {
+        "ticker": "MSI",
+        "date": "2026-12-15",
+        "dividend": 1.34,
+        "split": 1.0,
+        "traded_return": -0.022503,
+        "total_return": -0.020136,
+        "error": 4.7563880278822523e-08
+      },
+      {
+        "ticker": "NDSN",
+        "date": "2026-12-17",
+        "dividend": 0.94,
+        "split": 1.0,
+        "traded_return": -0.021499,
+        "total_return": -0.018666,
+        "error": 7.379522215522627e-09
+      },
+      {
+        "ticker": "PHM",
+        "date": "2026-12-15",
+        "dividend": 0.27,
+        "split": 1.0,
+        "traded_return": -0.031201,
+        "total_return": -0.029013,
+        "error": 3.468647369331279e-08
+      },
+      {
+        "ticker": "PLD",
+        "date": "2026-12-16",
+        "dividend": 1.07,
+        "split": 1.0,
+        "traded_return": -0.012262,
+        "total_return": -0.003884,
+        "error": 2.4097537298928273e-09
+      },
+      {
+        "ticker": "PSA",
+        "date": "2026-12-15",
+        "dividend": 3.0,
+        "split": 1.0,
+        "traded_return": -0.02076,
+        "total_return": -0.011627,
+        "error": 0.0
+      },
+      {
+        "ticker": "TKO",
+        "date": "2026-12-15",
+        "dividend": 0.8,
+        "split": 1.0,
+        "traded_return": 0.008768,
+        "total_return": 0.012467,
+        "error": 1.4161717132310514e-08
+      },
+      {
+        "ticker": "TMO",
+        "date": "2026-12-15",
+        "dividend": 0.47,
+        "split": 1.0,
+        "traded_return": -0.014456,
+        "total_return": -0.013767,
+        "error": 4.3001482041837846e-08
+      },
+      {
+        "ticker": "TROW",
+        "date": "2026-12-16",
+        "dividend": 1.3,
+        "split": 1.0,
+        "traded_return": -0.002059,
+        "total_return": 0.012199,
+        "error": 5.0922953853671515e-08
+      },
+      {
+        "ticker": "UDR",
+        "date": "2026-12-15",
+        "dividend": 0.145,
+        "split": 1.0,
+        "traded_return": -0.005123,
+        "total_return": -0.001218,
+        "error": 1.2375317770541017e-08
+      },
+      {
+        "ticker": "VICI",
+        "date": "2026-12-16",
+        "dividend": 0.46,
+        "split": 1.0,
+        "traded_return": -0.025534,
+        "total_return": -0.006402,
+        "error": 4.2060252836151335e-08
+      },
+      {
+        "ticker": "VRSK",
+        "date": "2026-12-15",
+        "dividend": 0.5,
+        "split": 1.0,
+        "traded_return": -0.021384,
+        "total_return": -0.019069,
+        "error": 1.1102230246251565e-16
+      }
+    ]
+  },
+  "ledgers": [
+    {
+      "strategy_id": "challenger_ensemble_deepseek",
+      "entry_date": "2026-12-18",
+      "recorded_days": 0,
+      "corrected_days": [],
+      "max_nav_gap": null,
+      "ok": true,
+      "note": "No live day recorded yet."
+    },
+    {
+      "strategy_id": "orig_base32",
+      "entry_date": "2026-12-18",
+      "recorded_days": 0,
+      "corrected_days": [],
+      "max_nav_gap": null,
+      "ok": true,
+      "note": "No live day recorded yet."
+    },
+    {
+      "strategy_id": "orig_deepseek_pareto",
+      "entry_date": "2026-12-18",
+      "recorded_days": 0,
+      "corrected_days": [],
+      "max_nav_gap": null,
+      "ok": true,
+      "note": "No live day recorded yet."
+    }
+  ],
+  "ok": true
+}

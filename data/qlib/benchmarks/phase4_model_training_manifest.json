@@ -1,0 +1,1072 @@
+{
+  "generated_at": "2026-12-17T15:45:03+00:00",
+  "runtime_s": 428.96,
+  "llm_budget_spent_cny": 0.0,
+  "training_protocol": {
+    "universe": "sp500_pit",
+    "lakehouse_snapshot_id": "snap_20261217_145db0ddfa",
+    "panel_date_range": [
+      "2010-01-04",
+      "2026-12-16"
+    ],
+    "walk_forward_scheme": "Expanding window annual refit (2011-01-03 start, 5-trading-day purge gap before each eval year 2022..2026)",
+    "subsample_step_days": 5,
+    "prediction_horizon_days": 5,
+    "target_definition": "5-trading-day forward execution return (T+1 open -> T+6 open), cross-sectionally demeaned & 1%/99% winsorized (or 10-decile integer grades 0..9 for LGBMRanker)",
+    "feature_preprocessing": "Daily cross-sectional standardization strictly on active sp500_pit members",
+    "zero_cherry_picking_policy": "Reuses ALL 5 pre-registered Phase 3C Part 2 DeepSeek V4.1 Flash 1214 Pareto candidate groups (seeds 3001..3005) with fixed 1/5 equal weight. Base32 likewise averages the exact same 5 model seeds. No seed is selected based on 2024-2026 retrospective returns.",
+    "dev_tuning_window": [
+      "2022-01-03",
+      "2023-12-29"
+    ],
+    "retrospective_validation_window": [
+      "2024-01-03",
+      "2026-12-14"
+    ],
+    "forward_cutoff_date": "2026-12-14",
+    "seeds": [
+      3001,
+      3002,
+      3003,
+      3004,
+      3005
+    ]
+  },
+  "dev_hyperparameter_tuning": {
+    "ridge": {
+      "selected_id": "ridge_a5000",
+      "selected_params": {
+        "id": "ridge_a5000",
+        "alpha_base": 5000.0
+      },
+      "grid_results": [
+        {
+          "id": "ridge_a2500",
+          "params": {
+            "id": "ridge_a2500",
+            "alpha_base": 2500.0
+          },
+          "dev_rank_ic": 0.00903,
+          "dev_top12_net_sharpe_mean5": -0.4774,
+          "dev_top12_net_ann_mean5": -0.13696,
+          "dev_top12_turnover_mean5": 0.7628
+        },
+        {
+          "id": "ridge_a5000",
+          "params": {
+            "id": "ridge_a5000",
+            "alpha_base": 5000.0
+          },
+          "dev_rank_ic": 0.0097,
+          "dev_top12_net_sharpe_mean5": -0.3846,
+          "dev_top12_net_ann_mean5": -0.1103,
+          "dev_top12_turnover_mean5": 0.77
+        },
+        {
+          "id": "ridge_a10000",
+          "params": {
+            "id": "ridge_a10000",
+            "alpha_base": 10000.0
+          },
+          "dev_rank_ic": 0.01066,
+          "dev_top12_net_sharpe_mean5": -0.3987,
+          "dev_top12_net_ann_mean5": -0.1132,
+          "dev_top12_turnover_mean5": 0.7761
+        }
+      ]
+    },
+    "lgbm_reg": {
+      "selected_id": "lgbm_reg_l2_regularized",
+      "selected_params": {
+        "id": "lgbm_reg_l2_regularized",
+        "objective": "regression",
+        "n_estimators": 160,
+        "learning_rate": 0.03,
+        "num_leaves": 23,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_lambda": 25.0
+      },
+      "grid_results": [
+        {
+          "id": "lgbm_reg_l2_shallow",
+          "params": {
+            "id": "lgbm_reg_l2_shallow",
+            "objective": "regression",
+            "n_estimators": 120,
+            "learning_rate": 0.04,
+            "num_leaves": 15,
+            "min_child_samples": 400,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "reg_lambda": 10.0
+          },
+          "dev_rank_ic": -0.00577,
+          "dev_top12_net_sharpe_mean5": -0.2802,
+          "dev_top12_net_ann_mean5": -0.08173,
+          "dev_top12_turnover_mean5": 0.732
+        },
+        {
+          "id": "lgbm_reg_l2_regularized",
+          "params": {
+            "id": "lgbm_reg_l2_regularized",
+            "objective": "regression",
+            "n_estimators": 160,
+            "learning_rate": 0.03,
+            "num_leaves": 23,
+            "min_child_samples": 500,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "reg_lambda": 25.0
+          },
+          "dev_rank_ic": -0.00321,
+          "dev_top12_net_sharpe_mean5": -0.2221,
+          "dev_top12_net_ann_mean5": -0.06097,
+          "dev_top12_turnover_mean5": 0.7338
+        },
+        {
+          "id": "lgbm_reg_huber_shallow",
+          "params": {
+            "id": "lgbm_reg_huber_shallow",
+            "objective": "huber",
+            "n_estimators": 120,
+            "learning_rate": 0.04,
+            "num_leaves": 15,
+            "min_child_samples": 400,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "reg_lambda": 15.0
+          },
+          "dev_rank_ic": -0.0041,
+          "dev_top12_net_sharpe_mean5": -0.5114,
+          "dev_top12_net_ann_mean5": -0.14349,
+          "dev_top12_turnover_mean5": 0.7433
+        }
+      ]
+    },
+    "lgbm_ranker": {
+      "selected_id": "lgbm_rank_lambda_conservative",
+      "selected_params": {
+        "id": "lgbm_rank_lambda_conservative",
+        "objective": "lambdarank",
+        "n_bins": 10,
+        "ndcg_eval_at": [
+          12
+        ],
+        "n_estimators": 100,
+        "learning_rate": 0.03,
+        "num_leaves": 11,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_lambda": 25.0
+      },
+      "grid_results": [
+        {
+          "id": "lgbm_rank_lambda_ndcg12",
+          "params": {
+            "id": "lgbm_rank_lambda_ndcg12",
+            "objective": "lambdarank",
+            "n_bins": 10,
+            "ndcg_eval_at": [
+              12
+            ],
+            "n_estimators": 120,
+            "learning_rate": 0.04,
+            "num_leaves": 15,
+            "min_child_samples": 400,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "reg_lambda": 15.0
+          },
+          "dev_rank_ic": 0.01159,
+          "dev_top12_net_sharpe_mean5": -0.1616,
+          "dev_top12_net_ann_mean5": -0.04268,
+          "dev_top12_turnover_mean5": 0.8198
+        },
+        {
+          "id": "lgbm_rank_lambda_conservative",
+          "params": {
+            "id": "lgbm_rank_lambda_conservative",
+            "objective": "lambdarank",
+            "n_bins": 10,
+            "ndcg_eval_at": [
+              12
+            ],
+            "n_estimators": 100,
+            "learning_rate": 0.03,
+            "num_leaves": 11,
+            "min_child_samples": 500,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "reg_lambda": 25.0
+          },
+          "dev_rank_ic": 0.00829,
+          "dev_top12_net_sharpe_mean5": -0.1047,
+          "dev_top12_net_ann_mean5": -0.03039,
+          "dev_top12_turnover_mean5": 0.8909
+        },
+        {
+          "id": "lgbm_rank_xendcg_ndcg12",
+          "params": {
+            "id": "lgbm_rank_xendcg_ndcg12",
+            "objective": "rank_xendcg",
+            "n_bins": 10,
+            "ndcg_eval_at": [
+              12
+            ],
+            "n_estimators": 120,
+            "learning_rate": 0.04,
+            "num_leaves": 15,
+            "min_child_samples": 400,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "reg_lambda": 15.0
+          },
+          "dev_rank_ic": -0.00196,
+          "dev_top12_net_sharpe_mean5": -0.4434,
+          "dev_top12_net_ann_mean5": -0.1782,
+          "dev_top12_turnover_mean5": 0.2896
+        }
+      ]
+    },
+    "ensemble": {
+      "selected_id": "ensemble_ridge50_lgbm50",
+      "selected_params": {
+        "id": "ensemble_ridge50_lgbm50",
+        "components": [
+          "ridge",
+          "lgbm_reg"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "normalization": "daily_cross_sectional_zscore"
+      },
+      "note": "Fixed equal-weight standardized combination of Dev-selected Ridge + LGBM_Reg (matches Phase 3C protocol)."
+    }
+  },
+  "frozen_factor_sets": {
+    "base32": {
+      "n_factors": 32,
+      "factors": [
+        {
+          "factor_id": "pv_ret_1d",
+          "category": "price_volume",
+          "formula": "returns"
+        },
+        {
+          "factor_id": "mom_ret_5d",
+          "category": "momentum_reversal",
+          "formula": "close / delay(close, 5) - 1"
+        },
+        {
+          "factor_id": "mom_ret_20d",
+          "category": "momentum_reversal",
+          "formula": "close / delay(close, 20) - 1"
+        },
+        {
+          "factor_id": "mom_ret_60d",
+          "category": "momentum_reversal",
+          "formula": "close / delay(close, 60) - 1"
+        },
+        {
+          "factor_id": "mom_ret_120d",
+          "category": "momentum_reversal",
+          "formula": "close / delay(close, 120) - 1"
+        },
+        {
+          "factor_id": "mom_12_1",
+          "category": "momentum_reversal",
+          "formula": "delay(close, 21) / delay(close, 252) - 1"
+        },
+        {
+          "factor_id": "vl_vol_20d",
+          "category": "volatility_liquidity",
+          "formula": "ts_std(returns, 20)"
+        },
+        {
+          "factor_id": "vl_vol_60d",
+          "category": "volatility_liquidity",
+          "formula": "ts_std(returns, 60)"
+        },
+        {
+          "factor_id": "vl_vol_ratio",
+          "category": "volatility_liquidity",
+          "formula": "ts_std(returns, 20) / ts_std(returns, 60)"
+        },
+        {
+          "factor_id": "vl_beta_60d",
+          "category": "volatility_liquidity",
+          "formula": "ts_cov(returns, mkt_ret, 60) / (ts_std(mkt_ret, 60) * ts_std(mkt_ret, 60))"
+        },
+        {
+          "factor_id": "pv_hl_range_20d",
+          "category": "price_volume",
+          "formula": "ts_mean((high - low) / close, 20)"
+        },
+        {
+          "factor_id": "pv_rsi_14",
+          "category": "price_volume",
+          "formula": "wilder_rsi(close, 14)"
+        },
+        {
+          "factor_id": "pv_dist_52w_high",
+          "category": "price_volume",
+          "formula": "close / ts_max(high, 252) - 1"
+        },
+        {
+          "factor_id": "pv_volume_ratio",
+          "category": "price_volume",
+          "formula": "ts_mean(volume, 5) / ts_mean(volume, 60)"
+        },
+        {
+          "factor_id": "pv_log_dollar_vol",
+          "category": "price_volume",
+          "formula": "log(ts_mean(dollar_volume, 20))"
+        },
+        {
+          "factor_id": "pv_resid_ret_20d",
+          "category": "price_volume",
+          "formula": "ts_sum(returns - beta60 * mkt_ret, 20)"
+        },
+        {
+          "factor_id": "fs_days_since_filing",
+          "category": "filing_sentiment",
+          "formula": "days_since_filing"
+        },
+        {
+          "factor_id": "fs_n_8k_30d",
+          "category": "filing_sentiment",
+          "formula": "n_8k_30d"
+        },
+        {
+          "factor_id": "fs_has_amendment_180d",
+          "category": "filing_sentiment",
+          "formula": "has_amendment_180d"
+        },
+        {
+          "factor_id": "fv_book_to_market",
+          "category": "fundamental_valuation",
+          "formula": "equity / mcap"
+        },
+        {
+          "factor_id": "fv_earnings_yield",
+          "category": "fundamental_valuation",
+          "formula": "net_income / mcap"
+        },
+        {
+          "factor_id": "qg_roe",
+          "category": "quality_growth",
+          "formula": "net_income / max(equity, 1)"
+        },
+        {
+          "factor_id": "fv_debt_to_assets",
+          "category": "fundamental_valuation",
+          "formula": "debt / assets"
+        },
+        {
+          "factor_id": "fv_cash_to_assets",
+          "category": "fundamental_valuation",
+          "formula": "cash / assets"
+        },
+        {
+          "factor_id": "vl_sharpe_60d",
+          "category": "volatility_liquidity",
+          "formula": "ts_mean(returns, 60) / ts_std(returns, 60)"
+        },
+        {
+          "factor_id": "vl_idio_vol_20d",
+          "category": "volatility_liquidity",
+          "formula": "ts_std(returns - beta60 * mkt_ret, 20)"
+        },
+        {
+          "factor_id": "mom_rev_5d_vol_adj",
+          "category": "momentum_reversal",
+          "formula": "-(close / delay(close, 5) - 1) / ts_std(returns, 20)"
+        },
+        {
+          "factor_id": "mom_60_5",
+          "category": "momentum_reversal",
+          "formula": "delay(close, 5) / delay(close, 60) - 1"
+        },
+        {
+          "factor_id": "vl_amihud_20d",
+          "category": "volatility_liquidity",
+          "formula": "log(ts_mean(abs(returns) / (dollar_volume + 1), 20) * 1000000000)"
+        },
+        {
+          "factor_id": "pv_dollar_vol_trend",
+          "category": "price_volume",
+          "formula": "ts_mean(dollar_volume, 10) / ts_mean(dollar_volume, 60) - 1"
+        },
+        {
+          "factor_id": "qg_gross_margin",
+          "category": "quality_growth",
+          "formula": "gross_profit / revenue"
+        },
+        {
+          "factor_id": "qg_asset_growth",
+          "category": "quality_growth",
+          "formula": "assets / delay(assets, 252) - 1"
+        }
+      ],
+      "sha256": "c34b6c67d34e6703a7846a4f325f529b4e92341f78902f0fb27492fb982dfd34"
+    },
+    "base32_deepseek_pareto": {
+      "base_n_factors": 32,
+      "deepseek_model": "deepseek-flash (DeepSeek-V4.1-Flash-1214)",
+      "deepseek_source": "Phase 3C Part 2 frozen independent mining checkpoints (seeds 3001..3005)",
+      "n_candidate_groups": 5,
+      "n_deepseek_per_group": 8,
+      "n_unique_deepseek_formulas": 39,
+      "groups_by_seed": {
+        "3001": [
+          {
+            "factor_id": "ds_p3c2_s3001_f01",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "sector_neutral(rank(ts_min(close, 120) / ts_max(close, 120)))",
+            "hypothesis": "Realized drawdown depth: the ratio of the 120-day low to the 120-day high captures the deepest recent price decline; stocks with shallow drawdowns (ratio near one) display lower tail vulnerability and crash persistence, while deep-drawdown names are crash-prone."
+          },
+          {
+            "factor_id": "ds_p3c2_s3001_f02",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(ts_mean(ret_overnight, 60)))",
+            "hypothesis": "Persistent positive overnight (close-to-open) returns reflect informed after-hours institutional accumulation and sentiment that persists; a smoothed 60-day overnight return is a low-turnover long-selection alpha (J2/J4)."
+          },
+          {
+            "factor_id": "ds_p3c2_s3001_f03",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "sector_neutral(rank(ts_min(close / delay(close, 5) - 1, 60)))",
+            "hypothesis": "Worst rolling 5-day drawdown: a stock whose deepest recent 5-day loss is relatively mild demonstrates crash resilience that a single-day volatility measure misses. Taking the minimum 5-day return over a 60-day window captures realized tail severity directly and is persistent, keeping turnover low."
+          },
+          {
+            "factor_id": "ds_p3c2_s3001_f04",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "sector_neutral(rank(ts_mean(min(returns, 0) / (dollar_volume / mcap), 60)))",
+            "hypothesis": "Large negative daily returns relative to market-cap turnover indicate illiquidity-driven price impact and crash fragility; stocks with less negative downside impact per unit turnover should exhibit better downside tail resilience."
+          },
+          {
+            "factor_id": "ds_p3c2_s3001_f05",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "sector_neutral(rank(ts_corr(returns, volume, 120)))",
+            "hypothesis": "Positive return-volume correlation signals accumulation on up days and less panic selling on down days; a 120-day correlation is persistent and avoids high-volume crash-prone names."
+          },
+          {
+            "factor_id": "ds_p3c2_s3001_f06",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "low_turnover_quality_value",
+            "formula": "sector_neutral(rank((cfo - net_income) / assets))",
+            "hypothesis": "Accrual quality (Sloan): earnings backed by operating cash flow rather than accounting accruals are more persistent and less likely to be followed by negative surprises or tail crashes; the (cfo - net_income)/assets ratio is a slow bi-temporal PIT fundamental that avoids the high turnover of price-based signals."
+          },
+          {
+            "factor_id": "ds_p3c2_s3001_f07",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "sector_neutral(rank(ts_corr(returns, dollar_volume / mcap, 60)))",
+            "hypothesis": "Stocks with a high positive correlation between daily returns and turnover tend to be accumulated on up days and less distributed on down days; low or negative return-turnover correlation signals crash-prone selling pressure and weaker downside tail resilience."
+          },
+          {
+            "factor_id": "ds_p3c2_s3001_f08",
+            "seed": 3001,
+            "run_id": "mine_p3c2_llm_pa_s3001_6ed045b2",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "balance_sheet_capital_allocation",
+            "formula": "sector_neutral(rank((dividends + buybacks) / mcap))",
+            "hypothesis": "Shareholder yield: firms returning cash via dividends and buybacks demonstrate sustainable free cash flow and disciplined capital allocation; payout discipline is persistent (low turnover) and signals management confidence, supporting top-K long alpha and downside resilience versus equal-weight peers."
+          }
+        ],
+        "3002": [
+          {
+            "factor_id": "ds_p3c2_s3002_f01",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(decay_linear(ts_corr(ret_overnight, ret_intraday, 120), 20)))",
+            "hypothesis": "The rolling correlation between overnight gaps and same-day intraday returns distinguishes informed continuation (positive: overnight buying persists through the session) from speculative gap-and-fade (negative: liquidity provision fills the gap). A 120-day correlation smoothed over 20 days is a persistent, low-turnover microstructure regime signal orthogonal to return magnitude."
+          },
+          {
+            "factor_id": "ds_p3c2_s3002_f02",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "volatility_compression_trend",
+            "formula": "sector_neutral(rank(ts_mean((min(open, close) - low) / (high - low + 0.001), 120)))",
+            "hypothesis": "Persistent long lower shadows indicate repeated dip absorption by buyers and smoother downside support; averaging over 120 days captures a low-turnover quality trend signal."
+          },
+          {
+            "factor_id": "ds_p3c2_s3002_f03",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "volatility_compression_trend",
+            "formula": "sector_neutral(ts_rank(close, 60) * (1 - rank(ts_std(returns, 60))))",
+            "hypothesis": "Stocks trading near the top of their 60-day range while realized volatility is compressed are more likely to break out upward rather than mean-revert."
+          },
+          {
+            "factor_id": "ds_p3c2_s3002_f04",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "low_turnover_quality_value",
+            "formula": "-sector_neutral(rank(decay_linear((net_income - cfo) / assets, 120)))",
+            "hypothesis": "Accrual quality (net_income - cfo)/assets penalizes earnings not backed by cash; low accruals mean higher earnings persistence and lower risk of later restatement or crash, and smoothing accruals over 120 days yields a persistent, low-turnover quality signal."
+          },
+          {
+            "factor_id": "ds_p3c2_s3002_f05",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "earnings_filing_events",
+            "formula": "sector_neutral(rank(decay_linear((revenue_q - revenue_q_lag4) / mcap, 120)))",
+            "hypothesis": "Top-line revenue surprise scaled by market cap proxies for unexpected demand and is less prone to accounting distortions than bottom-line surprise; a 120-day decay preserves the gradual post-announcement drift while lowering turnover."
+          },
+          {
+            "factor_id": "ds_p3c2_s3002_f06",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "low_turnover_quality_value",
+            "formula": "sector_neutral(rank(decay_linear((dividends + buybacks) / mcap, 120)))",
+            "hypothesis": "Shareholder yield (dividends + buybacks) / mcap is a slow, commitment-based signal: firms that return cash persistently have disciplined capital allocation, fewer value traps and lower crash risk. A 120-day linear decay smooths quarterly reporting steps and earnings-announcement noise, keeping post-cost turnover low while retaining the payout-quality premium."
+          },
+          {
+            "factor_id": "ds_p3c2_s3002_f07",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "sector_relative_alpha",
+            "formula": "sector_neutral(rank(close / delay(close, 120)) * rank(decay_linear(volume / ts_mean(volume, 120), 20)))",
+            "hypothesis": "Sector-relative 120-day price strength confirmed by above-normal 120-day volume (smoothed 20d) captures durable institutional accumulation; volume confirmation filters false breakouts and reduces turnover and drawdown risk."
+          },
+          {
+            "factor_id": "ds_p3c2_s3002_f08",
+            "seed": 3002,
+            "run_id": "mine_p3c2_llm_pa_s3002_f944aa86",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(ts_std(dollar_volume / mcap, 60) / (ts_mean(dollar_volume / mcap, 60) + 0.001)))",
+            "hypothesis": "Share turnover (dollar_volume/mcap) is the dimensionless liquidity characteristic of a stock; its coefficient of variation over 60 days captures temporal liquidity fragility. Names whose traded liquidity is erratic relative to its own average must pay investors a liquidity-risk premium, and because both numerator and denominator are the same USD_FLOW/USD_STOCK unit the signal is dimensionless and scale-invariant."
+          }
+        ],
+        "3003": [
+          {
+            "factor_id": "ds_p3c2_s3003_f01",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "sector_relative_alpha",
+            "formula": "sector_neutral(rank(decay_linear(ts_corr(returns, volume / ts_mean(volume, 60), 60), 20)))",
+            "hypothesis": "A positive 60-day correlation between daily returns and relative volume indicates accumulation on up days and distribution on down days; sector-neutralizing and smoothing this volume-confirmed trend isolates peer-relative conviction."
+          },
+          {
+            "factor_id": "ds_p3c2_s3003_f02",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "sector_relative_alpha",
+            "formula": "sector_neutral(rank(ts_mean(close / vwap - 1, 20)))",
+            "hypothesis": "A sustained average premium of close over VWAP reflects late-day buying pressure and positive intraday trend quality; a 20-day mean captures persistent intra-sector demand while damping microstructure noise."
+          },
+          {
+            "factor_id": "ds_p3c2_s3003_f03",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "volatility_compression_trend",
+            "formula": "sector_neutral(rank((close / ts_max(close, 60)) * (ts_min(low, 20) / ts_max(high, 20))))",
+            "hypothesis": "A tight recent trading range (20-day low near 20-day high) combined with the close sitting near its 60-day high is the classical volatility-compression breakout footprint. Compression precedes expansion, and proximity to the prior peak identifies the directional resolution worth holding; both ratios are scale-invariant price ratios, keeping the signal dimensionless and low-turnover."
+          },
+          {
+            "factor_id": "ds_p3c2_s3003_f04",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "low_turnover_quality_value",
+            "formula": "sector_neutral(rank((cfo - net_income) / assets))",
+            "hypothesis": "High cash flow relative to reported net income indicates low accruals and higher earnings quality (Sloan accrual anomaly); accruals are slow-moving PIT TTM values, so the signal is persistent and low-turnover."
+          },
+          {
+            "factor_id": "ds_p3c2_s3003_f05",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(ts_mean(abs(returns) / (dollar_volume / mcap), 20)))",
+            "hypothesis": "Stocks with persistently high price impact per unit of turnover (Amihud-style illiquidity, measured as |return| divided by dollar-volume-to-market-cap turnover) earn a liquidity risk premium; scaling return by turnover yields a dimensionless illiquidity measure that is rank-normalized and sector-neutral."
+          },
+          {
+            "factor_id": "ds_p3c2_s3003_f06",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "balance_sheet_capital_allocation",
+            "formula": "sector_neutral(rank(rd / revenue) * rank((cfo - capex) / mcap))",
+            "hypothesis": "Combining innovation intensity (R&D relative to revenue) with free-cash-flow yield captures quality-growth firms that fund R&D internally rather than through dilution or debt, giving a persistent alpha that is orthogonal to pure value and complements cash-buffer safety signals."
+          },
+          {
+            "factor_id": "ds_p3c2_s3003_f07",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "balance_sheet_capital_allocation",
+            "formula": "sector_neutral(rank(-(shares - delay(shares, 252)) / delay(shares, 252)))",
+            "hypothesis": "Shrinking split-adjusted share count (net buybacks) is a persistent, low-turnover signal of undervaluation and disciplined capital allocation; 252-day change avoids noise and turnover, and sector-neutralization isolates genuine buyback intensity from sector norms."
+          },
+          {
+            "factor_id": "ds_p3c2_s3003_f08",
+            "seed": 3003,
+            "run_id": "mine_p3c2_llm_pa_s3003_e3cfd2de",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(ts_mean((close - low) / max(high - low, close * 0.001), 40)))",
+            "hypothesis": "Persistently closing near the daily high (high close-location-value over 40 days) indicates steady intraday demand absorbing supply, a low-turnover intraday microstructure signal that continues to appreciate and is orthogonal to overnight-flow and fundamental factors."
+          }
+        ],
+        "3004": [
+          {
+            "factor_id": "ds_p3c2_s3004_f01",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "balance_sheet_capital_allocation",
+            "formula": "sector_neutral(rank((cfo - capex) / assets) * rank(-shares / delay(shares, 252)))",
+            "hypothesis": "Firms that fund capex internally (high (CFO-capex)/assets) and simultaneously shrink their share count (buybacks, non-dilution) exhibit genuine capital-allocation discipline; this combination predicts persistent outperformance and avoids dependence on external financing that amplifies crash risk in stress."
+          },
+          {
+            "factor_id": "ds_p3c2_s3004_f02",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(decay_linear(ret_overnight, 60)) * rank(dollar_volume / ts_ema(dollar_volume, 120)))",
+            "hypothesis": "Overnight returns capture informed institutional accumulation that diffuses slowly; when confirmed by elevated current turnover relative to a smoothed 120-day baseline, the overnight drift persists over the next weeks while keeping turnover low (60-day decay smoothing)."
+          },
+          {
+            "factor_id": "ds_p3c2_s3004_f03",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "regime_conditioned",
+            "formula": "sector_neutral(rank(-ts_std(returns,60))*ts_rank(vix,60) + rank(cfo/assets)*(1-ts_rank(vix,60)))",
+            "hypothesis": "High VIX regimes reward low-volatility crash avoidance, while calm VIX regimes reward cash-flow quality. Conditioning low-volatility and quality ranks on the 60-day VIX percentile creates a persistent defensive/quality rotation."
+          },
+          {
+            "factor_id": "ds_p3c2_s3004_f04",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "sector_relative_alpha",
+            "formula": "-sector_neutral(rank((net_income - cfo) / assets))",
+            "hypothesis": "Within each sector, firms with lower accruals (net income less operating cash flow scaled by assets) exhibit higher earnings quality and outperform."
+          },
+          {
+            "factor_id": "ds_p3c2_s3004_f05",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(decay_linear(ret_overnight, 60)) - rank(decay_linear(ret_intraday, 60)))",
+            "hypothesis": "Overnight returns reflect after-hours institutional accumulation and information incorporation, so they persist over multi-week horizons, whereas intraday returns are more exposed to transient liquidity demand and mean-revert. A 60-day decay smoothing keeps turnover low while separating persistent overnight strength from intraday reversal."
+          },
+          {
+            "factor_id": "ds_p3c2_s3004_f06",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "balance_sheet_capital_allocation",
+            "formula": "sector_neutral(rank(rd / revenue) * rank(cash / assets))",
+            "hypothesis": "R&D intensity (R&D/revenue) coupled with a cash buffer captures innovation-driven firms that can sustain R&D spending through downturns; financial slack distinguishes durable innovators from those forced to cut spending, yielding persistent alpha with low crash risk."
+          },
+          {
+            "factor_id": "ds_p3c2_s3004_f07",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(decay_linear((close - low) / (high - low), 20)))",
+            "hypothesis": "A persistently high close location within the daily high-low range reflects sustained order-flow imbalance and buyer control; smoothing the close-location value over 20 days yields a low-turnover accumulation signal."
+          },
+          {
+            "factor_id": "ds_p3c2_s3004_f08",
+            "seed": 3004,
+            "run_id": "mine_p3c2_llm_pa_s3004_f097a6d4",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "-sector_neutral(rank(ts_mean(dollar_volume / mcap, 60)))",
+            "hypothesis": "Stocks with persistently low share turnover (dollar volume relative to market cap) are less liquid and earn a slow-moving liquidity compensation premium; ranking 60-day average turnover and taking the negative, sector-neutral exposure isolates this illiquidity premium while smoothing microstructure noise."
+          }
+        ],
+        "3005": [
+          {
+            "factor_id": "ds_p3c2_s3005_f01",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "balance_sheet_capital_allocation",
+            "formula": "sector_neutral(rank(ts_mean((dividends + buybacks) / mcap, 60)))",
+            "hypothesis": "Sustained shareholder payout (dividends + buybacks) scaled by market cap is a persistent cash-return signal: firms committed to returning capital tend to have disciplined managements, lower agency risk and stronger long-run returns. Sector-neutral ranking plus a 60-day smoothed yield reduces turnover and price-drift noise, improving net-of-cost Sharpe and tail avoidance."
+          },
+          {
+            "factor_id": "ds_p3c2_s3005_f02",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(-ret_intraday) * rank(ts_mean(dollar_volume, 20) / mcap))",
+            "hypothesis": "High-turnover stocks with negative intraday returns experience short-horizon liquidity-driven reversal as temporary selling pressure is absorbed; the turnover rank conditions the reversal signal."
+          },
+          {
+            "factor_id": "ds_p3c2_s3005_f03",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "-sector_neutral(rank(ts_min(ts_sum(returns, 5), 120)))",
+            "hypothesis": "Stocks whose worst rolling 5-day cumulative loss over the past 120 days is shallow have demonstrated tail resilience and are less likely to enter left-tail crash regimes over the next 5 days. The 120-day window keeps turnover low, directly targeting the 5-day crash-avoidance objective."
+          },
+          {
+            "factor_id": "ds_p3c2_s3005_f04",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "earnings_filing_events",
+            "formula": "-sector_neutral(rank(has_amendment_180d) * rank(cfo / assets))",
+            "hypothesis": "Recent financial restatement amendments signal accounting risk and weak earnings quality; penalizing stocks with amendments and low operating cash flow to assets avoids value traps."
+          },
+          {
+            "factor_id": "ds_p3c2_s3005_f05",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "sector_neutral(rank(cash / assets) + rank(ts_mean(min(returns, 0), 60)))",
+            "hypothesis": "Crash-absorption composite: a balance-sheet cash buffer (cash/assets) plus low realized downside semi-mean identifies firms that can both absorb liquidity shocks and exhibit limited left-tail loss frequency; combining two dimensionless ranks before sector neutralization avoids a single-factor sector tilt."
+          },
+          {
+            "factor_id": "ds_p3c2_s3005_f06",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank(ts_mean(abs(returns), 20) / (ts_mean(dollar_volume, 20) / mcap + 0.001)))",
+            "hypothesis": "Stocks with high recent absolute return per unit of turnover are less liquid and earn a liquidity premium; scaling return volatility by turnover makes the signal dimensionless and comparable across market caps."
+          },
+          {
+            "factor_id": "ds_p3c2_s3005_f07",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "liquidity_microstructure",
+            "formula": "sector_neutral(rank((vwap - close) / close) - rank((high - low) / close))",
+            "hypothesis": "Stocks closing below VWAP with a compressed intraday range reflect temporary liquidity-driven price pressure and are more likely to revert; both price-location and range are normalized by close price."
+          },
+          {
+            "factor_id": "ds_p3c2_s3005_f08",
+            "seed": 3005,
+            "run_id": "mine_p3c2_llm_pa_s3005_6c0d106b",
+            "model_version": "DeepSeek-V4.1-Flash-1214",
+            "family": "downside_tail_risk",
+            "formula": "-sector_neutral(rank(ts_corr(min(returns, 0), min(mkt_ret, 0), 120)))",
+            "hypothesis": "High co-movement of a stock's down days with market down days reflects systemic crash beta that amplifies losses in stress regimes; a lower downside correlation with the market identifies idiosyncratic, crash-resilient names across 120-day windows."
+          }
+        ]
+      },
+      "unique_deepseek_formulas": [
+        "-sector_neutral(rank((net_income - cfo) / assets))",
+        "-sector_neutral(rank(decay_linear((net_income - cfo) / assets, 120)))",
+        "-sector_neutral(rank(has_amendment_180d) * rank(cfo / assets))",
+        "-sector_neutral(rank(ts_corr(min(returns, 0), min(mkt_ret, 0), 120)))",
+        "-sector_neutral(rank(ts_mean(dollar_volume / mcap, 60)))",
+        "-sector_neutral(rank(ts_min(ts_sum(returns, 5), 120)))",
+        "sector_neutral(rank((cfo - capex) / assets) * rank(-shares / delay(shares, 252)))",
+        "sector_neutral(rank((cfo - net_income) / assets))",
+        "sector_neutral(rank((close / ts_max(close, 60)) * (ts_min(low, 20) / ts_max(high, 20))))",
+        "sector_neutral(rank((dividends + buybacks) / mcap))",
+        "sector_neutral(rank((vwap - close) / close) - rank((high - low) / close))",
+        "sector_neutral(rank(-(shares - delay(shares, 252)) / delay(shares, 252)))",
+        "sector_neutral(rank(-ret_intraday) * rank(ts_mean(dollar_volume, 20) / mcap))",
+        "sector_neutral(rank(-ts_std(returns,60))*ts_rank(vix,60) + rank(cfo/assets)*(1-ts_rank(vix,60)))",
+        "sector_neutral(rank(cash / assets) + rank(ts_mean(min(returns, 0), 60)))",
+        "sector_neutral(rank(close / delay(close, 120)) * rank(decay_linear(volume / ts_mean(volume, 120), 20)))",
+        "sector_neutral(rank(decay_linear((close - low) / (high - low), 20)))",
+        "sector_neutral(rank(decay_linear((dividends + buybacks) / mcap, 120)))",
+        "sector_neutral(rank(decay_linear((revenue_q - revenue_q_lag4) / mcap, 120)))",
+        "sector_neutral(rank(decay_linear(ret_overnight, 60)) * rank(dollar_volume / ts_ema(dollar_volume, 120)))",
+        "sector_neutral(rank(decay_linear(ret_overnight, 60)) - rank(decay_linear(ret_intraday, 60)))",
+        "sector_neutral(rank(decay_linear(ts_corr(ret_overnight, ret_intraday, 120), 20)))",
+        "sector_neutral(rank(decay_linear(ts_corr(returns, volume / ts_mean(volume, 60), 60), 20)))",
+        "sector_neutral(rank(rd / revenue) * rank((cfo - capex) / mcap))",
+        "sector_neutral(rank(rd / revenue) * rank(cash / assets))",
+        "sector_neutral(rank(ts_corr(returns, dollar_volume / mcap, 60)))",
+        "sector_neutral(rank(ts_corr(returns, volume, 120)))",
+        "sector_neutral(rank(ts_mean((close - low) / max(high - low, close * 0.001), 40)))",
+        "sector_neutral(rank(ts_mean((dividends + buybacks) / mcap, 60)))",
+        "sector_neutral(rank(ts_mean((min(open, close) - low) / (high - low + 0.001), 120)))",
+        "sector_neutral(rank(ts_mean(abs(returns) / (dollar_volume / mcap), 20)))",
+        "sector_neutral(rank(ts_mean(abs(returns), 20) / (ts_mean(dollar_volume, 20) / mcap + 0.001)))",
+        "sector_neutral(rank(ts_mean(close / vwap - 1, 20)))",
+        "sector_neutral(rank(ts_mean(min(returns, 0) / (dollar_volume / mcap), 60)))",
+        "sector_neutral(rank(ts_mean(ret_overnight, 60)))",
+        "sector_neutral(rank(ts_min(close / delay(close, 5) - 1, 60)))",
+        "sector_neutral(rank(ts_min(close, 120) / ts_max(close, 120)))",
+        "sector_neutral(rank(ts_std(dollar_volume / mcap, 60) / (ts_mean(dollar_volume / mcap, 60) + 0.001)))",
+        "sector_neutral(ts_rank(close, 60) * (1 - rank(ts_std(returns, 60))))"
+      ],
+      "sha256": "d382526fe2ec8c4815c12be8926089f812850bfa687105dbdf95390d820dd517"
+    }
+  },
+  "arms": {
+    "ridge__base32": {
+      "arm_key": "ridge__base32",
+      "model_family": "ridge",
+      "feature_set": "base32",
+      "candidate_id": "ridge|base32",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_ridge_base32.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 32,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "ridge_a5000",
+        "alpha_base": 5000.0
+      }
+    },
+    "lgbm_reg__base32": {
+      "arm_key": "lgbm_reg__base32",
+      "model_family": "lgbm_reg",
+      "feature_set": "base32",
+      "candidate_id": "lgbm_reg|base32",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_lgbm_reg_base32.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 32,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "lgbm_reg_l2_regularized",
+        "objective": "regression",
+        "n_estimators": 160,
+        "learning_rate": 0.03,
+        "num_leaves": 23,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_lambda": 25.0
+      }
+    },
+    "lgbm_ranker__base32": {
+      "arm_key": "lgbm_ranker__base32",
+      "model_family": "lgbm_ranker",
+      "feature_set": "base32",
+      "candidate_id": "lgbm_ranker|base32",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_lgbm_ranker_base32.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 32,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "lgbm_rank_lambda_conservative",
+        "objective": "lambdarank",
+        "n_bins": 10,
+        "ndcg_eval_at": [
+          12
+        ],
+        "n_estimators": 100,
+        "learning_rate": 0.03,
+        "num_leaves": 11,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_lambda": 25.0
+      }
+    },
+    "ensemble__base32": {
+      "arm_key": "ensemble__base32",
+      "model_family": "ensemble",
+      "feature_set": "base32",
+      "candidate_id": "ensemble|base32",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_ensemble_base32.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 32,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "ensemble_ridge50_lgbm50",
+        "components": [
+          "ridge",
+          "lgbm_reg"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "normalization": "daily_cross_sectional_zscore"
+      }
+    },
+    "ridge__base32_deepseek_pareto": {
+      "arm_key": "ridge__base32_deepseek_pareto",
+      "model_family": "ridge",
+      "feature_set": "base32_deepseek_pareto",
+      "candidate_id": "ridge|base32_deepseek_pareto",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_ridge_base32_deepseek_pareto.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 40,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "ridge_a5000",
+        "alpha_base": 5000.0
+      }
+    },
+    "lgbm_reg__base32_deepseek_pareto": {
+      "arm_key": "lgbm_reg__base32_deepseek_pareto",
+      "model_family": "lgbm_reg",
+      "feature_set": "base32_deepseek_pareto",
+      "candidate_id": "lgbm_reg|base32_deepseek_pareto",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_lgbm_reg_base32_deepseek_pareto.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 40,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "lgbm_reg_l2_regularized",
+        "objective": "regression",
+        "n_estimators": 160,
+        "learning_rate": 0.03,
+        "num_leaves": 23,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_lambda": 25.0
+      }
+    },
+    "lgbm_ranker__base32_deepseek_pareto": {
+      "arm_key": "lgbm_ranker__base32_deepseek_pareto",
+      "model_family": "lgbm_ranker",
+      "feature_set": "base32_deepseek_pareto",
+      "candidate_id": "lgbm_ranker|base32_deepseek_pareto",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_lgbm_ranker_base32_deepseek_pareto.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 40,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "lgbm_rank_lambda_conservative",
+        "objective": "lambdarank",
+        "n_bins": 10,
+        "ndcg_eval_at": [
+          12
+        ],
+        "n_estimators": 100,
+        "learning_rate": 0.03,
+        "num_leaves": 11,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_lambda": 25.0
+      }
+    },
+    "ensemble__base32_deepseek_pareto": {
+      "arm_key": "ensemble__base32_deepseek_pareto",
+      "model_family": "ensemble",
+      "feature_set": "base32_deepseek_pareto",
+      "candidate_id": "ensemble|base32_deepseek_pareto",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_ensemble_base32_deepseek_pareto.parquet",
+      "n_seeds_consensus": 5,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ],
+      "n_features_per_seed": 40,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2026-12-16",
+      "model_params": {
+        "id": "ensemble_ridge50_lgbm50",
+        "components": [
+          "ridge",
+          "lgbm_reg"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "normalization": "daily_cross_sectional_zscore"
+      }
+    }
+  },
+  "manifest_sha256": "47fcdc18332c06287b26ba94699629a800eb94cdbc6247ed42aee0fbb17953eb"
+}

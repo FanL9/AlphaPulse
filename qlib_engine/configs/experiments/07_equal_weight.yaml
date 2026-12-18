@@ -1,0 +1,30 @@
+experiment_name: alphapulse_acceptance_8groups
+run_name: 07_equal_weight
+description: "Acceptance Group 7: Equal-Weight 99 S&P 500 Leaders periodic rebalance baseline inside Qlib."
+universe: sp500_leaders99
+signal:
+  model_id: equal_weight
+  signal_mode: pure_alpha
+  model_version: passive_ew99
+strategy:
+  name: equal_weight_universe
+  top_k: 99
+  rebalance_period: 5
+  rebalance_offset: 0
+  max_single_weight: 0.10
+  max_sector_weight: 0.30
+  target_exposure: 1.0
+backtest:
+  start_time: "2024-01-03"
+  end_time: "2026-11-18"
+  account: 1000000.0
+  benchmark: SPY
+  deal_price: open
+  open_cost_bps: 10.0
+  close_cost_bps: 10.0
+  slippage_bps: 5.0
+  signal_shift_days: 1
+tags:
+  suite: acceptance_8groups
+  group: "07"
+  feature_set: none

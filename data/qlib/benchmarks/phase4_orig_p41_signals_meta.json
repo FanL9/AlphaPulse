@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-12-17T16:14:04+00:00",
+  "runtime_s": 89.0,
+  "snapshot_id": "snap_20261217_145db0ddfa",
+  "panel_end_date": "2026-12-16",
+  "signals": {
+    "orig_p41_base32": {
+      "candidate_id": "orig_ensemble|orig_p41_base32",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_orig_ensemble_orig_p41_base32.parquet",
+      "feature_set": "base32",
+      "model_params": {
+        "id": "orig_p3c_ensemble_ridge50_lgbm_shallow50",
+        "ridge": {
+          "id": "ridge_a5000",
+          "alpha_base": 5000.0
+        },
+        "lgbm_reg": {
+          "id": "lgbm_reg_l2_shallow",
+          "objective": "regression",
+          "n_estimators": 120,
+          "learning_rate": 0.04,
+          "num_leaves": 15,
+          "min_child_samples": 400,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "reg_lambda": 10.0
+        },
+        "weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "first_signal_date": "2026-01-02",
+      "last_signal_date": "2026-12-16",
+      "generated_at_utc": "2026-12-17T16:13:47+00:00"
+    },
+    "orig_p41_deepseek_pareto": {
+      "candidate_id": "orig_ensemble|orig_p41_deepseek_pareto",
+      "signals_file": "D:\\DataMining\\data\\lake\\features\\factor_platform\\factor_signals\\signals_sp500_pit_p42_orig_ensemble_orig_p41_deepseek_pareto.parquet",
+      "feature_set": "base32_deepseek_pareto",
+      "model_params": {
+        "id": "orig_p3c_ensemble_ridge50_lgbm_shallow50",
+        "ridge": {
+          "id": "ridge_a5000",
+          "alpha_base": 5000.0
+        },
+        "lgbm_reg": {
+          "id": "lgbm_reg_l2_shallow",
+          "objective": "regression",
+          "n_estimators": 120,
+          "learning_rate": 0.04,
+          "num_leaves": 15,
+          "min_child_samples": 400,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "reg_lambda": 10.0
+        },
+        "weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "first_signal_date": "2026-01-02",
+      "last_signal_date": "2026-12-16",
+      "generated_at_utc": "2026-12-17T16:14:04+00:00"
+    }
+  }
+}

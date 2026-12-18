@@ -1,0 +1,514 @@
+{
+  "checked_at_et": "2026-12-18 06:47:56 EST",
+  "checked_at_utc": "2026-12-18T11:47:56+00:00",
+  "status": "PRETRADE_LOCKED_AWAITING_FIRST_ELIGIBLE_OPEN",
+  "latest_closed_nyse_date": "2026-12-17",
+  "first_eligible_live_open_et": "2026-12-18 09:30:00 EST",
+  "estimated_first_comparison_date": "2026-12-24",
+  "frozen_yaml_path": "D:\\DataMining\\qlib_engine\\configs\\phase4_low_turnover_frozen.yaml",
+  "frozen_yaml_sha256": "73f5fec03eeb13f9dc875e1d1fcd6909ee10063c4fe600a191fc59fbdd7fc5ad",
+  "frozen_models_registry_path": "D:\\DataMining\\data\\qlib\\forward_shadow\\frozen_models\\frozen_models_registry.json",
+  "frozen_models_locked": true,
+  "live_serving_bundle_path": "D:\\DataMining\\models\\final_model.joblib",
+  "live_serving_bundle_sha256": "f34b670ab1576d719bc5f26abeb4a0a76ad68a64c4c063a1f2dc9dd18a6048ae",
+  "live_serving_model_modified": false,
+  "strategy_rule_summary": {
+    "name": "topk_rank_buffer",
+    "top_k": 12,
+    "hold_rank_buffer": 30,
+    "buy_rank_threshold": 10,
+    "max_drop_per_rebalance": 2,
+    "weight_drift_band": 0.025,
+    "rebalance_period": 5,
+    "max_single_weight": 0.1,
+    "max_sector_weight": 0.3,
+    "open_cost_bps": 10.0,
+    "close_cost_bps": 10.0,
+    "slippage_bps": 5.0
+  },
+  "timestamp_audit": {
+    "audited_at_et": "2026-12-18 06:47:56 EST",
+    "timezone": "America/New_York (ET)",
+    "phase41_yaml_freeze_et": "2026-12-17 09:38:15 EST",
+    "phase42_manifest_freeze_et": "2026-12-17 10:45:03 EST",
+    "live_serving_bundle_mtime_et": "2026-11-20 22:56:20 EST",
+    "live_serving_bundle_untouched": true,
+    "findings": [
+      {
+        "artifact": "phase4_orig_p41_signals_meta.json",
+        "label": "Original Phase 3C/4.1 vs Phase 4.2 Challenger Signal Separation",
+        "freeze_ts_et": "2026-12-17 09:38:15 EST",
+        "prediction_ts_et": "2026-12-17 11:14:04 EST",
+        "persisted_ts_et": "2026-12-17 11:14:04 EST",
+        "target_exec_open_et": "2026-12-18 09:30:00 EST",
+        "pretrade_valid": true,
+        "classification": "CONFIG_SEPARATED_AND_VERIFIED",
+        "first_eligible_exec_date": "2026-12-18",
+        "issue": "Previous Track-1 forward block pointed to Phase 4.2 lgbm_reg_l2_regularized signals rather than the original Phase 3C/4.1 lgbm_l2_shallow Ensemble.",
+        "remediation": "Generated dedicated 2026 original Phase 3C/4.1 signals (`orig_base32`, `orig_deepseek_pareto`) so all 3 strategies (`orig_base32`, `orig_deepseek_pareto`, `challenger_ensemble_deepseek`) run cleanly in parallel."
+      }
+    ]
+  },
+  "tracked_strategies": [
+    {
+      "strategy_id": "ctl_orig_base32",
+      "label": "Original Base32 (control)",
+      "short_label": "Original Base32 (control)",
+      "role": "FORWARD_CONTROL",
+      "feature_set": "base32",
+      "config_sha256": "e99d839a2b41287ae410b2008bdfce8d7c51e162e9c4334379b3d662a53238b7",
+      "factor_set_sha256": "c34b6c67d34e6703a7846a4f325f529b4e92341f78902f0fb27492fb982dfd34",
+      "freeze_ts_et": "2026-12-18 06:39:38 EST",
+      "prediction_ts_et": "2026-12-18 06:42:50 EST",
+      "pretrade_snapshot_file": "D:\\DataMining\\data\\qlib\\forward_control\\live_pretrade_for_2026-12-18_ctl_orig_base32.json",
+      "daily_ledger_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_ctl_orig_base32.jsonl",
+      "ledger_corrections_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_corrections_ctl_orig_base32.jsonl",
+      "ledger_corrections": [],
+      "pretrade_provenance": {
+        "freeze_ts_et": "2026-12-18 06:39:38 EST",
+        "prediction_ts_et": "2026-12-18 06:42:50 EST",
+        "persisted_ts_et": "2026-12-18 06:43:21 EST",
+        "effective_proof_ts_et": "2026-12-18 06:43:21 EST",
+        "target_exec_open_et": "2026-12-18 09:30:00 EST",
+        "lead_minutes_before_open": 166.65,
+        "pretrade_valid": true,
+        "classification": "LIVE_FORWARD_VERIFIED",
+        "first_eligible_exec_open_et": "2026-12-18 09:30:00 EST",
+        "first_eligible_exec_date": "2026-12-18"
+      },
+      "first_eligible_exec_date": "2026-12-18",
+      "first_valid_exec_date": null,
+      "live_status": "PRETRADE_LOCKED_AWAITING_2026-12-18_OPEN",
+      "live_elapsed_trading_days": 0,
+      "completed_holding_periods": 0,
+      "live_net_return": null,
+      "live_spy_return": null,
+      "next_rebalance_status": null,
+      "planned_holdings_count": 10,
+      "planned_invested_weight": 0.8,
+      "planned_cash_weight": 0.2,
+      "planned_sector_weights": {
+        "Information Technology": 0.3,
+        "Materials": 0.2,
+        "Industrials": 0.1,
+        "Consumer Discretionary": 0.1,
+        "Communication Services": 0.1
+      },
+      "planned_target_weights": {
+        "TWLO": 0.077249,
+        "SMCI": 0.057714,
+        "MOS": 0.1,
+        "SWKS": 0.077249,
+        "SNDK": 0.037458,
+        "VRT": 0.1,
+        "LEN": 0.1,
+        "CRWD": 0.05033,
+        "RDDT": 0.1,
+        "NEM": 0.1
+      },
+      "live_scoring": null
+    },
+    {
+      "strategy_id": "ctl_orig_deepseek_pareto",
+      "label": "Original DeepSeek-enhanced (control)",
+      "short_label": "Original DeepSeek-enhanced (control)",
+      "role": "FORWARD_CONTROL",
+      "feature_set": "base32_deepseek_pareto",
+      "config_sha256": "270e5cb592d1cc0296aa1e42f9a6c7c81195d58f8e15637cf73eadfb877883c3",
+      "factor_set_sha256": "d382526fe2ec8c4815c12be8926089f812850bfa687105dbdf95390d820dd517",
+      "freeze_ts_et": "2026-12-18 06:39:38 EST",
+      "prediction_ts_et": "2026-12-18 06:42:50 EST",
+      "pretrade_snapshot_file": "D:\\DataMining\\data\\qlib\\forward_control\\live_pretrade_for_2026-12-18_ctl_orig_deepseek_pareto.json",
+      "daily_ledger_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_ctl_orig_deepseek_pareto.jsonl",
+      "ledger_corrections_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_corrections_ctl_orig_deepseek_pareto.jsonl",
+      "ledger_corrections": [],
+      "pretrade_provenance": {
+        "freeze_ts_et": "2026-12-18 06:39:38 EST",
+        "prediction_ts_et": "2026-12-18 06:42:50 EST",
+        "persisted_ts_et": "2026-12-18 06:43:21 EST",
+        "effective_proof_ts_et": "2026-12-18 06:43:21 EST",
+        "target_exec_open_et": "2026-12-18 09:30:00 EST",
+        "lead_minutes_before_open": 166.65,
+        "pretrade_valid": true,
+        "classification": "LIVE_FORWARD_VERIFIED",
+        "first_eligible_exec_open_et": "2026-12-18 09:30:00 EST",
+        "first_eligible_exec_date": "2026-12-18"
+      },
+      "first_eligible_exec_date": "2026-12-18",
+      "first_valid_exec_date": null,
+      "live_status": "PRETRADE_LOCKED_AWAITING_2026-12-18_OPEN",
+      "live_elapsed_trading_days": 0,
+      "completed_holding_periods": 0,
+      "live_net_return": null,
+      "live_spy_return": null,
+      "next_rebalance_status": null,
+      "planned_holdings_count": 10,
+      "planned_invested_weight": 0.900001,
+      "planned_cash_weight": 0.1,
+      "planned_sector_weights": {
+        "Information Technology": 0.300001,
+        "Materials": 0.1,
+        "Real Estate": 0.1,
+        "Consumer Discretionary": 0.1,
+        "Financials": 0.2,
+        "Communication Services": 0.1
+      },
+      "planned_target_weights": {
+        "TWLO": 0.095273,
+        "MOS": 0.1,
+        "SWKS": 0.099698,
+        "SNDK": 0.047255,
+        "ARE": 0.1,
+        "FICO": 0.057775,
+        "LEN": 0.1,
+        "GPN": 0.1,
+        "IVZ": 0.1,
+        "FOXA": 0.1
+      },
+      "live_scoring": null
+    },
+    {
+      "strategy_id": "ctl_challenger_ensemble_deepseek",
+      "label": "Ensemble + DeepSeek (control)",
+      "short_label": "Ensemble + DeepSeek (control)",
+      "role": "FORWARD_CONTROL",
+      "feature_set": "base32_deepseek_pareto",
+      "config_sha256": "c2d99343a2888b8273f3a398fbcd40edfc5d3f59bf3c91e981e8b3b24ddafbac",
+      "factor_set_sha256": "d382526fe2ec8c4815c12be8926089f812850bfa687105dbdf95390d820dd517",
+      "freeze_ts_et": "2026-12-18 06:39:38 EST",
+      "prediction_ts_et": "2026-12-18 06:42:50 EST",
+      "pretrade_snapshot_file": "D:\\DataMining\\data\\qlib\\forward_control\\live_pretrade_for_2026-12-18_ctl_challenger_ensemble_deepseek.json",
+      "daily_ledger_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_ctl_challenger_ensemble_deepseek.jsonl",
+      "ledger_corrections_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_corrections_ctl_challenger_ensemble_deepseek.jsonl",
+      "ledger_corrections": [],
+      "pretrade_provenance": {
+        "freeze_ts_et": "2026-12-18 06:39:38 EST",
+        "prediction_ts_et": "2026-12-18 06:42:50 EST",
+        "persisted_ts_et": "2026-12-18 06:43:21 EST",
+        "effective_proof_ts_et": "2026-12-18 06:43:21 EST",
+        "target_exec_open_et": "2026-12-18 09:30:00 EST",
+        "lead_minutes_before_open": 166.64,
+        "pretrade_valid": true,
+        "classification": "LIVE_FORWARD_VERIFIED",
+        "first_eligible_exec_open_et": "2026-12-18 09:30:00 EST",
+        "first_eligible_exec_date": "2026-12-18"
+      },
+      "first_eligible_exec_date": "2026-12-18",
+      "first_valid_exec_date": null,
+      "live_status": "PRETRADE_LOCKED_AWAITING_2026-12-18_OPEN",
+      "live_elapsed_trading_days": 0,
+      "completed_holding_periods": 0,
+      "live_net_return": null,
+      "live_spy_return": null,
+      "next_rebalance_status": null,
+      "planned_holdings_count": 10,
+      "planned_invested_weight": 0.9,
+      "planned_cash_weight": 0.1,
+      "planned_sector_weights": {
+        "Materials": 0.2,
+        "Information Technology": 0.3,
+        "Real Estate": 0.1,
+        "Financials": 0.2,
+        "Consumer Discretionary": 0.1
+      },
+      "planned_target_weights": {
+        "MOS": 0.1,
+        "SWKS": 0.1,
+        "TWLO": 0.094855,
+        "ARE": 0.1,
+        "IVZ": 0.1,
+        "SNDK": 0.047807,
+        "GPN": 0.1,
+        "FICO": 0.057338,
+        "WSM": 0.1,
+        "NEM": 0.1
+      },
+      "live_scoring": null
+    }
+  ],
+  "data_quality_notes": [],
+  "common_window_comparison": {
+    "status": "AWAITING_COMMON_LIVE_DAYS",
+    "common_trading_days": 0,
+    "common_start_date": null,
+    "common_end_date": null,
+    "strategies": {}
+  },
+  "first_5d_holding_comparison": {
+    "ready": false,
+    "target_holding_days": 5,
+    "common_days_elapsed": 0,
+    "remaining_common_days": 5,
+    "estimated_first_comparison_date": "2026-12-24",
+    "window": null,
+    "progress": [
+      {
+        "strategy_id": "ctl_orig_base32",
+        "short_label": "Original Base32 (control)",
+        "first_valid_exec_date": null,
+        "first_eligible_exec_date": "2026-12-18",
+        "elapsed_live_days": 0,
+        "completed_holding_periods": 0,
+        "pending_days_in_first_period": 5,
+        "status": "PENDING_FIRST_5D_PERIOD"
+      },
+      {
+        "strategy_id": "ctl_orig_deepseek_pareto",
+        "short_label": "Original DeepSeek-enhanced (control)",
+        "first_valid_exec_date": null,
+        "first_eligible_exec_date": "2026-12-18",
+        "elapsed_live_days": 0,
+        "completed_holding_periods": 0,
+        "pending_days_in_first_period": 5,
+        "status": "PENDING_FIRST_5D_PERIOD"
+      },
+      {
+        "strategy_id": "ctl_challenger_ensemble_deepseek",
+        "short_label": "Ensemble + DeepSeek (control)",
+        "first_valid_exec_date": null,
+        "first_eligible_exec_date": "2026-12-18",
+        "elapsed_live_days": 0,
+        "completed_holding_periods": 0,
+        "pending_days_in_first_period": 5,
+        "status": "PENDING_FIRST_5D_PERIOD"
+      }
+    ],
+    "table_rows": []
+  },
+  "scheduler_status": {
+    "windows_task_name": "AlphaPulse_ForwardShadow_Daily",
+    "live_update_hook": "data_pipeline/live_update.py:run_update()",
+    "cli_entrypoint": "D:\\DataMining\\.venv\\Scripts\\python.exe -m data_pipeline.run_daily_forward_shadow",
+    "schedule_description": "Tue-Sat 06:15 Asia/Shanghai (Mon-Fri 17:15 EST, 75m after NYSE close, >16h before next open)",
+    "log_file": "D:\\DataMining\\data\\qlib\\forward_shadow\\daily_scheduler.log",
+    "runs_jsonl": "D:\\DataMining\\data\\qlib\\forward_shadow\\scheduler_runs.jsonl",
+    "last_run": {
+      "run_id": "fwd_20261218_110144_f43ce6",
+      "trigger": "windows_scheduler",
+      "started_at_et": "2026-12-18 06:01:44 EST",
+      "status": "OK_DEDUP_NOOP",
+      "skip_reason": null,
+      "retrained": false,
+      "llm_calls": 0,
+      "expected_closed_session": "2026-12-17",
+      "bar_sync": {
+        "updated": false,
+        "new_dates": [],
+        "new_rows": 0,
+        "revised_bars": [],
+        "held_back": []
+      },
+      "data_completeness": {
+        "target_date": "2026-12-17",
+        "active_total": 503,
+        "active_present": 503,
+        "coverage_ratio": 1.0,
+        "spy_present": true,
+        "complete": true
+      },
+      "qlib_synced": true,
+      "inference": {
+        "status": "DEDUP_UP_TO_DATE",
+        "inferred_days": 0,
+        "retrained": false,
+        "llm_calls": 0
+      },
+      "attribution": "OK",
+      "finished_at_et": "2026-12-18 06:02:07 EST",
+      "runtime_s": 22.66
+    },
+    "recent_runs": [
+      {
+        "run_id": "fwd_20261218_074557_5f7c3c",
+        "trigger": "cli",
+        "started_at_et": "2026-12-18 02:45:57 EST",
+        "status": "OK_UPDATED",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": true,
+          "new_dates": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17"
+          ],
+          "new_rows": 1512
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "finished_at_et": "2026-12-18 02:47:14 EST",
+        "runtime_s": 76.67
+      },
+      {
+        "run_id": "fwd_20261218_081651_8d0efa",
+        "trigger": "windows_scheduler",
+        "started_at_et": "2026-12-18 03:16:51 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "finished_at_et": "2026-12-18 03:17:02 EST",
+        "runtime_s": 11.33
+      },
+      {
+        "run_id": "fwd_20261218_100758_7b1be3",
+        "trigger": "cli",
+        "started_at_et": "2026-12-18 05:07:58 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "finished_at_et": "2026-12-18 05:08:21 EST",
+        "runtime_s": 23.52
+      },
+      {
+        "run_id": "fwd_20261218_103718_081997",
+        "trigger": "cli",
+        "started_at_et": "2026-12-18 05:37:18 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "finished_at_et": "2026-12-18 05:38:18 EST",
+        "runtime_s": 59.58
+      },
+      {
+        "run_id": "fwd_20261218_110144_f43ce6",
+        "trigger": "windows_scheduler",
+        "started_at_et": "2026-12-18 06:01:44 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "finished_at_et": "2026-12-18 06:02:07 EST",
+        "runtime_s": 22.66
+      }
+    ]
+  },
+  "replay_archive_2026_12_15_to_16": {
+    "badge": "REPLAY (回放 · 非前向成绩)",
+    "warning": "No pre-trade order record existed on disk before 2026-12-15 09:30:00 EST open. Preserved strictly as out-of-sample replay with explicit ~60% cash vs stock-selection decomposition.",
+    "spy_replay": {
+      "execution_date": "2026-12-15",
+      "latest_marked_date": "2026-12-16",
+      "elapsed_trading_days": 2,
+      "accumulated_net_return": -0.008619,
+      "accumulated_gross_return": -0.007131
+    },
+    "strategies": []
+  },
+  "run_commands": {
+    "daily_forward_update": "D:\\DataMining\\.venv\\Scripts\\python.exe -m data_pipeline.run_daily_forward_shadow",
+    "audit_and_refresh_only": "D:\\DataMining\\.venv-qlib\\Scripts\\python.exe -m qlib_engine.benchmarks.forward_shadow_engine"
+  }
+}

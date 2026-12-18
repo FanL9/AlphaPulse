@@ -1,0 +1,46 @@
+# Base template for AlphaPulse US Equity Long-Only Qlib Backtests
+# Strict temporal separation:
+#   signal_date     = T - 1 (market close when features & model scores are formed)
+#   trade_date      = T     (next trading day market open execution via Qlib Exchange)
+#   settlement_date = T     (end-of-day mark-to-market using adjusted close)
+experiment_name: alphapulse_qlib_us
+run_name: base_us_long_only
+description: Standard US equity long-only backtest with independent commission (10 bps/side) and slippage (5 bps/side).
+universe: sp500_leaders99
+
+signal:
+  model_id: ridge|enhanced
+  signal_mode: pure_alpha
+  model_version: v1
+
+strategy:
+  name: topk_inv_vol
+  top_k: 12
+  rebalance_period: 5
+  rebalance_offset: 0
+  max_single_weight: 0.10
+  max_sector_weight: 0.30
+  target_exposure: 1.0
+  fill_from_next_rank: false
+  vol_lookback: 60
+  cov_lookback: 120
+  risk_aversion: 12.0
+  rank_tilt: true
+
+backtest:
+  start_time: "2024-01-03"
+  end_time: "2026-11-18"
+  account: 1000000.0
+  benchmark: SPY
+  deal_price: open
+  open_cost_bps: 10.0
+  close_cost_bps: 10.0
+  slippage_bps: 5.0
+  min_cost: 0.0
+  trade_unit: 1
+  limit_threshold: null
+  signal_shift_days: 1
+
+tags:
+  suite: standard
+  market: REG_US
