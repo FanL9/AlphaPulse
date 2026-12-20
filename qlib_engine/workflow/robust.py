@@ -29,7 +29,7 @@ from qlib_engine import config as C
 from qlib_engine.backtest.analytics import build_backtest_report
 from qlib_engine.backtest.runner import _load_qlib_price_matrices, _resolve_predictions_file, _resolve_universe_provider, ensure_qlib_initialized, run_qlib_backtest
 from qlib_engine.signals.loader import load_signal_panel
-from qlib_engine.workflow.schema import ExperimentConfig
+from qlib_engine.workflow.schema import ExperimentConfig, check_inputs
 
 ROBUST_DIR = C.QLIB_DATA_ROOT / "robust"
 TUNABLE: dict[str, tuple[float, float]] = {
@@ -132,7 +132,7 @@ def rank_settings(settings: list[dict[str, Any]], scores: list[list[float]], tra
 def plateau(winner: dict[str, Any], start: dict[str, Any], rows: list[dict[str, Any]], grid: dict[str, list[float]]) -> dict[str, Any]:
     """Is the winner still ahead of the starting settings one grid step away? If not, the lead hangs on one exact value."""
     close = {rows[i]["index"] for i in neighbours(winner["settings"], [r["settings"] for r in rows], grid)} - {start["index"]}
-    near = [r["robust"] for r in rows if r["index"] in close and r["robust"] is not None]
+    near = [r["robust"] for r in rows if r["index"] in close and r["eligible"] and r["robust"] is not None]
     if not near or start["robust"] is None:
         return {"neighbours": len(near), "status": "unknown"}
     mid = float(np.median(near))
@@ -150,7 +150,9 @@ def verdict(winner: dict[str, Any], start: dict[str, Any], flat: dict[str, Any],
         against.append("Settings one step away do not beat the starting settings, so the lead may be luck.")
     elif flat["status"] == "unknown":
         against.append("No other setting one step away was tried, so a lucky lead cannot be ruled out. Add values around the best one.")
-    if hold[objective] <= hold_start[objective]:
+    if not (math.isfinite(hold[objective]) and math.isfinite(hold_start[objective])):
+        against.append("The holdout run gave no usable result.")
+    elif hold[objective] <= hold_start[objective]:
         against.append("It did not beat the starting settings in the holdout.")
     return {"change": not against, "reasons": against or ["Better robust score, no worse in the worst period, settings one step away also beat the start, and it is ahead in the holdout."]}
 
@@ -163,7 +165,7 @@ def _metrics(out) -> dict[str, float]:
 
 def plan(req: RobustRequest) -> tuple[ExperimentConfig, list[dict[str, Any]]]:
     """Check the request without running anything."""
-    cfg = ExperimentConfig.model_validate(req.config)
+    cfg = check_inputs(ExperimentConfig.model_validate(req.config))
     if not cfg.strategy.name.startswith("topk") or cfg.signal.model_id in ("equal_weight", "spy"):
         raise ValueError("Only strategies that pick stocks from a model signal have settings to choose.")
     extra = BUFFER_ONLY & set(req.grid)

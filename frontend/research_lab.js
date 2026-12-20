@@ -256,6 +256,7 @@
   async function loadHistory(autoOverlay = false) {
     const tbl = $("rl-history-table");
     const cnt = $("rl-history-count");
+    if (!rlState.experiments.length) tbl.innerHTML = `<tbody><tr><td class="muted small">Loading. The Qlib engine needs about ten seconds when it has been off.</td></tr></tbody>`;
     try {
       const res = await api("/research/experiments?limit=100");
       rlState.experiments = res.experiments || [];
@@ -1351,7 +1352,7 @@
     return `<p class="small gap-top">Each control uses the same model files, factors and trading rule as its frozen strategy. Only market cap differs: corrected share counts, available for the signal day. The frozen strategies are not changed.</p>
       ${results ? `<div class="table-wrap"><table class="table" id="at-pair-results"><thead><tr><th>Pair</th><th class="num">Frozen, net</th><th class="num">Control, net</th><th class="num">Control minus frozen</th><th class="num">of which cash</th><th class="num">sector</th><th class="num">selection</th><th class="num">cost</th></tr></thead><tbody>${results}</tbody></table></div>` : ""}
       <h4 class="subhead gap-top">First orders, for the ${esc(d.first_window.entry_date)} open</h4>
-      <div class="table-wrap"><table class="table" id="at-pair-orders"><thead><tr><th>Pair</th><th>Only in the frozen portfolio</th><th>Only in the control</th><th class="num">Shared names</th><th class="num">Weight moved</th><th class="num">Cash, frozen / control</th><th>Evidence</th></tr></thead><tbody>${orders}</tbody></table></div>`;
+      <div class="table-wrap"><table class="table" id="at-pair-orders"><thead><tr><th>Pair</th><th>Only in the frozen portfolio</th><th>Only in the control</th><th class="num">Shared names</th><th class="num">Weight moved</th><th class="num">Cash, frozen / control</th><th>Evidence</th></tr></thead><tbody>${orders}</tbody></table></div>${d.first_day_note ? `<p class="small muted">${esc(d.first_day_note)}</p>` : ""}`;
   }
 
   function renderAttributionTab(el) {
@@ -1614,6 +1615,7 @@
         if ($("br-report").offsetParent) location.hash = open;           // do not pull the user away from another page
         return;
       }
+      if (job.status === "cancelled") { btn.disabled = false; box.textContent = "Stopped."; return; }
       if (job.status === "failed") {
         btn.disabled = false;
         box.innerHTML = `<span class="error">${esc(job.error || "Unknown error")}</span>`;

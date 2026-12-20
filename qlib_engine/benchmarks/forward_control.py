@@ -16,6 +16,8 @@ import sys
 from contextlib import contextmanager
 from typing import Any
 
+import pandas as pd
+
 from qlib_engine.benchmarks import forward_shadow_engine as fe
 from qlib_engine.benchmarks import return_attribution as ra
 
@@ -91,6 +93,9 @@ def run() -> dict[str, Any]:
         pairs.append(pair)
     n = report["common_window"]["days"]
     start = max(entry, control_entry)
+    if pd.Timestamp(start) == pd.Timestamp("2026-12-18"):
+        report["first_day_note"] = ("The first orders differ in one more thing: the controls already had four dividends (ARES, CRM, LUV, NDSN) that reached the lake after the "
+                                    "frozen signals of 2026-12-17 were saved. None of these stocks is in any portfolio. Later signals differ only in market cap.")
     report |= {"pairs": pairs, "first_window": {"target_days": period, "completed_days": min(n, period), "complete": n >= period, "entry_date": start, "expected_complete_date": fe.nth_nyse_trading_day(start, period)}}
     ra.save(report)
     return report

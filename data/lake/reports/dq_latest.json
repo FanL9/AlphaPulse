@@ -1,6 +1,6 @@
 {
-  "run_id": "dq_20261217_233523",
-  "run_at": "2026-12-17T23:35:27Z",
+  "run_id": "dq_20261219_034401",
+  "run_at": "2026-12-19T03:44:07Z",
   "overall_status": "WARN",
   "counts": {
     "critical": 0,
@@ -43,21 +43,21 @@
     },
     "freshness": {
       "status": "PASS",
-      "reference_nyse_session": "2026-12-17",
+      "reference_nyse_session": "2026-12-18",
       "prices_daily": {
-        "latest": "2026-12-14",
-        "lag_calendar_days": 3
+        "latest": "2026-12-17",
+        "lag_calendar_days": 1
       },
       "filings_pit": {
         "latest": "2026-12-15",
-        "lag_calendar_days": 2
+        "lag_calendar_days": 3
       },
       "macro_pit": {
         "latest": "2026-12-14",
-        "lag_calendar_days": 3
+        "lag_calendar_days": 4
       },
       "news_pit": {
-        "latest": "2026-12-17",
+        "latest": "2026-12-18",
         "lag_calendar_days": 0
       }
     },
@@ -88,9 +88,9 @@
         "missing_by_lifecycle": {
           "unknown_delist": 20,
           "merger_cash": 71,
+          "index_removal": 9,
           "active": 8,
-          "bankruptcy": 6,
-          "index_removal": 9
+          "bankruptcy": 6
         }
       },
       {
@@ -101,15 +101,15 @@
         "missing_price_count": 105,
         "xbrl_covered": 384,
         "xbrl_coverage_pct": 74.71,
-        "pit_mcap_covered": 354,
-        "pit_mcap_coverage_pct": 68.87,
+        "pit_mcap_covered": 352,
+        "pit_mcap_coverage_pct": 68.48,
         "sector_top9_pit_mcap_ranked_pct": 98.94,
         "missing_by_lifecycle": {
           "unknown_delist": 18,
           "merger_cash": 65,
+          "index_removal": 8,
           "active": 8,
-          "bankruptcy": 6,
-          "index_removal": 8
+          "bankruptcy": 6
         }
       },
       {
@@ -120,15 +120,15 @@
         "missing_price_count": 92,
         "xbrl_covered": 396,
         "xbrl_coverage_pct": 77.04,
-        "pit_mcap_covered": 367,
-        "pit_mcap_coverage_pct": 71.4,
+        "pit_mcap_covered": 364,
+        "pit_mcap_coverage_pct": 70.82,
         "sector_top9_pit_mcap_ranked_pct": 98.94,
         "missing_by_lifecycle": {
           "unknown_delist": 13,
-          "bankruptcy": 6,
           "merger_cash": 58,
           "active": 8,
-          "index_removal": 7
+          "index_removal": 7,
+          "bankruptcy": 6
         }
       },
       {
@@ -139,15 +139,15 @@
         "missing_price_count": 80,
         "xbrl_covered": 409,
         "xbrl_coverage_pct": 79.42,
-        "pit_mcap_covered": 385,
-        "pit_mcap_coverage_pct": 74.76,
+        "pit_mcap_covered": 382,
+        "pit_mcap_coverage_pct": 74.17,
         "sector_top9_pit_mcap_ranked_pct": 98.93,
         "missing_by_lifecycle": {
           "unknown_delist": 11,
-          "bankruptcy": 6,
           "merger_cash": 49,
           "active": 7,
-          "index_removal": 7
+          "index_removal": 7,
+          "bankruptcy": 6
         }
       },
       {
@@ -158,15 +158,15 @@
         "missing_price_count": 72,
         "xbrl_covered": 410,
         "xbrl_coverage_pct": 80.23,
-        "pit_mcap_covered": 390,
-        "pit_mcap_coverage_pct": 76.32,
+        "pit_mcap_covered": 389,
+        "pit_mcap_coverage_pct": 76.13,
         "sector_top9_pit_mcap_ranked_pct": 98.92,
         "missing_by_lifecycle": {
           "merger_cash": 47,
-          "unknown_delist": 8,
           "bankruptcy": 4,
           "index_removal": 7,
-          "active": 6
+          "active": 6,
+          "unknown_delist": 8
         }
       },
       {
@@ -177,15 +177,15 @@
         "missing_price_count": 73,
         "xbrl_covered": 428,
         "xbrl_coverage_pct": 81.37,
-        "pit_mcap_covered": 408,
-        "pit_mcap_coverage_pct": 77.57,
+        "pit_mcap_covered": 407,
+        "pit_mcap_coverage_pct": 77.38,
         "sector_top9_pit_mcap_ranked_pct": 98.92,
         "missing_by_lifecycle": {
           "merger_cash": 49,
-          "unknown_delist": 6,
           "bankruptcy": 4,
           "index_removal": 8,
-          "active": 6
+          "active": 6,
+          "unknown_delist": 6
         }
       },
       {
@@ -196,15 +196,15 @@
         "missing_price_count": 54,
         "xbrl_covered": 445,
         "xbrl_coverage_pct": 84.12,
-        "pit_mcap_covered": 431,
-        "pit_mcap_coverage_pct": 81.47,
+        "pit_mcap_covered": 430,
+        "pit_mcap_coverage_pct": 81.29,
         "sector_top9_pit_mcap_ranked_pct": 98.95,
         "missing_by_lifecycle": {
           "merger_cash": 33,
-          "unknown_delist": 6,
           "bankruptcy": 2,
           "index_removal": 8,
-          "active": 5
+          "active": 5,
+          "unknown_delist": 6
         }
       },
       {
@@ -215,15 +215,15 @@
         "missing_price_count": 38,
         "xbrl_covered": 464,
         "xbrl_coverage_pct": 87.71,
-        "pit_mcap_covered": 452,
-        "pit_mcap_coverage_pct": 85.44,
+        "pit_mcap_covered": 449,
+        "pit_mcap_coverage_pct": 84.88,
         "sector_top9_pit_mcap_ranked_pct": 99.02,
         "missing_by_lifecycle": {
-          "unknown_delist": 5,
-          "merger_cash": 20,
           "index_removal": 9,
+          "merger_cash": 20,
           "active": 3,
-          "bankruptcy": 1
+          "bankruptcy": 1,
+          "unknown_delist": 5
         }
       },
       {
@@ -234,13 +234,13 @@
         "missing_price_count": 26,
         "xbrl_covered": 469,
         "xbrl_coverage_pct": 89.33,
-        "pit_mcap_covered": 460,
-        "pit_mcap_coverage_pct": 87.62,
+        "pit_mcap_covered": 455,
+        "pit_mcap_coverage_pct": 86.67,
         "sector_top9_pit_mcap_ranked_pct": 99.28,
         "missing_by_lifecycle": {
-          "unknown_delist": 5,
-          "merger_cash": 10,
           "index_removal": 9,
+          "merger_cash": 10,
+          "unknown_delist": 5,
           "active": 2
         }
       },
@@ -252,12 +252,12 @@
         "missing_price_count": 16,
         "xbrl_covered": 482,
         "xbrl_coverage_pct": 91.98,
-        "pit_mcap_covered": 477,
-        "pit_mcap_coverage_pct": 91.03,
+        "pit_mcap_covered": 473,
+        "pit_mcap_coverage_pct": 90.27,
         "sector_top9_pit_mcap_ranked_pct": 100.0,
         "missing_by_lifecycle": {
-          "index_removal": 8,
           "merger_cash": 4,
+          "index_removal": 8,
           "unknown_delist": 4
         }
       },
@@ -269,12 +269,12 @@
         "missing_price_count": 15,
         "xbrl_covered": 485,
         "xbrl_coverage_pct": 93.09,
-        "pit_mcap_covered": 480,
-        "pit_mcap_coverage_pct": 92.13,
+        "pit_mcap_covered": 475,
+        "pit_mcap_coverage_pct": 91.17,
         "sector_top9_pit_mcap_ranked_pct": 100.0,
         "missing_by_lifecycle": {
-          "index_removal": 8,
           "merger_cash": 3,
+          "index_removal": 8,
           "unknown_delist": 4
         }
       },
@@ -286,12 +286,12 @@
         "missing_price_count": 16,
         "xbrl_covered": 493,
         "xbrl_coverage_pct": 93.9,
-        "pit_mcap_covered": 488,
-        "pit_mcap_coverage_pct": 92.95,
+        "pit_mcap_covered": 485,
+        "pit_mcap_coverage_pct": 92.38,
         "sector_top9_pit_mcap_ranked_pct": 100.0,
         "missing_by_lifecycle": {
-          "index_removal": 9,
           "merger_cash": 3,
+          "index_removal": 9,
           "unknown_delist": 4
         }
       },
@@ -303,13 +303,13 @@
         "missing_price_count": 13,
         "xbrl_covered": 493,
         "xbrl_coverage_pct": 94.81,
-        "pit_mcap_covered": 489,
-        "pit_mcap_coverage_pct": 94.04,
+        "pit_mcap_covered": 486,
+        "pit_mcap_coverage_pct": 93.46,
         "sector_top9_pit_mcap_ranked_pct": 100.0,
         "missing_by_lifecycle": {
           "index_removal": 8,
-          "merger_cash": 2,
-          "unknown_delist": 3
+          "unknown_delist": 3,
+          "merger_cash": 2
         }
       },
       {
@@ -320,8 +320,8 @@
         "missing_price_count": 14,
         "xbrl_covered": 492,
         "xbrl_coverage_pct": 94.8,
-        "pit_mcap_covered": 488,
-        "pit_mcap_coverage_pct": 94.03,
+        "pit_mcap_covered": 486,
+        "pit_mcap_coverage_pct": 93.64,
         "sector_top9_pit_mcap_ranked_pct": 100.0,
         "missing_by_lifecycle": {
           "index_removal": 9,
@@ -337,8 +337,8 @@
         "missing_price_count": 14,
         "xbrl_covered": 500,
         "xbrl_coverage_pct": 96.15,
-        "pit_mcap_covered": 495,
-        "pit_mcap_coverage_pct": 95.19,
+        "pit_mcap_covered": 493,
+        "pit_mcap_coverage_pct": 94.81,
         "sector_top9_pit_mcap_ranked_pct": 100.0,
         "missing_by_lifecycle": {
           "index_removal": 9,
@@ -354,8 +354,8 @@
         "missing_price_count": 14,
         "xbrl_covered": 507,
         "xbrl_coverage_pct": 96.76,
-        "pit_mcap_covered": 502,
-        "pit_mcap_coverage_pct": 95.8,
+        "pit_mcap_covered": 500,
+        "pit_mcap_coverage_pct": 95.42,
         "sector_top9_pit_mcap_ranked_pct": 100.0,
         "missing_by_lifecycle": {
           "index_removal": 8,
@@ -371,8 +371,8 @@
         "missing_price_count": 6,
         "xbrl_covered": 517,
         "xbrl_coverage_pct": 97.73,
-        "pit_mcap_covered": 513,
-        "pit_mcap_coverage_pct": 96.98,
+        "pit_mcap_covered": 510,
+        "pit_mcap_coverage_pct": 96.41,
         "sector_top9_pit_mcap_ranked_pct": 99.76,
         "missing_by_lifecycle": {
           "unknown_delist": 5,
@@ -1783,9 +1783,9 @@
   },
   "issues": [
     {
-      "issue_id": "fdd770b3125e03d4",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "bee575dbc529094b",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1795,9 +1795,9 @@
       "message": "Extreme 1-day adjusted return +25999900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "4530bf26e5a5d4a6",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "9788eb4176e4eea7",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1807,9 +1807,9 @@
       "message": "Extreme 1-day adjusted return +699900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "4fa40af8b17b9f0c",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "9b75fb0c5bcbdf11",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1819,9 +1819,9 @@
       "message": "Extreme 1-day adjusted return +300200.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "ec724ed6b84d71bd",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "7fb73dd0b16c1e39",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1831,9 +1831,9 @@
       "message": "Extreme 1-day adjusted return +99900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "43226b4a0f945e14",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "2eaf3bdf967e4666",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1843,21 +1843,9 @@
       "message": "Extreme 1-day adjusted return +12900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "c2f2f58955db8cea",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
-      "category": "price_volume_anomalies",
-      "severity": "WARNING",
-      "table_name": "prices_daily",
-      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
-      "sample_date": "2023-11-15",
-      "metric_value": 9900.000000000002,
-      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
-    },
-    {
-      "issue_id": "1e2e00eb4de8758f",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "78a3efafee0083c9",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1867,33 +1855,9 @@
       "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "df5f80bce665f4bb",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
-      "category": "price_volume_anomalies",
-      "severity": "WARNING",
-      "table_name": "prices_daily",
-      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
-      "sample_date": "2025-08-29",
-      "metric_value": 9900.000000000002,
-      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
-    },
-    {
-      "issue_id": "643a5700d21a41af",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
-      "category": "price_volume_anomalies",
-      "severity": "WARNING",
-      "table_name": "prices_daily",
-      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
-      "sample_date": "2025-11-17",
-      "metric_value": 9900.000000000002,
-      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
-    },
-    {
-      "issue_id": "2959cc187739f549",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "dc6076e7d4accf96",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1903,9 +1867,45 @@
       "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "82bdd195a5d38907",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "cd5645e38ec20489",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2025-08-29",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "9f5fc91c27587679",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2025-11-17",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "df57a13cdedb46a4",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
+      "category": "price_volume_anomalies",
+      "severity": "WARNING",
+      "table_name": "prices_daily",
+      "entity": "RTN (SID_US_RTN_1996_72DF5C)",
+      "sample_date": "2023-11-15",
+      "metric_value": 9900.000000000002,
+      "message": "Extreme 1-day adjusted return +9900.0% (verify distress/OTC or split)"
+    },
+    {
+      "issue_id": "64bc19ab05bc4400",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1915,9 +1915,9 @@
       "message": "Extreme 1-day adjusted return +8361.5% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "9ad638d099cc63eb",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "16febfea9c8beefb",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1927,9 +1927,9 @@
       "message": "Extreme 1-day adjusted return +5284.6% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "5a93e31ac1726d80",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "7a06d2eabc80b8cf",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1939,9 +1939,9 @@
       "message": "Extreme 1-day adjusted return +2570.8% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "fcea9a2fcc2dff3f",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "7e32ceb00737b3ff",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1951,9 +1951,9 @@
       "message": "Extreme 1-day adjusted return +2100.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "a81a4e89c332a898",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "60c830da63c6ec5f",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1963,9 +1963,9 @@
       "message": "Extreme 1-day adjusted return +1566.7% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "30664a1eef93e9b2",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "56f0da457ea075f8",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1975,9 +1975,9 @@
       "message": "Extreme 1-day adjusted return +900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "b97ac13e4e440c4d",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "09f58aceeb719b0f",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1987,9 +1987,9 @@
       "message": "Extreme 1-day adjusted return +900.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "f44b54b21ce3fce5",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "8e1e078036b3399e",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -1999,9 +1999,9 @@
       "message": "Extreme 1-day adjusted return +700.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "a7bb339d77ef8a57",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "8edb55b6261b98f7",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2011,9 +2011,9 @@
       "message": "Extreme 1-day adjusted return +650.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "4e7c7e6d56a74843",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "e3a226b66998e132",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2023,9 +2023,9 @@
       "message": "Extreme 1-day adjusted return +614.3% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "1db9cb2a88a7bd7a",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "4f431af24fe71635",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2035,9 +2035,9 @@
       "message": "Extreme 1-day adjusted return +600.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "381ad8c779312da5",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "219f75542109e578",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2047,9 +2047,9 @@
       "message": "Extreme 1-day adjusted return +592.3% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "5f3e7bb3f320dc9c",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "beee3bf2c0d43c9d",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2059,9 +2059,9 @@
       "message": "Extreme 1-day adjusted return +540.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "b68b65192d5dd7d4",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "04f6db392b0b11c7",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2071,9 +2071,9 @@
       "message": "Extreme 1-day adjusted return +500.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "4c536f803feb52ea",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:26Z",
+      "issue_id": "1ed7ed2df9ee69e0",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:04Z",
       "category": "price_volume_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2083,9 +2083,9 @@
       "message": "Extreme 1-day adjusted return +500.0% (verify distress/OTC or split)"
     },
     {
-      "issue_id": "a4c529ef29eb7b2d",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:27Z",
+      "issue_id": "2ad05db1c89fea28",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:06Z",
       "category": "adj_factor_anomalies",
       "severity": "WARNING",
       "table_name": "prices_daily",
@@ -2095,9 +2095,9 @@
       "message": "adj_factor shifted 15.0% without recorded dividend/split (possible spin-off/special dist)"
     },
     {
-      "issue_id": "066785298f8af33a",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:27Z",
+      "issue_id": "2732015d88444874",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:06Z",
       "category": "financial_anomalies",
       "severity": "WARNING",
       "table_name": "fundamentals_pit",
@@ -2107,9 +2107,9 @@
       "message": "172 rows with non-positive assets or shares_outstanding"
     },
     {
-      "issue_id": "687a80860e6dc840",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:27Z",
+      "issue_id": "10330fc553293370",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:06Z",
       "category": "financial_anomalies",
       "severity": "INFO",
       "table_name": "fundamentals_pit",
@@ -2119,9 +2119,9 @@
       "message": "Tracked 93,967 bi-temporal SEC restatements (21,179 with |delta| > 10%)"
     },
     {
-      "issue_id": "b77b5b085a5c29fb",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:27Z",
+      "issue_id": "3c754d4aa99b3194",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:06Z",
       "category": "multi_source_conflicts",
       "severity": "INFO",
       "table_name": "prices_daily",
@@ -2131,9 +2131,9 @@
       "message": "68 of 419,979 overlapping bars (0.016%) differ in raw close by > 0.5% (Tiingo prioritized)"
     },
     {
-      "issue_id": "319245bad465eaf9",
-      "run_id": "dq_20261217_233523",
-      "detected_at": "2026-12-17T23:35:27Z",
+      "issue_id": "54489288a8e57c27",
+      "run_id": "dq_20261219_034401",
+      "detected_at": "2026-12-19T03:44:06Z",
       "category": "historical_coverage",
       "severity": "INFO",
       "table_name": "universe_membership",

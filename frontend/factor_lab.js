@@ -782,7 +782,7 @@
     const arms = rep.arms || {};
     const audit = rep.audit_summary || {};
     const ce = rep.cost_efficiency || {};
-    const tc = themeColors();
+    const pal = palette(), tc = { sub: pal.muted, grid: pal.line };
 
     const pill = $("fl-rob-pill");
     if (pill) {

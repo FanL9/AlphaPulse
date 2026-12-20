@@ -14,9 +14,9 @@
       "missing_by_lifecycle": {
         "unknown_delist": 20,
         "merger_cash": 71,
+        "index_removal": 9,
         "active": 8,
-        "bankruptcy": 6,
-        "index_removal": 9
+        "bankruptcy": 6
       }
     },
     {
@@ -27,15 +27,15 @@
       "missing_price_count": 105,
       "xbrl_covered": 384,
       "xbrl_coverage_pct": 74.71,
-      "pit_mcap_covered": 354,
-      "pit_mcap_coverage_pct": 68.87,
+      "pit_mcap_covered": 352,
+      "pit_mcap_coverage_pct": 68.48,
       "sector_top9_pit_mcap_ranked_pct": 98.94,
       "missing_by_lifecycle": {
         "unknown_delist": 18,
         "merger_cash": 65,
+        "index_removal": 8,
         "active": 8,
-        "bankruptcy": 6,
-        "index_removal": 8
+        "bankruptcy": 6
       }
     },
     {
@@ -46,15 +46,15 @@
       "missing_price_count": 92,
       "xbrl_covered": 396,
       "xbrl_coverage_pct": 77.04,
-      "pit_mcap_covered": 367,
-      "pit_mcap_coverage_pct": 71.4,
+      "pit_mcap_covered": 364,
+      "pit_mcap_coverage_pct": 70.82,
       "sector_top9_pit_mcap_ranked_pct": 98.94,
       "missing_by_lifecycle": {
         "unknown_delist": 13,
-        "bankruptcy": 6,
         "merger_cash": 58,
         "active": 8,
-        "index_removal": 7
+        "index_removal": 7,
+        "bankruptcy": 6
       }
     },
     {
@@ -65,15 +65,15 @@
       "missing_price_count": 80,
       "xbrl_covered": 409,
       "xbrl_coverage_pct": 79.42,
-      "pit_mcap_covered": 385,
-      "pit_mcap_coverage_pct": 74.76,
+      "pit_mcap_covered": 382,
+      "pit_mcap_coverage_pct": 74.17,
       "sector_top9_pit_mcap_ranked_pct": 98.93,
       "missing_by_lifecycle": {
         "unknown_delist": 11,
-        "bankruptcy": 6,
         "merger_cash": 49,
         "active": 7,
-        "index_removal": 7
+        "index_removal": 7,
+        "bankruptcy": 6
       }
     },
     {
@@ -84,15 +84,15 @@
       "missing_price_count": 72,
       "xbrl_covered": 410,
       "xbrl_coverage_pct": 80.23,
-      "pit_mcap_covered": 390,
-      "pit_mcap_coverage_pct": 76.32,
+      "pit_mcap_covered": 389,
+      "pit_mcap_coverage_pct": 76.13,
       "sector_top9_pit_mcap_ranked_pct": 98.92,
       "missing_by_lifecycle": {
         "merger_cash": 47,
-        "unknown_delist": 8,
         "bankruptcy": 4,
         "index_removal": 7,
-        "active": 6
+        "active": 6,
+        "unknown_delist": 8
       }
     },
     {
@@ -103,15 +103,15 @@
       "missing_price_count": 73,
       "xbrl_covered": 428,
       "xbrl_coverage_pct": 81.37,
-      "pit_mcap_covered": 408,
-      "pit_mcap_coverage_pct": 77.57,
+      "pit_mcap_covered": 407,
+      "pit_mcap_coverage_pct": 77.38,
       "sector_top9_pit_mcap_ranked_pct": 98.92,
       "missing_by_lifecycle": {
         "merger_cash": 49,
-        "unknown_delist": 6,
         "bankruptcy": 4,
         "index_removal": 8,
-        "active": 6
+        "active": 6,
+        "unknown_delist": 6
       }
     },
     {
@@ -122,15 +122,15 @@
       "missing_price_count": 54,
       "xbrl_covered": 445,
       "xbrl_coverage_pct": 84.12,
-      "pit_mcap_covered": 431,
-      "pit_mcap_coverage_pct": 81.47,
+      "pit_mcap_covered": 430,
+      "pit_mcap_coverage_pct": 81.29,
       "sector_top9_pit_mcap_ranked_pct": 98.95,
       "missing_by_lifecycle": {
         "merger_cash": 33,
-        "unknown_delist": 6,
         "bankruptcy": 2,
         "index_removal": 8,
-        "active": 5
+        "active": 5,
+        "unknown_delist": 6
       }
     },
     {
@@ -141,15 +141,15 @@
       "missing_price_count": 38,
       "xbrl_covered": 464,
       "xbrl_coverage_pct": 87.71,
-      "pit_mcap_covered": 452,
-      "pit_mcap_coverage_pct": 85.44,
+      "pit_mcap_covered": 449,
+      "pit_mcap_coverage_pct": 84.88,
       "sector_top9_pit_mcap_ranked_pct": 99.02,
       "missing_by_lifecycle": {
-        "unknown_delist": 5,
-        "merger_cash": 20,
         "index_removal": 9,
+        "merger_cash": 20,
         "active": 3,
-        "bankruptcy": 1
+        "bankruptcy": 1,
+        "unknown_delist": 5
       }
     },
     {
@@ -160,13 +160,13 @@
       "missing_price_count": 26,
       "xbrl_covered": 469,
       "xbrl_coverage_pct": 89.33,
-      "pit_mcap_covered": 460,
-      "pit_mcap_coverage_pct": 87.62,
+      "pit_mcap_covered": 455,
+      "pit_mcap_coverage_pct": 86.67,
       "sector_top9_pit_mcap_ranked_pct": 99.28,
       "missing_by_lifecycle": {
-        "unknown_delist": 5,
-        "merger_cash": 10,
         "index_removal": 9,
+        "merger_cash": 10,
+        "unknown_delist": 5,
         "active": 2
       }
     },
@@ -178,12 +178,12 @@
       "missing_price_count": 16,
       "xbrl_covered": 482,
       "xbrl_coverage_pct": 91.98,
-      "pit_mcap_covered": 477,
-      "pit_mcap_coverage_pct": 91.03,
+      "pit_mcap_covered": 473,
+      "pit_mcap_coverage_pct": 90.27,
       "sector_top9_pit_mcap_ranked_pct": 100.0,
       "missing_by_lifecycle": {
-        "index_removal": 8,
         "merger_cash": 4,
+        "index_removal": 8,
         "unknown_delist": 4
       }
     },
@@ -195,12 +195,12 @@
       "missing_price_count": 15,
       "xbrl_covered": 485,
       "xbrl_coverage_pct": 93.09,
-      "pit_mcap_covered": 480,
-      "pit_mcap_coverage_pct": 92.13,
+      "pit_mcap_covered": 475,
+      "pit_mcap_coverage_pct": 91.17,
       "sector_top9_pit_mcap_ranked_pct": 100.0,
       "missing_by_lifecycle": {
-        "index_removal": 8,
         "merger_cash": 3,
+        "index_removal": 8,
         "unknown_delist": 4
       }
     },
@@ -212,12 +212,12 @@
       "missing_price_count": 16,
       "xbrl_covered": 493,
       "xbrl_coverage_pct": 93.9,
-      "pit_mcap_covered": 488,
-      "pit_mcap_coverage_pct": 92.95,
+      "pit_mcap_covered": 485,
+      "pit_mcap_coverage_pct": 92.38,
       "sector_top9_pit_mcap_ranked_pct": 100.0,
       "missing_by_lifecycle": {
-        "index_removal": 9,
         "merger_cash": 3,
+        "index_removal": 9,
         "unknown_delist": 4
       }
     },
@@ -229,13 +229,13 @@
       "missing_price_count": 13,
       "xbrl_covered": 493,
       "xbrl_coverage_pct": 94.81,
-      "pit_mcap_covered": 489,
-      "pit_mcap_coverage_pct": 94.04,
+      "pit_mcap_covered": 486,
+      "pit_mcap_coverage_pct": 93.46,
       "sector_top9_pit_mcap_ranked_pct": 100.0,
       "missing_by_lifecycle": {
         "index_removal": 8,
-        "merger_cash": 2,
-        "unknown_delist": 3
+        "unknown_delist": 3,
+        "merger_cash": 2
       }
     },
     {
@@ -246,8 +246,8 @@
       "missing_price_count": 14,
       "xbrl_covered": 492,
       "xbrl_coverage_pct": 94.8,
-      "pit_mcap_covered": 488,
-      "pit_mcap_coverage_pct": 94.03,
+      "pit_mcap_covered": 486,
+      "pit_mcap_coverage_pct": 93.64,
       "sector_top9_pit_mcap_ranked_pct": 100.0,
       "missing_by_lifecycle": {
         "index_removal": 9,
@@ -263,8 +263,8 @@
       "missing_price_count": 14,
       "xbrl_covered": 500,
       "xbrl_coverage_pct": 96.15,
-      "pit_mcap_covered": 495,
-      "pit_mcap_coverage_pct": 95.19,
+      "pit_mcap_covered": 493,
+      "pit_mcap_coverage_pct": 94.81,
       "sector_top9_pit_mcap_ranked_pct": 100.0,
       "missing_by_lifecycle": {
         "index_removal": 9,
@@ -280,8 +280,8 @@
       "missing_price_count": 14,
       "xbrl_covered": 507,
       "xbrl_coverage_pct": 96.76,
-      "pit_mcap_covered": 502,
-      "pit_mcap_coverage_pct": 95.8,
+      "pit_mcap_covered": 500,
+      "pit_mcap_coverage_pct": 95.42,
       "sector_top9_pit_mcap_ranked_pct": 100.0,
       "missing_by_lifecycle": {
         "index_removal": 8,
@@ -297,8 +297,8 @@
       "missing_price_count": 6,
       "xbrl_covered": 517,
       "xbrl_coverage_pct": 97.73,
-      "pit_mcap_covered": 513,
-      "pit_mcap_coverage_pct": 96.98,
+      "pit_mcap_covered": 510,
+      "pit_mcap_coverage_pct": 96.41,
       "sector_top9_pit_mcap_ranked_pct": 99.76,
       "missing_by_lifecycle": {
         "unknown_delist": 5,

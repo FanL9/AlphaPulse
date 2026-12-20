@@ -1,14 +1,14 @@
 {
   "mode": "control",
-  "generated_at_et": "2026-12-18 11:24:05 EST",
+  "generated_at_et": "2026-12-20 00:38:34 EST",
   "llm_calls": 0,
   "label": "Forward control group",
   "evidence": "Orders of all six were on disk before the opening bell.",
   "only_difference": "market cap: version 2 share counts, available for the signal day",
   "common_window": {
-    "start": null,
-    "end": null,
-    "days": 0,
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "days": 1,
     "stopped_at": null,
     "reason": null
   },
@@ -16,11 +16,35 @@
     "comparison": "SPY total return, as in the forward ledger: entry at the first open with 5 bps slippage and 10 bps fee.",
     "proxy": "S&P 500 members on each date, weighted by SPY's own share counts from the latest SEC N-PORT filing public before that date; weights drift with prices. Sector returns come from the same constituents.",
     "sector_labels": "PIT sector map of the lake (SEC SIC codes plus documented GICS changes), an approximation of licensed GICS.",
-    "filings": [],
-    "max_filled_weight": null,
-    "filled_from_market_cap": [],
+    "filings": [
+      {
+        "accession": "0001410368-26-123764",
+        "report_date": "2026-09-30",
+        "first_day": "2026-12-18",
+        "last_day": "2026-12-18",
+        "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826123764/primary_doc.xml",
+        "accepted_et": "2026-11-25 12:49:45 EST",
+        "matched": 499,
+        "positions": 503,
+        "unmatched_weight": 0.002028753757556907,
+        "unmatched": [
+          "Warner Bros Discovery Inc",
+          "Kenvue Inc",
+          "Bio-Techne Corp",
+          "AES Corp/The"
+        ]
+      }
+    ],
+    "max_filled_weight": 0.0030292283835493448,
+    "filled_from_market_cap": [
+      "OKTA",
+      "RKT",
+      "SN",
+      "TWLO",
+      "VYLR"
+    ],
     "excluded": [],
-    "min_members_used": null
+    "min_members_used": 503
   },
   "method": {
     "day": "Previous close to open on the old holdings, then fills at the open, then open to close on the new holdings.",
@@ -32,59 +56,1420 @@
   },
   "reconciliation": {
     "tolerance": 5e-06,
-    "max_abs_error": null,
-    "ok": null
+    "max_abs_error": 5.529189626869973e-07,
+    "ok": true
   },
   "strategies": [
     {
       "strategy_id": "orig_base32",
       "label": "Original Base32",
-      "recorded_days": 0,
-      "result": null,
-      "daily": [],
-      "valuation": []
+      "recorded_days": 1,
+      "result": {
+        "net_return": 0.009427000000000074,
+        "spy_return": 0.013012999999999941,
+        "excess_return": -0.003585999999999867,
+        "proxy_return": 0.01322730300559316,
+        "effects": {
+          "cash": -0.005348865187837361,
+          "sector_allocation": 0.0016547918786973613,
+          "stock_selection": 0.000798890889883508,
+          "commission": -0.0006022959529537432,
+          "slippage": -0.0003009974777379523,
+          "proxy_minus_spy": -0.0013046147142275815,
+          "spy_entry_cost": 0.00151687424395833
+        },
+        "interaction_inside_selection": 0.002150546703875079,
+        "reconciliation_error": -2.1632021757114067e-07,
+        "max_daily_reconciliation_error": 2.1632021757114067e-07,
+        "sectors": [
+          {
+            "sector": "Communication Services",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.09381384447368704,
+            "avg_deviation": -0.09381384447368704,
+            "latest_weight": 0.0,
+            "sector_allocation": -8.643091094660322e-06,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Consumer Discretionary",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.09764317941770691,
+            "avg_deviation": -0.09764317941770691,
+            "latest_weight": 0.0,
+            "sector_allocation": -0.00039786667433055865,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Consumer Staples",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.050869535906093534,
+            "avg_deviation": -0.050869535906093534,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00026710110467832883,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Energy",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.03449510577443546,
+            "avg_deviation": -0.03449510577443546,
+            "latest_weight": 0.0,
+            "sector_allocation": -4.9431828195274515e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Financials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": -0.1231585330580752,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.000670233132411274,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.001335190866346837,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Industrials",
+            "avg_weight": 0.19865266353648373,
+            "avg_benchmark_weight": 0.08362698414738935,
+            "avg_deviation": 0.11502567938909437,
+            "latest_weight": 0.19865266353648373,
+            "sector_allocation": -8.789821580508434e-05,
+            "stock_selection": 0.0005955333117509761
+          },
+          {
+            "sector": "Information Technology",
+            "avg_weight": 0.3002235303667414,
+            "avg_benchmark_weight": 0.3571867437229077,
+            "avg_deviation": -0.05696321335616633,
+            "latest_weight": 0.3002235303667414,
+            "sector_allocation": -0.0003618290172144611,
+            "stock_selection": -0.0016137636424375604
+          },
+          {
+            "sector": "Materials",
+            "avg_weight": 0.10039812577662005,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.08354805023737216,
+            "latest_weight": 0.10039812577662005,
+            "sector_allocation": -0.00010726903294249463,
+            "stock_selection": 0.0018171212205700922
+          },
+          {
+            "sector": "Real Estate",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.01911231587766891,
+            "avg_deviation": -0.01911231587766891,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00024287682909320002,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Utilities",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.021158735235170194,
+            "avg_deviation": -0.021158735235170194,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00015232780575025502,
+            "stock_selection": 0.0
+          }
+        ],
+        "risk": {
+          "avg_cash_weight": 0.4007256803201548,
+          "max_sector_weight": 0.3002235303667414,
+          "max_sector": "Information Technology",
+          "max_sector_date": "2026-12-18",
+          "largest_overweight": {
+            "sector": "Industrials",
+            "avg_weight": 0.19865266353648373,
+            "avg_benchmark_weight": 0.08362698414738935,
+            "avg_deviation": 0.11502567938909437,
+            "latest_weight": 0.19865266353648373,
+            "sector_allocation": -8.789821580508434e-05,
+            "stock_selection": 0.0005955333117509761
+          },
+          "largest_underweight": {
+            "sector": "Financials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": -0.1231585330580752,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.000670233132411274,
+            "stock_selection": 0.0
+          },
+          "entry_turnover": 0.5946043801651001,
+          "rebalance_turnover": 0,
+          "commission_usd": 594.9016823551826,
+          "slippage_usd": 297.3021900825004,
+          "days": 1,
+          "min_days": 60,
+          "max_drawdown": 0.0,
+          "sharpe": null,
+          "tracking_error": null,
+          "status": "ACCUMULATING"
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-12-18",
+          "valuation_status": "SETTLED",
+          "valuation_names": [],
+          "net_return": 0.009427000000000074,
+          "spy_return": 0.013012999999999941,
+          "reconciliation_error": -2.1632021757114067e-07,
+          "cash_weight": 0.4007256803201548,
+          "sector_weights": {
+            "Industrials": 0.19865266353648373,
+            "Information Technology": 0.3002235303667414,
+            "Materials": 0.10039812577662005
+          },
+          "benchmark_sector_weights": {
+            "Communication Services": 0.09381384447368704,
+            "Consumer Discretionary": 0.09764317941770691,
+            "Consumer Staples": 0.050869535906093534,
+            "Energy": 0.03449510577443546,
+            "Financials": 0.1231585330580752,
+            "Health Care": 0.1020849468476178,
+            "Industrials": 0.08362698414738935,
+            "Information Technology": 0.3571867437229077,
+            "Materials": 0.01685007553924789,
+            "Real Estate": 0.01911231587766891,
+            "Utilities": 0.021158735235170194
+          },
+          "traded_value": 0.5946043801651001,
+          "fills": 10,
+          "commission_usd": 594.9016823551826,
+          "slippage_usd": 297.3021900825004,
+          "benchmark": {
+            "accession": "0001410368-26-123764",
+            "report_date": "2026-09-30",
+            "members": 503,
+            "used": 503,
+            "filled_from_market_cap": [
+              "OKTA",
+              "RKT",
+              "SN",
+              "TWLO",
+              "VYLR"
+            ],
+            "filled_weight": 0.0030292283835493448,
+            "excluded": []
+          },
+          "effects": {
+            "cash": -0.005348865187837361,
+            "sector_allocation": 0.0016547918786973613,
+            "stock_selection": 0.000798890889883508,
+            "commission": -0.0006022959529537432,
+            "slippage": -0.0003009974777379523,
+            "proxy_minus_spy": -0.0013046147142275815,
+            "spy_entry_cost": 0.00151687424395833
+          },
+          "interaction_inside_selection": 0.002150546703875079,
+          "cumulative_excess": -0.0035862163202173836,
+          "cumulative_effects": {
+            "cash": -0.005348865187837361,
+            "sector_allocation": 0.0016547918786973613,
+            "stock_selection": 0.000798890889883508,
+            "commission": -0.0006022959529537432,
+            "slippage": -0.0003009974777379523,
+            "proxy_minus_spy": -0.0013046147142275815,
+            "spy_entry_cost": 0.00151687424395833
+          }
+        }
+      ],
+      "valuation": [
+        {
+          "date": "2026-12-18",
+          "status": "SETTLED",
+          "names": []
+        }
+      ]
     },
     {
       "strategy_id": "orig_deepseek_pareto",
       "label": "Original DeepSeek-enhanced",
-      "recorded_days": 0,
-      "result": null,
-      "daily": [],
-      "valuation": []
+      "recorded_days": 1,
+      "result": {
+        "net_return": 0.011532000000000098,
+        "spy_return": 0.013012999999999941,
+        "excess_return": -0.0014809999999998436,
+        "proxy_return": 0.01322730300559316,
+        "effects": {
+          "cash": -0.001322959537378149,
+          "sector_allocation": 0.0015369463714400037,
+          "stock_selection": -0.0005426828636211825,
+          "commission": -0.000911407425707849,
+          "slippage": -0.0004554759748664283,
+          "proxy_minus_spy": -0.0013043170700779555,
+          "spy_entry_cost": 0.0015188012493175932
+        },
+        "interaction_inside_selection": 0.006680768736196742,
+        "reconciliation_error": -9.525089412392232e-08,
+        "max_daily_reconciliation_error": 9.525089412392232e-08,
+        "sectors": [
+          {
+            "sector": "Communication Services",
+            "avg_weight": 0.20472518965609013,
+            "avg_benchmark_weight": 0.09381384447368704,
+            "avg_deviation": 0.11091134518240309,
+            "latest_weight": 0.20472518965609013,
+            "sector_allocation": 9.993451357573593e-06,
+            "stock_selection": 0.0023768431579415383
+          },
+          {
+            "sector": "Consumer Discretionary",
+            "avg_weight": 0.0997661036772064,
+            "avg_benchmark_weight": 0.09764317941770691,
+            "avg_deviation": 0.0021229242594994896,
+            "latest_weight": 0.0997661036772064,
+            "sector_allocation": 1.4556234332828113e-05,
+            "stock_selection": -0.001500119831714201
+          },
+          {
+            "sector": "Consumer Staples",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.050869535906093534,
+            "avg_deviation": -0.050869535906093534,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.000267040166318291,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Energy",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.03449510577443546,
+            "avg_deviation": -0.03449510577443546,
+            "latest_weight": 0.0,
+            "sector_allocation": -4.942055046376713e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Financials",
+            "avg_weight": 0.10141011897582629,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": -0.02174841408224891,
+            "latest_weight": 0.10141011897582629,
+            "sector_allocation": 0.00011817585823880846,
+            "stock_selection": -6.174540441905125e-05
+          },
+          {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0013348862463347612,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Industrials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.08362698414738935,
+            "avg_deviation": -0.08362698414738935,
+            "latest_weight": 0.0,
+            "sector_allocation": 6.453900065986149e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Information Technology",
+            "avg_weight": 0.2923914523990645,
+            "avg_benchmark_weight": 0.3571867437229077,
+            "avg_deviation": -0.06479529132384321,
+            "latest_weight": 0.2923914523990645,
+            "sector_allocation": -0.00037925715796787227,
+            "stock_selection": -0.006011057033951215
+          },
+          {
+            "sector": "Materials",
+            "avg_weight": 0.202822668407418,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.1859725928681701,
+            "latest_weight": 0.202822668407418,
+            "sector_allocation": -0.00023868134739655033,
+            "stock_selection": 0.004653396248521747
+          },
+          {
+            "sector": "Real Estate",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.01911231587766891,
+            "avg_deviation": -0.01911231587766891,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00024282141743298266,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Utilities",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.021158735235170194,
+            "avg_deviation": -0.021158735235170194,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00015229305259308726,
+            "stock_selection": 0.0
+          }
+        ],
+        "risk": {
+          "avg_cash_weight": 0.09888446688439471,
+          "max_sector_weight": 0.2923914523990645,
+          "max_sector": "Information Technology",
+          "max_sector_date": "2026-12-18",
+          "largest_overweight": {
+            "sector": "Materials",
+            "avg_weight": 0.202822668407418,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.1859725928681701,
+            "latest_weight": 0.202822668407418,
+            "sector_allocation": -0.00023868134739655033,
+            "stock_selection": 0.004653396248521747
+          },
+          "largest_underweight": {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0013348862463347612,
+            "stock_selection": 0.0
+          },
+          "entry_turnover": 0.8986267726421356,
+          "rebalance_turnover": 0,
+          "commission_usd": 899.0760860284566,
+          "slippage_usd": 449.3133863210057,
+          "days": 1,
+          "min_days": 60,
+          "max_drawdown": 0.0,
+          "sharpe": null,
+          "tracking_error": null,
+          "status": "ACCUMULATING"
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-12-18",
+          "valuation_status": "SETTLED",
+          "valuation_names": [],
+          "net_return": 0.011532000000000098,
+          "spy_return": 0.013012999999999941,
+          "reconciliation_error": -9.525089412392232e-08,
+          "cash_weight": 0.09888446688439471,
+          "sector_weights": {
+            "Communication Services": 0.20472518965609013,
+            "Consumer Discretionary": 0.0997661036772064,
+            "Financials": 0.10141011897582629,
+            "Information Technology": 0.2923914523990645,
+            "Materials": 0.202822668407418
+          },
+          "benchmark_sector_weights": {
+            "Communication Services": 0.09381384447368704,
+            "Consumer Discretionary": 0.09764317941770691,
+            "Consumer Staples": 0.050869535906093534,
+            "Energy": 0.03449510577443546,
+            "Financials": 0.1231585330580752,
+            "Health Care": 0.1020849468476178,
+            "Industrials": 0.08362698414738935,
+            "Information Technology": 0.3571867437229077,
+            "Materials": 0.01685007553924789,
+            "Real Estate": 0.01911231587766891,
+            "Utilities": 0.021158735235170194
+          },
+          "traded_value": 0.8986267726421356,
+          "fills": 10,
+          "commission_usd": 899.0760860284566,
+          "slippage_usd": 449.3133863210057,
+          "benchmark": {
+            "accession": "0001410368-26-123764",
+            "report_date": "2026-09-30",
+            "members": 503,
+            "used": 503,
+            "filled_from_market_cap": [
+              "OKTA",
+              "RKT",
+              "SN",
+              "TWLO",
+              "VYLR"
+            ],
+            "filled_weight": 0.0030292283835493448,
+            "excluded": []
+          },
+          "effects": {
+            "cash": -0.001322959537378149,
+            "sector_allocation": 0.0015369463714400037,
+            "stock_selection": -0.0005426828636211825,
+            "commission": -0.000911407425707849,
+            "slippage": -0.0004554759748664283,
+            "proxy_minus_spy": -0.0013043170700779555,
+            "spy_entry_cost": 0.0015188012493175932
+          },
+          "interaction_inside_selection": 0.006680768736196742,
+          "cumulative_excess": -0.0014810952508939046,
+          "cumulative_effects": {
+            "cash": -0.001322959537378149,
+            "sector_allocation": 0.0015369463714400037,
+            "stock_selection": -0.0005426828636211825,
+            "commission": -0.000911407425707849,
+            "slippage": -0.0004554759748664283,
+            "proxy_minus_spy": -0.0013043170700779555,
+            "spy_entry_cost": 0.0015188012493175932
+          }
+        }
+      ],
+      "valuation": [
+        {
+          "date": "2026-12-18",
+          "status": "SETTLED",
+          "names": []
+        }
+      ]
     },
     {
       "strategy_id": "challenger_ensemble_deepseek",
       "label": "Ensemble + DeepSeek",
-      "recorded_days": 0,
-      "result": null,
-      "daily": [],
-      "valuation": []
+      "recorded_days": 1,
+      "result": {
+        "net_return": 0.013301000000000007,
+        "spy_return": 0.013012999999999941,
+        "excess_return": 0.000288000000000066,
+        "proxy_return": 0.01322730300559316,
+        "effects": {
+          "cash": -0.003974559015157018,
+          "sector_allocation": 0.0020931595357003563,
+          "stock_selection": 0.003016584288651384,
+          "commission": -0.0007088481223160753,
+          "slippage": -0.0003542469376891401,
+          "proxy_minus_spy": -0.0013045132797122245,
+          "spy_entry_cost": 0.0015198996623850597
+        },
+        "interaction_inside_selection": 0.0053860875369474565,
+        "reconciliation_error": -5.238681377237042e-07,
+        "max_daily_reconciliation_error": 5.238681377237042e-07,
+        "sectors": [
+          {
+            "sector": "Communication Services",
+            "avg_weight": 0.10578590557672543,
+            "avg_benchmark_weight": 0.09381384447368704,
+            "avg_deviation": 0.01197206110303839,
+            "latest_weight": 0.10578590557672543,
+            "sector_allocation": 7.184883151409266e-07,
+            "stock_selection": 0.004342737545721978
+          },
+          {
+            "sector": "Consumer Discretionary",
+            "avg_weight": 0.09959197625765868,
+            "avg_benchmark_weight": 0.09764317941770691,
+            "avg_deviation": 0.0019487968399517774,
+            "latest_weight": 0.09959197625765868,
+            "sector_allocation": 1.4434396021877947e-05,
+            "stock_selection": -0.0014998942655080783
+          },
+          {
+            "sector": "Consumer Staples",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.050869535906093534,
+            "avg_deviation": -0.050869535906093534,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00026708033741975896,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Energy",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.03449510577443546,
+            "avg_deviation": -0.03449510577443546,
+            "latest_weight": 0.0,
+            "sector_allocation": -4.942798484330131e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Financials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": -0.1231585330580752,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0006701810214146548,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.001335087054518747,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Industrials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.08362698414738935,
+            "avg_deviation": -0.08362698414738935,
+            "latest_weight": 0.0,
+            "sector_allocation": 6.454870932196985e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Information Technology",
+            "avg_weight": 0.2955493738499658,
+            "avg_benchmark_weight": 0.3571867437229077,
+            "avg_deviation": -0.06163736987294188,
+            "latest_weight": 0.2955493738499658,
+            "sector_allocation": -0.0003659976082913351,
+            "stock_selection": -0.004478955530024324
+          },
+          {
+            "sector": "Materials",
+            "avg_weight": 0.20246867054066925,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.18561859500142136,
+            "latest_weight": 0.20246867054066925,
+            "sector_allocation": -0.0002386387856417426,
+            "stock_selection": 0.004652696538461808
+          },
+          {
+            "sector": "Real Estate",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.01911231587766891,
+            "avg_deviation": -0.01911231587766891,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0002428579452854506,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Utilities",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.021158735235170194,
+            "avg_deviation": -0.021158735235170194,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0001523159621791354,
+            "stock_selection": 0.0
+          }
+        ],
+        "risk": {
+          "avg_cash_weight": 0.2966040737749809,
+          "max_sector_weight": 0.2955493738499658,
+          "max_sector": "Information Technology",
+          "max_sector_date": "2026-12-18",
+          "largest_overweight": {
+            "sector": "Materials",
+            "avg_weight": 0.20246867054066925,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.18561859500142136,
+            "latest_weight": 0.20246867054066925,
+            "sector_allocation": -0.0002386387856417426,
+            "stock_selection": 0.004652696538461808
+          },
+          "largest_underweight": {
+            "sector": "Financials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": -0.1231585330580752,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0006701810214146548,
+            "stock_selection": 0.0
+          },
+          "entry_turnover": 0.6984028631038666,
+          "rebalance_turnover": 0,
+          "commission_usd": 698.7520645354184,
+          "slippage_usd": 349.20143155188106,
+          "days": 1,
+          "min_days": 60,
+          "max_drawdown": 0.0,
+          "sharpe": null,
+          "tracking_error": null,
+          "status": "ACCUMULATING"
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-12-18",
+          "valuation_status": "SETTLED",
+          "valuation_names": [],
+          "net_return": 0.013301000000000007,
+          "spy_return": 0.013012999999999941,
+          "reconciliation_error": -5.238681377237042e-07,
+          "cash_weight": 0.2966040737749809,
+          "sector_weights": {
+            "Communication Services": 0.10578590557672543,
+            "Consumer Discretionary": 0.09959197625765868,
+            "Information Technology": 0.2955493738499658,
+            "Materials": 0.20246867054066925
+          },
+          "benchmark_sector_weights": {
+            "Communication Services": 0.09381384447368704,
+            "Consumer Discretionary": 0.09764317941770691,
+            "Consumer Staples": 0.050869535906093534,
+            "Energy": 0.03449510577443546,
+            "Financials": 0.1231585330580752,
+            "Health Care": 0.1020849468476178,
+            "Industrials": 0.08362698414738935,
+            "Information Technology": 0.3571867437229077,
+            "Materials": 0.01685007553924789,
+            "Real Estate": 0.01911231587766891,
+            "Utilities": 0.021158735235170194
+          },
+          "traded_value": 0.6984028631038666,
+          "fills": 10,
+          "commission_usd": 698.7520645354184,
+          "slippage_usd": 349.20143155188106,
+          "benchmark": {
+            "accession": "0001410368-26-123764",
+            "report_date": "2026-09-30",
+            "members": 503,
+            "used": 503,
+            "filled_from_market_cap": [
+              "OKTA",
+              "RKT",
+              "SN",
+              "TWLO",
+              "VYLR"
+            ],
+            "filled_weight": 0.0030292283835493448,
+            "excluded": []
+          },
+          "effects": {
+            "cash": -0.003974559015157018,
+            "sector_allocation": 0.0020931595357003563,
+            "stock_selection": 0.003016584288651384,
+            "commission": -0.0007088481223160753,
+            "slippage": -0.0003542469376891401,
+            "proxy_minus_spy": -0.0013045132797122245,
+            "spy_entry_cost": 0.0015198996623850597
+          },
+          "interaction_inside_selection": 0.0053860875369474565,
+          "cumulative_excess": 0.0002874761318623076,
+          "cumulative_effects": {
+            "cash": -0.003974559015157018,
+            "sector_allocation": 0.0020931595357003563,
+            "stock_selection": 0.003016584288651384,
+            "commission": -0.0007088481223160753,
+            "slippage": -0.0003542469376891401,
+            "proxy_minus_spy": -0.0013045132797122245,
+            "spy_entry_cost": 0.0015198996623850597
+          }
+        }
+      ],
+      "valuation": [
+        {
+          "date": "2026-12-18",
+          "status": "SETTLED",
+          "names": []
+        }
+      ]
     },
     {
       "strategy_id": "ctl_orig_base32",
       "label": "Original Base32 (control)",
-      "recorded_days": 0,
-      "result": null,
-      "daily": [],
-      "valuation": []
+      "recorded_days": 1,
+      "result": {
+        "net_return": 0.014337999999999962,
+        "spy_return": 0.013012999999999941,
+        "excess_return": 0.0013250000000000206,
+        "proxy_return": 0.01322730300559316,
+        "effects": {
+          "cash": -0.002692181619488606,
+          "sector_allocation": 0.0020050993181914114,
+          "stock_selection": 0.003006371304521275,
+          "commission": -0.000807608785200918,
+          "slippage": -0.0004036025913047485,
+          "proxy_minus_spy": -0.0013044184332802488,
+          "spy_entry_cost": 0.0015207878875991687
+        },
+        "interaction_inside_selection": 0.004826397870894296,
+        "reconciliation_error": -5.529189626869973e-07,
+        "max_daily_reconciliation_error": 5.529189626869973e-07,
+        "sectors": [
+          {
+            "sector": "Communication Services",
+            "avg_weight": 0.10567775925688694,
+            "avg_benchmark_weight": 0.09381384447368704,
+            "avg_deviation": 0.011863914783199897,
+            "latest_weight": 0.10567775925688694,
+            "sector_allocation": 7.197978300506465e-07,
+            "stock_selection": 0.004343053549434834
+          },
+          {
+            "sector": "Consumer Discretionary",
+            "avg_weight": 0.09549308465989045,
+            "avg_benchmark_weight": 0.09764317941770691,
+            "avg_deviation": -0.0021500947578164537,
+            "latest_weight": 0.09549308465989045,
+            "sector_allocation": 1.2705124031549274e-05,
+            "stock_selection": -0.00510964479438151
+          },
+          {
+            "sector": "Consumer Staples",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.050869535906093534,
+            "avg_deviation": -0.050869535906093534,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0002670609189765364,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Energy",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.03449510577443546,
+            "avg_deviation": -0.03449510577443546,
+            "latest_weight": 0.0,
+            "sector_allocation": -4.9424391113689626e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Financials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": -0.1231585330580752,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0006701322949818561,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0013349899851784288,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Industrials",
+            "avg_weight": 0.09927682753175511,
+            "avg_benchmark_weight": 0.08362698414738935,
+            "avg_deviation": 0.015649843384365758,
+            "latest_weight": 0.09927682753175511,
+            "sector_allocation": -1.1771754885420777e-05,
+            "stock_selection": 0.0006326421367279412
+          },
+          {
+            "sector": "Information Technology",
+            "avg_weight": 0.2966048167577774,
+            "avg_benchmark_weight": 0.3571867437229077,
+            "avg_deviation": -0.06058192696513032,
+            "latest_weight": 0.2966048167577774,
+            "sector_allocation": -0.00037579845479191533,
+            "stock_selection": -0.0015127146839159016
+          },
+          {
+            "sector": "Materials",
+            "avg_weight": 0.20226168416113038,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.1854116086218825,
+            "latest_weight": 0.20226168416113038,
+            "sector_allocation": -0.00023865937781818302,
+            "stock_selection": 0.004653035096655911
+          },
+          {
+            "sector": "Real Estate",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.01911231587766891,
+            "avg_deviation": -0.01911231587766891,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00024284028796455896,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Utilities",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.021158735235170194,
+            "avg_deviation": -0.021158735235170194,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00015230488783763937,
+            "stock_selection": 0.0
+          }
+        ],
+        "risk": {
+          "avg_cash_weight": 0.20068582763255965,
+          "max_sector_weight": 0.2966048167577774,
+          "max_sector": "Information Technology",
+          "max_sector_date": "2026-12-18",
+          "largest_overweight": {
+            "sector": "Materials",
+            "avg_weight": 0.20226168416113038,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.1854116086218825,
+            "latest_weight": 0.20226168416113038,
+            "sector_allocation": -0.00023865937781818302,
+            "stock_selection": 0.004653035096655911
+          },
+          "largest_underweight": {
+            "sector": "Financials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": -0.1231585330580752,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0006701322949818561,
+            "stock_selection": 0.0
+          },
+          "entry_turnover": 0.7952434962520599,
+          "rebalance_turnover": 0,
+          "commission_usd": 795.6411180001859,
+          "slippage_usd": 397.6217481259728,
+          "days": 1,
+          "min_days": 60,
+          "max_drawdown": 0.0,
+          "sharpe": null,
+          "tracking_error": null,
+          "status": "ACCUMULATING"
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-12-18",
+          "valuation_status": "SETTLED",
+          "valuation_names": [],
+          "net_return": 0.014337999999999962,
+          "spy_return": 0.013012999999999941,
+          "reconciliation_error": -5.529189626869973e-07,
+          "cash_weight": 0.20068582763255965,
+          "sector_weights": {
+            "Communication Services": 0.10567775925688694,
+            "Consumer Discretionary": 0.09549308465989045,
+            "Industrials": 0.09927682753175511,
+            "Information Technology": 0.2966048167577774,
+            "Materials": 0.20226168416113038
+          },
+          "benchmark_sector_weights": {
+            "Communication Services": 0.09381384447368704,
+            "Consumer Discretionary": 0.09764317941770691,
+            "Consumer Staples": 0.050869535906093534,
+            "Energy": 0.03449510577443546,
+            "Financials": 0.1231585330580752,
+            "Health Care": 0.1020849468476178,
+            "Industrials": 0.08362698414738935,
+            "Information Technology": 0.3571867437229077,
+            "Materials": 0.01685007553924789,
+            "Real Estate": 0.01911231587766891,
+            "Utilities": 0.021158735235170194
+          },
+          "traded_value": 0.7952434962520599,
+          "fills": 10,
+          "commission_usd": 795.6411180001859,
+          "slippage_usd": 397.6217481259728,
+          "benchmark": {
+            "accession": "0001410368-26-123764",
+            "report_date": "2026-09-30",
+            "members": 503,
+            "used": 503,
+            "filled_from_market_cap": [
+              "OKTA",
+              "RKT",
+              "SN",
+              "TWLO",
+              "VYLR"
+            ],
+            "filled_weight": 0.0030292283835493448,
+            "excluded": []
+          },
+          "effects": {
+            "cash": -0.002692181619488606,
+            "sector_allocation": 0.0020050993181914114,
+            "stock_selection": 0.003006371304521275,
+            "commission": -0.000807608785200918,
+            "slippage": -0.0004036025913047485,
+            "proxy_minus_spy": -0.0013044184332802488,
+            "spy_entry_cost": 0.0015207878875991687
+          },
+          "interaction_inside_selection": 0.004826397870894296,
+          "cumulative_excess": 0.0013244470810374054,
+          "cumulative_effects": {
+            "cash": -0.002692181619488606,
+            "sector_allocation": 0.0020050993181914114,
+            "stock_selection": 0.003006371304521275,
+            "commission": -0.000807608785200918,
+            "slippage": -0.0004036025913047485,
+            "proxy_minus_spy": -0.0013044184332802488,
+            "spy_entry_cost": 0.0015207878875991687
+          }
+        }
+      ],
+      "valuation": [
+        {
+          "date": "2026-12-18",
+          "status": "SETTLED",
+          "names": []
+        }
+      ]
     },
     {
       "strategy_id": "ctl_orig_deepseek_pareto",
       "label": "Original DeepSeek-enhanced (control)",
-      "recorded_days": 0,
-      "result": null,
-      "daily": [],
-      "valuation": []
+      "recorded_days": 1,
+      "result": {
+        "net_return": 0.002879000000000076,
+        "spy_return": 0.013012999999999941,
+        "excess_return": -0.010133999999999865,
+        "proxy_return": 0.01322730300559316,
+        "effects": {
+          "cash": -0.0013611677445848629,
+          "sector_allocation": -0.00011662050805073023,
+          "stock_selection": -0.007507532127058933,
+          "commission": -0.0009045894189873171,
+          "slippage": -0.00045206867515602253,
+          "proxy_minus_spy": -0.0013043197518109158,
+          "spy_entry_cost": 0.001512294145632624
+        },
+        "interaction_inside_selection": 0.00473038991557794,
+        "reconciliation_error": -4.080016293567246e-09,
+        "max_daily_reconciliation_error": 4.080016293567246e-09,
+        "sectors": [
+          {
+            "sector": "Communication Services",
+            "avg_weight": 0.09960638587359505,
+            "avg_benchmark_weight": 0.09381384447368704,
+            "avg_deviation": 0.005792541399908008,
+            "latest_weight": 0.09960638587359505,
+            "sector_allocation": 6.310972926018177e-07,
+            "stock_selection": -0.0019665430033262623
+          },
+          {
+            "sector": "Consumer Discretionary",
+            "avg_weight": 0.09658414585222884,
+            "avg_benchmark_weight": 0.09764317941770691,
+            "avg_deviation": -0.001059033565478068,
+            "latest_weight": 0.09658414585222884,
+            "sector_allocation": 1.2766145913619979e-05,
+            "stock_selection": -0.005110029744460287
+          },
+          {
+            "sector": "Consumer Staples",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.050869535906093534,
+            "avg_deviation": -0.050869535906093534,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0002670407153645561,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Energy",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.03449510577443546,
+            "avg_deviation": -0.03449510577443546,
+            "latest_weight": 0.0,
+            "sector_allocation": -4.942065207458104e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Financials",
+            "avg_weight": 0.20295545126957568,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": 0.07979691821150048,
+            "latest_weight": 0.20295545126957568,
+            "sector_allocation": -0.0004150905961411397,
+            "stock_selection": 0.0017224854370213372
+          },
+          {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0013348889909192852,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Industrials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.08362698414738935,
+            "avg_deviation": -0.08362698414738935,
+            "latest_weight": 0.0,
+            "sector_allocation": 6.453913335487044e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Information Technology",
+            "avg_weight": 0.2951880463620738,
+            "avg_benchmark_weight": 0.3571867437229077,
+            "avg_deviation": -0.06199869736083391,
+            "latest_weight": 0.2951880463620738,
+            "sector_allocation": -0.0003774949557231331,
+            "stock_selection": -0.006015018209341627
+          },
+          {
+            "sector": "Materials",
+            "avg_weight": 0.10351901160295807,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.08666893606371018,
+            "latest_weight": 0.10351901160295807,
+            "sector_allocation": -0.0001091951240424938,
+            "stock_selection": 0.0028358532636712365
+          },
+          {
+            "sector": "Real Estate",
+            "avg_weight": 0.09952856786280509,
+            "avg_benchmark_weight": 0.01911231587766891,
+            "avg_deviation": 0.08041625198513618,
+            "latest_weight": 0.09952856786280509,
+            "sector_allocation": -0.0009975786286285824,
+            "stock_selection": 0.001025720129376671
+          },
+          {
+            "sector": "Utilities",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.021158735235170194,
+            "avg_deviation": -0.021158735235170194,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00015229336571426623,
+            "stock_selection": 0.0
+          }
+        ],
+        "risk": {
+          "avg_cash_weight": 0.10261839117676341,
+          "max_sector_weight": 0.2951880463620738,
+          "max_sector": "Information Technology",
+          "max_sector_date": "2026-12-18",
+          "largest_overweight": {
+            "sector": "Materials",
+            "avg_weight": 0.10351901160295807,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.08666893606371018,
+            "latest_weight": 0.10351901160295807,
+            "sector_allocation": -0.0001091951240424938,
+            "stock_selection": 0.0028358532636712365
+          },
+          "largest_underweight": {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0013348889909192852,
+            "stock_selection": 0.0
+          },
+          "entry_turnover": 0.8957420634899139,
+          "rebalance_turnover": 0,
+          "commission_usd": 896.1899345216589,
+          "slippage_usd": 447.8710317448995,
+          "days": 1,
+          "min_days": 60,
+          "max_drawdown": 0.0,
+          "sharpe": null,
+          "tracking_error": null,
+          "status": "ACCUMULATING"
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-12-18",
+          "valuation_status": "SETTLED",
+          "valuation_names": [],
+          "net_return": 0.002879000000000076,
+          "spy_return": 0.013012999999999941,
+          "reconciliation_error": -4.080016293567246e-09,
+          "cash_weight": 0.10261839117676341,
+          "sector_weights": {
+            "Communication Services": 0.09960638587359505,
+            "Consumer Discretionary": 0.09658414585222884,
+            "Financials": 0.20295545126957568,
+            "Information Technology": 0.2951880463620738,
+            "Materials": 0.10351901160295807,
+            "Real Estate": 0.09952856786280509
+          },
+          "benchmark_sector_weights": {
+            "Communication Services": 0.09381384447368704,
+            "Consumer Discretionary": 0.09764317941770691,
+            "Consumer Staples": 0.050869535906093534,
+            "Energy": 0.03449510577443546,
+            "Financials": 0.1231585330580752,
+            "Health Care": 0.1020849468476178,
+            "Industrials": 0.08362698414738935,
+            "Information Technology": 0.3571867437229077,
+            "Materials": 0.01685007553924789,
+            "Real Estate": 0.01911231587766891,
+            "Utilities": 0.021158735235170194
+          },
+          "traded_value": 0.8957420634899139,
+          "fills": 10,
+          "commission_usd": 896.1899345216589,
+          "slippage_usd": 447.8710317448995,
+          "benchmark": {
+            "accession": "0001410368-26-123764",
+            "report_date": "2026-09-30",
+            "members": 503,
+            "used": 503,
+            "filled_from_market_cap": [
+              "OKTA",
+              "RKT",
+              "SN",
+              "TWLO",
+              "VYLR"
+            ],
+            "filled_weight": 0.0030292283835493448,
+            "excluded": []
+          },
+          "effects": {
+            "cash": -0.0013611677445848629,
+            "sector_allocation": -0.00011662050805073023,
+            "stock_selection": -0.007507532127058933,
+            "commission": -0.0009045894189873171,
+            "slippage": -0.00045206867515602253,
+            "proxy_minus_spy": -0.0013043197518109158,
+            "spy_entry_cost": 0.001512294145632624
+          },
+          "interaction_inside_selection": 0.00473038991557794,
+          "cumulative_excess": -0.01013400408001619,
+          "cumulative_effects": {
+            "cash": -0.0013611677445848629,
+            "sector_allocation": -0.00011662050805073023,
+            "stock_selection": -0.007507532127058933,
+            "commission": -0.0009045894189873171,
+            "slippage": -0.00045206867515602253,
+            "proxy_minus_spy": -0.0013043197518109158,
+            "spy_entry_cost": 0.001512294145632624
+          }
+        }
+      ],
+      "valuation": [
+        {
+          "date": "2026-12-18",
+          "status": "SETTLED",
+          "names": []
+        }
+      ]
     },
     {
       "strategy_id": "ctl_challenger_ensemble_deepseek",
       "label": "Ensemble + DeepSeek (control)",
-      "recorded_days": 0,
-      "result": null,
-      "daily": [],
-      "valuation": []
+      "recorded_days": 1,
+      "result": {
+        "net_return": 0.010167999999999955,
+        "spy_return": 0.013012999999999941,
+        "excess_return": -0.0028449999999999864,
+        "proxy_return": 0.01322730300559316,
+        "effects": {
+          "cash": -0.001385973786524697,
+          "sector_allocation": -0.00025452276858312854,
+          "stock_selection": -5.977060283359289e-05,
+          "commission": -0.0009059675465316081,
+          "slippage": -0.0004527573945684501,
+          "proxy_minus_spy": -0.0013043217075972549,
+          "spy_entry_cost": 0.001517771494970432
+        },
+        "interaction_inside_selection": 0.006863748402868225,
+        "reconciliation_error": -5.423116683136303e-07,
+        "max_daily_reconciliation_error": 5.423116683136303e-07,
+        "sectors": [
+          {
+            "sector": "Communication Services",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.09381384447368704,
+            "avg_deviation": -0.09381384447368704,
+            "latest_weight": 0.0,
+            "sector_allocation": -8.641149921554091e-06,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Consumer Discretionary",
+            "avg_weight": 0.09990085906346521,
+            "avg_benchmark_weight": 0.09764317941770691,
+            "avg_deviation": 0.0022576796457583065,
+            "latest_weight": 0.09990085906346521,
+            "sector_allocation": 1.4553338608028683e-05,
+            "stock_selection": -0.0015001144420851503
+          },
+          {
+            "sector": "Consumer Staples",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.050869535906093534,
+            "avg_deviation": -0.050869535906093534,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0002670411157836883,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Energy",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.03449510577443546,
+            "avg_deviation": -0.03449510577443546,
+            "latest_weight": 0.0,
+            "sector_allocation": -4.9420726179290465e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Financials",
+            "avg_weight": 0.2014911075379069,
+            "avg_benchmark_weight": 0.1231585330580752,
+            "avg_deviation": 0.07833257447983169,
+            "latest_weight": 0.2014911075379069,
+            "sector_allocation": -0.00041508816491046623,
+            "stock_selection": 0.0017224831728053463
+          },
+          {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0013348909925432347,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Industrials",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.08362698414738935,
+            "avg_deviation": -0.08362698414738935,
+            "latest_weight": 0.0,
+            "sector_allocation": 6.453923012926582e-05,
+            "stock_selection": 0.0
+          },
+          {
+            "sector": "Information Technology",
+            "avg_weight": 0.2929661911997638,
+            "avg_benchmark_weight": 0.3571867437229077,
+            "avg_deviation": -0.0642205525231439,
+            "latest_weight": 0.2929661911997638,
+            "sector_allocation": -0.00037843403340041007,
+            "stock_selection": -0.005961237644420358
+          },
+          {
+            "sector": "Materials",
+            "avg_weight": 0.20309662364888673,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.18624654810963884,
+            "latest_weight": 0.20309662364888673,
+            "sector_allocation": -0.00023868033129712988,
+            "stock_selection": 0.004653379529804298
+          },
+          {
+            "sector": "Real Estate",
+            "avg_weight": 0.09881045936382082,
+            "avg_benchmark_weight": 0.01911231587766891,
+            "avg_deviation": 0.07969814348615191,
+            "latest_weight": 0.09881045936382082,
+            "sector_allocation": -0.000997576634011861,
+            "stock_selection": 0.0010257187810622707
+          },
+          {
+            "sector": "Utilities",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.021158735235170194,
+            "avg_deviation": -0.021158735235170194,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.00015229359407336593,
+            "stock_selection": 0.0
+          }
+        ],
+        "risk": {
+          "avg_cash_weight": 0.10373475918615652,
+          "max_sector_weight": 0.2929661911997638,
+          "max_sector": "Information Technology",
+          "max_sector_date": "2026-12-18",
+          "largest_overweight": {
+            "sector": "Materials",
+            "avg_weight": 0.20309662364888673,
+            "avg_benchmark_weight": 0.01685007553924789,
+            "avg_deviation": 0.18624654810963884,
+            "latest_weight": 0.20309662364888673,
+            "sector_allocation": -0.00023868033129712988,
+            "stock_selection": 0.004653379529804298
+          },
+          "largest_underweight": {
+            "sector": "Health Care",
+            "avg_weight": 0.0,
+            "avg_benchmark_weight": 0.1020849468476178,
+            "avg_deviation": -0.1020849468476178,
+            "latest_weight": 0.0,
+            "sector_allocation": 0.0013348909925432347,
+            "stock_selection": 0.0
+          },
+          "entry_turnover": 0.89386922432518,
+          "rebalance_turnover": 0,
+          "commission_usd": 894.3161589373426,
+          "slippage_usd": 446.9346121625212,
+          "days": 1,
+          "min_days": 60,
+          "max_drawdown": 0.0,
+          "sharpe": null,
+          "tracking_error": null,
+          "status": "ACCUMULATING"
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-12-18",
+          "valuation_status": "SETTLED",
+          "valuation_names": [],
+          "net_return": 0.010167999999999955,
+          "spy_return": 0.013012999999999941,
+          "reconciliation_error": -5.423116683136303e-07,
+          "cash_weight": 0.10373475918615652,
+          "sector_weights": {
+            "Consumer Discretionary": 0.09990085906346521,
+            "Financials": 0.2014911075379069,
+            "Information Technology": 0.2929661911997638,
+            "Materials": 0.20309662364888673,
+            "Real Estate": 0.09881045936382082
+          },
+          "benchmark_sector_weights": {
+            "Communication Services": 0.09381384447368704,
+            "Consumer Discretionary": 0.09764317941770691,
+            "Consumer Staples": 0.050869535906093534,
+            "Energy": 0.03449510577443546,
+            "Financials": 0.1231585330580752,
+            "Health Care": 0.1020849468476178,
+            "Industrials": 0.08362698414738935,
+            "Information Technology": 0.3571867437229077,
+            "Materials": 0.01685007553924789,
+            "Real Estate": 0.01911231587766891,
+            "Utilities": 0.021158735235170194
+          },
+          "traded_value": 0.89386922432518,
+          "fills": 10,
+          "commission_usd": 894.3161589373426,
+          "slippage_usd": 446.9346121625212,
+          "benchmark": {
+            "accession": "0001410368-26-123764",
+            "report_date": "2026-09-30",
+            "members": 503,
+            "used": 503,
+            "filled_from_market_cap": [
+              "OKTA",
+              "RKT",
+              "SN",
+              "TWLO",
+              "VYLR"
+            ],
+            "filled_weight": 0.0030292283835493448,
+            "excluded": []
+          },
+          "effects": {
+            "cash": -0.001385973786524697,
+            "sector_allocation": -0.00025452276858312854,
+            "stock_selection": -5.977060283359289e-05,
+            "commission": -0.0009059675465316081,
+            "slippage": -0.0004527573945684501,
+            "proxy_minus_spy": -0.0013043217075972549,
+            "spy_entry_cost": 0.001517771494970432
+          },
+          "interaction_inside_selection": 0.006863748402868225,
+          "cumulative_excess": -0.0028455423116682255,
+          "cumulative_effects": {
+            "cash": -0.001385973786524697,
+            "sector_allocation": -0.00025452276858312854,
+            "stock_selection": -5.977060283359289e-05,
+            "commission": -0.0009059675465316081,
+            "slippage": -0.0004527573945684501,
+            "proxy_minus_spy": -0.0013043217075972549,
+            "spy_entry_cost": 0.001517771494970432
+          }
+        }
+      ],
+      "valuation": [
+        {
+          "date": "2026-12-18",
+          "status": "SETTLED",
+          "names": []
+        }
+      ]
     }
   ],
+  "first_day_note": "The first orders differ in one more thing: the controls already had four dividends (ARES, CRM, LUV, NDSN) that reached the lake after the frozen signals of 2026-12-17 were saved. None of these stocks is in any portfolio. Later signals differ only in market cap.",
   "pairs": [
     {
       "frozen": "orig_base32",
@@ -119,7 +1504,16 @@
         "frozen_cash": 0.4,
         "control_cash": 0.2
       },
-      "difference": null
+      "difference": {
+        "net_return": 0.004910999999999888,
+        "cash": 0.0026566835683487547,
+        "sector_allocation": 0.0003503074394940501,
+        "stock_selection": 0.0022074804146377668,
+        "commission": -0.00020531283224717474,
+        "slippage": -0.00010260511356679624,
+        "proxy_minus_spy": 1.9628094733272275e-07,
+        "spy_entry_cost": 3.91364364083868e-06
+      }
     },
     {
       "frozen": "orig_deepseek_pareto",
@@ -154,7 +1548,16 @@
         "frozen_cash": 0.1,
         "control_cash": 0.1
       },
-      "difference": null
+      "difference": {
+        "net_return": -0.008653000000000022,
+        "cash": -3.820820720671389e-05,
+        "sector_allocation": -0.001653566879490734,
+        "stock_selection": -0.00696484926343775,
+        "commission": 6.818006720531915e-06,
+        "slippage": 3.407299710405775e-06,
+        "proxy_minus_spy": -2.6817329602628337e-09,
+        "spy_entry_cost": -6.507103684969245e-06
+      }
     },
     {
       "frozen": "challenger_ensemble_deepseek",
@@ -188,12 +1591,21 @@
         "frozen_cash": 0.3,
         "control_cash": 0.1
       },
-      "difference": null
+      "difference": {
+        "net_return": -0.0031330000000000524,
+        "cash": 0.002588585228632321,
+        "sector_allocation": -0.002347682304283485,
+        "stock_selection": -0.003076354891484977,
+        "commission": -0.00019711942421553276,
+        "slippage": -9.851045687931e-05,
+        "proxy_minus_spy": 1.9157211496962853e-07,
+        "spy_entry_cost": -2.1281674146276294e-06
+      }
     }
   ],
   "first_window": {
     "target_days": 5,
-    "completed_days": 0,
+    "completed_days": 1,
     "complete": false,
     "entry_date": "2026-12-18",
     "expected_complete_date": "2026-12-24"

@@ -5,6 +5,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from qlib_engine.benchmarks.forward_shadow_engine import (
@@ -212,3 +213,25 @@ def test_next_rebalance_reuses_rank_buffer_and_executes_saved_targets():
     assert result["daily_mark_to_market"][:5] == initial["daily_mark_to_market"]
     assert result["daily_mark_to_market"][-1]["holdings_count"] == 2
     assert result["daily_mark_to_market"][-1]["cum_cost_usd"] > initial["entry_total_friction_usd"]
+
+
+def test_stock_return_on_a_rebalance_day():
+    """40% in A becomes 90% in B. The stocks alone made +10% overnight and -5% during the day, before costs."""
+    from qlib_engine.benchmarks.forward_shadow_engine import sleeve_return
+
+    prev, opening, close = pd.Series({"A": 100.0, "B": 50.0}), pd.Series({"A": 110.0, "B": 50.0}), pd.Series({"A": 130.0, "B": 47.5})
+    day = {"before": {"A": 4.0}, "after": {"B": 18.0}, "fills": []}
+    assert sleeve_return(day, prev, opening, close) == pytest.approx(1.10 * 0.95 - 1)
+    day["fills"] = [{"commission_usd": 9.0, "slippage_usd": 0.0}]
+    assert sleeve_return(day, prev, opening, close) == pytest.approx(1.10 * (0.95 - 0.01) - 1)
+    hold = {"before": {"A": 4.0}, "after": {"A": 4.0}, "fills": []}
+    assert sleeve_return(hold, prev, opening, close) == pytest.approx(0.30)
+
+
+def test_built_in_holidays_match_the_exchange_calendar():
+    from pit_data.calendar import trading_days
+    from qlib_engine.benchmarks import forward_shadow_engine as fe
+
+    weekdays = set(pd.bdate_range("2026-12-18", "2027-12-31").strftime("%Y-%m-%d"))
+    closed = weekdays - set(trading_days("2026-12-18", "2027-12-31").strftime("%Y-%m-%d"))
+    assert closed == {str(d) for d in fe._NYSE_HOLIDAYS} & weekdays

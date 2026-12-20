@@ -18,6 +18,7 @@ import pandas as pd
 import yaml
 from qlib.workflow import R
 
+from ops.http_guard import safe_id
 from qlib_engine import config as C
 from qlib_engine.backtest.analytics import build_backtest_report
 from qlib_engine.backtest.evidence import build_evidence, compare_fingerprints
@@ -95,6 +96,13 @@ def _flatten_params(cfg: ExperimentConfig, data_version: str, factor_count: int,
         "signal_shift_days": cfg.backtest.signal_shift_days,
         "has_survivorship_bias": bool(lineage.get("has_survivorship_bias", True)),
     }
+
+
+def _saved_run(run_id: str) -> Path:
+    """Folder of a recorded run. The id comes from a request, so it must not be able to name another folder."""
+    if not safe_id(run_id):
+        raise FileNotFoundError(f"Not a run id: {run_id!r}")
+    return C.MLFLOW_ARTIFACT_DIR / "alphapulse_artifacts" / run_id
 
 
 def _run_artifact_dir(run_id: str) -> Path:
@@ -240,7 +248,7 @@ def _record_evidence(bt_out, art_dir: Path, cfg: ExperimentConfig, progress_cb=N
         ev = build_evidence(bt_out, progress=(lambda i, n: progress_cb(88 + 11 * i // n, f"Checking for future data, day {i + 1} of {n}")) if progress_cb else None)
         original = cfg.tags.get("reproduced_from")
         if original:
-            before = _read_evidence(C.MLFLOW_ARTIFACT_DIR / "alphapulse_artifacts" / original)
+            before = _read_evidence(_saved_run(original))
             ev["reproduction"] = {"of": original, **(compare_fingerprints(ev["fingerprints"], before["fingerprints"]) if before and before.get("fingerprints") else {"same": None})}
     except Exception as exc:
         ev = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
@@ -344,7 +352,7 @@ def get_experiment_detail(
     trades_limit: int = 1000,
 ) -> dict[str, Any]:
     """Load complete experiment summary, YAML, NAV curve, holdings by date, and trade blotter."""
-    art_dir = C.MLFLOW_ARTIFACT_DIR / "alphapulse_artifacts" / run_id
+    art_dir = _saved_run(run_id)
     summary_file = art_dir / "summary.json"
     if not summary_file.exists():
         raise FileNotFoundError(f"Experiment artifacts not found for run_id={run_id}")
@@ -392,8 +400,8 @@ def compare_experiments(run_ids: list[str]) -> dict[str, Any]:
     """Align daily NAV, drawdowns, cost curves, and KPI tables across multiple Recorder runs."""
     items = []
     nav_frames: dict[str, pd.DataFrame] = {}
-    for rid in run_ids:
-        art_dir = C.MLFLOW_ARTIFACT_DIR / "alphapulse_artifacts" / rid
+    for rid in filter(safe_id, run_ids):
+        art_dir = _saved_run(rid)
         if not (art_dir / "summary.json").exists():
             continue
         summary = json.loads((art_dir / "summary.json").read_text(encoding="utf-8"))
@@ -452,7 +460,7 @@ def compare_experiments(run_ids: list[str]) -> dict[str, Any]:
 
 def reproduce_experiment(run_id: str, provider_uri: Path | str = C.QLIB_PROVIDER_URI, progress_cb=None, evidence: bool = False) -> dict[str, Any]:
     """Re-run a historical experiment verbatim from its persisted resolved YAML config."""
-    art_dir = C.MLFLOW_ARTIFACT_DIR / "alphapulse_artifacts" / run_id
+    art_dir = _saved_run(run_id)
     yaml_file = art_dir / "config_resolved.yaml"
     if not yaml_file.exists():
         raise FileNotFoundError(f"Resolved YAML config not found for run_id={run_id}")

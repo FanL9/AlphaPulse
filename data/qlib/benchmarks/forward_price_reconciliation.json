@@ -1,9 +1,9 @@
 {
-  "checked_at_et": "2026-12-18 06:02:13 EST",
+  "checked_at_et": "2026-12-20 00:38:40 EST",
   "first_forward_bar": "2026-12-15",
-  "last_bar": "2026-12-17",
+  "last_bar": "2026-12-18",
   "lake_vs_qlib": {
-    "bars": 5230,
+    "bars": 5734,
     "missing_on_one_side": 0,
     "max_relative_gap": {
       "adj_open": 5.412517545266837e-08,
@@ -13,10 +13,10 @@
     "ok": true
   },
   "corporate_actions": {
-    "events": 31,
+    "events": 38,
     "splits": 0,
-    "dividends": 31,
-    "max_error": 5.0922953853671515e-08,
+    "dividends": 38,
+    "max_error": 5.480073994590384e-08,
     "unexplained": [],
     "ok": true,
     "rows": [
@@ -28,6 +28,15 @@
         "traded_return": 0.006316,
         "total_return": 0.013272,
         "error": 0.0
+      },
+      {
+        "ticker": "ALB",
+        "date": "2026-12-18",
+        "dividend": 0.41,
+        "split": 1.0,
+        "traded_return": -0.010711,
+        "total_return": -0.005749,
+        "error": 4.453889701494518e-08
       },
       {
         "ticker": "ALLE",
@@ -102,6 +111,15 @@
         "error": 7.891301168072573e-09
       },
       {
+        "ticker": "DOC",
+        "date": "2026-12-18",
+        "dividend": 0.102,
+        "split": 1.0,
+        "traded_return": 0.01757,
+        "total_return": 0.022808,
+        "error": 3.7012806597402914e-08
+      },
+      {
         "ticker": "DPZ",
         "date": "2026-12-15",
         "dividend": 1.99,
@@ -147,6 +165,15 @@
         "error": 4.4853053049465075e-08
       },
       {
+        "ticker": "HBAN",
+        "date": "2026-12-18",
+        "dividend": 0.155,
+        "split": 1.0,
+        "traded_return": 0.012242,
+        "total_return": 0.02439,
+        "error": 5.446326034608262e-08
+      },
+      {
         "ticker": "HCA",
         "date": "2026-12-15",
         "dividend": 0.78,
@@ -163,6 +190,15 @@
         "traded_return": -0.010714,
         "total_return": -0.007774,
         "error": 2.4231199158286643e-08
+      },
+      {
+        "ticker": "IFF",
+        "date": "2026-12-18",
+        "dividend": 0.4,
+        "split": 1.0,
+        "traded_return": 0.000883,
+        "total_return": 0.005962,
+        "error": 1.947198335905398e-08
       },
       {
         "ticker": "IRM",
@@ -219,6 +255,24 @@
         "error": 7.379522215522627e-09
       },
       {
+        "ticker": "OMC",
+        "date": "2026-12-18",
+        "dividend": 0.8,
+        "split": 1.0,
+        "traded_return": 0.006885,
+        "total_return": 0.016372,
+        "error": 5.480073994590384e-08
+      },
+      {
+        "ticker": "PCAR",
+        "date": "2026-12-18",
+        "dividend": 1.8,
+        "split": 1.0,
+        "traded_return": 0.003389,
+        "total_return": 0.021191,
+        "error": 3.0715813226223077e-08
+      },
+      {
         "ticker": "PHM",
         "date": "2026-12-15",
         "dividend": 0.27,
@@ -244,6 +298,15 @@
         "traded_return": -0.02076,
         "total_return": -0.011627,
         "error": 0.0
+      },
+      {
+        "ticker": "SPY",
+        "date": "2026-12-18",
+        "dividend": 2.337,
+        "split": 1.0,
+        "traded_return": 0.011472,
+        "total_return": 0.01477,
+        "error": 3.525395908532403e-08
       },
       {
         "ticker": "TKO",
@@ -305,29 +368,26 @@
     {
       "strategy_id": "challenger_ensemble_deepseek",
       "entry_date": "2026-12-18",
-      "recorded_days": 0,
+      "recorded_days": 1,
       "corrected_days": [],
-      "max_nav_gap": null,
-      "ok": true,
-      "note": "No live day recorded yet."
+      "max_nav_gap": 0.0,
+      "ok": true
     },
     {
       "strategy_id": "orig_base32",
       "entry_date": "2026-12-18",
-      "recorded_days": 0,
+      "recorded_days": 1,
       "corrected_days": [],
-      "max_nav_gap": null,
-      "ok": true,
-      "note": "No live day recorded yet."
+      "max_nav_gap": 0.0,
+      "ok": true
     },
     {
       "strategy_id": "orig_deepseek_pareto",
       "entry_date": "2026-12-18",
-      "recorded_days": 0,
+      "recorded_days": 1,
       "corrected_days": [],
-      "max_nav_gap": null,
-      "ok": true,
-      "note": "No live day recorded yet."
+      "max_nav_gap": 0.0,
+      "ok": true
     }
   ],
   "ok": true

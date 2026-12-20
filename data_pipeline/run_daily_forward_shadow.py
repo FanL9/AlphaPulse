@@ -169,6 +169,17 @@ def _run_control_group() -> str:
         return f"FAILED: {type(exc).__name__}: {exc}"
 
 
+def _run_reconciliation() -> str:
+    """Compare lake, Qlib and the ledgers just written. Reads only; its exit code 1 means they differ."""
+    try:
+        p = _run_qlib_subprocess(["-m", "qlib_engine.benchmarks.reconcile_forward_prices"])
+    except (OSError, subprocess.SubprocessError) as exc:
+        return f"FAILED: {type(exc).__name__}: {exc}"
+    if p.returncode == 0:
+        return "OK"
+    return "MISMATCH: see forward_price_reconciliation.json" if p.stdout.lstrip().startswith("{") else f"FAILED: {(p.stderr or p.stdout or '')[-400:]}"
+
+
 def run_daily_forward_shadow(trigger_source: str = "cli") -> dict[str, Any]:
     """Execute one idempotent post-close forward shadow update cycle.
 
@@ -183,6 +194,8 @@ def run_daily_forward_shadow(trigger_source: str = "cli") -> dict[str, Any]:
             job.fail(f"{rec['status']}: {rec.get('skip_reason')}")
         elif rec.get("control", "OK") != "OK":
             job.fail(f"The frozen strategies are up to date, the control group is not. {rec['control']}")
+        elif rec.get("reconciliation", "OK") != "OK":
+            job.fail(f"The ledgers were written, but the price check did not pass. {rec['reconciliation']}")
         return rec
 
 
@@ -302,6 +315,10 @@ def _run_cycle(trigger_source: str) -> dict[str, Any]:
         rec["control"] = _run_control_group()
         if rec["control"] != "OK":
             log.warning("[%s] Forward control group %s", run_id, rec["control"])
+
+        rec["reconciliation"] = _run_reconciliation()
+        if rec["reconciliation"] != "OK":
+            log.warning("[%s] Price reconciliation %s", run_id, rec["reconciliation"])
 
         rec["status"] = "OK_UPDATED" if (sync_res.get("updated") or inf_res.get("inferred_days", 0) > 0) else "OK_DEDUP_NOOP"
         rec["finished_at_et"] = _fmt_et()

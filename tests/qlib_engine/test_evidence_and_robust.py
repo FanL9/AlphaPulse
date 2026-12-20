@@ -41,6 +41,84 @@ def test_strategy_that_reads_future_prices_is_caught(monkeypatch):
     assert ev["causality"]["checks"][0]["differences_with_unchanged_input"] == 0        # caused by the future data, not by chance
 
 
+def _future_signal(self, score, current, trade_start_time, trade_end_time, signal_date=None, *, honest):
+    s = self.signal.signal_cache
+    s = s.iloc[:, 0] if isinstance(s, pd.DataFrame) else s
+    days = s.index.get_level_values(0).unique().sort_values()
+    return honest(self, s.loc[days[min(days.searchsorted(pd.Timestamp(signal_date)) + 5, len(days) - 1)]], current, trade_start_time, trade_end_time, signal_date)
+
+
+def _future_prices_from_qlib(self, score, current, trade_start_time, trade_end_time, signal_date=None, *, honest):
+    from qlib.data import D
+    d = pd.Timestamp(signal_date)
+    p = D.features(list(score.index), ["$close"], start_time=d, end_time=d + pd.Timedelta(days=9))["$close"].unstack(level=0)
+    return honest(self, (p.iloc[-1] / p.iloc[0] - 1).reindex(score.index).fillna(0.0), current, trade_start_time, trade_end_time, signal_date)
+
+
+def _close_of_the_trading_day(self, score, current, trade_start_time, trade_end_time, signal_date=None, *, honest):
+    d = pd.Timestamp(signal_date)
+    r = {t: float(self.trade_exchange.get_close(t, trade_start_time, trade_end_time) or np.nan) / float(self.trade_exchange.get_close(t, d, d + pd.Timedelta(hours=23)) or np.nan) for t in score.index}
+    return honest(self, pd.Series(r).fillna(1.0), current, trade_start_time, trade_end_time, signal_date)
+
+
+@pytest.mark.parametrize("cheat", [_future_signal, _future_prices_from_qlib, _close_of_the_trading_day])
+def test_other_ways_to_see_the_future_are_caught(monkeypatch, cheat):
+    honest = AlphaPulseWeightStrategy.generate_target_weight_position
+    monkeypatch.setattr(AlphaPulseWeightStrategy, "generate_target_weight_position", lambda self, *a, **k: cheat(self, *a, honest=honest, **k))
+    ca = E.build_evidence(run_qlib_backtest(_cfg(name="topk_inv_vol")), samples=1)["causality"]
+    assert ca["status"] == "failed" and ca["checks"][0]["differences_with_unchanged_input"] == 0      # future data, not chance
+
+
+def test_signal_of_the_same_day_cannot_trade_at_the_open():
+    cfg = _cfg(name="topk_inv_vol")
+    cfg.backtest.signal_shift_days = 0
+    ev = E.build_evidence(run_qlib_backtest(cfg), samples=1)
+    assert ev["causality"]["status"] == "failed" and ev["trades"]["rows"][0]["violations"] == ev["trades"]["rows"][0]["checked"] > 0
+    cfg.backtest.deal_price = "close"                                                       # trading at that close is possible in principle
+    assert E.build_evidence(run_qlib_backtest(cfg), samples=2)["status"] == "passed"
+
+
+def test_leak_in_the_last_weeks_is_caught(monkeypatch):
+    honest = AlphaPulseWeightStrategy._pit_vol_map
+    monkeypatch.setattr(AlphaPulseWeightStrategy, "_pit_vol_map", lambda self, day, t: honest(self, day + pd.Timedelta(days=10) if pd.Timestamp(day) > pd.Timestamp("2024-06-01") else day, t))
+    ca = E.build_evidence(run_qlib_backtest(_cfg(name="topk_inv_vol")))["causality"]
+    assert [c["status"] for c in ca["checks"]] == ["passed", "passed", "failed"]
+
+
+def test_requests_cannot_name_other_files_or_classes():
+    from qlib_engine.server import _load_job, _payload_to_config, RunPayload
+    from qlib_engine.workflow.experiment import get_experiment_detail, reproduce_experiment
+    assert _load_job("..\\benchmarks\\validation_report") is None
+    for fn in (get_experiment_detail, reproduce_experiment):
+        with pytest.raises(FileNotFoundError):
+            fn("..\\..\\benchmarks")
+    for bad in ({"predictions_file": "C:/Windows/win.ini"}, {"universe": "..\\x"}, {"yaml_config": "strategy: {name: custom, custom_class: subprocess.Popen}"}):
+        with pytest.raises(ValueError):
+            _payload_to_config(RunPayload(**bad))
+    _payload_to_config(RunPayload())
+    with pytest.raises(ValueError, match="data folder"):
+        RB.plan(RB.RobustRequest(config={"strategy": {"name": "topk_equal"}, "signal": {"predictions_file": "C:/x.parquet"}}, grid={"top_k": [10, 15]}))
+
+
+def test_stopped_job_is_not_a_failed_job(monkeypatch):
+    import time
+
+    from ops.jobs import JobCancelled
+    from qlib_engine import server
+
+    def work(say, job):
+        raise JobCancelled("Stopped by the user.")
+
+    jid = server._submit("robust_selection", "x", 0.0, work)
+    for _ in range(100):
+        if server._load_job(jid)["status"] == "cancelled":
+            break
+        time.sleep(0.05)
+    job = server._load_job(jid)
+    (server.C.JOBS_DIR / f"{jid}.json").unlink()
+    assert job["status"] == "cancelled" and not job.get("error")
+
+
 def test_trade_checks_find_bad_trades():
     out = run_qlib_backtest(_cfg(name="topk_equal"))
     provider = E._resolve_universe_provider(out.config, str(E.C.QLIB_PROVIDER_URI))
@@ -83,6 +161,10 @@ def test_grid_rules():
 
 def test_verdict_keeps_the_start_unless_everything_agrees():
     start, win = {"index": 0, "worst": 0.5}, {"index": 1, "worst": 0.6}
+    empty = RB.verdict(win, start, {"status": "plateau"}, {"sharpe": float("nan")}, {"sharpe": 0.8}, "sharpe")
+    assert not empty["change"] and "no usable result" in empty["reasons"][0]
+    rows = [{"index": i, "settings": {"top_k": k}, "eligible": ok, "robust": r} for i, (k, ok, r) in enumerate([(10, True, 1.0), (12, True, 1.5), (15, False, 1.4)])]
+    assert RB.plateau(rows[1], rows[0], rows, {"top_k": [10, 12, 15]})["status"] == "unknown"      # 15 had too few orders to count
     good = RB.verdict(win, start, {"status": "plateau"}, {"sharpe": 1.2}, {"sharpe": 1.0}, "sharpe")
     bad = RB.verdict(win, start, {"status": "spike"}, {"sharpe": 0.8}, {"sharpe": 1.0}, "sharpe")
     unknown = RB.verdict(win, start, {"status": "unknown"}, {"sharpe": 1.2}, {"sharpe": 1.0}, "sharpe")

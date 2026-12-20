@@ -56,6 +56,7 @@ from backend import forward_test as FT
 from backend import ops_routes, research_client
 from backend.market_calendar import last_closed_session, next_trading_days
 from live_store import open_store
+from ops.http_guard import SameOriginOnly, safe_id
 from ops.jobs import track
 
 log = logging.getLogger("backend")
@@ -84,6 +85,7 @@ async def lifespan(_app):
 app = FastAPI(title="SWE402 Quantitative Stock Forecaster & Multi-Agent Risk API", version="2.0", lifespan=lifespan,
               description="5-day return forecasts, FinRAG/XBRL intelligence, multi-agent risk firewall and portfolio optimization for 99 US large-cap stocks. " + C.DISCLAIMER)
 app.add_middleware(GZipMiddleware, minimum_size=2000)
+app.add_middleware(SameOriginOnly)
 
 
 @app.middleware("http")
@@ -1061,6 +1063,8 @@ def analyses(ticker: str, limit: int = Query(5, ge=1, le=50)):
 @app.get("/api/memos/{analysis_id}")
 def download_memo(analysis_id: str):
     """Download the generated Markdown institutional memo for an analysis."""
+    if not safe_id(analysis_id):
+        raise HTTPException(404, "Unknown analysis.")
     s = store()
     md = None
     tk = "stock"

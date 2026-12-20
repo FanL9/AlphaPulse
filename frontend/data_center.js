@@ -205,8 +205,8 @@
     dcChart("coverage", el).setOption({
       animation: false,
       tooltip: { ...tooltipBase(p), trigger: "axis" },
-      legend: { top: 0, textStyle: { color: p.muted, fontSize: 11 } },
-      grid: { left: 48, right: 48, top: 34, bottom: 26 },
+      legend: { type: "scroll", top: 0, textStyle: { color: p.muted, fontSize: 11 } },
+      grid: { left: 48, right: 48, top: 58, bottom: 26 },
       xAxis: { type: "category", data: years, axisLabel: axisLabel(p), axisLine: { lineStyle: { color: p.lineStrong } } },
       yAxis: [
         { type: "value", name: "Coverage %", min: 0, max: 100, axisLabel: axisLabel(p, { formatter: "{value}%" }), splitLine: { lineStyle: { color: p.line } } },

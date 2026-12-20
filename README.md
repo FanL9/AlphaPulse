@@ -32,8 +32,8 @@ A full-stack quantitative research and AI investment terminal combining a **Poin
 | `agents/` | Online LangGraph multi-agent workflow (Supervisor, Prediction API tool, FinRAG/XBRL/Live News, Bull vs Bear debate, code-verified confidence caps, paper-order & `.md` memo actions) |
 | `backend/` | Main FastAPI gateway (`main.py`, Python 3.12), `exchange_calendars` XNYS wrapper (`market_calendar.py`), SSE streaming, forward-test tracker, `/api/factors/*` **Factor Lab** API (`factor_routes.py`), `/api/data/*` **Data Center** API (`data_routes.py`), and `/api/research/*` Research BFF (`research_routes.py`) |
 | `frontend/` | Zero-build dark and light web app (Apache ECharts 5.5) with an **Overview** of strategies, alerts and tasks (`ops.js`), checked backtests (`backtest_report.js`), **Robust Settings** (`robust.js`), **Factor Lab** (`factor_lab.js`), **Research Lab** (`research_lab.js`), and **Data Center** (`data_center.js`) served via Nginx or FastAPI |
-| `ops/` | Task registry, memory admission and alerts shared by all processes (SQLite in `data/ops/`), see section 6.15 of `docs/architecture.md` |
-| `tests/` | Automated `pytest` suites (**171 tests total**): `tests/factor_platform/` (49 tests, including 21 for Phase 5 and 7 for Phase 6; Phase 3 covers AST security, Core-Gene dedup, 2D PIT sectors, future perturbation invariance, memory temporal isolation, Core99 coverage bias, NW-HAC/BH-FDR/Barra, Pareto NSGA-II/HV, pause/resume checkpointing, lifecycle state machine, `/api/factors/*` + paid-LLM guard), `tests/pit_data/` (42 tests, including 9 for safe rebuilds, 8 for real splits and dividends, 11 for market cap and 2 for the job lock), `tests/agents/` (5), `tests/ops/` (15: tasks, memory, alerts, hidden start), `tests/backend/` (8: research trail, Qlib engine start), and `tests/qlib_engine/` (52 tests, including 12 for Phase 7 attribution, 3 for the forward control group and 8 for checked backtests and robust settings, run with `.venv-qlib`) |
+| `ops/` | Task registry, memory admission and alerts shared by all processes (SQLite in `data/ops/`), and protection of the local services against other web pages, see section 6.15 of `docs/architecture.md` |
+| `tests/` | Automated `pytest` suites (**194 tests total**): `tests/factor_platform/` (49 tests, including 21 for Phase 5 and 7 for Phase 6; Phase 3 covers AST security, Core-Gene dedup, 2D PIT sectors, future perturbation invariance, memory temporal isolation, Core99 coverage bias, NW-HAC/BH-FDR/Barra, Pareto NSGA-II/HV, pause/resume checkpointing, lifecycle state machine, `/api/factors/*` + paid-LLM guard), `tests/pit_data/` (42 tests, including 9 for safe rebuilds, 8 for real splits and dividends, 11 for market cap and 2 for the job lock), `tests/agents/` (5), `tests/ops/` (29: tasks, memory, alerts, hidden start, protection against other web pages), `tests/backend/` (8: research trail, Qlib engine start), and `tests/qlib_engine/` (61 tests, including 12 for Phase 7 attribution, 3 for the forward control group and 15 for checked backtests and robust settings, run with `.venv-qlib`) |
 | `docs/` | Upgraded system architecture specification (`architecture.md`), diagram generators (`draw_architecture_v4.py` draws the current figures; earlier versions are kept), and publication-quality PNG/PDF figures |
 
 ---
@@ -89,7 +89,7 @@ SEC_USER_AGENT="Your Name your.email@example.com"
 docker compose up -d --build
 ```
 
-3. Open **http://localhost:8000** (switch to the **Research Lab** tab) or inspect OpenAPI docs at **http://localhost:8000/docs**.
+3. Open **http://localhost:8000** or inspect OpenAPI docs at **http://localhost:8000/docs**.
 
 ---
 

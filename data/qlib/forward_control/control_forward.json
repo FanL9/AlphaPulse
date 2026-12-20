@@ -1,8 +1,8 @@
 {
-  "checked_at_et": "2026-12-18 11:24:00 EST",
-  "checked_at_utc": "2026-12-18T16:24:00+00:00",
-  "status": "PRETRADE_LOCKED_AWAITING_FIRST_ELIGIBLE_OPEN",
-  "latest_closed_nyse_date": "2026-12-17",
+  "checked_at_et": "2026-12-20 00:38:29 EST",
+  "checked_at_utc": "2026-12-20T05:38:29+00:00",
+  "status": "LIVE_FORWARD_ACTIVE",
+  "latest_closed_nyse_date": "2026-12-18",
   "first_eligible_live_open_et": "2026-12-18 09:30:00 EST",
   "estimated_first_comparison_date": "2026-12-24",
   "frozen_yaml_path": "D:\\DataMining\\qlib_engine\\configs\\phase4_low_turnover_frozen.yaml",
@@ -27,7 +27,7 @@
     "slippage_bps": 5.0
   },
   "timestamp_audit": {
-    "audited_at_et": "2026-12-18 11:24:00 EST",
+    "audited_at_et": "2026-12-20 00:38:29 EST",
     "timezone": "America/New_York (ET)",
     "phase41_yaml_freeze_et": "2026-12-17 09:38:15 EST",
     "phase42_manifest_freeze_et": "2026-12-17 10:45:03 EST",
@@ -59,7 +59,7 @@
       "config_sha256": "e99d839a2b41287ae410b2008bdfce8d7c51e162e9c4334379b3d662a53238b7",
       "factor_set_sha256": "c34b6c67d34e6703a7846a4f325f529b4e92341f78902f0fb27492fb982dfd34",
       "freeze_ts_et": "2026-12-18 06:39:38 EST",
-      "prediction_ts_et": "2026-12-18 06:42:50 EST",
+      "prediction_ts_et": "2026-12-19 02:12:06 EST",
       "pretrade_snapshot_file": "D:\\DataMining\\data\\qlib\\forward_control\\live_pretrade_for_2026-12-18_ctl_orig_base32.json",
       "daily_ledger_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_ctl_orig_base32.jsonl",
       "ledger_corrections_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_corrections_ctl_orig_base32.jsonl",
@@ -77,12 +77,12 @@
         "first_eligible_exec_date": "2026-12-18"
       },
       "first_eligible_exec_date": "2026-12-18",
-      "first_valid_exec_date": null,
-      "live_status": "PRETRADE_LOCKED_AWAITING_2026-12-18_OPEN",
-      "live_elapsed_trading_days": 0,
+      "first_valid_exec_date": "2026-12-18",
+      "live_status": "LIVE_ACTIVE",
+      "live_elapsed_trading_days": 1,
       "completed_holding_periods": 0,
-      "live_net_return": null,
-      "live_spy_return": null,
+      "live_net_return": 0.014338,
+      "live_spy_return": 0.013013,
       "next_rebalance_status": null,
       "planned_holdings_count": 10,
       "planned_invested_weight": 0.8,
@@ -106,7 +106,31 @@
         "RDDT": 0.1,
         "NEM": 0.1
       },
-      "live_scoring": null
+      "live_scoring": {
+        "first_valid_exec_date": "2026-12-18",
+        "latest_marked_date": "2026-12-18",
+        "elapsed_trading_days": 1,
+        "completed_holding_periods": 0,
+        "accumulated_net_return": 0.014338,
+        "spy_same_window_return": 0.013013,
+        "basket_net_return": 0.017922,
+        "cash_weight": 0.2007,
+        "holdings_count": 10,
+        "cum_cost_usd": 1193.26,
+        "unsettled_open_positions": 10,
+        "decomposition": {
+          "invested_weight": 0.8,
+          "cash_weight": 0.2,
+          "equity_sleeve_net_return": 0.017922,
+          "portfolio_net_return": 0.014338,
+          "spy_net_return": 0.013013,
+          "total_excess_vs_spy": 0.001325,
+          "cash_allocation_effect": -0.002603,
+          "stock_selection_contribution": 0.003927,
+          "pure_stock_alpha_unscaled": 0.004909,
+          "identity_err": 0.0
+        }
+      }
     },
     {
       "strategy_id": "ctl_orig_deepseek_pareto",
@@ -117,7 +141,7 @@
       "config_sha256": "270e5cb592d1cc0296aa1e42f9a6c7c81195d58f8e15637cf73eadfb877883c3",
       "factor_set_sha256": "d382526fe2ec8c4815c12be8926089f812850bfa687105dbdf95390d820dd517",
       "freeze_ts_et": "2026-12-18 06:39:38 EST",
-      "prediction_ts_et": "2026-12-18 06:42:50 EST",
+      "prediction_ts_et": "2026-12-19 02:12:06 EST",
       "pretrade_snapshot_file": "D:\\DataMining\\data\\qlib\\forward_control\\live_pretrade_for_2026-12-18_ctl_orig_deepseek_pareto.json",
       "daily_ledger_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_ctl_orig_deepseek_pareto.jsonl",
       "ledger_corrections_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_corrections_ctl_orig_deepseek_pareto.jsonl",
@@ -135,12 +159,12 @@
         "first_eligible_exec_date": "2026-12-18"
       },
       "first_eligible_exec_date": "2026-12-18",
-      "first_valid_exec_date": null,
-      "live_status": "PRETRADE_LOCKED_AWAITING_2026-12-18_OPEN",
-      "live_elapsed_trading_days": 0,
+      "first_valid_exec_date": "2026-12-18",
+      "live_status": "LIVE_ACTIVE",
+      "live_elapsed_trading_days": 1,
       "completed_holding_periods": 0,
-      "live_net_return": null,
-      "live_spy_return": null,
+      "live_net_return": 0.002879,
+      "live_spy_return": 0.013013,
       "next_rebalance_status": null,
       "planned_holdings_count": 10,
       "planned_invested_weight": 0.900001,
@@ -165,7 +189,31 @@
         "IVZ": 0.1,
         "FOXA": 0.1
       },
-      "live_scoring": null
+      "live_scoring": {
+        "first_valid_exec_date": "2026-12-18",
+        "latest_marked_date": "2026-12-18",
+        "elapsed_trading_days": 1,
+        "completed_holding_periods": 0,
+        "accumulated_net_return": 0.002879,
+        "spy_same_window_return": 0.013013,
+        "basket_net_return": 0.003199,
+        "cash_weight": 0.1026,
+        "holdings_count": 10,
+        "cum_cost_usd": 1344.06,
+        "unsettled_open_positions": 10,
+        "decomposition": {
+          "invested_weight": 0.9,
+          "cash_weight": 0.1,
+          "equity_sleeve_net_return": 0.003199,
+          "portfolio_net_return": 0.002879,
+          "spy_net_return": 0.013013,
+          "total_excess_vs_spy": -0.010134,
+          "cash_allocation_effect": -0.001301,
+          "stock_selection_contribution": -0.008833,
+          "pure_stock_alpha_unscaled": -0.009815,
+          "identity_err": 0.0
+        }
+      }
     },
     {
       "strategy_id": "ctl_challenger_ensemble_deepseek",
@@ -176,7 +224,7 @@
       "config_sha256": "c2d99343a2888b8273f3a398fbcd40edfc5d3f59bf3c91e981e8b3b24ddafbac",
       "factor_set_sha256": "d382526fe2ec8c4815c12be8926089f812850bfa687105dbdf95390d820dd517",
       "freeze_ts_et": "2026-12-18 06:39:38 EST",
-      "prediction_ts_et": "2026-12-18 06:42:50 EST",
+      "prediction_ts_et": "2026-12-19 02:12:06 EST",
       "pretrade_snapshot_file": "D:\\DataMining\\data\\qlib\\forward_control\\live_pretrade_for_2026-12-18_ctl_challenger_ensemble_deepseek.json",
       "daily_ledger_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_ctl_challenger_ensemble_deepseek.jsonl",
       "ledger_corrections_file": "D:\\DataMining\\data\\qlib\\forward_control\\daily_ledger_corrections_ctl_challenger_ensemble_deepseek.jsonl",
@@ -194,12 +242,12 @@
         "first_eligible_exec_date": "2026-12-18"
       },
       "first_eligible_exec_date": "2026-12-18",
-      "first_valid_exec_date": null,
-      "live_status": "PRETRADE_LOCKED_AWAITING_2026-12-18_OPEN",
-      "live_elapsed_trading_days": 0,
+      "first_valid_exec_date": "2026-12-18",
+      "live_status": "LIVE_ACTIVE",
+      "live_elapsed_trading_days": 1,
       "completed_holding_periods": 0,
-      "live_net_return": null,
-      "live_spy_return": null,
+      "live_net_return": 0.010168,
+      "live_spy_return": 0.013013,
       "next_rebalance_status": null,
       "planned_holdings_count": 10,
       "planned_invested_weight": 0.9,
@@ -223,53 +271,102 @@
         "WSM": 0.1,
         "NEM": 0.1
       },
-      "live_scoring": null
+      "live_scoring": {
+        "first_valid_exec_date": "2026-12-18",
+        "latest_marked_date": "2026-12-18",
+        "elapsed_trading_days": 1,
+        "completed_holding_periods": 0,
+        "accumulated_net_return": 0.010168,
+        "spy_same_window_return": 0.013013,
+        "basket_net_return": 0.011298,
+        "cash_weight": 0.1037,
+        "holdings_count": 10,
+        "cum_cost_usd": 1341.25,
+        "unsettled_open_positions": 10,
+        "decomposition": {
+          "invested_weight": 0.9,
+          "cash_weight": 0.1,
+          "equity_sleeve_net_return": 0.011298,
+          "portfolio_net_return": 0.010168,
+          "spy_net_return": 0.013013,
+          "total_excess_vs_spy": -0.002845,
+          "cash_allocation_effect": -0.001301,
+          "stock_selection_contribution": -0.001544,
+          "pure_stock_alpha_unscaled": -0.001716,
+          "identity_err": 0.0
+        }
+      }
     }
   ],
   "data_quality_notes": [],
   "common_window_comparison": {
-    "status": "AWAITING_COMMON_LIVE_DAYS",
-    "common_trading_days": 0,
-    "common_start_date": null,
-    "common_end_date": null,
-    "strategies": {}
+    "status": "ACTIVE_COMMON_WINDOW",
+    "common_trading_days": 1,
+    "common_start_date": "2026-12-18",
+    "common_end_date": "2026-12-18",
+    "strategies": {
+      "ctl_orig_base32": {
+        "common_net_return": 0.014338,
+        "common_spy_return": 0.013013,
+        "common_excess_vs_spy": 0.001325,
+        "avg_cash_weight": 0.2007,
+        "completed_holding_periods": 0
+      },
+      "ctl_orig_deepseek_pareto": {
+        "common_net_return": 0.002879,
+        "common_spy_return": 0.013013,
+        "common_excess_vs_spy": -0.010134,
+        "avg_cash_weight": 0.1026,
+        "completed_holding_periods": 0
+      },
+      "ctl_challenger_ensemble_deepseek": {
+        "common_net_return": 0.010168,
+        "common_spy_return": 0.013013,
+        "common_excess_vs_spy": -0.002845,
+        "avg_cash_weight": 0.1037,
+        "completed_holding_periods": 0
+      }
+    }
   },
   "first_5d_holding_comparison": {
     "ready": false,
     "target_holding_days": 5,
-    "common_days_elapsed": 0,
-    "remaining_common_days": 5,
+    "common_days_elapsed": 1,
+    "remaining_common_days": 4,
     "estimated_first_comparison_date": "2026-12-24",
-    "window": null,
+    "window": [
+      "2026-12-18",
+      "2026-12-18"
+    ],
     "progress": [
       {
         "strategy_id": "ctl_orig_base32",
         "short_label": "Original Base32 (control)",
-        "first_valid_exec_date": null,
+        "first_valid_exec_date": "2026-12-18",
         "first_eligible_exec_date": "2026-12-18",
-        "elapsed_live_days": 0,
+        "elapsed_live_days": 1,
         "completed_holding_periods": 0,
-        "pending_days_in_first_period": 5,
+        "pending_days_in_first_period": 4,
         "status": "PENDING_FIRST_5D_PERIOD"
       },
       {
         "strategy_id": "ctl_orig_deepseek_pareto",
         "short_label": "Original DeepSeek-enhanced (control)",
-        "first_valid_exec_date": null,
+        "first_valid_exec_date": "2026-12-18",
         "first_eligible_exec_date": "2026-12-18",
-        "elapsed_live_days": 0,
+        "elapsed_live_days": 1,
         "completed_holding_periods": 0,
-        "pending_days_in_first_period": 5,
+        "pending_days_in_first_period": 4,
         "status": "PENDING_FIRST_5D_PERIOD"
       },
       {
         "strategy_id": "ctl_challenger_ensemble_deepseek",
         "short_label": "Ensemble + DeepSeek (control)",
-        "first_valid_exec_date": null,
+        "first_valid_exec_date": "2026-12-18",
         "first_eligible_exec_date": "2026-12-18",
-        "elapsed_live_days": 0,
+        "elapsed_live_days": 1,
         "completed_holding_periods": 0,
-        "pending_days_in_first_period": 5,
+        "pending_days_in_first_period": 4,
         "status": "PENDING_FIRST_5D_PERIOD"
       }
     ],
@@ -283,14 +380,14 @@
     "log_file": "D:\\DataMining\\data\\qlib\\forward_shadow\\daily_scheduler.log",
     "runs_jsonl": "D:\\DataMining\\data\\qlib\\forward_shadow\\scheduler_runs.jsonl",
     "last_run": {
-      "run_id": "fwd_20261218_162145_e467d9",
-      "trigger": "cli_check",
-      "started_at_et": "2026-12-18 11:21:45 EST",
+      "run_id": "fwd_20261220_053312_4541d3",
+      "trigger": "windows_scheduler",
+      "started_at_et": "2026-12-20 00:33:12 EST",
       "status": "OK_DEDUP_NOOP",
       "skip_reason": null,
       "retrained": false,
       "llm_calls": 0,
-      "expected_closed_session": "2026-12-17",
+      "expected_closed_session": "2026-12-18",
       "bar_sync": {
         "updated": false,
         "new_dates": [],
@@ -299,7 +396,7 @@
         "held_back": []
       },
       "data_completeness": {
-        "target_date": "2026-12-17",
+        "target_date": "2026-12-18",
         "active_total": 503,
         "active_present": 503,
         "coverage_ratio": 1.0,
@@ -315,115 +412,11 @@
       },
       "attribution": "OK",
       "control": "OK",
-      "finished_at_et": "2026-12-18 11:22:22 EST",
-      "runtime_s": 37.16
+      "reconciliation": "OK",
+      "finished_at_et": "2026-12-20 00:33:52 EST",
+      "runtime_s": 40.9
     },
     "recent_runs": [
-      {
-        "run_id": "fwd_20261218_100758_7b1be3",
-        "trigger": "cli",
-        "started_at_et": "2026-12-18 05:07:58 EST",
-        "status": "OK_DEDUP_NOOP",
-        "skip_reason": null,
-        "retrained": false,
-        "llm_calls": 0,
-        "expected_closed_session": "2026-12-17",
-        "bar_sync": {
-          "updated": false,
-          "new_dates": [],
-          "new_rows": 0,
-          "revised_bars": [],
-          "held_back": []
-        },
-        "data_completeness": {
-          "target_date": "2026-12-17",
-          "active_total": 503,
-          "active_present": 503,
-          "coverage_ratio": 1.0,
-          "spy_present": true,
-          "complete": true
-        },
-        "qlib_synced": true,
-        "inference": {
-          "status": "DEDUP_UP_TO_DATE",
-          "inferred_days": 0,
-          "retrained": false,
-          "llm_calls": 0
-        },
-        "attribution": "OK",
-        "finished_at_et": "2026-12-18 05:08:21 EST",
-        "runtime_s": 23.52
-      },
-      {
-        "run_id": "fwd_20261218_103718_081997",
-        "trigger": "cli",
-        "started_at_et": "2026-12-18 05:37:18 EST",
-        "status": "OK_DEDUP_NOOP",
-        "skip_reason": null,
-        "retrained": false,
-        "llm_calls": 0,
-        "expected_closed_session": "2026-12-17",
-        "bar_sync": {
-          "updated": false,
-          "new_dates": [],
-          "new_rows": 0,
-          "revised_bars": [],
-          "held_back": []
-        },
-        "data_completeness": {
-          "target_date": "2026-12-17",
-          "active_total": 503,
-          "active_present": 503,
-          "coverage_ratio": 1.0,
-          "spy_present": true,
-          "complete": true
-        },
-        "qlib_synced": true,
-        "inference": {
-          "status": "DEDUP_UP_TO_DATE",
-          "inferred_days": 0,
-          "retrained": false,
-          "llm_calls": 0
-        },
-        "attribution": "OK",
-        "finished_at_et": "2026-12-18 05:38:18 EST",
-        "runtime_s": 59.58
-      },
-      {
-        "run_id": "fwd_20261218_110144_f43ce6",
-        "trigger": "windows_scheduler",
-        "started_at_et": "2026-12-18 06:01:44 EST",
-        "status": "OK_DEDUP_NOOP",
-        "skip_reason": null,
-        "retrained": false,
-        "llm_calls": 0,
-        "expected_closed_session": "2026-12-17",
-        "bar_sync": {
-          "updated": false,
-          "new_dates": [],
-          "new_rows": 0,
-          "revised_bars": [],
-          "held_back": []
-        },
-        "data_completeness": {
-          "target_date": "2026-12-17",
-          "active_total": 503,
-          "active_present": 503,
-          "coverage_ratio": 1.0,
-          "spy_present": true,
-          "complete": true
-        },
-        "qlib_synced": true,
-        "inference": {
-          "status": "DEDUP_UP_TO_DATE",
-          "inferred_days": 0,
-          "retrained": false,
-          "llm_calls": 0
-        },
-        "attribution": "OK",
-        "finished_at_et": "2026-12-18 06:02:07 EST",
-        "runtime_s": 22.66
-      },
       {
         "run_id": "fwd_20261218_114728_7799c7",
         "trigger": "windows_scheduler",
@@ -495,6 +488,117 @@
         "control": "OK",
         "finished_at_et": "2026-12-18 11:22:22 EST",
         "runtime_s": 37.16
+      },
+      {
+        "run_id": "fwd_20261218_162328_b27a01",
+        "trigger": "windows_scheduler",
+        "started_at_et": "2026-12-18 11:23:28 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-17",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-17",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "control": "OK",
+        "finished_at_et": "2026-12-18 11:24:06 EST",
+        "runtime_s": 37.31
+      },
+      {
+        "run_id": "fwd_20261219_034410_275a05",
+        "trigger": "live_update_post_close",
+        "started_at_et": "2026-12-18 22:44:10 EST",
+        "status": "OK_UPDATED",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-18",
+        "bar_sync": {
+          "updated": true,
+          "new_dates": [
+            "2026-12-18"
+          ],
+          "new_rows": 504,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-18",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "INFERRED_OK",
+          "inferred_days": 1,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "control": "OK",
+        "finished_at_et": "2026-12-19 02:12:20 EST",
+        "runtime_s": 12489.83
+      },
+      {
+        "run_id": "fwd_20261220_053312_4541d3",
+        "trigger": "windows_scheduler",
+        "started_at_et": "2026-12-20 00:33:12 EST",
+        "status": "OK_DEDUP_NOOP",
+        "skip_reason": null,
+        "retrained": false,
+        "llm_calls": 0,
+        "expected_closed_session": "2026-12-18",
+        "bar_sync": {
+          "updated": false,
+          "new_dates": [],
+          "new_rows": 0,
+          "revised_bars": [],
+          "held_back": []
+        },
+        "data_completeness": {
+          "target_date": "2026-12-18",
+          "active_total": 503,
+          "active_present": 503,
+          "coverage_ratio": 1.0,
+          "spy_present": true,
+          "complete": true
+        },
+        "qlib_synced": true,
+        "inference": {
+          "status": "DEDUP_UP_TO_DATE",
+          "inferred_days": 0,
+          "retrained": false,
+          "llm_calls": 0
+        },
+        "attribution": "OK",
+        "control": "OK",
+        "reconciliation": "OK",
+        "finished_at_et": "2026-12-20 00:33:52 EST",
+        "runtime_s": 40.9
       }
     ]
   },

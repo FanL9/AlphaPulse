@@ -21,6 +21,7 @@ log = logging.getLogger("ops.jobs")
 KEEP_FREE_GB = float(os.getenv("ALPHAPULSE_KEEP_FREE_GB", "1.0"))
 POLL_S = 3.0
 SAMPLE_S = 1.0
+HEARTBEAT_S = 30.0
 
 
 class JobCancelled(RuntimeError):
@@ -106,8 +107,12 @@ def _wait_for_memory(job: Job, need: float, wait_s: float, proceed: bool) -> Non
 
 
 def _sample(job: Job, stop: threading.Event) -> None:
-    start, saved = store.tree_rss_gb(os.getpid()), 0.0
+    """Highest memory use, and a heartbeat for readers on another host."""
+    start, saved, beat = store.tree_rss_gb(os.getpid()), 0.0, time.monotonic()
     while not stop.wait(SAMPLE_S):
+        if time.monotonic() - beat > HEARTBEAT_S:
+            beat = time.monotonic()
+            job._write()
         job.peak_gb = max(job.peak_gb, store.tree_rss_gb(os.getpid()) - start)
         if job.peak_gb > saved + 0.1:
             saved = job.peak_gb
@@ -128,7 +133,7 @@ def track(kind: str, label: str, *, need_gb: float = 0.0, link: str = "", wait_s
             except sqlite3.Error as exc:
                 log.warning("job registry not available, running untracked: %s", exc)
                 job.id = None
-        if job.id is not None and need > 0:
+        if job.id is not None:
             sampler = threading.Thread(target=_sample, args=(job, stop), daemon=True, name=f"job-{job.id}")
             sampler.start()
         yield job

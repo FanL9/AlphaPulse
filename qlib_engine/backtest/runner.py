@@ -196,8 +196,12 @@ def run_qlib_backtest(
     signal_panel_override: pd.DataFrame | None = None,
     preloaded_matrices: tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame] | None = None,
     preloaded_uni_provider: Any = None,
+    strategy_hook: Any = None,
 ) -> QlibBacktestOutput:
-    """Execute a complete native Qlib backtest for the supplied `ExperimentConfig`."""
+    """Execute a complete native Qlib backtest for the supplied `ExperimentConfig`.
+
+    `strategy_hook(strategy)` is called once before the run; the future-data check uses it (backtest/evidence.py).
+    """
     uri_str = ensure_qlib_initialized(provider_uri=provider_uri)
     manifest = load_manifest(Path(uri_str) / "meta" / "dataset_manifest.json") or {}
 
@@ -279,6 +283,9 @@ def run_qlib_backtest(
         factor_matrix=factor_wide,
         members_fn=uni_provider.members_on if hasattr(uni_provider, "members_on") else None,
     )
+
+    if strategy_hook is not None:
+        strategy_hook(strategy)
 
     executor = AuditingSimulatorExecutor(
         time_per_step="day",

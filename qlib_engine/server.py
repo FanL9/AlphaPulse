@@ -16,7 +16,8 @@ from typing import Any
 
 import yaml
 from ops import store as ops_store
-from ops.jobs import queue, track
+from ops.http_guard import SameOriginOnly, safe_id
+from ops.jobs import JobCancelled, queue, track
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
@@ -36,7 +37,7 @@ from qlib_engine.workflow.experiment import (
     run_recorded_experiment,
 )
 from qlib_engine.workflow.robust import RobustRequest, get_robust, list_robust, plan, run_robust
-from qlib_engine.workflow.schema import BacktestConfig, ExperimentConfig, SignalConfig, StrategyConfig
+from qlib_engine.workflow.schema import BacktestConfig, ExperimentConfig, SignalConfig, StrategyConfig, check_inputs
 
 
 def _exit_with_parent(pid: int) -> None:
@@ -68,6 +69,7 @@ async def _lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="AlphaPulse Qlib Research Engine (Internal)", version="1.0.0", lifespan=_lifespan)
+app.add_middleware(SameOriginOnly)
 
 # Qlib's singleton global state is safest with serialized backtest execution in a single worker thread
 _EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="qlib-worker")
@@ -92,6 +94,8 @@ def _update_job(job_id: str, **patch: Any) -> None:
 
 
 def _load_job(job_id: str) -> dict[str, Any] | None:
+    if not safe_id(job_id):
+        return None
     with _JOBS_LOCK:
         if job_id in _JOBS:
             return dict(_JOBS[job_id])
@@ -124,6 +128,8 @@ def _submit(kind: str, label: str, need_gb: float, work, *, cancellable: bool = 
                 res = work(say, job)
                 job.result(run_id=res.get("run_id"), id=res.get("id"))
             _update_job(job_id, status="completed", progress=100, run_id=res.get("run_id"), result_id=res.get("id"), metrics=res.get("metrics"), log_msg="Finished")
+        except JobCancelled as exc:
+            _update_job(job_id, status="cancelled", log_msg=str(exc))
         except Exception as exc:
             _update_job(job_id, status="failed", error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc(), log_msg=f"Failed: {exc}")
 
@@ -180,10 +186,10 @@ def _payload_to_config(req: RunPayload) -> ExperimentConfig:
         raw = yaml.safe_load(req.yaml_config)
         if not isinstance(raw, dict):
             raise ValueError("yaml_config must parse into a YAML mapping.")
-        return ExperimentConfig.model_validate(raw)
+        return check_inputs(ExperimentConfig.model_validate(raw))
 
     default_name = req.run_name or f"{req.universe}_{req.model_id.replace('|', '_')}_{req.strategy}_k{req.top_k}"
-    return ExperimentConfig(
+    return check_inputs(ExperimentConfig(
         experiment_name=req.experiment_name,
         run_name=default_name,
         description=req.description,
@@ -222,7 +228,7 @@ def _payload_to_config(req: RunPayload) -> ExperimentConfig:
             signal_shift_days=req.signal_shift_days,
         ),
         tags=req.tags,
-    )
+    ))
 
 
 @app.get("/health")
@@ -369,6 +375,8 @@ def experiments_compare(req: ComparePayload) -> dict[str, Any]:
 
 @app.post("/internal/experiments/{run_id}/reproduce")
 def experiment_reproduce(run_id: str) -> dict[str, Any]:
+    if not safe_id(run_id):
+        raise HTTPException(status_code=404, detail="Unknown run.")
     job_id = _submit(
         "backtest", f"Repeat of backtest {run_id[:8]}", BACKTEST_GB["sp500_pit"],
         lambda say, _job: reproduce_experiment(run_id, progress_cb=say, evidence=True), reproduced_from=run_id,

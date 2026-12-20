@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import psutil
-from fastapi import APIRouter, Body, HTTPException, Query
+from fastapi import APIRouter, Body, HTTPException
 
 from backend.research_client import call_qlib
 from data_pipeline.monitor import CONTROL, Monitor, preopen_status
@@ -37,8 +37,7 @@ def _read(path: Path) -> dict[str, Any] | None:
 
 def _memory() -> dict[str, float]:
     vm = psutil.virtual_memory()
-    with store.connect(write=True) as con:
-        store.reap(con)
+    with store.connect() as con:
         promised = store.promised_gb(con)
     return {"total_gb": round(vm.total / 1024**3, 1), "free_gb": round(vm.available / 1024**3, 1), "promised_gb": round(promised, 1), "keep_free_gb": KEEP_FREE_GB}
 
@@ -59,7 +58,8 @@ def ops_check() -> dict[str, Any]:
     """Run the health check now."""
     if monitor is None:
         raise HTTPException(503, "The monitor is not running.")
-    monitor.check()
+    if monitor.check():           # something new: look again at once instead of waiting for the next round
+        monitor.check()
     return ops_summary()
 
 
@@ -107,14 +107,14 @@ def _strategies(preopen: dict[str, Any] | None) -> list[dict[str, Any]]:
         for group, key, folder in (("frozen", sid, FORWARD), ("control", f"ctl_{sid}", CONTROL)):
             s = by_id.get(key) or {}
             r = s.get("result") or {}
-            row[group] = {"days": s.get("recorded_days", 0), "net_return": r.get("net_return"), "spy_return": r.get("benchmark_return"), "excess_return": r.get("excess_return"),
+            row[group] = {"days": s.get("recorded_days", 0), "net_return": r.get("net_return"), "spy_return": r.get("spy_return"), "excess_return": r.get("excess_return"),
                           "orders": _latest_orders(folder, key), "preopen": due.get(key)}
         out.append(row)
     return out
 
 
 @router.get("/overview")
-def ops_overview(history: int = Query(20, ge=0, le=100)) -> dict[str, Any]:
+def ops_overview() -> dict[str, Any]:
     """Everything the start page shows about the running system. Reads saved files only."""
     try:
         preopen = preopen_status()

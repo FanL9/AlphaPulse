@@ -105,7 +105,7 @@ window.Ops = (function () {
       const [c, label] = JOB[j.status] || ["neutral", j.status], on = ACTIVE.includes(j.status);
       const note = j.error || (on ? j.message : "");
       return `<div class="ops-row"><div class="ops-main">
-        <div class="ops-title"><b>${esc(j.label)}</b><span class="pill ${c}">${label}</span></div>
+        <div class="ops-title"><b>${esc(j.label)}</b><span class="pill ${c}">${esc(label)}</span></div>
         ${note ? `<p class="small ${j.status === "failed" ? "down" : "muted"}">${esc(note)}</p>` : ""}
         ${j.status === "running" && j.progress > 0 ? `<div class="rl-progress"><div style="width:${Number(j.progress)}%"></div></div>` : ""}
         <p class="small muted">${when(j.created)} · ${span(j.elapsed_s)}${j.peak_gb ? ` · up to ${num(j.peak_gb, 1)} GB` : ""}</p></div>

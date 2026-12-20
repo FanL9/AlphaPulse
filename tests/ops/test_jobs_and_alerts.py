@@ -132,7 +132,7 @@ def test_alert_lifecycle():
 def test_health_problem_needs_two_rounds(monkeypatch):
     rows = [{"check": "Updater", "status": "FAIL", "detail": "old heartbeat"}, {"check": "Qlib engine (optional)", "status": "WARN", "detail": "off"}]
     monkeypatch.setattr(M.H, "run", lambda loc: rows)
-    monkeypatch.setattr(M, "preopen_status", lambda *a: {})
+    monkeypatch.setattr(M, "preopen_status", lambda *a, **k: {})
     monkeypatch.setattr(M, "_preopen_alerts", lambda *a: [])
     m = M.Monitor("x")
     assert m.check() and not store.list_alerts()["open"]                            # could be a restart
@@ -180,11 +180,105 @@ def test_preopen_evidence(tmp_path, monkeypatch):
     assert all(s["due"] and not s["in_time"] for s in st["strategies"])             # saved after the bell does not count
 
 
-@pytest.mark.parametrize("opened,severity", [(False, "warn"), (True, "error")])
-def test_preopen_alert_text(monkeypatch, opened, severity):
-    monkeypatch.setattr(M, "preopen_status", lambda now: {"session": "2026-12-28", "opened": opened, "strategies": [{"strategy_id": "s", "due": True, "in_time": False}]})
-    a = M._preopen_alerts(datetime(2026, 12, 28, 10 if opened else 8, tzinfo=NY_TZ))
-    assert a[0]["severity"] == severity
+def test_missed_rebalance_stays_until_the_next_one(tmp_path, monkeypatch):
+    frozen, control = tmp_path / "f", tmp_path / "c"
+    _preopen(tmp_path, monkeypatch, "2026-12-21T10:00")                                   # writes the two reports
+    real = M.preopen_status
+    monkeypatch.setattr(M, "preopen_status", lambda now=None, day=None: real(now, frozen / "rep.json", control / "rep.json", day))
+    for sid, d in (("s", frozen), ("ctl_s", control)):                                    # the first rebalance was fine
+        _saved(d, "2026-12-18", sid, "2026-12-17T17:20")
+
+    def alerts(t):
+        return [(a["key"], a["severity"]) for a in M._preopen_alerts(datetime.fromisoformat(t).replace(tzinfo=NY_TZ))]
+
+    assert alerts("2026-12-22T12:00") == [] and alerts("2026-12-24T17:30") == []
+    assert alerts("2026-12-28T08:00") == [("preopen:2026-12-28", "warn")]                  # still time to act
+    for later in ("2026-12-28T10:00", "2026-12-28T17:05", "2026-12-29T23:00", "2026-12-31T12:00"):
+        assert alerts(later) == [("preopen:2026-12-28", "error")], later                    # not "solved" in the evening
+    for sid, d in (("s", frozen), ("ctl_s", control)):
+        _saved(d, "2027-01-05", sid, "2027-01-04T17:20")
+    assert alerts("2027-01-05T10:00") == []
+
+
+def _saved(folder, day, sid, written):
+    import os
+    f = folder / f"rebalance_for_{day}_{sid}.json"
+    f.write_text("{}")
+    ts = datetime.fromisoformat(written).replace(tzinfo=NY_TZ).timestamp()
+    os.utime(f, (ts, ts))
+
+
+def _row(check, status, behind=0):
+    return {"check": check, "status": status, "detail": "d", "only_behind": behind}
+
+
+def test_being_behind_is_not_called_a_price_difference():
+    evening, night = (datetime(2026, 12, 21, h, 30, tzinfo=NY_TZ) for h in (17, 22))
+    late = [_row("Price reconciliation", "WARN", 1)]
+    assert M._health_alerts(late, [], evening) == []                                      # the daily jobs are still to come
+    a = M._health_alerts(late, [], night)[0]
+    assert a["title"] == "Price reconciliation: 1 trading day behind" and "differ" not in a["title"]
+    assert M._health_alerts(late, [{"kind": "daily_update", "status": "running"}], night) == []
+    assert M._health_alerts([_row("Price reconciliation", "FAIL")], [], evening)[0]["title"] == "Lake, Qlib and ledger prices differ"
+
+
+def test_check_now_shows_a_new_problem_at_once(monkeypatch):
+    from backend import ops_routes
+    monkeypatch.setattr(M.H, "run", lambda loc: [_row("Frozen files", "FAIL")])
+    monkeypatch.setattr(M, "preopen_status", lambda *a, **k: {})
+    monkeypatch.setattr(M, "_preopen_alerts", lambda *a: [])
+    monkeypatch.setattr(ops_routes, "monitor", M.Monitor("x"))
+    assert [a["title"] for a in ops_routes.ops_check()["alerts"]["open"]] == ["A frozen strategy file changed"]
+
+
+def test_old_notes_about_former_members_are_not_an_alert(monkeypatch, tmp_path):
+    import json
+
+    import pandas as pd
+    rep = {"run_at": "2026-12-19T03:44:07Z", "issues": [
+        {"severity": "WARNING", "entity": "FRC (OLD)", "sample_date": "2026-12-10", "message": "penny stock jump"},
+        {"severity": "WARNING", "entity": "AAA (NOW)", "sample_date": "2013-05-02", "message": "old"},
+        {"severity": "INFO", "entity": "x", "sample_date": None, "message": "i"}]}
+    path = tmp_path / "data" / "lake" / "reports" / "dq_latest.json"
+    path.parent.mkdir(parents=True)
+    monkeypatch.setattr(M.H, "ROOT", tmp_path)
+    members = pd.DataFrame({"security_id": ["OLD", "NOW"], "effective_from": ["2019-01-02", "2010-01-01"], "effective_to": ["2023-05-04", None]})
+    monkeypatch.setattr(M.H, "LakehouseCatalog", lambda: type("C", (), {"query_df": lambda self, q: members.copy()})())
+    path.write_text(json.dumps(rep))
+    assert M.H._quality_notes() == (2, [])
+    rep["issues"].append({"severity": "WARNING", "entity": "AAA (NOW)", "sample_date": "2026-12-15", "message": "Extreme return"})
+    path.write_text(json.dumps(rep))
+    assert M.H._quality_notes()[1] == ["AAA (NOW) 2026-12-15: Extreme return"]
+
+
+def test_several_processes_ask_for_memory_at_the_same_time(tmp_path):
+    """Eight processes, room for two."""
+    code = ("import sys, time; from ops import store; store.free_gb = lambda: 7.0\n"
+            "j = store.create_job('k', 'x'); store.update_job(j, need_gb=3.0); time.sleep(max(0, float(sys.argv[1]) - time.time()))\n"
+            "print(store.try_admit(j, 3.0, 1.0)[0], flush=True); time.sleep(float(sys.argv[2]))")
+    start = time.time() + 2.5
+    procs = [subprocess.Popen([sys.executable, "-c", code, str(start), "4"], stdout=subprocess.PIPE, text=True) for _ in range(8)]
+    assert sum(p.communicate(timeout=40)[0].strip() == "True" for p in procs) == 2
+
+
+def test_jobs_of_another_host_live_by_their_heartbeat():
+    """Docker containers share the registry but not their process numbers."""
+    with store.connect(write=True) as con:
+        for jid, age in (("fresh", 10), ("silent", 999)):
+            con.execute("INSERT INTO jobs (id, kind, label, status, need_gb, peak_gb, pid, pid_started, host, created, updated) VALUES (?, 'k', 'x', 'running', 4, 1, 1, 1, 'other', ?, ?)", (jid, time.time() - age, time.time() - age))
+    assert (store.get_job("fresh")["status"], store.get_job("silent")["status"]) == ("running", "interrupted")
+    with store.connect() as con:
+        assert store.promised_gb(con) == pytest.approx(3.0)
+
+
+def test_registry_of_the_first_version_is_upgraded(tmp_path, monkeypatch):
+    import sqlite3
+    old = tmp_path / "old.db"
+    monkeypatch.setenv("ALPHAPULSE_OPS_DB", str(old))
+    con = sqlite3.connect(old)
+    con.executescript(store._SCHEMA.replace(" host TEXT,", ""))
+    con.close()
+    assert store.get_job(store.create_job("k", "x"))["status"] == "queued"
 
 
 def test_api(monkeypatch):
@@ -200,7 +294,10 @@ def test_api(monkeypatch):
     assert c.get("/api/ops/summary").json()["unread"] == 0
     assert c.post(f"/api/ops/jobs/{jid}/cancel").status_code == 200 and c.post(f"/api/ops/jobs/{jid}/cancel").status_code == 409
     assert c.get("/api/ops/jobs/nope").status_code == 404
-    assert len(c.get("/api/ops/overview").json()["strategies"]) == 3
+    rows = c.get("/api/ops/overview").json()["strategies"]
+    assert len(rows) == 3
+    for g in (r[k] for r in rows for k in ("frozen", "control")):
+        assert (g["net_return"] is None) == (g["spy_return"] is None)                     # both or neither
 
 
 def test_hidden_run_reports_a_crash_before_start(tmp_path):

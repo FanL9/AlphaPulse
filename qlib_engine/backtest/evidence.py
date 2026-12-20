@@ -1,22 +1,26 @@
 """What went into a backtest, whether its past decisions react to future data, and what became of its signals.
 
     fingerprints      SHA-256 of prices, signals, membership, settings and code, so a later run can be compared
-    causality         the backtest is run again up to a few rebalance days with every later price and signal
-                      replaced by noise; decisions up to that day must stay the same
+    causality         the backtest is run again up to a few rebalance days, the last one included, with every price
+                      and signal that was not known yet replaced by noise; earlier decisions must stay the same.
+                      What a strategy asks Qlib or the exchange for while it decides is covered as well
     trade checks      signal before trade, index membership on the signal day, fill price
     funnel            scored stock-days -> portfolio slots -> target positions -> positions held
 
-Not covered: how the predictions file was trained, errors in the vendor's prices, and days that were not sampled.
+Not covered: how the predictions file was trained, data a strategy loaded before the run (for example when its
+module was imported), errors in the vendor's prices, and days that were not sampled.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import platform
+import threading
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 
 import numpy as np
 import pandas as pd
@@ -143,10 +147,81 @@ def _noise(df: pd.DataFrame, first: pd.Timestamp, seed: int) -> pd.DataFrame:
     return out
 
 
-def _rerun(out: QlibBacktestOutput, provider: Any, cutoff: pd.Timestamp, factor: pd.DataFrame, noise: bool, seed: int) -> QlibBacktestOutput:
+def _name_noise(name: str, seed: int) -> float:
+    return 0.3 + 2.7 * (int(_digest(f"{seed}|{name}".encode())[:8], 16) / 0xFFFFFFFF)
+
+
+class _GuardedQuote:
+    """The exchange's quotes as a strategy may see them while it decides: no close, high, low or volume of a day that is not over."""
+
+    HIDDEN = ("$close", "$high", "$low", "$volume", "$vwap", "$change")
+
+    def __init__(self, quote: Any, first_unknown: pd.Timestamp, seed: int):
+        self._quote, self._first, self._seed = quote, first_unknown, seed
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._quote, name)
+
+    def get_data(self, stock_id: str, start_time: Any, end_time: Any, field: str, method: str | None = None) -> Any:
+        got = self._quote.get_data(stock_id, start_time, end_time, field, method)
+        if got is None or field not in self.HIDDEN or pd.Timestamp(end_time).normalize() < self._first:
+            return got
+        return got * _name_noise(stock_id, self._seed)
+
+
+@contextmanager
+def _hidden_future(first_unknown: pd.Timestamp, hide_trading_day: bool, seed: int) -> Iterator[Callable[[Any], None]]:
+    """Yields a hook for run_qlib_backtest. While the strategy decides, D.features and the exchange return noise for
+    every day from `first_unknown` on. The simulator itself keeps the true prices, so fills are not touched. The exchange
+    only holds data up to the cutoff, so its quotes need hiding only when the trading day itself is not known yet."""
+    from qlib.data import D
+
+    qlib_data, deciding, thread = D._provider, [False], threading.get_ident()
+    true_features = qlib_data.features
+
+    def features(*args: Any, **kwargs: Any) -> pd.DataFrame:
+        df = true_features(*args, **kwargs)
+        if not deciding[0] or threading.get_ident() != thread or df.empty:
+            return df
+        days = pd.DatetimeIndex(df.index.get_level_values("datetime")).normalize()
+        late = days >= first_unknown
+        if late.any():
+            df = df.copy()
+            noise = np.random.default_rng(seed).uniform(0.3, 3.0, size=(int(late.sum()), df.shape[1]))
+            df.loc[late] = (df.loc[late] * noise).astype(df.dtypes)
+        return df
+
+    def hook(strategy: Any) -> None:
+        decide = strategy.generate_trade_decision
+
+        def guarded(*args: Any, **kwargs: Any) -> Any:
+            exchange = strategy.trade_exchange
+            quote = exchange.quote
+            exchange.quote, deciding[0] = _GuardedQuote(quote, first_unknown, seed) if hide_trading_day else quote, True
+            try:
+                return decide(*args, **kwargs)
+            finally:
+                exchange.quote, deciding[0] = quote, False
+
+        strategy.generate_trade_decision = guarded
+
+    qlib_data.features = features
+    try:
+        yield hook
+    finally:
+        del qlib_data.features
+
+
+def _rerun(out: QlibBacktestOutput, provider: Any, cutoff: pd.Timestamp | None, factor: pd.DataFrame, seed: int) -> QlibBacktestOutput:
+    """The same backtest up to `cutoff` with noise in place of what was not known yet; without a cutoff, an exact repeat."""
     cfg: ExperimentConfig = out.config.model_copy(deep=True)
-    cfg.backtest.end_time = f"{cutoff:%Y-%m-%d}"
-    first_unknown = cutoff if cfg.backtest.signal_shift_days > 0 else cutoff + pd.Timedelta(days=1)     # the close of the trading day itself is not known at its open
+    bc, noise = cfg.backtest, cutoff is not None
+    first_unknown = cutoff
+    if noise:
+        bc.end_time = f"{cutoff:%Y-%m-%d}"
+        # Nothing of the trading day is known at its open. Only a run that trades at the close on the same day's signal may use that close.
+        if bc.deal_price == "close" and bc.signal_shift_days == 0:
+            first_unknown = cutoff + pd.Timedelta(days=1)
     matrices, panel, prices = (out.close_matrix, out.open_matrix, factor), None, None
     if out.aligned_signal_df is not None:
         panel = out.aligned_signal_df[["date", "ticker", "raw_pred", "y"]].copy()
@@ -160,7 +235,11 @@ def _rerun(out: QlibBacktestOutput, provider: Any, cutoff: pd.Timestamp, factor:
             days = pd.to_datetime(prices["date"]).dt.tz_localize(None)
             late = days >= first_unknown
             prices.loc[late, "adjClose"] *= np.random.default_rng(seed).uniform(0.3, 3.0, size=int(late.sum()))
-    return run_qlib_backtest(cfg, signal_panel_override=panel, prices_df_override=prices, preloaded_matrices=matrices, preloaded_uni_provider=provider)
+    run = dict(signal_panel_override=panel, prices_df_override=prices, preloaded_matrices=matrices, preloaded_uni_provider=provider)
+    if not noise:
+        return run_qlib_backtest(cfg, **run)
+    with _hidden_future(first_unknown, first_unknown == cutoff, seed) as hook:
+        return run_qlib_backtest(cfg, strategy_hook=hook, **run)
 
 
 def causality(out: QlibBacktestOutput, provider: Any, factor: pd.DataFrame, samples: int = SAMPLES, progress: Callable[[int, int], None] | None = None) -> dict[str, Any]:
@@ -168,7 +247,8 @@ def causality(out: QlibBacktestOutput, provider: Any, factor: pd.DataFrame, samp
     days = [r["trade_date"] for r in out.rebalance_audit]
     if len(days) < 2:
         return {"status": "insufficient", "checks": [], "note": "Fewer than two rebalance days."}
-    picks = sorted({days[int(round(q * (len(days) - 1)))] for q in np.linspace(0, 1, samples + 2)[1:-1]})
+    picks = sorted({days[int(round(q * (len(days) - 1)))] for q in np.linspace(0, 1, samples + 1)[1:]})     # the last day too, or a late leak stays hidden
+    repeat: int | None = None
     checks: list[dict[str, Any]] = []
     for i, day in enumerate(picks):
         if progress:
@@ -176,10 +256,11 @@ def causality(out: QlibBacktestOutput, provider: Any, factor: pd.DataFrame, samp
         cutoff = pd.Timestamp(day)
         try:
             base = _decisions(out, day)
-            compared, n, examples = _differences(base, _decisions(_rerun(out, provider, cutoff, factor, True, 17 + i), day))
+            compared, n, examples = _differences(base, _decisions(_rerun(out, provider, cutoff, factor, 17 + i), day))
             check = {"cutoff": day, "compared_values": compared, "differences": n, "examples": examples, "status": "passed" if compared and not n else "insufficient" if not compared else "failed"}
-            if n:            # same input again: is it the future data, or a result that is not repeatable?
-                repeat = _differences(base, _decisions(_rerun(out, provider, cutoff, factor, False, 0), day))[1]
+            if n:            # an exact repeat tells future data from a result that is not repeatable
+                if repeat is None:
+                    repeat = _differences(_decisions(out, days[-1]), _decisions(_rerun(out, provider, None, factor, 0), days[-1]))[1]
                 check["differences_with_unchanged_input"] = repeat
                 check["status"] = "unstable" if repeat else "failed"
         except Exception as exc:                                                   # a check that cannot run is never a pass
@@ -199,7 +280,9 @@ def trade_checks(out: QlibBacktestOutput, provider: Any) -> dict[str, Any]:
     ref = out.open_matrix if bc.deal_price == "open" else out.close_matrix
     for o in out.executed_orders:
         name = f"{o['trade_date']} {o['side']} {o['ticker']}"
-        if o["signal_date"] > o["trade_date"] or (bc.signal_shift_days > 0 and o["signal_date"] == o["trade_date"]):
+        # a signal uses the close of its day, so only a fill at that close may carry the same date
+        same_day_ok = bc.deal_price == "close" and bc.signal_shift_days == 0
+        if o["signal_date"] > o["trade_date"] or (o["signal_date"] == o["trade_date"] and not same_day_ok):
             late.append(name)
         if has_members and o["side"] == "BUY" and o["ticker"] != bc.benchmark.upper():
             day = o["signal_date"]
@@ -217,7 +300,7 @@ def trade_checks(out: QlibBacktestOutput, provider: Any) -> dict[str, Any]:
     def row(title: str, bad: list[str], n: int) -> dict[str, Any]:
         return {"title": title, "checked": n, "violations": len(bad), "examples": bad[:EXAMPLES]}
     n = len(out.executed_orders)
-    return {"rows": [row("Signal is older than the trade", late, n),
+    return {"rows": [row("Signal was known when the order was filled", late, n),
                      row("Bought stock was in the universe on the signal day", outside, sum(o["side"] == "BUY" for o in out.executed_orders) if has_members else 0),
                      row(f"Fill is the {bc.deal_price} plus or minus slippage", price_off, priced)],
             "ok": not (late or outside or price_off)}
@@ -264,4 +347,4 @@ def build_evidence(out: QlibBacktestOutput, *, samples: int = SAMPLES, progress:
     status = "failed" if not trades["ok"] or cause["status"] == "failed" else cause["status"]
     return {"status": status, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "causality": cause, "trades": trades, "funnel": funnel(out),
             "fingerprints": fingerprints(out, provider),
-            "not_covered": ["How the predictions were trained (the file is taken as given)", "Errors in the vendor's prices or later corrections", "Rebalance days that were not sampled"]}
+            "not_covered": ["How the predictions were trained (the file is taken as given)", "Data a strategy loaded before the run started", "Errors in the vendor's prices or later corrections", "Rebalance days that were not sampled"]}

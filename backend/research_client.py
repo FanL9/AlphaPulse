@@ -12,6 +12,8 @@ from typing import Any
 import requests
 from fastapi import HTTPException
 
+from ops.http_guard import safe_id
+
 log = logging.getLogger("backend")
 # 8001 is the port inside docker-compose, which sets QLIB_ENGINE_URL itself.
 DEFAULT_QLIB_URL = "http://127.0.0.1:8002"
@@ -73,6 +75,8 @@ def call_qlib(
     payload: dict[str, Any] | None = None,
     timeout: float = 120.0,
 ) -> Any:
+    if not all(p == "" or safe_id(p) for p in path.split("/")):           # ids from a request are part of the path
+        raise HTTPException(status_code=404, detail="Not found.")
     url = f"{qlib_engine_url()}{path}"
 
     def send() -> requests.Response:

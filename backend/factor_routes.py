@@ -28,6 +28,7 @@ from factor_platform.lifecycle import FactorLifecycleManager
 from factor_platform.pit_panel import PITWidePanel, build_pit_panel
 from factor_platform.qlib_bridge import export_single_factor_signal, submit_to_qlib_backtest
 from factor_platform.registry import FactorRegistry, utc_now_iso
+from ops.http_guard import safe_id
 from ops.jobs import JobCancelled, NotEnoughMemory, queue, track
 
 router = APIRouter(prefix="/api/factors", tags=["Factor Lab (AI Factor Research Platform)"])
@@ -95,7 +96,7 @@ class StartMiningRequest(BaseModel):
     objectives: list[str] = Field(default_factory=lambda: list(C.DEFAULT_PARETO_OBJECTIVES))
     use_memory: bool = True
     use_ucb: bool = True
-    ablation_tag: str = Field("custom_run", max_length=40)
+    ablation_tag: str = Field("custom_run", pattern=r"^[A-Za-z0-9_-]{1,40}$")
     max_rounds: int = Field(6, ge=1, le=30)
     candidates_per_round: int = Field(5, ge=1, le=10)
     max_candidates: int = Field(30, ge=5, le=150)
@@ -641,7 +642,7 @@ def pause_mining_run(run_id: str) -> dict[str, Any]:
 def resume_mining_run(run_id: str) -> dict[str, Any]:
     reg = _registry()
     ckpt_p = reg.reports_dir / "mining_checkpoints" / f"{run_id}.json"
-    if not ckpt_p.exists():
+    if not safe_id(run_id) or not ckpt_p.exists():
         raise HTTPException(status_code=404, detail=f"Checkpoint for '{run_id}' not found")
     ckpt = json.loads(ckpt_p.read_text(encoding="utf-8"))
     cfg_dict = ckpt.get("config", {})

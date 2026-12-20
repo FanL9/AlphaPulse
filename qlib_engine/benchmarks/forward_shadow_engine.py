@@ -342,6 +342,22 @@ def decompose_equity_vs_cash(
     }
 
 
+def sleeve_return(day: dict[str, Any], prev_close: pd.Series, opening: pd.Series, close: pd.Series) -> float | None:
+    """Return of the stocks alone on one later day of the simulation trace: the old holdings from the close to the open,
+    then the new holdings from the open to the close, with the trading cost taken off the new holdings."""
+    def value(shares: dict[str, float], px: pd.Series) -> float:
+        return sum(n * float(px[t]) for t, n in shares.items())
+
+    old, new = day["before"], day["after"]
+    px_open = opening.fillna(prev_close)
+    overnight = value(old, px_open) / value(old, prev_close) if old else 1.0
+    if not new:
+        return overnight - 1.0 if old else None
+    start = value(new, px_open)
+    cost = sum(f["commission_usd"] + f["slippage_usd"] for f in day["fills"])
+    return overnight * ((value(new, close) - cost) / start) - 1.0
+
+
 def compute_common_window_comparison(strategy_curves: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     """Compare strategies with potentially different start dates strictly on their common live trading window."""
     date_sets: dict[str, set[str]] = {}
@@ -608,6 +624,9 @@ def _load_or_create_live_pretrade(
 
     if snap_path.exists():
         existing = json.loads(snap_path.read_text(encoding="utf-8"))
+        if existing.get("config_sha256") != config_sha256:
+            # The saved orders stay as they are; this says that today's configuration is not the one they were made with
+            log.error("%s: %s was saved with configuration %s, today's is %s", strategy_id, snap_path.name, str(existing.get("config_sha256"))[:12], config_sha256[:12])
         # Preserve existing verified snapshot unless newer closed signal arrived strictly before exec open
         if existing.get("signal_date", "") >= sig_str or cur_et >= exec_open_et:
             # Re-verify actual filesystem mtime on disk!
@@ -866,7 +885,9 @@ def run_audited_forward_shadow(control_defs: list[dict[str, Any]] | None = None)
                 log.warning("%s skipped initial fill: no executable opening prices on %s", sid, first_exec_date)
                 eligible_closed_dates = []
         if eligible_closed_dates and pretrade_doc["provenance"]["pretrade_valid"]:
+            trace: list[dict[str, Any]] = []
             live_sim = _simulate_forward_from_pretrade(
+                trace=trace,
                 target_weights=pretrade_doc["target_weights"],
                 signal_date=pd.Timestamp(pretrade_doc["signal_date"]),
                 exec_date=eligible_closed_dates[0],
@@ -894,17 +915,20 @@ def run_audited_forward_shadow(control_defs: list[dict[str, Any]] | None = None)
                 spy_nav_d = c_spy_d / max(o_spy0, 1e-6)
                 nav_d = 1.0 + float(pt["net_return"])
                 completed_hp = (idx_d + 1) // int(strat_cfg.rebalance_period)
+                # The target weight describes the portfolio until its first rebalance. From then on the average of the
+                # weights actually held is used. The exact split is in the attribution report (return_attribution.py).
+                held_weights = [1.0 - float(x["cash_weight"]) for x in live_sim["daily_mark_to_market"][: idx_d + 1]]
+                first_period = idx_d < int(strat_cfg.rebalance_period)
                 decomp_d = decompose_equity_vs_cash(
                     portfolio_net_return=float(pt["net_return"]),
-                    invested_weight=float(pretrade_doc["target_invested_weight"]),
+                    invested_weight=float(pretrade_doc["target_invested_weight"]) if first_period else float(np.mean(held_weights)),
                     spy_net_return=spy_nav_d - 1.0,
                 )
                 previous_basket_nav = basket_nav
-                if idx_d >= int(strat_cfg.rebalance_period):
-                    if live_sim["daily_mark_to_market"][idx_d - 1]["cash_weight"] < 1.0:
-                        prev_invested = 1.0 - live_sim["daily_mark_to_market"][idx_d - 1]["cash_weight"]
-                        daily_basket = (nav_d / prev_nav - 1.0) / prev_invested
-                        basket_nav *= 1.0 + daily_basket
+                if not first_period:
+                    today, before = pd.Timestamp(dt_str), pd.Timestamp(live_sim["daily_mark_to_market"][idx_d - 1]["date"])
+                    stocks = sleeve_return(trace[idx_d], close_wide.loc[:before].ffill().iloc[-1], open_wide.loc[today], close_wide.loc[:today].ffill().iloc[-1])
+                    basket_nav *= 1.0 + (stocks or 0.0)
                 else:
                     basket_nav = 1.0 + float(decomp_d["equity_sleeve_net_return"] or 0.0)
                 rebalance_due = idx_d > 0 and idx_d % int(strat_cfg.rebalance_period) == 0

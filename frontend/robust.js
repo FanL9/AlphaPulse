@@ -98,7 +98,8 @@ window.RobustLab = (function () {
         if ($("rb-root").offsetParent) location.hash = `#/research/robust/${j.result_id}`;       // do not pull the user away from another page
         return;
       }
-      if (j.status === "failed") { stop(/^JobCancelled/.test(j.error || "") ? "Stopped." : `<span class="error">${esc(j.error || "Unknown error")}</span>`); return; }
+      if (j.status === "cancelled") { stop("Stopped."); return; }
+      if (j.status === "failed") { stop(`<span class="error">${esc(j.error || "Unknown error")}</span>`); return; }
       box.innerHTML = `<span>${esc(j.message || "Waiting to start")}</span><div class="rl-progress"><div style="width:${Number(j.progress) || 0}%"></div></div>${j.can_cancel ? `<button type="button" class="btn-ghost small" data-cancel="${esc(j.job_id)}">Stop</button>` : ""}`;
       $("rb-run").disabled = true;
       st.timer = setTimeout(() => follow(jobId), 1500);
@@ -123,7 +124,7 @@ window.RobustLab = (function () {
         ${win ? `<p class="small">Best score: <b>${esc(setText(win.settings))}</b>. Starting settings: ${esc(setText(base.settings))}.</p>
         ${f && f.neighbours && win.index !== base.index ? `<p class="small">Settings one step away from the best (${f.neighbours}) ${P[f.status]}.</p>` : ""}
         <button type="button" class="btn-ghost" id="rb-use">Copy the best settings to the backtest form</button>` : ""}</div>
-      ${h ? `<div class="card gap-top"><div class="card-title"><span>Final check <span class="muted">${esc(r.holdout.join(" to "))}, not used for choosing</span></span></div>
+      ${h ? `<div class="card gap-top"><div class="card-title"><span>Final check <span class="muted">${esc(r.holdout.join(" to "))}, not used for choosing here, but seen in earlier research</span></span></div>
         <div class="table-wrap"><table class="table"><thead><tr><th></th><th class="num">Best score</th><th class="num">Starting settings</th></tr></thead><tbody>${o === "sharpe" ? "" : hrow(OBJ[o], o, (v) => score(o, v))}${hrow("Sharpe ratio", "sharpe", (v) => num(v, 2))}${hrow("Net return", "total_return", pct)}${hrow("Versus SPY", "excess_return_vs_spy", pct)}${hrow("Largest loss", "max_drawdown", pct)}${hrow("Turnover a year", "annualized_turnover", (v) => `${num(v, 1)}x`)}</tbody></table></div></div>` : ""}
       <div class="card gap-top"><div class="card-title"><span>${esc(r.objective_label)} by period</span></div>
         <div class="table-wrap"><table class="table"><thead><tr><th class="num">Rank</th><th>Settings</th>${r.periods.map(([a, b]) => `<th class="num" title="${esc(a)} to ${esc(b)}">${esc(fmtQuarter(a))} to ${esc(fmtQuarter(b))}</th>`).join("")}<th class="num">Median</th><th class="num">Worst</th><th class="num">Robust score</th></tr></thead><tbody>${rows}</tbody></table></div>

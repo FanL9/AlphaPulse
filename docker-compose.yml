@@ -52,6 +52,7 @@ services:
       QLIB_ENGINE_URL: ${QLIB_ENGINE_URL:-http://qlib-engine:8001}
       PIT_LAKE_ROOT: /app/data/lake
       RUN_UPDATER: "0"
+      ALPHAPULSE_OPS_DB: /ops/ops.db
     depends_on:
       mongo:
         condition: service_healthy
@@ -59,6 +60,10 @@ services:
         condition: service_healthy
     volumes:
       - ./data/lake:/app/data/lake
+      - ./data/qlib/benchmarks:/app/data/qlib/benchmarks:ro
+      - ./data/qlib/forward_shadow:/app/data/qlib/forward_shadow:ro
+      - ./data/qlib/forward_control:/app/data/qlib/forward_control:ro
+      - ops-data:/ops
     expose:
       - "8000"
     healthcheck:
@@ -79,6 +84,7 @@ services:
       ALPHAPULSE_DATA_DIR: /app/data
       PIT_LAKE_ROOT: /app/data/lake
       QLIB_DATA_ROOT: /data/qlib
+      ALPHAPULSE_OPS_DB: /ops/ops.db
       LIVE_STORE: ${LIVE_STORE:-mongodb://mongo:27017/swe402?directConnection=true}
     volumes:
       - ./data/raw:/app/data/raw:ro
@@ -86,6 +92,7 @@ services:
       - ./data/lake:/app/data/lake:ro
       - ./data/qlib/benchmarks:/data/qlib/benchmarks
       - qlib-data:/data/qlib
+      - ops-data:/ops
     expose:
       - "8001"
     healthcheck:
@@ -110,10 +117,12 @@ services:
     <<: *app
     volumes:
       - ./data/lake:/app/data/lake
+      - ops-data:/ops
     environment:
       LIVE_STORE: ${LIVE_STORE:-mongodb://mongo:27017/swe402?directConnection=true}
       MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/?directConnection=true}
       INTERNAL_API_URL: http://api:8000
+      ALPHAPULSE_OPS_DB: /ops/ops.db
       QLIB_ENGINE_URL: ${QLIB_ENGINE_URL:-http://qlib-engine:8001}
       PIT_LAKE_ROOT: /app/data/lake
     command: ["python", "data_pipeline/live_update.py", "--schedule"]
@@ -167,3 +176,4 @@ volumes:
   mongo-data:
   mongo-config:
   qlib-data:
+  ops-data:

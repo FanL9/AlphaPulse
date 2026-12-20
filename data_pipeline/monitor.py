@@ -25,7 +25,9 @@ from pit_data.calendar import NY_TZ, is_trading_day, last_closed_session, next_t
 log = logging.getLogger("backend.monitor")
 CONTROL = H.ROOT / "data" / "qlib" / "forward_control"
 EVERY_S = 300
-RECHECK_S = 45
+RECHECK_S = 90                  # longer than the updater's heartbeat interval, so waking from sleep raises no alert
+GRACE_H = 5                     # the daily jobs need until about 19:00 New York time after a 16:00 close
+DAILY_JOBS = ("daily_update", "lake_rebuild", "forward_task")
 JOB_ALERT_S = 24 * 3600
 QUIET_JOBS = ("agent_analysis",)            # shown where they were started
 # check -> (alert title, what to do, link). The Qlib engine is left out: it starts on demand.
@@ -37,22 +39,24 @@ ALERTS = {
     "PIT lake": ("The data lake needs attention", "Open the Data Center for the open quality issues.", "#/datacenter"),
     "Market cap": ("Market cap data needs attention", "Run: python -m pit_data.market_cap_audit", "#/datacenter"),
     "Frozen files": ("A frozen strategy file changed", "Restore it from the backup before the next forward run.", "#/research/attribution/live"),
-    "Price reconciliation": ("Lake, Qlib and ledger prices differ", "Run: python -m qlib_engine.benchmarks.reconcile_forward_prices", "#/research/attribution/live"),
+    "Price reconciliation": ("Lake, Qlib and ledger prices differ", "Compare the report data/qlib/benchmarks/forward_price_reconciliation.json before trusting the last forward day.", "#/research/attribution/live"),
 }
+BEHIND = "Run the daily forward task, or wait for the next one: python -m data_pipeline.run_daily_forward_shadow"
 
 
 def _order_files(folder: Path, sid: str, day: str) -> list[Path]:
     return [p for p in (folder / f"rebalance_for_{day}_{sid}.json", folder / f"live_pretrade_for_{day}_{sid}.json") if p.exists()]
 
 
-def preopen_status(now: datetime | None = None, report: Path | None = None, control_report: Path | None = None) -> dict[str, Any]:
+def preopen_status(now: datetime | None = None, report: Path | None = None, control_report: Path | None = None, day: pd.Timestamp | None = None) -> dict[str, Any]:
     """Does the next (or current) session need orders, and were they on disk before its open?
 
     The file time on disk counts, not a time written inside the file.
     """
     now = now or datetime.now(NY_TZ)
     today = pd.Timestamp(now.date())
-    day = today if is_trading_day(today) and now.hour < 17 else next_trading_day(today, strict=True)
+    if day is None:
+        day = today if is_trading_day(today) and now.hour < 17 else next_trading_day(today, strict=True)
     open_at = session_open_utc(day)
     out: dict[str, Any] = {"session": f"{day:%Y-%m-%d}", "open_at": open_at.isoformat(), "opened": pd.Timestamp(now) >= open_at, "strategies": []}
     for folder, rep in ((H.FORWARD, report or H.BENCH / "phase4_forward_shadow.json"), (CONTROL, control_report or CONTROL / "control_forward.json")):
@@ -73,12 +77,31 @@ def preopen_status(now: datetime | None = None, report: Path | None = None, cont
     return out
 
 
+def _last_due_session(now: datetime) -> dict[str, Any] | None:
+    """The newest rebalance session that has opened already."""
+    today = pd.Timestamp(now.date())
+    for day in reversed(trading_days(today - pd.Timedelta(days=14), today)):
+        if pd.Timestamp(now) >= session_open_utc(day):
+            st = preopen_status(now, day=day)
+            if any(s["due"] for s in st["strategies"]):
+                return st
+    return None
+
+
 def _preopen_alerts(now: datetime | None = None) -> list[dict[str, Any]]:
+    """A missed rebalance stays an alert until the next rebalance session; it can be marked read, not solved."""
     now = now or datetime.now(NY_TZ)
-    st = preopen_status(now)
+    ahead, past = preopen_status(now), _last_due_session(now)
+    out = _missing_orders(past) if past else []
+    close = pd.Timestamp(last_closed_session(now)).tz_localize(NY_TZ) + pd.Timedelta(hours=16)
+    if not ahead["opened"] and pd.Timestamp(now) >= close + pd.Timedelta(hours=3):                   # the task runs about 75 minutes after the close
+        out += _missing_orders(ahead)
+    return out
+
+
+def _missing_orders(st: dict[str, Any]) -> list[dict[str, Any]]:
     missing = [s["strategy_id"] for s in st["strategies"] if s["due"] and not s["in_time"]]
-    close = pd.Timestamp(last_closed_session()).tz_localize(NY_TZ) + pd.Timedelta(hours=16)
-    if not missing or (not st["opened"] and pd.Timestamp(now) < close + pd.Timedelta(hours=3)):       # the task runs about 75 minutes after the close
+    if not missing:
         return []
     late = st["opened"]
     return [{"key": f"preopen:{st['session']}", "severity": "error" if late else "warn",
@@ -102,11 +125,19 @@ def _job_alerts(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
-def _health_alerts(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
+def _health_alerts(rows: list[dict[str, Any]], jobs: list[dict[str, Any]], now: datetime | None = None) -> list[dict[str, Any]]:
+    now = pd.Timestamp(now or datetime.now(NY_TZ))
+    working = any(j["kind"] in DAILY_JOBS and j["status"] in store.ACTIVE for j in jobs)
+    fresh_close = now < pd.Timestamp(last_closed_session(now)).tz_localize(NY_TZ) + pd.Timedelta(hours=16 + GRACE_H)
     out = []
     for r in rows:
         if r["status"] != H.OK and r["check"] in ALERTS:
             title, hint, link = ALERTS[r["check"]]
+            behind = r.get("only_behind", 0)
+            if behind:                                   # nothing is wrong, the result is only old
+                if working or (behind == 1 and fresh_close):
+                    continue
+                title, hint = f"{r['check']}: {behind} trading {'day' if behind == 1 else 'days'} behind", BEHIND
             out.append({"key": f"health:{r['check']}", "severity": "error" if r["status"] == H.FAIL else "warn", "title": title, "detail": r["detail"], "hint": hint, "link": link})
     return out
 
@@ -116,7 +147,7 @@ class Monitor:
 
     def __init__(self, location: str):
         self.location = location
-        self.rows: list[dict[str, str]] = []
+        self.rows: list[dict[str, Any]] = []
         self.preopen: dict[str, Any] | None = None
         self.checked_at: float | None = None
         self._before: set[str] = set()
@@ -126,8 +157,9 @@ class Monitor:
     def check(self) -> bool:
         """One round. Returns True when a new health problem should be looked at again soon."""
         with self._lock:
+            jobs = store.list_jobs(store.KEEP_JOBS)
             self.rows = H.run(self.location)
-            health = _health_alerts(self.rows)
+            health = _health_alerts(self.rows, jobs)
             keys = {a["key"] for a in health}
             known = {a["key"] for a in store.list_alerts(0)["open"]}
             # a service that is restarting right now must not raise an alert: a problem counts when two rounds see it
@@ -139,7 +171,7 @@ class Monitor:
                 alerts += _preopen_alerts()
             except (OSError, KeyError, ValueError) as exc:
                 log.warning("pre-open check not possible: %s", exc)
-            alerts += _job_alerts(store.list_jobs(store.KEEP_JOBS))
+            alerts += _job_alerts(jobs)
             store.sync_alerts(alerts)
             self.checked_at = time.time()
             return bool(fresh)

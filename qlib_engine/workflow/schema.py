@@ -1,6 +1,7 @@
 """Pydantic schemas for YAML-driven Qlib Workflow experiments."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any, Literal
 
@@ -144,6 +145,21 @@ class ExperimentConfig(BaseModel):
 
     def to_yaml_str(self) -> str:
         return yaml.safe_dump(self.model_dump(mode="json"), sort_keys=False, allow_unicode=True)
+
+
+CUSTOM_CLASS_PACKAGES = ("qlib_engine.strategies.", "qlib.contrib.strategy.")
+
+
+def check_inputs(cfg: ExperimentConfig) -> ExperimentConfig:
+    """Limits for a configuration that arrives over HTTP: files inside the data folders, strategies of this project or Qlib."""
+    f = Path(cfg.signal.predictions_file).resolve()
+    if not any(f.is_relative_to(d) for d in (C.DATA_DIR, C.QLIB_DATA_ROOT)):
+        raise ValueError("signal.predictions_file must be inside the project's data folder.")
+    if not re.fullmatch(r"[A-Za-z0-9_]{1,64}", cfg.universe):
+        raise ValueError("universe may only contain letters, digits and underscores.")
+    if cfg.strategy.custom_class and not cfg.strategy.custom_class.startswith(CUSTOM_CLASS_PACKAGES):
+        raise ValueError(f"strategy.custom_class must start with one of: {', '.join(CUSTOM_CLASS_PACKAGES)}")
+    return cfg
 
 
 def load_experiment_yaml(path: Path | str, overrides: dict[str, Any] | None = None) -> ExperimentConfig:

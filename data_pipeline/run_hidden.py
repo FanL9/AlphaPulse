@@ -1,14 +1,18 @@
 """Run a module of this project without a window, so that closing a window cannot stop it.
 
-Used by run_forward_shadow_task.cmd (Windows task AlphaPulse_ForwardShadow_Daily):
+Used by the Windows task AlphaPulse_ForwardShadow_Daily, directly or through run_forward_shadow_task.cmd:
 
-    pythonw.exe data_pipeline/run_hidden.py data_pipeline.run_daily_forward_shadow
+    pythonw.exe data_pipeline/run_hidden.py data_pipeline.run_daily_forward_shadow windows_scheduler
+
+The second argument is written into the run record as the trigger. When the task calls this file directly, Windows
+also sees how long the run takes and how it ended.
 
 Output goes to data/qlib/logs/<module>.out.log. A run that ends with an error before it could register itself is
 added to the task list as failed, which raises an alert in the web app.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import time
@@ -38,4 +42,6 @@ def run(module: str, kind: str, label: str, log_dir: Path = ROOT / "data" / "qli
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        os.environ["FORWARD_SHADOW_TRIGGER"] = sys.argv[2]
     sys.exit(run(sys.argv[1], "forward_task", "Daily forward simulation"))
