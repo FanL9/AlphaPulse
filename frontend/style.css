@@ -284,6 +284,9 @@ main { flex: 1; padding: 10px 12px; min-width: 0; }
 .wl-sub { font-size: 10.5px; color: var(--muted); }
 .wl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .wl-alpha { font-family: var(--mono); font-variant-numeric: tabular-nums; flex: none; }
+.fpill.none { background: none; color: var(--muted); font-weight: 400; }
+.rank-note { margin: 8px 0 0; }
+.no-forecast .chart-card .legend, .no-forecast .chart-card .help-wrap, .no-forecast #tab-factors .inline-controls, .no-forecast #scenario-btns, .no-forecast #scenario-info { display: none; }
 .fpill {
   font: 600 10.5px var(--mono);
   font-variant-numeric: tabular-nums;

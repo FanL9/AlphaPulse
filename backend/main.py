@@ -4,8 +4,9 @@ Endpoints
     GET  /api/health                         liveness check
     GET  /api/status                         data freshness, model & walk-forward test summary, live market regime
     GET  /api/regime                         market volatility, breadth, dispersion & signal-health regime gate
-    GET  /api/quotes                         latest intraday price of every stock (every 80 s while the market is open)
-    GET  /api/universe                       the 99 stocks with sector and latest forecast
+    GET  /api/quotes                         latest intraday price: the 99 every 80 s, the other S&P 500 stocks every 5 min
+    GET  /api/universe                       the 99 stocks with sector and latest forecast; ?scope=sp500 adds the other members
+    GET  /api/sp500/{ticker}                 ranks of one stock in the S&P 500 models
     GET  /api/prices/{ticker}                adjusted daily bars since 2010 (snapshot + live window)
     GET  /api/forecasts                      latest 5-day forecast of every stock, ranked
     GET  /api/forecast/{ticker}              forecast, uncertainty band, chart path and factor contributions
@@ -44,6 +45,7 @@ from functools import lru_cache
 
 import numpy as np
 import pandas as pd
+import requests
 from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
@@ -58,6 +60,7 @@ from backend.market_calendar import last_closed_session, next_trading_days
 from live_store import open_store
 from ops.http_guard import SameOriginOnly, safe_id
 from ops.jobs import track
+from pit_data import current_members
 
 log = logging.getLogger("backend")
 _UPDATER: dict = {"process": None}
@@ -240,7 +243,17 @@ def universe() -> pd.DataFrame:
 def check_ticker(ticker: str) -> str:
     t = ticker.upper()
     if t not in set(universe().ticker):
+        if current_members.member(t) is not None:
+            raise HTTPException(404, f"{t} has no 5-day forecast: the served model covers 99 stocks. Its ranks in the S&P 500 models are shown instead.")
         raise HTTPException(404, f"{ticker} is not one of the 99 stocks covered by the model.")
+    return t
+
+
+def check_member(ticker: str) -> str:
+    """One of the 99, or another S&P 500 stock: prices, filings, financials and news exist for both."""
+    t = ticker.upper()
+    if t not in set(universe().ticker) and current_members.member(t) is None:
+        raise HTTPException(404, f"{ticker} is not in the S&P 500 list of this app.")
     return t
 
 
@@ -393,6 +406,7 @@ def freshness() -> dict:
                      "hourly_refresh": "weekdays 07:05-22:05 New York time (latest prices and new filings)",
                      "quotes": "every 80 s while the NYSE is open (Tiingo IEX real time, within the free plan's "
                                "50 requests an hour; yfinance 5-minute bars as fallback)",
+                     "quotes_sp500": "every 5 min for the other S&P 500 stocks (yfinance, about 15 minutes delayed)",
                      "updater": "in this app" if C.RUN_UPDATER else "separate updater service"},
         "next": {k: v.astimezone(timezone.utc).replace(tzinfo=None) if v else None for k, v in nxt.items()}}
 
@@ -447,20 +461,34 @@ def status():
 
 @app.get("/api/quotes")
 def quotes():
-    q = store().read("quotes")
-    if q.empty:
-        return ok({"quotes": [], "quotes_at": None})
+    q, more = store().read("quotes"), store().read("quotes_sp500")
     cols = ["ticker", "price", "change", "prev_close", "prev_date", "session_date", "quote_time", "source"]
-    return ok({"quotes": q[cols].sort_values("ticker"), "quotes_at": pd.to_datetime(q.quote_time).max()})
+    at = None if q.empty else pd.to_datetime(q.quote_time).max()
+    frames = [d[cols] for d in (q, more) if len(d)]
+    if not frames:
+        return ok({"quotes": [], "quotes_at": None})
+    return ok({"quotes": pd.concat(frames, ignore_index=True).drop_duplicates("ticker").sort_values("ticker"), "quotes_at": at})
 
 
 @app.get("/api/universe")
-def get_universe():
+def get_universe(scope: str = Query("model", pattern="^(model|sp500)$", description="model: the 99 stocks with a forecast; sp500: every member of the index")):
     u = universe()
     fc = latest_forecasts()
     if len(fc):
         u = u.merge(fc[["ticker", "pred_ret_5d", "rank"]], on="ticker", how="left")
+    if scope == "sp500":
+        more = current_members.members()[["ticker", "name", "sector"]]
+        r = current_members.ranks()
+        r = r[r.model == current_members.HEADLINE][["ticker", "rank", "n"]].rename(columns={"rank": "sp500_rank", "n": "sp500_n"})
+        u = pd.concat([u.assign(has_forecast=True), more.assign(has_forecast=False)], ignore_index=True).merge(r, on="ticker", how="left")
     return ok(u.sort_values(["sector", "ticker"]))
+
+
+@app.get("/api/sp500/{ticker}")
+def sp500_ranks(ticker: str):
+    """Rank of one stock in the three S&P 500 models of the control group. A rank orders stocks; it is not a return."""
+    t = check_member(ticker)
+    return ok({"ticker": t, "has_forecast": t in set(universe().ticker), "models": current_members.stock_ranks(t), "headline": current_members.HEADLINE})
 
 
 BAR_COLS = ["adjOpen", "adjHigh", "adjLow", "adjClose", "adjVolume"]
@@ -477,6 +505,10 @@ def snapshot_prices() -> dict:
 
 def price_history(t: str) -> tuple[pd.DataFrame, str | None]:
     def build():
+        if current_members.member(t) is not None:
+            bars = current_members.daily_bars(t)
+            names = {"adj_open": "adjOpen", "adj_high": "adjHigh", "adj_low": "adjLow", "adj_close": "adjClose", "adj_volume": "adjVolume"}
+            return bars.rename(columns=names)[["date"] + BAR_COLS], "lake (yfinance)"
         live = store().read("prices", ticker=t)
         source = live.source.iloc[-1] if len(live) and "source" in live.columns else None
         if len(live):
@@ -499,7 +531,7 @@ def price_history(t: str) -> tuple[pd.DataFrame, str | None]:
 
 @app.get("/api/prices/{ticker}")
 def prices(ticker: str, days: int | None = Query(None, ge=5, le=10000)):
-    t = check_ticker(ticker)
+    t = check_member(ticker)
     px, source = price_history(t)
     if px.empty:
         raise HTTPException(503, "No prices yet. Run the daily update first.")
@@ -728,9 +760,33 @@ def predict(req: PredictRequest):
     return ok(out)
 
 
+def member_filings(t: str) -> tuple[pd.DataFrame, str]:
+    """Filings of an S&P 500 stock outside the 99, asked from SEC EDGAR when its page is opened (at most once an hour);
+    without an answer, those of the last lake update."""
+    def build():
+        from config import SEC_USER_AGENT
+        from sec_index import COLS, FORMS
+        m = current_members.member(t)
+        try:
+            r = requests.get(f"https://data.sec.gov/submissions/CIK{m['cik']:010d}.json", headers={"User-Agent": SEC_USER_AGENT}, timeout=15)
+            r.raise_for_status()
+            f = pd.DataFrame(r.json()["filings"]["recent"])
+            f = f[f.form.isin(FORMS)][[c for c in COLS if c in f.columns]].copy()
+            f["url"] = f"https://www.sec.gov/Archives/edgar/data/{m['cik']}/" + f.accessionNumber.str.replace("-", "", regex=False) + "/" + f.primaryDocument
+            return f, "SEC EDGAR"
+        except (requests.RequestException, ValueError, KeyError) as exc:
+            log.warning("SEC filings of %s from the lake: %s", t, exc)
+            return current_members.filings(t), "last lake update"
+    return cached(f"member_filings:{t}:{int(time.time() // 3600)}", build, ttl=3600.0)
+
+
 @app.get("/api/filings/{ticker}")
 def filings(ticker: str, limit: int = Query(12, ge=1, le=50)):
-    t = check_ticker(ticker)
+    t = check_member(ticker)
+    if current_members.member(t) is not None:
+        f, source = member_filings(t)
+        f = f.assign(filingDate=pd.to_datetime(f.filingDate)).sort_values("filingDate", ascending=False).head(limit)
+        return ok({"ticker": t, "source": source, "filings": f[[c for c in ["form", "filingDate", "reportDate", "items", "primaryDocDescription", "url"] if c in f.columns]]})
     f = store().read("filings", ticker=t)
     if f.empty and (C.ROOT / "data" / "raw" / "filings_index.parquet").exists():
         snap = pd.read_parquet(C.ROOT / "data" / "raw" / "filings_index.parquet")
@@ -754,14 +810,14 @@ def filings(ticker: str, limit: int = Query(12, ge=1, le=50)):
 
 @app.get("/api/xbrl/{ticker}")
 def xbrl_facts(ticker: str, as_of: str | None = None, quarters: int = Query(4, ge=1, le=12)):
-    t = check_ticker(ticker)
+    t = check_member(ticker)
     from rag.xbrl_facts import lookup_xbrl_facts
     return ok(lookup_xbrl_facts(t, as_of=as_of, quarters=quarters))
 
 
 @app.get("/api/catalysts/{ticker}")
 def catalysts(ticker: str, as_of: str | None = None, refresh: bool = Query(True)):
-    t = check_ticker(ticker)
+    t = check_member(ticker)
     from rag.live_news import get_live_catalysts
     return ok(get_live_catalysts(t, as_of=as_of, refresh=refresh, limit=10))
 

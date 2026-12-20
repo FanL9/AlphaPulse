@@ -22,6 +22,10 @@ Tiingo free plan allows (50 requests an hour, 1,000 a day). One request to Tiing
 at once (real-time IEX prices), so the job stays within TIINGO_IEX_PER_HOUR and TIINGO_IEX_PER_DAY requests; when
 that budget is used up or Tiingo fails, the prices come from yfinance 5-minute bars (about 15 minutes delayed), at
 most once every YF_MIN_SECONDS. Each quote run also checks the paper fund's trailing stops and take-profit levels.
+The other S&P 500 stocks (about 400, pit_data/current_members.py) are shown on the page only. Their quotes come from
+yfinance every SP500_QUOTE_SECONDS, about 15 minutes delayed: Tiingo's free plan answers for 500 different symbols a
+month, fewer than the index has. They are stored apart (quotes_sp500) and reach neither the model nor the paper fund;
+their daily bars come from the lake.
 An hourly refresh (weekdays 07:05-22:05 New York time) does the same and also checks SEC EDGAR for new filings, so
 the page shows filings published during the day. Neither changes the forecasts: the model was trained on daily
 closes, so a forecast is made once a day from the final close. If the store is behind the latest final close (a
@@ -72,6 +76,7 @@ from sec_index import FORMS, COLS, sec_get
 sys.path.insert(0, str(RAW.parents[1]))
 from backend.market_calendar import TRADING_DAY, last_closed_session  # noqa: E402
 from ops.jobs import track  # noqa: E402
+from pit_data import current_members  # noqa: E402
 
 WINDOW_DAYS = 550          # calendar days of prices kept (> 1 year needed by the 252-day factors)
 FEATURE_DAYS = 10          # most recent trading days written to the features collection
@@ -86,6 +91,8 @@ TIINGO_IEX_PER_HOUR = 45
 TIINGO_IEX_PER_DAY = 800
 QUOTE_SECONDS = 3600 // TIINGO_IEX_PER_HOUR        # 80 s: one quote request for all tickers
 YF_MIN_SECONDS = 300       # yfinance 5-minute bars change at most every 5 minutes
+SP500_QUOTE_SECONDS = 300  # the S&P 500 stocks outside the 99, from the same bars
+SP500_AFTER_CLOSE = 20     # minutes: those bars are 15 minutes late, so the last ones arrive after the close
 MARKET_OPEN, MARKET_CLOSE = 9 * 60 + 30, 16 * 60 + 5   # New York time; 5 minutes after 16:00 catch the closing print
 AI_REVIEW_SECONDS = 70 * 60   # one AI fund review every 70 minutes in the session: 6 a day, about 0.9 CNY with
                               # deepseek-v4-pro (one review: about 10k input and 7.5k output tokens, 0.15 CNY off-peak)
@@ -225,9 +232,10 @@ def tiingo_quotes(tickers: list[str]) -> dict[str, tuple[float, pd.Timestamp]]:
     return out
 
 
-def yfinance_quotes(tickers: list[str]) -> dict[str, tuple[float, pd.Timestamp]]:
+def yfinance_quotes(tickers: list[str], shared: bool = True) -> dict[str, tuple[float, pd.Timestamp]]:
     """Latest yfinance 5-minute bar of every ticker (about 15 minutes delayed): {ticker: (price, time)}."""
-    YF_LAST["at"] = time.time()
+    if shared:                  # the pause between two downloads counts for the 99 only
+        YF_LAST["at"] = time.time()
     raw = yf.download(tickers, period="1d", interval="5m", auto_adjust=False, group_by="ticker", prepost=False,
                       progress=False, threads=True)
     have = set(raw.columns.get_level_values(0)) if len(raw) else set()
@@ -261,8 +269,18 @@ def update_quotes(store, tickers: list[str]) -> dict:
             log.warning("yfinance quotes failed: %s", e)
     if not got:
         return {"quotes": 0, "quote_time": None, "quote_failures": sorted(tickers)}
-    prices = store.read("prices")[["ticker", "date", "close"]]
-    prices["date"] = pd.to_datetime(prices.date)
+    rows = quote_rows(got, source, store.read("prices")[["ticker", "date", "close"]])
+    store.upsert("quotes", pd.DataFrame(rows))
+    latest = max(r["quote_time"] for r in rows)
+    log.info("quotes: %d of %d tickers (%s), latest %s UTC", len(rows), len(tickers),
+             ", ".join(f"{n} {s.split(' ')[0]}" for s, n in pd.Series(source).value_counts().items()), latest)
+    return {"quotes": len(rows), "quote_time": latest, "quote_failures": sorted(set(tickers) - set(got))}
+
+
+def quote_rows(got: dict[str, tuple[float, pd.Timestamp]], source: dict[str, str], prices: pd.DataFrame) -> list[dict]:
+    """Quotes with their change from the previous session's close (`prices`: ticker, date, close)."""
+    prices = prices.assign(date=pd.to_datetime(prices.date))
+    prices = prices[prices.date >= prices.date.max() - pd.Timedelta(days=30)]
     rows, now = [], utcnow()
     for t, (price, at) in got.items():
         at = at.tz_convert("America/New_York")
@@ -276,11 +294,18 @@ def update_quotes(store, tickers: list[str]) -> dict:
                      "prev_close": float(prev.close) if prev is not None else None,
                      "change": price / float(prev.close) - 1 if prev_ok else None,
                      "source": source[t], "fetched_at": now})
-    store.upsert("quotes", pd.DataFrame(rows))
-    latest = max(r["quote_time"] for r in rows)
-    log.info("quotes: %d of %d tickers (%s), latest %s UTC", len(rows), len(tickers),
-             ", ".join(f"{n} {s.split(' ')[0]}" for s, n in pd.Series(source).value_counts().items()), latest)
-    return {"quotes": len(rows), "quote_time": latest, "quote_failures": sorted(set(tickers) - set(got))}
+    return rows
+
+
+def update_sp500_quotes(store) -> dict:
+    """Latest prices of the S&P 500 stocks outside the 99 (see the module docstring)."""
+    tickers = current_members.members().ticker.tolist()
+    got = yfinance_quotes(tickers, shared=False) if tickers else {}
+    if got:
+        rows = quote_rows(got, dict.fromkeys(got, "yfinance 5-minute bars (about 15 minutes delayed)"), current_members.last_closes())
+        store.upsert("quotes_sp500", pd.DataFrame(rows))
+        log.info("S&P 500 quotes: %d of %d tickers", len(rows), len(tickers))
+    return {"quotes_sp500": len(got), "asked": len(tickers)}
 
 
 # ---------------------------------------------------------------------- filings
@@ -615,17 +640,17 @@ def update_paper_fund_intraday(store, universe: pd.DataFrame) -> dict:
     return intraday_review(store, store.read("prices"), universe[~universe.is_benchmark], quotes)
 
 
-def market_open(now=None) -> bool:
-    """True on an NYSE trading day between MARKET_OPEN and MARKET_CLOSE New York time."""
+def market_open(now=None, extra_minutes: int = 0) -> bool:
+    """True on an NYSE trading day between MARKET_OPEN and MARKET_CLOSE (plus `extra_minutes`) New York time."""
     now = pd.Timestamp.now(tz="America/New_York") if now is None else pd.Timestamp(now).tz_convert("America/New_York")
     minutes = now.hour * 60 + now.minute
-    return TRADING_DAY.is_on_offset(now.tz_localize(None).normalize()) and MARKET_OPEN <= minutes < MARKET_CLOSE
+    return TRADING_DAY.is_on_offset(now.tz_localize(None).normalize()) and MARKET_OPEN <= minutes < MARKET_CLOSE + extra_minutes
 
 
 def run_quotes(location: str) -> dict | None:
     """Quote job while the market is open: latest prices and the paper fund's exit rules (no log record).
     Skipped while the daily or hourly job runs, and when the store is behind (the hourly job catches up)."""
-    if not market_open() or not RUN_LOCK.acquire(blocking=False):
+    if not market_open() or not RUN_LOCK.acquire(timeout=30):     # the S&P 500 quotes hold the lock for a few seconds
         return None
     new_quotes = False
     try:
@@ -648,6 +673,19 @@ def run_quotes(location: str) -> dict | None:
         RUN_LOCK.release()
         if new_quotes:                            # after the lock is released: the review needs it to trade
             start_ai_review(location)
+
+
+def run_sp500_quotes(location: str) -> dict | None:
+    """Quotes of the other S&P 500 stocks. Takes the same lock, because two yfinance downloads must not overlap."""
+    if not market_open(extra_minutes=SP500_AFTER_CLOSE) or not RUN_LOCK.acquire(timeout=30):
+        return None
+    try:
+        return update_sp500_quotes(open_store(location))
+    except Exception:
+        log.error("S&P 500 quote job failed (the 99 stocks are unaffected):\n%s", traceback.format_exc())
+        return None
+    finally:
+        RUN_LOCK.release()
 
 
 def run_hourly(location: str) -> dict:
@@ -736,13 +774,15 @@ def run_scheduler(location: str) -> None:
                   max_instances=1, misfire_grace_time=1800)
     sched.add_job(run_quotes, "interval", seconds=QUOTE_SECONDS, args=[location], id="quotes", coalesce=True,
                   max_instances=1, misfire_grace_time=QUOTE_SECONDS)
+    sched.add_job(run_sp500_quotes, "interval", seconds=SP500_QUOTE_SECONDS, args=[location], id="quotes_sp500", coalesce=True,
+                  max_instances=1, misfire_grace_time=SP500_QUOTE_SECONDS)
     sched.add_job(lock.beat, "interval", seconds=60, id="heartbeat")
     try:
         run_hourly(location)                      # catch up now: the full update if the store is behind
         log.info("quotes every %d s while the NYSE is open (%02d:%02d-%02d:%02d New York time)", QUOTE_SECONDS,
                  *divmod(MARKET_OPEN, 60), *divmod(MARKET_CLOSE, 60))
         for job in sched.get_jobs():
-            if job.id not in ("heartbeat", "quotes"):
+            if job.id not in ("heartbeat", "quotes", "quotes_sp500"):
                 log.info("next %s run: %s", job.id, job.trigger.get_next_fire_time(None, pd.Timestamp.now(tz="UTC")))
         sched.start()
     finally:

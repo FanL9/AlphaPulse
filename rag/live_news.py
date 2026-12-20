@@ -29,7 +29,7 @@ from rag.config import CONTEXT_NEWS_FILE, FINNHUB_API_KEY, LIVE_NEWS_FILE, NEWS_
 from rag.news import (
     MACRO_TICKER, fetch_macro_news, fetch_sector_news, fetch_yahoo_rss,
     save_context_news, save_live_news, ticker_sector_name, ticker_sector_tag,
-    to_chunks, universe,
+    company_names, to_chunks,
 )
 from rag.retrieve import as_of_timestamp, build_filters
 from rag.store import atlas_reachable, embed_texts, get_store, store_initialized, to_documents, write
@@ -188,8 +188,7 @@ def _fetch_single_rss(ticker: str, company: str) -> pd.DataFrame:
 def refresh_ticker_news(ticker: str, ttl_minutes: float = 15.0, force: bool = False) -> dict:
     """Refresh live news for one stock into Parquet (`LIVE_NEWS_FILE`) and the active RAG store if older than `ttl_minutes`."""
     tk = ticker.upper().strip()
-    u = universe()
-    names = dict(zip(u.ticker, u.name))
+    names = company_names()
     if tk not in names:
         return {"ticker": tk, "refreshed": False, "added": 0, "reason": "unknown_ticker"}
 

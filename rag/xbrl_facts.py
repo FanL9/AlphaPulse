@@ -31,6 +31,20 @@ def _raw_xbrl() -> pd.DataFrame:
 _BUILD_LOCK = threading.Lock()
 
 
+@lru_cache(maxsize=64)
+def _member_tables(ticker: str, day: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """The same three tables for one S&P 500 stock outside the 99, from the lake (built once a day per stock)."""
+    from pit_data import current_members
+    return _tables(current_members.xbrl_facts(ticker))
+
+
+def _tables_for(ticker: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    from pit_data import current_members
+    if current_members.member(ticker) is not None:
+        return _member_tables(ticker, f"{pd.Timestamp.now():%Y-%m-%d}")
+    return _pit_tables()
+
+
 def _pit_tables() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Built once (about a minute); concurrent requests wait for that one build instead of each starting their own."""
     with _BUILD_LOCK:
@@ -39,9 +53,12 @@ def _pit_tables() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 
 @lru_cache(maxsize=1)
 def _build_pit_tables() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    return _tables(_raw_xbrl())
+
+
+def _tables(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     from research.factor_library.fundamentals import balance_sheet, point_in_time_table, quarterly_flows, shares_outstanding
 
-    raw = _raw_xbrl()
     if raw.empty:
         empty = pd.DataFrame()
         return empty, empty, empty
@@ -81,7 +98,11 @@ def _latest_price_and_split(ticker: str, as_of: pd.Timestamp) -> tuple[float | N
         except Exception:
             pass
     if not px_frames:
-        return None, None, None
+        from pit_data import current_members
+        bars = current_members.daily_bars(ticker)
+        if bars.empty:
+            return None, None, None
+        px_frames.append(bars.rename(columns={"adj_close": "adjClose", "split_factor": "splitFactor"})[["date", "close", "adjClose", "splitFactor"]])
     px = pd.concat(px_frames, ignore_index=True)
     px["date"] = pd.to_datetime(px.date).dt.tz_localize(None).dt.normalize()
     px = px.drop_duplicates("date", keep="last").sort_values("date")
@@ -115,7 +136,7 @@ def lookup_xbrl_facts(ticker: str, as_of=None, quarters: int = 4) -> dict:
     """Return point-in-time SEC XBRL financial metrics, ratios, and recent quarterly trend for `ticker`."""
     t = as_of_timestamp(as_of)
     tk = ticker.upper().strip()
-    pit, q_flows, sh = _pit_tables()
+    pit, q_flows, sh = _tables_for(tk)
     if pit.empty:
         return {"ticker": tk, "as_of": t.strftime("%Y-%m-%d"), "available": False, "metrics": {}, "quarterly": []}
 
@@ -148,6 +169,9 @@ def lookup_xbrl_facts(ticker: str, as_of=None, quarters: int = 4) -> dict:
                 shares_adj *= float(after.splitFactor.fillna(1.0).prod())
         if raw_close is not None:
             mcap = shares_adj * raw_close
+    if as_of is None:
+        from pit_data import current_members
+        mcap = current_members.market_cap(tk) or mcap         # checked against the filings; None for the 99
 
     rev_ttm = latest_vals.get("revenue_ttm")
     ni_ttm = latest_vals.get("net_income_ttm")

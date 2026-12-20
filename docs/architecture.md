@@ -597,10 +597,23 @@ Not covered: how the predictions were trained, data a strategy loaded before the
 
 **Forward ledger after a rebalance.** From the first rebalance on, the ledger's return of the stocks alone is computed from the holdings before and after the open (`sleeve_return`), and its short cash/stock split uses the average weight held. Net value, returns, orders and every recorded day stay as they were. The exact split is in the attribution report.
 
+**All S&P 500 stocks on the page (`pit_data/current_members.py`).** The workspace lists the 503 stocks of the index. The served 5-day model, the paper fund and the agents keep their 99; the other 404 have prices, filings, financials, news and their rank in the three S&P 500 models of the control group, but no return forecast.
+
+| Data of the 404 | Source | When |
+|---|---|---|
+| Daily bars, market cap, financials | Point-in-time lake | Daily update |
+| Model ranks | Signals of the control group | Daily forward run |
+| Quotes | yfinance 5-minute bars, about 15 minutes delayed | Every 5 minutes in the session and 20 minutes after it |
+| Filings | SEC EDGAR, the last lake update if it does not answer | When a stock is opened, at most once an hour |
+| News | As for the 99 | When a stock is opened, at most every 15 minutes |
+
+Measured on 2026-12-21: Tiingo's free plan answers for 500 different symbols a month, so it cannot serve the whole index; one request took 252 symbols and failed with 300. yfinance returned all 404 in 7 to 9 seconds. The quotes are kept in `quotes_sp500`, which the paper fund never reads.
+
 **Web app.** A grouped side menu replaces the tabs. The start page is the Overview: forward strategies and control group, orders of the session, alerts, tasks, system checks and the research trail. The Research Lab is split into Backtest, Robust Settings, Run History, Studies and Forward Strategies. Earlier links such as `#/research/attribution/control` still work.
 
 | Method | Path | Description |
 |---|---|---|
+| GET | `/api/universe?scope=sp500`, `/api/sp500/{ticker}` | Every S&P 500 stock; ranks of one stock in the S&P 500 models |
 | GET | `/api/ops/overview` | Forward strategies, orders of the session, health checks |
 | GET | `/api/ops/summary` | Alerts, tasks and memory |
 | POST | `/api/ops/check`, `/api/ops/alerts/{id}/ack`, `/api/ops/jobs/{id}/cancel` | Check now, mark an alert read, stop a task |

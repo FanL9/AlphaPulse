@@ -10,6 +10,7 @@ daily update downloads goes into a separate live store instead:
     features       raw and z-scored factors (and the frozen agent factors) of the most recent trading days
     predictions    forecasts of the final model, one per stock and day, later settled with the realised return
     quotes         latest intraday price of each stock (hourly refresh; shown on the page, never a model input)
+    quotes_sp500   the same for the S&P 500 stocks outside the model's 99; kept apart, so the paper fund never sees them
     update_log     one record per daily update run
     hourly_log     one record per hourly refresh
 
@@ -27,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 
 COLLECTIONS = ["prices", "filings", "filing_scores", "filing_text", "features", "predictions", "quotes",
-               "update_log", "hourly_log"]
+               "quotes_sp500", "update_log", "hourly_log"]
 KEYS = {  # fields that identify one document in each collection
     "prices": ["ticker", "date"],
     "filings": ["accessionNumber"],
@@ -36,6 +37,7 @@ KEYS = {  # fields that identify one document in each collection
     "features": ["ticker", "date"],
     "predictions": ["model_id", "ticker", "date"],
     "quotes": ["ticker"],
+    "quotes_sp500": ["ticker"],
 }
 
 

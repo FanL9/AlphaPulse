@@ -24,6 +24,7 @@ const state = {
   runs: [],
   activeSource: null,
   sortMode: "sector",
+  scope: "sp500",       // "sp500": every member of the index, "model": the 99 stocks with a forecast
   drawerTab: "factors",
   copilotMode: "agents",
   tmMetric: "stock_alpha_5d",
@@ -256,7 +257,7 @@ function renderRegime(reg) {
 }
 
 // ------------------------------------------------------------------ automatic refresh
-const REFRESH_MS = 60 * 1000;     // the updater stores new quotes every 80 s while the market is open
+const REFRESH_MS = 60 * 1000;     // the updater stores new quotes of the 99 every 80 s while the market is open, of the others every 5 min
 
 async function loadQuotes() {
   try {
@@ -283,15 +284,16 @@ async function refreshData() {
   if (newQuotes) await loadQuotes();
   if ((newQuotes || newClose) && $("view-fund").classList.contains("active")) loadPaperFund();
   if (newClose) {
-    try { state.universe = await api("/universe"); } catch { /* keep the old list */ }
+    try { state.universe = await api("/universe?scope=sp500"); } catch { /* keep the old list */ }
     try { setForecasts(await api("/forecasts")); } catch { /* keep the old forecasts */ }
     renderStockList();
     if ($("view-ranking").classList.contains("active")) { renderRanking(); renderTreemap(); }
   }
   if (!state.ticker) return;
-  const busy = $("agent-out").innerHTML.trim() || $("ask-out").innerHTML.trim() || $("agent-stream").innerHTML.trim();
+  const busy = hasForecast(state.ticker) && $("agent-out").innerHTML.trim() || $("ask-out").innerHTML.trim() || $("agent-stream").innerHTML.trim();
   if (newClose && !busy) selectStock(state.ticker);
   else if (state.fc) renderHead(state.ticker, state.fc);
+  else if (!hasForecast(state.ticker)) renderMemberHead(state.ticker);
 }
 setInterval(refreshData, REFRESH_MS);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshData(); });
@@ -302,14 +304,20 @@ const alphaBp = (a) => {
   const v = Math.round(1e4 * a);
   return v === 0 ? "0" : (v > 0 ? "+" : "") + v;   // never "-0"
 };
+const hasForecast = (ticker) => state.universe.find((u) => u.ticker === ticker)?.has_forecast !== false;
 function renderStockList() {
   const f = $("search").value.trim().toLowerCase();
-  let rows = state.universe.filter((u) => !f || u.ticker.toLowerCase().includes(f) || (u.name || "").toLowerCase().includes(f));
+  const wide = state.scope === "sp500" || !!f;        // a search looks at every stock
+  let rows = state.universe.filter((u) => (wide || u.has_forecast) && (!f || u.ticker.toLowerCase().includes(f) || (u.name || "").toLowerCase().includes(f)));
+  if (f) rows = rows.slice().sort((a, b) => (b.ticker.toLowerCase() === f) - (a.ticker.toLowerCase() === f));   // Enter opens the exact ticker
   const alpha = (t) => state.fcMap[t]?.stock_alpha_5d;
+  // the two scores are never mixed: alpha orders the stocks with a forecast, the rank of the S&P 500 model all of them
+  const key = wide ? (u) => (isNum(u.sp500_rank) ? -u.sp500_rank : null) : (u) => alpha(u.ticker);
+  $("wl-cols").textContent = wide ? "5D fcst · S&P rank" : "5D fcst · alpha";
   if (state.sortMode !== "sector") {
     const sign = state.sortMode === "top" ? -1 : 1;
     rows = rows.slice().sort((a, b) => {
-      const x = alpha(a.ticker), y = alpha(b.ticker);
+      const x = key(a), y = key(b);
       if (!isNum(x)) return 1;
       if (!isNum(y)) return -1;
       return sign * (x - y);
@@ -317,15 +325,16 @@ function renderStockList() {
   }
   let html = "", sector = null;
   rows.forEach((u, i) => {
-    if (state.sortMode === "sector" && u.sector !== sector) { sector = u.sector; html += `<div class="wl-sector">${esc(sector)}</div>`; }
+    if (state.sortMode === "sector" && !f && u.sector !== sector) { sector = u.sector; html += `<div class="wl-sector">${esc(sector)}</div>`; }
     const a = alpha(u.ticker);
     const rankTag = state.sortMode !== "sector" ? `<span class="wl-rank">${i + 1}</span>` : "";
     html += `<div class="wl-row ${u.ticker === state.ticker ? "active" : ""}" data-t="${esc(u.ticker)}" title="${esc(u.name)} · ${esc(u.sector)}">` +
-      `<div class="wl-main"><span><span class="wl-tk">${esc(u.ticker)}</span>${rankTag}</span><span class="fpill ${cls(u.pred_ret_5d)}">${pct(u.pred_ret_5d)}</span></div>` +
-      `<div class="wl-sub"><span class="wl-name">${esc(u.name)}</span><span class="wl-alpha ${cls(a)}">&alpha; ${alphaBp(a)}</span></div></div>`;
+      `<div class="wl-main"><span><span class="wl-tk">${esc(u.ticker)}</span>${rankTag}</span>${isNum(u.pred_ret_5d) ? `<span class="fpill ${cls(u.pred_ret_5d)}">${pct(u.pred_ret_5d)}</span>` : `<span class="fpill none" title="Not covered by the 5-day model">–</span>`}</div>` +
+      `<div class="wl-sub"><span class="wl-name">${esc(u.name)}</span>` +
+      (wide ? `<span class="wl-alpha" title="Rank among ${esc(u.sp500_n ?? "–")} stocks in the S&amp;P 500 model Ensemble + DeepSeek">#${esc(u.sp500_rank ?? "–")}</span>` : `<span class="wl-alpha ${cls(a)}">&alpha; ${alphaBp(a)}</span>`) + `</div></div>`;
   });
   $("stock-list").innerHTML = html || `<p class="muted small" style="padding:8px 10px">No match.</p>`;
-  $("wl-count").textContent = `${rows.length} of ${state.universe.length}`;
+  $("wl-count").textContent = `${rows.length} of ${wide ? state.universe.length : state.universe.filter((u) => u.has_forecast).length}`;
 }
 function scrollActiveRowIntoView() {
   const list = $("stock-list");
@@ -348,6 +357,14 @@ $("search").addEventListener("keydown", (e) => {
 $("stock-list").addEventListener("click", (e) => {
   const item = e.target.closest(".wl-row");
   if (item) selectStock(item.dataset.t);
+});
+$("wl-scope").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-scope]");
+  if (!b) return;
+  state.scope = b.dataset.scope;
+  document.querySelectorAll("#wl-scope button").forEach((x) => x.classList.toggle("active", x === b));
+  renderStockList();
+  scrollActiveRowIntoView();
 });
 $("wl-sort").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-sort]");
@@ -377,7 +394,12 @@ async function selectStock(ticker) {
   if (state.activeSource) { state.activeSource.close(); state.activeSource = null; }
   state.ticker = ticker;
   state.fc = null;
+  state.memberPx = null;
   state.risk = null;
+  const covered = hasForecast(ticker);
+  $("view-stock").classList.toggle("no-forecast", !covered);
+  $("chart-title").textContent = covered ? "Price & 5-Day Forecast Fan" : "Price";
+  $("contrib-title").textContent = covered ? "Why This Forecast · Factor Decomposition" : "Rank in the S&P 500 Models";
   state.catalysts = null;
   if ($("view-stock").classList.contains("active")) history.replaceState(null, "", "#" + ticker);
   renderStockList();
@@ -387,7 +409,9 @@ async function selectStock(ticker) {
   $("agent-stream").innerHTML = "";
   $("agent-out").innerHTML = "";
   $("ask-out").innerHTML = "";
-  $("analyze-btn").disabled = false;
+  $("analyze-btn").disabled = !covered;
+  $("ask-btn").disabled = !covered && $("ask-this").checked;
+  if (!covered) $("agent-out").innerHTML = `<div class="empty-state">The agents and FinRAG work on the 99 stocks with a forecast. ${esc(ticker)} is not one of them.</div>`;
   renderPipeline([], {});
   renderHeroPlaceholders(ticker);
   $("contrib").innerHTML = loading("Computing factor decomposition…");
@@ -398,19 +422,56 @@ async function selectStock(ticker) {
   $("agent-history").innerHTML = loading("Loading saved agent runs…");
   $("ticker-orders").innerHTML = "";
 
-  loadAnalyses(ticker);
   loadCatalysts(ticker, true);
-  loadRiskCard(ticker);
   loadXbrlCard(ticker);
+  if (!covered) return selectMember(ticker);
+  loadAnalyses(ticker);
+  loadRiskCard(ticker);
   loadTickerOrders(ticker);
 
-  const [fc, px, fl] = await Promise.allSettled([api(`/forecast/${ticker}`), api(`/prices/${ticker}`), api(`/filings/${ticker}`)]);
+  const [fc, px, fl, sp] = await Promise.allSettled([api(`/forecast/${ticker}`), api(`/prices/${ticker}`), api(`/filings/${ticker}`), api(`/sp500/${ticker}`)]);
   if (ticker !== state.ticker) return;
   state.fc = fc.value || null;
   renderHead(ticker, fc.value, fc.reason);
   renderChart(px.value, fc.value);
   if (fc.value) renderContrib(fc.value); else showError($("contrib"), fc.reason);
+  if (sp.value?.models.length) $("contrib").insertAdjacentHTML("beforeend", `<p class="muted small rank-note">In the S&amp;P 500 models: ${sp.value.models.map((m) => `${esc(m.label)} #${m.rank}`).join(" · ")} of ${sp.value.models[0].n}.</p>`);
   if (fl.value) renderFilings(fl.value.filings); else showError($("filings"), fl.reason);
+}
+
+// an S&P 500 stock outside the served model: prices, filings, financials, news and its ranks, no return forecast
+async function selectMember(ticker) {
+  $("agent-history").innerHTML = `<div class="empty-state">Agent runs need a 5-day forecast, which ${esc(ticker)} does not have.</div>`;
+  $("risk-card").innerHTML = `<p class="muted small">Position sizing starts from the 5-day forecast. The served model does not cover ${esc(ticker)}.</p>`;
+  const [px, fl, sp] = await Promise.allSettled([api(`/prices/${ticker}`), api(`/filings/${ticker}`), api(`/sp500/${ticker}`)]);
+  if (ticker !== state.ticker) return;
+  state.memberPx = px.value || null;
+  state.memberRanks = sp.value || null;
+  renderMemberHead(ticker, px.reason);
+  if (px.value) renderChart(px.value, null);
+  const rows = (sp.value?.models || []).map((m) => `<tr><td>${esc(m.label)}</td><td class="num">#${m.rank}</td><td class="num">${pctUnsigned(m.rank / m.n, 0)}</td></tr>`).join("");
+  $("contrib").innerHTML = rows
+    ? `<div class="table-wrap"><table class="table"><thead><tr><th>S&amp;P 500 model</th><th class="num">Rank of ${sp.value.models[0].n}</th><th class="num">Top</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      `<p class="muted small rank-note">Scores of the control group after the ${esc(fmtDate(sp.value.models[0].date))} close. #1 is the best score. A rank orders the stocks; it is not an expected return.</p>`
+    : `<p class="muted small">No model rank for ${esc(ticker)} yet.</p>`;
+  if (fl.value) renderFilings(fl.value.filings); else showError($("filings"), fl.reason);
+}
+
+function renderMemberHead(ticker, err) {
+  $("hero-id").innerHTML = heroIdentity(ticker);
+  const last = state.memberPx?.bars?.at(-1), prev = state.memberPx?.bars?.at(-2), q = (state.quotes || {})[ticker];
+  $("hero-close").innerHTML = !last
+    ? cell("Last Close", err ? `<span class="error small">${esc(err.message)}</span>` : "…")
+    : q && q.session_date > last.date
+      ? cell(`Delayed · ${esc(fmtClock(q.quote_time))}`, money(q.price, 2), `<span class="${cls(q.change)}">${pct(q.change)}</span> · close ${money(last.close, 2)} ${esc(fmtShort(last.date))}`)
+      : cell("Last Close", money(last.close, 2), `${prev ? `<span class="${cls(last.close / prev.close - 1)}">${pct(last.close / prev.close - 1)}</span> · ` : ""}${esc(fmtShort(last.date))}`);
+  const top = state.memberRanks?.models.find((m) => m.model === state.memberRanks.headline);
+  $("hero-fc").innerHTML = cell("5D Expected", "–", "no forecast");
+  $("hero-fc").title = "The served 5-day model covers 99 stocks";
+  $("hero-alpha").innerHTML = cell("S&amp;P 500 Rank", top ? `#${top.rank}` : "–", top ? `of ${top.n}` : "");
+  $("hero-alpha").title = `Rank in the S&P 500 model ${top?.label || ""} of the control group; #1 is the best score`;
+  $("hero-risk").innerHTML = cell("Risk Firewall", "–", "needs a forecast");
+  $("hero-risk").title = "";
 }
 
 // ------------------------------------------------------------------ hero decision strip
@@ -580,9 +641,10 @@ function updateSizingNote() {
   $("agent-sizing-note").textContent = `Sizing: ${prof} · ${money(cap)}`;
   $("agent-sizing-note").title = "Profile and capital are set in the Factors & Risk tab";
 }
+$("ask-this").addEventListener("change", () => { $("ask-btn").disabled = $("ask-this").checked && !!state.ticker && !hasForecast(state.ticker); });
 ["risk-profile", "risk-capital"].forEach((id) => $(id).addEventListener("change", () => {
   updateSizingNote();
-  if (state.ticker) loadRiskCard(state.ticker);
+  if (state.ticker && hasForecast(state.ticker)) loadRiskCard(state.ticker);
 }));
 
 function renderRiskBox(r) {
@@ -2025,7 +2087,7 @@ async function init() {
     return;
   }
   try {
-    state.universe = await api("/universe");
+    state.universe = await api("/universe?scope=sp500");
   } catch (err) {
     showError($("stock-list"), err);
     return;

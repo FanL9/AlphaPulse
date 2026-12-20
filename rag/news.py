@@ -84,6 +84,13 @@ def universe() -> pd.DataFrame:
     return _universe_full()[["ticker", "name"]].copy()
 
 
+def company_names() -> dict[str, str]:
+    """Names of every stock the page shows: the 99 and the other members of the S&P 500."""
+    from pit_data import current_members
+    more = current_members.members()
+    return {**dict(zip(more.ticker, more.name)), **dict(zip(_universe_full().ticker, _universe_full().name))}
+
+
 def all_sectors() -> list[str]:
     return sorted(_universe_full()["sector"].dropna().unique().tolist())
 
@@ -344,7 +351,7 @@ def to_chunks(news: pd.DataFrame) -> pd.DataFrame:
     """One chunk per relevant (ticker, URL), supporting company tickers, MACRO, and SECTOR_<GICS>."""
     if news.empty:
         return pd.DataFrame()
-    names = dict(zip(universe().ticker, universe().name))
+    names = company_names()
     news = news.drop_duplicates(["ticker", "url"]).copy()
     news = news[~news.assign(h=news.headline.str.lower().str.strip()).duplicated(["ticker", "h"])]
     keep = [is_relevant(r.ticker, names.get(r.ticker, r.ticker), f"{r.headline} {r.summary}")

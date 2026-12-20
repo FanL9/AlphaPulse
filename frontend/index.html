@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -90,10 +90,13 @@
       <aside class="pane pane-left" aria-label="Watchlist">
         <div class="wl-head">
           <input id="search" type="search" placeholder="Ticker or company" autocomplete="off" spellcheck="false" aria-label="Search ticker or company">
-          <div class="seg seg-full seg-sm" id="wl-sort" role="group" aria-label="Sort watchlist">
-            <button type="button" data-sort="sector" class="active">By Sector</button><button type="button" data-sort="top">Top Alpha</button><button type="button" data-sort="bottom">Bottom Alpha</button>
+          <div class="seg seg-full seg-sm" id="wl-scope" role="group" aria-label="Stocks shown">
+            <button type="button" data-scope="sp500" class="active">S&amp;P 500</button><button type="button" data-scope="model" title="The stocks of the served model, which have a 5-day forecast">With forecast</button>
           </div>
-          <div class="wl-meta muted"><span id="wl-count">–</span><span>5D fcst · alpha</span></div>
+          <div class="seg seg-full seg-sm" id="wl-sort" role="group" aria-label="Sort watchlist">
+            <button type="button" data-sort="sector" class="active">By Sector</button><button type="button" data-sort="top">Top</button><button type="button" data-sort="bottom">Bottom</button>
+          </div>
+          <div class="wl-meta muted"><span id="wl-count">–</span><span id="wl-cols">5D fcst · S&amp;P rank</span></div>
         </div>
         <div id="stock-list" class="stock-list"></div>
       </aside>
@@ -114,7 +117,7 @@
         <div class="card chart-card">
           <div class="card-title">
             <span class="title-help">
-              <span>Price &amp; 5-Day Forecast Fan</span>
+              <span id="chart-title">Price &amp; 5-Day Forecast Fan</span>
               <span class="help-wrap">
                 <button type="button" class="help" aria-label="How to read this chart" aria-describedby="chart-help">?</button>
                 <span class="popover" id="chart-help" role="tooltip">
@@ -155,7 +158,7 @@
           <div class="drawer-panel active" id="tab-factors" role="tabpanel">
             <div class="split">
               <div class="split-col">
-                <h4 class="subhead">Why This Forecast · Factor Decomposition</h4>
+                <h4 class="subhead" id="contrib-title">Why This Forecast · Factor Decomposition</h4>
                 <div id="contrib"></div>
               </div>
               <div class="split-col">
@@ -1088,7 +1091,7 @@
   </aside>
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
   <script src="trail.js?v=2"></script>
   <script src="ops.js?v=3"></script>
   <script src="backtest_report.js?v=2"></script>
