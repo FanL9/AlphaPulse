@@ -3,18 +3,20 @@
     fingerprints      SHA-256 of prices, signals, membership, settings and code, so a later run can be compared
     causality         the backtest is run again up to a few rebalance days, the last one included, with every price
                       and signal that was not known yet replaced by noise; earlier decisions must stay the same.
-                      What a strategy asks Qlib or the exchange for while it decides is covered as well
+                      What a strategy asks Qlib for during the run, its constructor included, is covered as well,
+                      and so are the exchange's quotes
     trade checks      signal before trade, index membership on the signal day, fill price
     funnel            scored stock-days -> portfolio slots -> target positions -> positions held
 
 Not covered: how the predictions file was trained, data a strategy loaded before the run (for example when its
-module was imported), errors in the vendor's prices, and days that were not sampled.
+module was imported) or reads from files by itself, errors in the vendor's prices, and days that were not sampled.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import platform
+import sys
 import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -171,17 +173,19 @@ class _GuardedQuote:
 
 @contextmanager
 def _hidden_future(first_unknown: pd.Timestamp, hide_trading_day: bool, seed: int) -> Iterator[Callable[[Any], None]]:
-    """Yields a hook for run_qlib_backtest. While the strategy decides, D.features and the exchange return noise for
-    every day from `first_unknown` on. The simulator itself keeps the true prices, so fills are not touched. The exchange
-    only holds data up to the cutoff, so its quotes need hiding only when the trading day itself is not known yet."""
+    """Yields a hook for run_qlib_backtest, which calls it when the strategy has been built. D.features returns noise for
+    every day from `first_unknown` on, and so do the exchange's quotes inside the strategy's methods. Only the simulator,
+    outside the strategy, reads true prices, so fills are not touched. The exchange only holds data up to the cutoff, so
+    its quotes need hiding only when the trading day itself is not known yet."""
     from qlib.data import D
 
-    qlib_data, deciding, thread = D._provider, [False], threading.get_ident()
+    qlib_data, in_strategy, thread = D._provider, [True], threading.get_ident()        # until the hook runs, the strategy is being built
     true_features = qlib_data.features
 
     def features(*args: Any, **kwargs: Any) -> pd.DataFrame:
         df = true_features(*args, **kwargs)
-        if not deciding[0] or threading.get_ident() != thread or df.empty:
+        simulator = not in_strategy[0] and sys._getframe(1).f_globals.get("__name__", "").startswith("qlib.backtest.")
+        if simulator or threading.get_ident() != thread or df.empty:
             return df
         days = pd.DatetimeIndex(df.index.get_level_values("datetime")).normalize()
         late = days >= first_unknown
@@ -191,19 +195,25 @@ def _hidden_future(first_unknown: pd.Timestamp, hide_trading_day: bool, seed: in
             df.loc[late] = (df.loc[late] * noise).astype(df.dtypes)
         return df
 
-    def hook(strategy: Any) -> None:
-        decide = strategy.generate_trade_decision
-
+    def guard(strategy: Any, method: Callable[..., Any]) -> Callable[..., Any]:
         def guarded(*args: Any, **kwargs: Any) -> Any:
-            exchange = strategy.trade_exchange
-            quote = exchange.quote
-            exchange.quote, deciding[0] = _GuardedQuote(quote, first_unknown, seed) if hide_trading_day else quote, True
+            exchange = strategy.trade_exchange if getattr(strategy, "common_infra", None) is not None else None
+            quote, before = getattr(exchange, "quote", None), in_strategy[0]
+            in_strategy[0] = True
+            if quote is not None and hide_trading_day and not isinstance(quote, _GuardedQuote):
+                exchange.quote = _GuardedQuote(quote, first_unknown, seed)
             try:
-                return decide(*args, **kwargs)
+                return method(*args, **kwargs)
             finally:
-                exchange.quote, deciding[0] = quote, False
+                in_strategy[0] = before
+                if quote is not None:
+                    exchange.quote = quote
+        return guarded
 
-        strategy.generate_trade_decision = guarded
+    def hook(strategy: Any) -> None:
+        for name in ("reset", "generate_trade_decision", "post_exe_step"):
+            setattr(strategy, name, guard(strategy, getattr(strategy, name)))
+        in_strategy[0] = False
 
     qlib_data.features = features
     try:
@@ -347,4 +357,4 @@ def build_evidence(out: QlibBacktestOutput, *, samples: int = SAMPLES, progress:
     status = "failed" if not trades["ok"] or cause["status"] == "failed" else cause["status"]
     return {"status": status, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "causality": cause, "trades": trades, "funnel": funnel(out),
             "fingerprints": fingerprints(out, provider),
-            "not_covered": ["How the predictions were trained (the file is taken as given)", "Data a strategy loaded before the run started", "Errors in the vendor's prices or later corrections", "Rebalance days that were not sampled"]}
+            "not_covered": ["How the predictions were trained (the file is taken as given)", "Data a strategy loaded before the run started, or reads from files by itself", "Errors in the vendor's prices or later corrections", "Rebalance days that were not sampled"]}

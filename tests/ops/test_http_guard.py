@@ -1,4 +1,6 @@
 """Other web pages cannot change anything here, and ids cannot leave their folder."""
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -20,6 +22,10 @@ def client(tmp_path, monkeypatch):
     ({"origin": "http://evil.example"}, False),
     ({"sec-fetch-site": "cross-site"}, False),
     ({"origin": "http://localhost:3000", "sec-fetch-site": "same-site"}, False),        # another program's page on this computer
+    ({"origin": "http://localhost:3000"}, False),                                       # the same from a browser without Sec-Fetch-Site
+    ({"origin": "http://localhost"}, False),
+    ({"origin": "http://localhost:x"}, False),
+    ({"origin": "http://[bad"}, False),
     ({"origin": "null"}, False),
 ])
 def test_writes_only_from_our_own_page(client, headers, allowed):
@@ -39,7 +45,12 @@ def test_page_that_points_its_own_name_here_is_refused(monkeypatch):
     assert refusal("POST", h)
     monkeypatch.setenv("ALPHAPULSE_ALLOWED_HOSTS", "evil.example")
     assert refusal("POST", h) is None
-    assert refusal("POST", {"host": "localhost", "origin": "http://localhost:8000"}) is None      # nginx drops the port
+    for host in ("localhost", "[::1]:8000", "192.168.1.5:8000"):                                  # a standard port is left out in both
+        assert refusal("POST", {"host": host, "origin": f"http://{host}"}) is None, host
+
+
+def test_nginx_passes_the_port_on():
+    assert "proxy_set_header Host $http_host;" in (Path(__file__).parents[2] / "frontend" / "nginx.conf").read_text(encoding="utf-8")
 
 
 def test_ids_cannot_leave_their_folder(client):

@@ -236,8 +236,8 @@ def test_old_notes_about_former_members_are_not_an_alert(monkeypatch, tmp_path):
 
     import pandas as pd
     rep = {"run_at": "2026-12-19T03:44:07Z", "issues": [
-        {"severity": "WARNING", "entity": "FRC (OLD)", "sample_date": "2026-12-10", "message": "penny stock jump"},
-        {"severity": "WARNING", "entity": "AAA (NOW)", "sample_date": "2013-05-02", "message": "old"},
+        {"category": "price_volume_anomalies", "severity": "WARNING", "entity": "FRC (OLD)", "sample_date": "2026-12-10", "message": "penny stock jump"},
+        {"category": "adj_factor_anomalies", "severity": "WARNING", "entity": "AAA (NOW)", "sample_date": "2013-05-02", "message": "old"},
         {"severity": "INFO", "entity": "x", "sample_date": None, "message": "i"}]}
     path = tmp_path / "data" / "lake" / "reports" / "dq_latest.json"
     path.parent.mkdir(parents=True)
@@ -246,9 +246,30 @@ def test_old_notes_about_former_members_are_not_an_alert(monkeypatch, tmp_path):
     monkeypatch.setattr(M.H, "LakehouseCatalog", lambda: type("C", (), {"query_df": lambda self, q: members.copy()})())
     path.write_text(json.dumps(rep))
     assert M.H._quality_notes() == (2, [])
-    rep["issues"].append({"severity": "WARNING", "entity": "AAA (NOW)", "sample_date": "2026-12-15", "message": "Extreme return"})
+    rep["issues"].append({"category": "price_volume_anomalies", "severity": "WARNING", "entity": "AAA (NOW)", "sample_date": "2026-12-15", "message": "Extreme return"})
     path.write_text(json.dumps(rep))
     assert M.H._quality_notes()[1] == ["AAA (NOW) 2026-12-15: Extreme return"]
+
+
+def test_warnings_about_a_whole_table_are_always_shown(monkeypatch, tmp_path):
+    import json
+
+    import pandas as pd
+    members = pd.DataFrame({"security_id": ["NOW"], "effective_from": ["2010-01-01"], "effective_to": [None]})
+    facts = pd.DataFrame({"security_id": ["NOW", "OTHER"], "concept": ["assets", "assets"], "day": ["2026-12-10", "2026-12-11"]})
+    found = [facts.iloc[1:]]
+    monkeypatch.setattr(M.H, "ROOT", tmp_path)
+    monkeypatch.setattr(M.H, "LakehouseCatalog", lambda: type("C", (), {"query_df": lambda self, q: (found[0] if "fundamentals_pit" in q else members).copy()})())
+    path = tmp_path / "data" / "lake" / "reports" / "dq_latest.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"run_at": "2026-12-19T03:44:07Z", "issues": [
+        {"category": "multi_source_conflicts", "severity": "WARNING", "entity": "tiingo_vs_yfinance", "sample_date": None, "message": "2% differ"},
+        {"category": "missing_trading_days", "severity": "WARNING", "entity": "SPY", "sample_date": "2013-05-02", "message": "1 session missing"},
+        {"category": "financial_anomalies", "severity": "WARNING", "entity": "assets/shares", "sample_date": None, "message": "172 rows"}]}))
+    table = ["tiingo_vs_yfinance: 2% differ", "SPY 2013-05-02: 1 session missing"]
+    assert M.H._quality_notes() == (3, table)                                  # the known zero values stay quiet
+    found[0] = facts
+    assert M.H._quality_notes()[1] == [*table, "NOW filed zero assets (2026-12-10)"]
 
 
 def test_several_processes_ask_for_memory_at_the_same_time(tmp_path):

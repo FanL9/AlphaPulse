@@ -200,7 +200,7 @@ def run_qlib_backtest(
 ) -> QlibBacktestOutput:
     """Execute a complete native Qlib backtest for the supplied `ExperimentConfig`.
 
-    `strategy_hook(strategy)` is called once before the run; the future-data check uses it (backtest/evidence.py).
+    `strategy_hook(strategy)` is called once, when the strategy is built; the future-data check uses it (backtest/evidence.py).
     """
     uri_str = ensure_qlib_initialized(provider_uri=provider_uri)
     manifest = load_manifest(Path(uri_str) / "meta" / "dataset_manifest.json") or {}

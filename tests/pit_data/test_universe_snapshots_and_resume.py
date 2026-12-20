@@ -155,3 +155,21 @@ def test_real_lakehouse_integrity_if_populated():
 
         dq = json.loads(dq_path.read_text(encoding="utf-8"))
         assert dq["checks"]["future_leakage_sentinels"]["critical_violations"] == 0
+
+
+def test_dq_monitor_lists_a_new_price_jump_next_to_larger_old_ones(tmp_path: Path):
+    cat = LakehouseCatalog(lake_root=tmp_path / "lake")
+    stamp = pd.Timestamp("2026-12-18T21:20:00Z")
+
+    def bars(sid: str, day: str, jump: float) -> list[dict]:
+        days = [pd.Timestamp(day), pd.Timestamp(day) + pd.Timedelta(days=1)]
+        return [{"security_id": sid, "trade_date": d, "ticker_at_date": sid, "open": c, "high": c, "low": c, "close": c, "adj_close": c, "adj_factor": f, "div_cash": 0.0, "split_factor": 1.0,
+                 "year": d.year, "event_time": stamp, "published_at": stamp, "available_from": stamp, "ingested_at": stamp, "revised_at": pd.NaT, "source": "tiingo_eod", "data_version": "v1"}
+                for d, c, f in zip(days, (10.0, 10.0 * (1 + jump)), (1.0, 1.0 + jump / 10))]
+
+    rows = [r for i in range(30) for r in bars(f"OLD{i}", "2024-01-04", 3.0 + i)] + bars("NEW", "2026-12-17", 0.9)
+    write_cleaned_table("prices_daily", pd.DataFrame(rows), partition_col="year", cleaned_root=cat.cleaned_root)
+    issues = DataQualityMonitor(cat).run()["issues"]
+    for kind, n in (("price_volume_anomalies", 25), ("adj_factor_anomalies", 20)):
+        found = [i["entity"] for i in issues if i["category"] == kind]
+        assert len(found) == n + 1 and "NEW (NEW)" in found, (kind, found)

@@ -114,22 +114,32 @@ def control_group() -> tuple:
 
 
 def _quality_notes() -> tuple[int, list[str]]:
-    """All warnings of the last quality run, and the ones worth acting on: about a stock that was in the S&P 500 on that
-    day, from the last 30 days. The rest is old and known, mostly over-the-counter prices of bankrupt or merged companies."""
+    """All warnings of the last quality run, and the ones worth acting on. Two kinds are mostly old and known: single price
+    bars (over-the-counter prices of bankrupt or merged companies) and zero assets or share counts in SEC filings, which
+    the market cap skips. Of these, only the last 30 days of stocks that were in the S&P 500 on that day count. Every
+    other warning counts, whatever its date."""
     path = ROOT / "data" / "lake" / "reports" / "dq_latest.json"
     rep = _json(path)
     issues = [i for i in rep["issues"] if i["severity"] in ("WARNING", "CRITICAL")]
-    um = LakehouseCatalog().query_df("SELECT security_id, effective_from, effective_to FROM universe_membership WHERE universe_id = 'sp500_pit'")
+    cat, since = LakehouseCatalog(), pd.Timestamp(rep["run_at"]).tz_localize(None).normalize() - pd.Timedelta(days=30)
+    um = cat.query_df("SELECT security_id, effective_from, effective_to FROM universe_membership WHERE universe_id = 'sp500_pit'")
     um["effective_from"], um["effective_to"] = pd.to_datetime(um["effective_from"]), pd.to_datetime(um["effective_to"])
+
+    def recent_member(sid: str, day: Any) -> bool:
+        day = pd.to_datetime(day, errors="coerce")
+        return pd.isna(day) or day >= since and bool(((um["security_id"] == sid) & (um["effective_from"] <= day) & (um["effective_to"].isna() | (um["effective_to"] >= day))).any())
+
     act = []
     for i in issues:
-        day, sid = pd.to_datetime(i.get("sample_date"), errors="coerce"), str(i["entity"]).rsplit("(", 1)[-1].rstrip(")")
-        if i["severity"] == "CRITICAL":
-            act.append(f"{i['entity']}: {i['message']}")
-        elif pd.notna(day) and (pd.Timestamp(rep["run_at"]).tz_localize(None) - day).days <= 30:
-            m = um[(um["security_id"] == sid) & (um["effective_from"] <= day) & (um["effective_to"].isna() | (um["effective_to"] >= day))]
-            if len(m):
-                act.append(f"{i['entity']} {i['sample_date']}: {i['message']}")
+        kind, where = i.get("category"), f"{i['entity']} {i['sample_date']}" if i.get("sample_date") else str(i["entity"])
+        if i["severity"] == "WARNING" and kind in ("price_volume_anomalies", "adj_factor_anomalies"):
+            if not recent_member(str(i["entity"]).rsplit("(", 1)[-1].rstrip(")"), i.get("sample_date")):
+                continue
+        elif i["severity"] == "WARNING" and (kind, i["entity"]) == ("financial_anomalies", "assets/shares"):
+            facts = cat.query_df(f"SELECT DISTINCT security_id, concept, available_trade_date AS day FROM fundamentals_pit WHERE concept IN ('assets', 'shares_outstanding') AND value <= 0 AND available_trade_date >= '{since:%Y-%m-%d}'")
+            act += [f"{f.security_id} filed zero {f.concept} ({f.day})" for f in facts.itertuples() if recent_member(f.security_id, f.day)]
+            continue
+        act.append(f"{where}: {i['message']}")
     return len(issues), act
 
 
@@ -141,7 +151,7 @@ def lake() -> tuple:
     n, act = _quality_notes()
     bad = bool(last["dup"]) or snap.get("dq_status") == "FAIL"
     status = FAIL if bad or behind > 1 else WARN if behind or act else OK
-    quality = f"data quality {snap.get('dq_status')} ({n} older notes, none about a current index member)" if not act else f"data quality {snap.get('dq_status')}: {'; '.join(act[:3])}"
+    quality = f"data quality {snap.get('dq_status')} ({n} known notes, none recent about an index member)" if not act else f"data quality {snap.get('dq_status')}: {'; '.join(act[:3])}"
     return status, f"snapshot {snap.get('snapshot_id')}, prices through {str(last['d'])[:10]}, {int(last['dup'])} duplicate bars, {quality}", 0 if bad or act else behind
 
 

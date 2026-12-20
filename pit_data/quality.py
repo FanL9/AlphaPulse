@@ -71,6 +71,9 @@ class DataQualityMonitor:
                 }
             )
 
+        # The largest events of all years, and every one of the last 35 days, or old large ones would crowd out a new one.
+        largest_or_recent = "QUALIFY ROW_NUMBER() OVER (ORDER BY {size} DESC) <= {n} OR CAST(trade_date AS DATE) >= (SELECT MAX(CAST(trade_date AS DATE)) FROM prices_daily) - 35"
+
         with self.catalog.connect_readonly() as con:
             existing_views = {
                 r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()
@@ -148,7 +151,7 @@ class DataQualityMonitor:
 
                 # Extreme single-day unsplit moves (> 80% jump or drop on adj_close)
                 extremes = con.execute(
-                    """
+                    f"""
                     WITH d AS (
                         SELECT security_id, ticker_at_date, trade_date, adj_close, split_factor,
                                LAG(adj_close) OVER (PARTITION BY security_id, source ORDER BY trade_date) AS prev_c
@@ -158,8 +161,8 @@ class DataQualityMonitor:
                            (adj_close / prev_c - 1.0) AS ret
                     FROM d
                     WHERE prev_c > 0 AND ABS(adj_close / prev_c - 1.0) > 0.80
+                    {largest_or_recent.format(size="ABS(adj_close / prev_c - 1.0)", n=25)}
                     ORDER BY ABS(adj_close / prev_c - 1.0) DESC
-                    LIMIT 25
                     """
                 ).fetchall()
                 for sid, tk, dt, ret in extremes:
@@ -222,7 +225,7 @@ class DataQualityMonitor:
                     _add_issue("adj_factor_anomalies", "CRITICAL", "prices_daily", "ALL", f"{adj_bad} rows with non-positive/null adj_factor", float(adj_bad))
 
                 adj_jumps = con.execute(
-                    """
+                    f"""
                     WITH d AS (
                         SELECT security_id, ticker_at_date, trade_date, adj_factor, div_cash, split_factor,
                                LAG(adj_factor) OVER (PARTITION BY security_id, source ORDER BY trade_date) AS prev_f
@@ -233,8 +236,8 @@ class DataQualityMonitor:
                     FROM d
                     WHERE prev_f > 0 AND div_cash = 0 AND ABS(split_factor - 1.0) < 1e-4
                       AND ABS(adj_factor / prev_f - 1.0) > 0.05
+                    {largest_or_recent.format(size="ABS(adj_factor / prev_f - 1.0)", n=20)}
                     ORDER BY jump DESC
-                    LIMIT 20
                     """
                 ).fetchall()
                 for sid, tk, dt, jmp in adj_jumps:

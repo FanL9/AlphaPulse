@@ -69,6 +69,28 @@ def test_other_ways_to_see_the_future_are_caught(monkeypatch, cheat):
     assert ca["status"] == "failed" and ca["checks"][0]["differences_with_unchanged_input"] == 0      # future data, not chance
 
 
+@pytest.mark.parametrize("method", ["__init__", "reset"])
+def test_future_prices_loaded_when_the_strategy_starts_are_caught(monkeypatch, method):
+    from qlib.data import D
+    start, honest = getattr(AlphaPulseWeightStrategy, method), AlphaPulseWeightStrategy.generate_target_weight_position
+
+    def load(self, *a, **k):
+        start(self, *a, **k)
+        p = D.features(sorted(self.sector_map), ["$close"], start_time="2024-01-01", end_time="2024-07-15")["$close"].unstack(level=0)
+        self.ahead, self.behind = p.shift(-5) / p - 1, p / p.shift(5) - 1
+
+    def decide(field):
+        def run(self, score, current, trade_start_time, trade_end_time, signal_date=None):
+            return honest(self, getattr(self, field).loc[pd.Timestamp(signal_date)].reindex(score.index).fillna(0.0), current, trade_start_time, trade_end_time, signal_date)
+        return run
+
+    monkeypatch.setattr(AlphaPulseWeightStrategy, method, load)
+    for field, status in (("ahead", "failed"), ("behind", "passed")):                         # loading early is fine when only the past is used
+        monkeypatch.setattr(AlphaPulseWeightStrategy, "generate_target_weight_position", decide(field))
+        ca = E.build_evidence(run_qlib_backtest(_cfg(name="topk_inv_vol")), samples=2)["causality"]
+        assert ca["status"] == status, (field, ca)
+
+
 def test_signal_of_the_same_day_cannot_trade_at_the_open():
     cfg = _cfg(name="topk_inv_vol")
     cfg.backtest.signal_shift_days = 0
